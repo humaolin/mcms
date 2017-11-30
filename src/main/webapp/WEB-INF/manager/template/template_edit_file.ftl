@@ -20,7 +20,8 @@
 			//修改文件
 			$("#update").on("click",function(){
 				var formData = $("#editFileForm").serialize();
-				formData = formData + "&fileContent=" + editor.getValue();
+                var fileContent = encodeURIComponent(editor.getValue());
+				formData = formData + "&fileContent=" + fileContent;
 				var URL=base+"${baseManager}/template/writeFileContent.do";
 				var oldFileName = $("#fileName").val();
 				var fileNamePrefix = $("#fileNamePrefix").val();

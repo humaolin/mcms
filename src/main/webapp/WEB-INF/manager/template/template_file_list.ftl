@@ -44,9 +44,9 @@
 	<!--=================模态框部分结束=================-->
 
 	<!--=================图片预览模态框部分开始=================-->
-	<@ms.modal modalName="lookImgModal" title="预览">
-		<@ms.modalBody>
-			<img id="lookImg"/>
+	<@ms.modal modalName="lookImgModal" title="预览" size="M">
+		<@ms.modalBody style="padding: 0;">
+			<img id="lookImg" style="width: 600px;"/>
 		</@ms.modalBody>
 		<@ms.modalButton>
 			<@ms.button value="关闭" id="closeLookImgModal"/>
