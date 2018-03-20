@@ -84,6 +84,8 @@ $(function(){
 	
 	//更新或保存				
 	$("#saveUpdate").click(function(){
+		//禁用保存按钮
+		$("#saveUpdate").attr({"disabled":"disabled"});
 		//获取所有栏目属性被选中的值
 		var typeJson=""
 		$("#articleTypeField").find("select").each(function(index){ 
@@ -134,7 +136,6 @@ $(function(){
 					$("input[name=basicSort]").val(0);
 					return;
 				}
-				$("#saveUpdate").attr("disabled",true);
 				$(this).request({url:actionUrl,data:dataMsg,loadingText:seeMsg,method:"post",type:"json",func:function(obj) {
 					if(obj.result){
 						var generateUrl =  base+"${baseManager}/cms/generate/"+obj.resultMsg+"/genernateForArticle.do";
@@ -142,13 +143,16 @@ $(function(){
 							if(re.result){
 				   				<#if article.basicId !=0>
 				   					<@ms.notify msg="更新文章成功，并已生成" type="success"/>
+				   						//更新并生成后成功后路径进行跳转
+										urlArticle_Form()
 					   			<#else>
 					   				<@ms.notify msg="更新文章成功，并已生成" type="success"/>
+					   					//更新并生成后成功后路径进行跳转
+										urlArticle_Form()
 					   			</#if>
-				   				$("#saveUpdate").removeAttr("disabled");
 				   			}else{
 				   				//生成失败则将按钮信息返回默认
-				   				<@ms.notify msg="生成文件失败" type="fail"/>
+				   				<@ms.notify msg="生成文件失败" type="warning"/>
 				   				$("#saveUpdate").removeAttr("disabled");
 				   			}
 				   			var columnType = ${columnType?default(0)};
@@ -156,9 +160,9 @@ $(function(){
 				   				location.href=managerPath+"/cms/article/${categoryId?default(0)}/main.do";
 				   			}
 						}});
-				   		$("#saveUpdate").removeAttr("disabled");
+				   		
 					}else{
-						<@ms.notify msg="操作失败" type="fail"/>
+						<@ms.notify msg="操作失败" type="warning"/>
 				   		$("#saveUpdate").removeAttr("disabled");
 					}
 				}});
@@ -169,6 +173,11 @@ $(function(){
 		}
 	});	
 });
+
+//文章更新并生成后跳转的方法
+function urlArticle_Form(){
+    location.href=managerPath+"/cms/article/${categoryId?default(0)}/main.do";
+}
 
 
 //选择栏目后查询自定义模型
