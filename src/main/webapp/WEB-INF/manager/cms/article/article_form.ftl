@@ -89,6 +89,8 @@ $(function(){
 	//更新或保存				
 	$("#saveUpdate").click(function(){
 		//加载状态
+		var bottonValue = $(this).text();
+		$(this).attr("data-loading-text",bottonValue+"中");
 		 $(this).button('loading').delay(1000).queue(function() {
 			   $(this).button('reset');
 			   $(this).dequeue();
