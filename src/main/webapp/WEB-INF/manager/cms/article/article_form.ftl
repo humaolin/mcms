@@ -89,8 +89,8 @@ $(function(){
 	//更新或保存				
 	$("#saveUpdate").click(function(){
 		//加载状态
-		var bottonValue = $(this).text();
-		$(this).attr("data-loading-text",bottonValue+"中");
+		var bottonText = $(this).text().trim();
+		$(this).attr("data-loading-text",bottonText+"中");
 		 $(this).button('loading').delay(1000).queue(function() {
 			   $(this).button('reset');
 			   $(this).dequeue();
@@ -129,8 +129,6 @@ $(function(){
 					checkboxType+=$(this).val()+",";
 				}
 			});
-			var buttonText=$(this).text(); //按钮中的值
-			
 			var dataMsg = saveArticle+"&checkboxType="+checkboxType;
 			var seeMsg = "";
 			<#if article.basicId !=0>
