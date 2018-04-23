@@ -31,6 +31,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
@@ -60,6 +61,7 @@ import com.mingsoft.cms.constant.ModelCode;
 import com.mingsoft.cms.constant.e.ColumnTypeEnum;
 import com.mingsoft.cms.entity.ArticleEntity;
 import com.mingsoft.cms.parser.CmsParser;
+import com.mingsoft.cms.parser.impl.ListParser;
 import com.mingsoft.parser.IParserRegexConstant;
 import com.mingsoft.util.FileUtil;
 import com.mingsoft.util.StringUtil;
@@ -364,7 +366,29 @@ public class GeneraterAction extends BaseAction {
 					writePath = generatePath + column.getColumnPath() + File.separator + IParserRegexConstant.HTML_INDEX;
 					article.setArticleLinkURL(url + File.separator + column.getColumnPath() + File.separator + IParserRegexConstant.HTML_INDEX);
 				}
-				String coverContent = cmsParser.parse(coverTtmpContent,app,column,article);//generaterFactory.builderArticle(app, column, article, coverTtmpContent, tmpPath, null, null); // 解析标签
+				Map<String, String> propertyt = ListParser.listProperty(coverTtmpContent, true);
+				String isPaging = propertyt.get(ListParser.LIST_ISPAGING);
+				String columnCoverTypeId = propertyt.get(ListParser.LIST_TYPEID);
+				String coverContent = "";
+				int pageSizeCover = cmsParser.getPageSize(app, coverTtmpContent, column);
+				if(isPaging != null && isPaging.equals("true") && column.getColumnType()==ColumnTypeEnum.COLUMN_TYPE_COVER.toInt()){
+					Map mapCover = new HashMap();
+					ColumnEntity columnCover = (ColumnEntity) columnBiz.getEntity(Integer.parseInt(columnCoverTypeId));
+					for (int i = 0; i < pageSizeCover; i++) {
+						String writePathCover = generatePath + columnCover.getColumnPath() + File.separator + IParserRegexConstant.PAGE_LIST + (i + 1) + IParserRegexConstant.HTML_SUFFIX;
+						if (i == 0) {
+							writePathCover = generatePath + columnCover.getColumnPath() + File.separator + IParserRegexConstant.HTML_INDEX;
+						}
+						String pagePath = app.getAppHostUrl() + File.separator + IParserRegexConstant.HTML_SAVE_PATH + File.separator + app.getAppId() + File.separator + columnCover.getColumnPath() + File.separator + "list";
+						mapCover.put(CmsParser.LIST_LINK_PATH, pagePath);
+						mapCover.put(CmsParser.CUR_PAGE_NO, i + 1);
+						String pageContent = cmsParser.parse(coverTtmpContent,app, column,article, mapCover);
+						FileUtil.writeFile(pageContent, writePath, FileUtil.URF8);// 写文件
+					}
+					coverContent = cmsParser.parse(coverTtmpContent,app,column,article,mapCover);//generaterFactory.builderArticle(app, column, article, coverTtmpContent, tmpPath, null, null); // 解析标签
+				}else{
+					coverContent = cmsParser.parse(coverTtmpContent,app,column,article);
+				}
 																																	// 取最后一篇文章作为栏目内容
 				FileUtil.writeFile(coverContent, writePath, FileUtil.URF8);// 写文件
 				break;
