@@ -163,7 +163,7 @@ $(function(){
 					   			</#if>
 				   			}else{
 				   				//生成失败则将按钮信息返回默认
-				   				<@ms.notify msg="生成文件失败" type="warning"/>
+				   				<@ms.notify msg="生成文件失败" type="danger"/>
 				   				$("#saveUpdate").removeAttr("disabled");
 				   			}
 				   			var columnType = ${columnType?default(0)};
@@ -178,7 +178,7 @@ $(function(){
 						}});
 					}else{
 						$('.ms-notifications').offset({top:43}).notify({
-					    	type:'warning',
+					    	type:'danger',
 					    	message: { text:obj.resultMsg }
 					 	}).show();
 				   		$("#saveUpdate").removeAttr("disabled");
