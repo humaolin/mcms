@@ -570,14 +570,18 @@ public class CmsParser extends IGeneralParser {
 				// 如果填写:son,那么取下级栏目，没有下级栏目则取本级栏目
 				// 如果为：top,那么取上级栏目，如果没有上级栏目则取本级栏目
 				// 如果为：level,则取本级栏目
+				// 如果为：self，则取当前栏目自身
 				if (type == null) {
 					categoryList = columnBiz.queryChildListByColumnId(tempColumnId,_size);
 					//当值为true表示不存在子级分类时，显示他的同级分类
-					if(childType!=null && childType.equals("true") && categoryList.size()<=0){
+					if(childType==null && categoryList.size()<=0){
 						categoryList = columnBiz.querySibling(tempColumnId,_size);
 					}
 				} else if (type.equals(ChannelParser.CHANNEL_TYPE_SON)) {
 					categoryList = columnBiz.queryChildListByColumnId(tempColumnId,_size);
+					if(categoryList.size()<=0){
+						categoryList = columnBiz.querySibling(tempColumnId,_size);
+					}
 				} else if (type.equals(ChannelParser.CHANNEL_TYPE_TOP)) {
 					categoryList = columnBiz.queryTopSiblingListByColumnId(tempColumnId,_size);
 				} else if (type.equals(ChannelParser.CHANNEL_TYPE_LEVEL)) {

@@ -500,7 +500,7 @@ public class ArticleAction extends BaseAction {
 
 		switch (column.getColumnType()) {
 		case ColumnEntity.COLUMN_TYPE_COVER:
-			this.outJson(response, ModelCode.CMS_ARTICLE, true, column.getCategoryId() + "", "");
+			this.outJson(response, ModelCode.CMS_ARTICLE, true, column.getCategoryId() + "",article.getBasicId()+"");
 			break;
 		case ColumnEntity.COLUMN_TYPE_LIST:
 			this.outJson(response, ModelCode.CMS_ARTICLE, true, column.getCategoryId() + "",
