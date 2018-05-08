@@ -574,7 +574,7 @@ public class CmsParser extends IGeneralParser {
 				if (type == null) {
 					categoryList = columnBiz.queryChildListByColumnId(tempColumnId,_size);
 					//当值为true表示不存在子级分类时，显示他的同级分类
-					if(childType!=null && childType.equals("true") && categoryList.size()<=0){
+					if(categoryList.size()<=0){
 						categoryList = columnBiz.querySibling(tempColumnId,_size);
 					}
 				} else if (type.equals(ChannelParser.CHANNEL_TYPE_SON)) {
