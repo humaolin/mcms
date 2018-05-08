@@ -97,7 +97,7 @@
 	//添加文章
 	$("#addButton").click(function(){
 		if(${isParent}==true){
-			<@ms.notify msg="不能选择父级栏目" />
+			<@ms.notify msg="不能选择父级栏目" type="warning"/>
 			return false;
 		}
 		location.href = base+"${baseManager}/cms/article/add.do?categoryId=${categoryId?default(0)}&modelId=${Session.model_id_session?default(0)}&categoryTitle=${categoryTitle?default('')}"; 
@@ -132,7 +132,7 @@
 						<@ms.notify msg="删除成功!" type="success"/>
 						location.reload();
 					} else {
-						<@ms.notify msg="删除失败" type="fail"/>
+						<@ms.notify msg="删除失败" type="danger"/>
 					}
 				}
 			});

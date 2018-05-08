@@ -219,11 +219,11 @@ $(function(){
 //选择栏目后查询自定义模型
 function clickZtreeId(event,treeId,treeNode){
 	if(treeNode.columnType == 2){
-		<@ms.notify msg="不能选择单篇栏目" />
+		<@ms.notify msg="不能选择单篇栏目" type="warning"/>
 		return false;
 	}
 	if(treeNode.isParent==true){
-		<@ms.notify msg="不能选择父级栏目" />
+		<@ms.notify msg="不能选择父级栏目" type="warning"/>
 		return false;
 	}
 	var url="${managerPath}/mdiy/contentModel/contentModelField/"+treeNode.categoryId+"/queryField.do";

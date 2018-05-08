@@ -534,7 +534,7 @@ body .ms-content-body-title {
   height: 46px;
   padding: 0px 10px;
   width: 100%;
-  z-index: 1500;
+  z-index: 1000;
   position: fixed;
   right: 0px;
   top: 0px;
