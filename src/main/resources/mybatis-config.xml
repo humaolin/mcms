@@ -3,6 +3,9 @@
     PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
     "http://mybatis.org/dtd/mybatis-3-config.dtd">
 <configuration>
+	<!-- 适配Oracle、MySQL、SqlServer数据库配置 -->
+	<properties resource="ms.properties" />
+
 	<!-- 全局参数 -->
 	<settings>
 		<setting name="logImpl" value="LOG4J" />
@@ -40,6 +43,7 @@
 		<!-- 设置但JDBC类型为空时,某些驱动程序 要指定值,default:OTHER，插入空值时不需要指定类型 -->
 		<setting name="jdbcTypeForNull" value="NULL" />
 	</settings>
+	
 <!-- 
     plugins在配置文件中的位置必须符合要求，否则会报错，顺序如下:
     properties?, settings?, 
@@ -75,5 +79,26 @@
         <!-- always总是返回PageInfo类型,check检查返回类型是否为PageInfo,none返回Page -->
         <property name="returnPageInfo" value="none"/>
     </plugin>
-</plugins>	
+</plugins>
+<environments default="dev">
+		<environment id="dev">
+			<transactionManager type="JDBC" />
+			<dataSource type="POOLED">
+				<property name="driver" value="${jdbc.driver}" />
+				<property name="url" value="${jdbc.url}" />
+				<property name="username" value="${jdbc.username}" />
+				<property name="password" value="${jdbc.password}" />
+			</dataSource>
+		</environment>
+	</environments>
+	
+	<databaseIdProvider type="DB_VENDOR">
+		<property name="MySQL" value="mysql" />
+		<property name="Oracle" value="oracle" />
+		<property name="SqlServer" value="sqlServer" />
+	</databaseIdProvider>
+
+	<mappers>
+		<mapper resource="com/mingsoft/cms/dao/IArticleDao.xml" />
+	</mappers>	
 </configuration> 
