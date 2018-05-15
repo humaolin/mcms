@@ -95,7 +95,7 @@
 	<databaseIdProvider type="DB_VENDOR">
 		<property name="MySQL" value="mysql" />
 		<property name="Oracle" value="oracle" />
-		<property name="SqlServer" value="sqlServer" />
+		<property name="SQL Server" value="sqlServer" />
 	</databaseIdProvider>
 
 	<mappers>
