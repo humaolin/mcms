@@ -17,13 +17,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.alibaba.fastjson.JSONArray;
-import com.mingsoft.basic.biz.ICategoryBiz;
 import com.mingsoft.basic.biz.IColumnBiz;
-import com.mingsoft.basic.biz.IModelBiz;
 import com.mingsoft.basic.constant.Const;
-import com.mingsoft.basic.constant.e.SessionConstEnum;
 import com.mingsoft.basic.entity.ColumnEntity;
-import com.mingsoft.basic.entity.ManagerEntity;
 import com.mingsoft.cms.constant.ModelCode;
 import com.mingsoft.parser.IParserRegexConstant;
 
@@ -57,7 +53,7 @@ public class ColumnAction extends com.mingsoft.basic.action.ColumnAction{
 	@RequestMapping("/index")
 	@RequiresPermissions("cms:column:view")
 	public String index(HttpServletResponse response,HttpServletRequest request,ModelMap model){
-		model.addAttribute("model", "cms");
+		model.addAttribute("managerPathModel", managerPath+"/cms");
 		return view ("/cms/column/index");
 	}
 	/**
@@ -75,7 +71,7 @@ public class ColumnAction extends com.mingsoft.basic.action.ColumnAction{
 		model.addAttribute("columnSuper", columnSuper);
 		model.addAttribute("column",new ColumnEntity());
 		model.addAttribute("listColumn", JSONArray.toJSONString(list));
-		model.addAttribute("model", "cms");
+		model.addAttribute("managerPathModel", managerPath+"/cms");
 		return view("/column/form");
 	}
 
@@ -130,7 +126,7 @@ public class ColumnAction extends com.mingsoft.basic.action.ColumnAction{
 		model.addAttribute("columnc", column.getCategoryId());
 		model.addAttribute("columnSuper", columnSuper);
 		model.addAttribute("listColumn", JSONArray.toJSONString(list));
-		model.addAttribute("model", "cms");
+		model.addAttribute("managerPathModel", managerPath+"/cms");
 		return view("/column/form");
 	}
 	
