@@ -1,5 +1,5 @@
 /**
- * basic
+ * 文章解析
  */
 
 (function() {
