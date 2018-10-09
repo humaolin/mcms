@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh">
+	<head>
+	 	<script>
+	  		var host = "http://localhost:8080/";
+	 	</script>
+	  	<meta charset="utf-8">
+	  	<title>铭飞MS平台官方网站－会员中心</title>
+	  	<meta http-equiv="Access-Control-Allow-Origin" content="*" />
+	  	<meta http-equiv="Access-Control-Allow-Origin" content="*" />
+	  	
+		<!--样式重置-->
+		<link href="https://cdn.bootcss.com/minireset.css/0.0.2/minireset.min.css" rel="stylesheet">
+		
+		<!--适配控件-->
+		<script src="http://g.tbcdn.cn/mtb/lib-flexible/0.3.4/??flexible_css.js,flexible.js"></script>
+		
+		<!--less库-->
+		<script src="https://cdn.bootcss.com/less.js/3.0.4/less.min.js"></script>
+		
+		<!--vue库-->
+		<script src="https://cdn.bootcss.com/vue/2.5.16/vue.min.js"></script>
+		
+		<!--数据验证库-->
+		<script src="https://cdn.bootcss.com/validator/10.2.0/validator.min.js"></script>
+		
+		<!--网络请求库-->
+		<script src="https://cdn.bootcss.com/axios/0.18.0/axios.min.js"></script>
+		<script src="https://cdn.bootcss.com/qs/6.5.2/qs.min.js"></script>
+		<!--小图标-->
+		<link rel="stylesheet" type="text/css" href="http://cdn.mingsoft.net/plugins/iconfont/1.0.0/iconfont.css" />
+		
+		<!--铭飞接口-->
+		<script src="http://cdn.mingsoft.net/ms/1.0/ms.js"></script>
+		<script src="http://cdn.mingsoft.net/ms/1.0/http.js"></script>
+		
+		
+		<!--浏览器小图标-->
+		<link rel="icon" href="http://cdn.mingsoft.net/global/images/ms.ico" type="x-icon">
+		
+		<!--引入公共less-->
+		<link rel="stylesheet" type="text/less" href="/css/app.less" />
+	    <script src="http://localhost:8080/api/ms.js"></script>
+	  	<script src="http://localhost:8080/api/ms.file.js"></script>
+	  	<script src="http://localhost:8080/api/ms.field.js"></script>
+	  	<script src="http://localhost:8080/api/ms.cms.js"></script>
+	  	<script src="http://localhost:8080/api/ms.mcms.js"></script>
+	  	<script src="http://localhost:8080/api/ms.mcms.article.js"></script>
+	  	<script src="http://localhost:8080/api/ms.basic.js"></script>
+	  	<script src="http://localhost:8080/api/ms.basic.city.js"></script>
+	  	<script src="http://localhost:8080/api/ms.category.js"></script>
+		<script>
+			ms.base ="http://localhost:8080/"
+		</script>
+	</head>
+	<body>
+		<div id="test" style="text-align: center; ">
+			<form action="" name = "test">
+				<div>
+					<lable>请求地址:</lable>
+					<textarea type="text" v-model="methods" name = "methods" rows="3" cols="80" style=" margin-top:38px;" ></textarea>
+				</div>
+				<div><lable>请求参数:</lable>
+					<textarea type="text" v-model="arge" name = "arge" rows="8" cols="80" style=" margin:5px;" ></textarea>
+				</div>
+				<div><lable>返回结果:</lable>
+					<textarea type="text" v-model="result" name = "reult" rows="8" cols="80" style=" margin:5px;" /></textarea>
+				</div>
+				<div>
+					<button type="button" @click="submit" name = "submit" style="width:300px;margin:5px;height: 40px;">提交</button>
+				</div>
+			</form>
+		<div>
+	</body>
+	<script>
+	 new Vue({
+	    el: '#test',
+	    data:{
+	    	methods:"",
+	    	arge:"",
+	    	result:"",
+	    },
+	    methods:{
+	        submit(){
+	            let target = this;
+	            console.log(target.methods)
+	            let arge = target.arge;
+	            let result = "result";
+	            if(arge == ""){
+	            	eval(target.methods+"('',function (data) {result = data; console.log(data);})");
+	            	console.log(eval(target.methods+"('',function (data) {result = data; })"));
+	            }else{
+	            	eval(target.methods+"("+arge+",function (data) {result = data; console.log(data);})");
+	            	console.log(eval(target.methods+"("+arge+",function (data) {result = data;})"));
+	            }
+	            console.log(result);
+	            if(result == ""){
+	            	target.result = "没有返回数据";
+	            }else{
+	            	target.result = result;
+	            }
+	            
+ 	        },
+	    },
+	    mounted() {
+	    }
+	  })
+	</script>
+</html>
