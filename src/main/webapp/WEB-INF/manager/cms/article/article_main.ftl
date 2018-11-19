@@ -4,7 +4,8 @@
 			<#if articleTypeList?has_content>
 				<@ms.select label="文章属性" default="全部" value="a" name="articleType" id="forumSelect"  list=articleTypeList  listValue="dictLabel"   listKey="dictValue"    value="${articleType?default('')}"/>
 			<#else>
-				<@ms.select label="文章属性"     name="articleType" id="forumSelect" value="" list=["默认属性"]  />
+				<@ms.select label="文章属性" name="articleType" id="forumSelect" value="a" 
+				list=[{"id":"a","name":"暂无属性"}]  listKey="id" listValue="name" />
 			</#if>
 			<@ms.text label="文章标题"  name="basicTitle" value="" title="请输入文章标题"  placeholder="请输入文章标题" />
 			<@ms.searchFormButton>
