@@ -346,21 +346,10 @@ public class GeneraterAction extends BaseAction {
 					}
 					try {
 						parserParams.put("typeid", column.getCategoryId());
-						parserParams.put("id", 179);
 						template.process(null, writer);
 						TagParser tag = new TagParser(writer.toString(),parserParams);
 						// 读取列表模版地址
 						String content = tag.rendering();
-						// 要生成的静态页面数
-//						int pageSize = PageUtil.totalPage(articleList.size(), 6);
-						// 根据页面数,循环生成静态页面个数在
-//						for (int i = 0; i < pageSize; i++) {
-//							String writePath = mobilePath + File.separator + PAGE_LIST + (i + 1) + HTML_SUFFIX;
-//							if (i == 0) {
-//								writePath = mobilePath + File.separator + INDEX + HTML_SUFFIX;
-//							}
-//							String pagePath = url + File.separator + mobileStyle + File.separator + column.getColumnPath() + File.separator + PAGE_LIST ;
-//						}
 						//3、将tag.getContent()写入路径
 						FileUtil.writeString(content, columnPath + File.separator + INDEX + HTML_SUFFIX, Const.UTF8);
 						this.outJson(response, true);
@@ -537,28 +526,9 @@ public class GeneraterAction extends BaseAction {
 							// 下一篇文章
 							ArticleEntity next = null;
 							//存储上下篇的链接和标题
-							Map<String,Object> pageMap = new HashMap<String,Object>();
-							//第一篇文章没有上一篇
-							if(ai>0){
-								previous = (ArticleEntity) articleBiz.getEntity(articleList.get(ai-1));
-								pageMap.put("prelink", url + previous.getColumn().getColumnPath() + File.separator + previous.getArticleID() + HTML_SUFFIX);
-								pageMap.put("pretitle", previous.getBasicTitle());
-							}else{
-								pageMap.put("prelink", "");
-								pageMap.put("pretitle", "");
-							}
-							//最后一篇文章没有下一篇
-							if(ai+1 < articleList.size()){
-								next = (ArticleEntity) articleBiz.getEntity(articleList.get(ai+1));
-								pageMap.put("nextlink", url + next.getColumn().getColumnPath() + File.separator + next.getArticleID() + HTML_SUFFIX);
-								pageMap.put("nexttitle", next.getBasicTitle());
-							}else{
-								pageMap.put("nextlink", "");
-								pageMap.put("nexttitle", "");
-							}
+							Map<String,Object> fieldMap = new HashMap<String,Object>();
 							Map<String,Object> parserParams = new HashMap<String,Object>();
 							parserParams.put("id", articleId);
-							parserParams.put("page", pageMap);
 							Map modelMap = this.contentModelMap(tempColumn, articleId);
 							parserParams.put("cfield", modelMap);
 							//2、读取模板文件
@@ -570,7 +540,27 @@ public class GeneraterAction extends BaseAction {
 							try {
 								template.process(null, writer);
 								tag = new TagParser(writer.toString(),parserParams);
-								content = tag.rendering();
+								fieldMap = (Map<String, Object>) tag.getData().get("field");
+								//第一篇文章没有上一篇
+								if(ai>0){
+									previous = (ArticleEntity) articleBiz.getEntity(articleList.get(ai-1));
+									fieldMap.put("prelink", url + previous.getColumn().getColumnPath() + File.separator + previous.getArticleID() + HTML_SUFFIX);
+									fieldMap.put("pretitle", previous.getBasicTitle());
+								}else{
+									fieldMap.put("prelink", "");
+									fieldMap.put("pretitle", "");
+								}
+								//最后一篇文章没有下一篇
+								if(ai+1 < articleList.size()){
+									next = (ArticleEntity) articleBiz.getEntity(articleList.get(ai+1));
+									fieldMap.put("nextlink", url + next.getColumn().getColumnPath() + File.separator + next.getArticleID() + HTML_SUFFIX);
+									fieldMap.put("nexttitle", next.getBasicTitle());
+								}else{
+									fieldMap.put("nextlink", "");
+									fieldMap.put("nexttitle", "");
+								}
+								parserParams.put("field", fieldMap);
+								content = tag.rendering(parserParams);
 								//3、将pcTag.getContent()写入路径
 								FileUtil.writeString(content, writePath, Const.UTF8);
 							} catch (TemplateException e) {

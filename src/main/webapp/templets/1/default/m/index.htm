@@ -21,7 +21,7 @@
                 <div>
                     <ul class="nav nav-tabs ms-index-tabs" role="tablist">
                         <li role="presentation" id="ms-model" class="active ms-active">
-                            <a @click="tabShow('model')" href="#model">模板1</a>
+                            <a @click="tabShow('model')" href="#model">模板</a>
                         </li>
                         <li role="presentation" id="ms-plug" class="ms-active">
                             <a @click="tabShow('plug')" href="#plug">插件</a>
@@ -68,8 +68,8 @@
                                             </a>
                                             <div class="ms-model-info">
                                                 <span v-text="pulg.upgraderVersionName"></span>
-                                                <img class="ms-model-info-img" :src="'{ms:global.host/}'+ pulg.upgraderVersionPeopleIcon" onerror="this.src='http://cdn.mingsoft.net/global/images/msheader.png'" />
-                                                <img :src="'{ms:global.host/}/{ms:global.style/}/images/level-'+pulg.upgraderVersionStart+'.png'"  width="60px"/>
+                                                <img class="ms-model-info-img" :src="" onerror="this.src='http://cdn.mingsoft.net/global/images/msheader.png'" />
+                                                <img :src=""  width="60px"/>
                                                 <div class="ms-model-type">插件</div>
                                             </div>
                                         </div>

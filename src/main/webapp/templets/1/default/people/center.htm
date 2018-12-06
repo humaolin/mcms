@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html>
     <head>
-        {ms:include filename=head-file.htm/}
+        <#include "head-file.htm" />
         <script src="http://cdn.mingsoft.net/plugins/plupload/plupload.full.min.js"></script>
     </head>
     <body>
-        {ms:include filename=head.htm/}
+        <#include "head.htm" />
         <div class="ms-content" id="center-vue">
             <div class="ms-content-main">
                 <div class="ms-content-left">
@@ -39,13 +39,13 @@
                             <div class="ms-content-data">
                                 <span class="ms-content-nickname span">昵称</span>
                                 <input @keyup="chanageBackgroundColor" type="text" name="puNickname" v-model="peopleInfo.puNickname">
-                                <img class="ms-error-hide" src="{ms:globalskin.url/}/images/error.png" :class="{'ms-error-show':errorText[0] != ''}" />
+                                <img class="ms-error-hide" src="{ms:global.host/}/{ms:global.style/}/images/error.png" :class="{'ms-error-show':errorText[0] != ''}" />
                                 <span class="ms-error-hide" v-text="errorText[0]" :class="{'ms-error-show':errorText[0] != ''}"></span>
                             </div>
                             <div class="ms-content-data">
                                 <span class="ms-content-mailbox span">邮箱</span>
                                 <input @keyup="chanageBackgroundColor" type="text" name="peopleMail" v-model="peopleInfo.peopleMail">
-                                <img class="ms-error-hide" src="{ms:globalskin.url/}/images/error.png" :class="{'ms-error-show':errorText[1] != ''}" />
+                                <img class="ms-error-hide" src="{ms:global.host/}/{ms:global.style/}/images/error.png" :class="{'ms-error-show':errorText[1] != ''}" />
                                 <span class="ms-error-hide" v-text="errorText[1]" :class="{'ms-error-show':errorText[1] != ''}"></span>
                             </div>
                         </form>
@@ -54,7 +54,7 @@
                 </div>
             </div>
         </div>
-        {ms:include filename=footer.htm/}
+        <#include "footer.htm" />
     </body>
 </html>
 <script type="text/javascript">

@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html>
-
     <head>
         <#include "head-file.htm">
         <link rel="stylesheet" type="text/css" href="{ms:global.host/}/{ms:global.style/}/css/jquery.sinaemotion.css" />
@@ -11,6 +10,7 @@
         <#include "head.htm">
         <div class="ms-banner" style="background:url({ms:global.host/}/{ms:global.style/}images/news2.png) no-repeat center;">
             <p class="banner_tit_other animated fadeInLeft">公司动态</p>
+            
             <p class="banner_tit_other_des animated fadeInRight">Our company</p>
         </div>
         <div class="ms-content-about" id="news-show-vue">
@@ -50,11 +50,11 @@
                         <div class="ms-content-right-main-content">
                             <p>{ms:field.content/}</p>
                         </div>
-                        <div class="metPage">
+                        <div class="metfield">
                         	<p>对读者的话：{ms:cfield.cs/}</p>
                         	<p>活动：{ms:cfield.as/}</p>
-					        <p>上一篇：<a href="{ms:page.prelink/}">{ms:page.pretitle/}</a></p>
-					        <p>下一篇：<a href="{ms:page.nextlink/}">{ms:page.nexttitle/}</a></p>
+					        <p>上一篇：<a href="{ms:field.prelink/}">{ms:field.pretitle/}</a></p>
+					        <p>下一篇：<a href="{ms:field.nextlink/}">{ms:field.nexttitle/}</a></p>
 					    </div>
                     </div>
                     <div class="ms-content-right-main-content-Fabulous">
