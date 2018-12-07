@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html>
-    <#include "m/head-file.htm">
+    <#include "/m/head-file.htm">
     <link rel="stylesheet" type="text/css" href="http://cdn.mingsoft.net/plugins/bootstrap/3.3.5/css/bootstrap.min.css">
     <script type="text/javascript" src="http://cdn.mingsoft.net/plugins/bootstrap/3.3.5/js/bootstrap.min.js"></script>
     <body>
-        <#include "m/head.htm">
+        <#include "/m/head.htm">
         <div id="indexVue">
             <div class="ms-banner">
                 <div data-am-widget="slider" class="am-slider am-slider-a1" data-am-slider='{&quot;directionNav&quot;:false}'>
@@ -68,8 +68,8 @@
                                             </a>
                                             <div class="ms-model-info">
                                                 <span v-text="pulg.upgraderVersionName"></span>
-                                                <img class="ms-model-info-img" :src="" onerror="this.src='http://cdn.mingsoft.net/global/images/msheader.png'" />
-                                                <img :src=""  width="60px"/>
+                                                <img class="ms-model-info-img" :src="'{ms:global.host/}'+ pulg.upgraderVersionPeopleIcon" onerror="this.src='http://cdn.mingsoft.net/global/images/msheader.png'" />
+                                                <img :src="'{ms:global.host/}/{ms:global.style/}/images/level-'+pulg.upgraderVersionStart+'.png'"  width="60px"/>
                                                 <div class="ms-model-type">插件</div>
                                             </div>
                                         </div>
@@ -156,7 +156,7 @@
                 </div>
             </div>
         </div>
-        <#include "m/footer.htm">
+        <#include "/m/footer.htm">
     </body>
     <script>
         var index = new Vue({

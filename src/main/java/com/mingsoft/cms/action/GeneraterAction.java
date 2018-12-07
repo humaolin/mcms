@@ -48,7 +48,6 @@ import com.alibaba.fastjson.JSONArray;
 import com.mingsoft.base.constant.Const;
 import com.mingsoft.base.entity.BaseEntity;
 import com.mingsoft.basic.action.BaseAction;
-import com.mingsoft.basic.biz.IAppBiz;
 import com.mingsoft.basic.biz.IColumnBiz;
 import com.mingsoft.basic.biz.IModelBiz;
 import com.mingsoft.basic.entity.AppEntity;
@@ -263,7 +262,8 @@ public class GeneraterAction extends BaseAction {
 					template.process(null, writer);
 					map.put(MOBILE, app.getAppMobileStyle());
 					tag = new TagParser(writer.toString(),map);
-					content = tag.rendering(map);
+					content = tag.rendering();
+					LOG.debug(content);;
 					FileUtil.writeString(content, generateMobilePath, Const.UTF8);
 				}
 			} catch (TemplateException e) {
