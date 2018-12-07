@@ -22,6 +22,8 @@ The MIT License (MIT) * Copyright (c) 2016 铭飞科技(mingsoft.net)
 package com.mingsoft.cms.action.web;
 
 import java.io.File;
+import java.io.IOException;
+import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -48,6 +50,7 @@ import com.mingsoft.basic.entity.AppEntity;
 import com.mingsoft.basic.entity.ColumnEntity;
 import com.mingsoft.cms.biz.IArticleBiz;
 import com.mingsoft.cms.constant.ModelCode;
+import com.mingsoft.cms.entity.ArticleEntity;
 import com.mingsoft.cms.parser.CmsParser;
 import com.mingsoft.mdiy.biz.IContentModelBiz;
 import com.mingsoft.mdiy.biz.IContentModelFieldBiz;
@@ -55,13 +58,16 @@ import com.mingsoft.mdiy.biz.ISearchBiz;
 import com.mingsoft.mdiy.entity.ContentModelEntity;
 import com.mingsoft.mdiy.entity.ContentModelFieldEntity;
 import com.mingsoft.mdiy.entity.SearchEntity;
-import com.mingsoft.mdiy.parser.ListParser;
 import com.mingsoft.parser.IParserRegexConstant;
-import com.mingsoft.util.FileUtil;
-import com.mingsoft.util.PageUtil;
 import com.mingsoft.util.StringUtil;
 
+import cn.hutool.core.io.FileUtil;
+import freemarker.cache.FileTemplateLoader;
+import freemarker.template.Configuration;
+import freemarker.template.Template;
+import freemarker.template.TemplateException;
 import net.mingsoft.basic.util.BasicUtil;
+import net.mingsoft.mdiy.parser.TagParser;
 
 /**
  * 
@@ -94,7 +100,6 @@ import net.mingsoft.basic.util.BasicUtil;
 @RequestMapping("/cms")
 public class SearchAction extends BaseAction {
 
-	private static String modelName = "cms";
 
 	/**
 	 * 注入文章业务层
@@ -128,24 +133,6 @@ public class SearchAction extends BaseAction {
 	private IColumnBiz columnBiz;
 
 	/**
-	 * 注入分类业务层
-	 */
-	@Autowired
-	private ICategoryBiz categoryBiz;
-
-	/**
-	 * 文章解析器
-	 */
-	@Autowired
-	private CmsParser cmsParser;
-
-	/**
-	 * 模块管理biz
-	 */
-	@Autowired
-	private IModelBiz modelBiz;
-
-	/**
 	 * 实现前端页面的文章搜索
 	 * 
 	 * @param request
@@ -159,18 +146,18 @@ public class SearchAction extends BaseAction {
 
 		Map<String, String> basicField = getMapByProperties(com.mingsoft.mdiy.constant.Const.BASIC_FIELD);
 		Map<String, String[]> field = new HashMap<String, String[]>();
-		AppEntity app = this.getApp(request);
+		AppEntity app = BasicUtil.getApp();
 		SearchEntity _search = new SearchEntity();
-		_search.setAppId(BasicUtil.getAppId());
+		_search.setAppId(app.getAppId());
 		_search.setSearchId(searchId);
 		SearchEntity search = (SearchEntity) searchBiz.getEntity(_search); // 获取对应搜索模型
 		if (search==null) {
 			this.outJson(response, false);
 		}
-		// 获取模版名称
-		String tmpName = app.getAppStyle();
+		// 站点生成后保存的html地址
+		String webSiteTmpPath = getRealPath(request, "html") + File.separator + app.getAppId() + File.separator;
 		// 获取系统模版存放物理路径
-		String tmpPath = getRealPath(request, IParserRegexConstant.REGEX_SAVE_TEMPLATE);
+		String tmpPath = getRealPath(request, IParserRegexConstant.REGEX_SAVE_TEMPLATE) + File.separator + app.getAppId() + File.separator + app.getAppStyle();
 		// 排序参数格式 字段名称-方式
 		String sort = request.getParameter("sort");
 		Map<String, String> sortMap = null;
@@ -184,52 +171,38 @@ public class SearchAction extends BaseAction {
 		// 获取当前页码
 		Integer pageNo = this.getPageNo(request);
 		// 获取栏目ID
-		String basicCategoryId = request.getParameter("categoryId");
-		Integer[] categoryIds = null;
-		if (basicCategoryId != null) {
-			if (StringUtil.isIntegers(basicCategoryId.split(","))) {
-				categoryIds = StringUtil.stringsToIntegers(basicCategoryId.split(","));
-				basicCategoryId = categoryIds[0] + "";
-			}
-		}
+		int categoryId = BasicUtil.getInt("categoryId");
 		ColumnEntity column = null; // 当前栏目
 		ContentModelEntity contentModel = null; // 栏目对应模型
 		List fieldList = null; // 栏目对应字段
 		// 若栏目ID不为空，则选择了栏目
-		if (StringUtil.isInteger(basicCategoryId)) {
-			column = (ColumnEntity) columnBiz.getEntity(Integer.valueOf(basicCategoryId));
-			// 获取表单类型的id
-			if (column != null) {
-				contentModel = (ContentModelEntity) contentModelBiz.getEntity(column.getColumnContentModelId());
-				if (contentModel != null) {
-					fieldList = fieldBiz.queryListByCmid(contentModel.getCmId());
-				}
+		column = (ColumnEntity) columnBiz.getEntity(categoryId);
+		// 获取表单类型的id
+		if (column != null) {
+			contentModel = (ContentModelEntity) contentModelBiz.getEntity(column.getColumnContentModelId());
+			if (contentModel != null) {
+				fieldList = fieldBiz.queryListByCmid(contentModel.getCmId());
 			}
 		}
-		// 默认显示的数量为20条
-		int size = 1;
-		String webSiteTmpPath = "";
+		String templateName = "";
 		if (isMobileDevice(request) && !StringUtil.isBlank(app.getAppMobileStyle())) {
 			// 根据站点id组装站点信息路径 格式：templets／站点ID/模版风格
-			webSiteTmpPath = tmpPath + File.separator + app.getAppId() + File.separator + tmpName + File.separator
-					+ app.getAppMobileStyle();
+			webSiteTmpPath += app.getAppMobileStyle() + File.separator + "search.html";
+			templateName = app.getAppMobileStyle() + File.separator + "search.htm";
 		} else {
-			webSiteTmpPath = tmpPath + File.separator + app.getAppId() + File.separator + tmpName;
+			webSiteTmpPath += "search.html";
+			templateName = "search.htm";
 		}
-		// 读取模板内容
-		String htmlContent = FileUtil.readFile(webSiteTmpPath + File.separator + search.getSearchTemplets());
 		// 文章字段集合
 		Map<String, Object> articleFieldName = new HashMap<String, Object>();
 		// 自定义字段集合
 		Map<String, String> diyFieldName = new HashMap<String, String>();
-		// 分页连接地址
-		String pageUrl = app.getAppHostUrl() + Const.SEPARATOR + modelName + Const.SEPARATOR + searchId
-				+ Const.SEPARATOR + "search.do";
 		// 遍历取字段集合
+		String value = null;
 		if (field != null) {
 			for (Entry<String, String[]> entry : field.entrySet()) {
 				if (entry != null) {
-					String value = entry.getValue()[0]; // 处理由get方法请求中文乱码问题
+					value = entry.getValue()[0]; // 处理由get方法请求中文乱码问题
 					if (StringUtil.isBlank(value)) {
 						continue;
 					}
@@ -245,62 +218,48 @@ public class SearchAction extends BaseAction {
 						}
 
 					}
-					htmlContent = htmlContent.replaceAll("\\{ms:search." + entry.getKey() + "/\\}", value); // 将用户请求的值返回到页面上；
-
 				}
 			}
 		}
-
-		Integer modelId = modelBiz.getEntityByModelCode(ModelCode.CMS_COLUMN).getModelId(); // 查询当前模块编号
-		diyFieldName.put("pageNo", null);
-		// 组织链接地址
-		pageUrl = StringUtil.buildUrl(pageUrl, articleFieldName);
-		pageUrl = StringUtil.buildUrl(pageUrl, diyFieldName);
-
-		// 保存栏目Id
-		List ids = null;
-		if (StringUtil.isInteger(basicCategoryId)) {
-			ids = categoryBiz.queryChildrenCategory(Integer.parseInt(basicCategoryId), this.getAppId(request), modelId);
-			if (categoryIds != null && categoryIds.length > 0) {
-				for (Integer id : categoryIds) {
-					ids.addAll(categoryBiz.queryChildrenCategory(id, this.getAppId(request), modelId));
-				}
+		ArticleEntity article = new ArticleEntity();
+		article.setBasicTitle(value);
+		int[] basicCategoryIds = null;
+		if(categoryId > 0){
+			 basicCategoryIds = columnBiz.queryChildrenCategoryIds(categoryId, BasicUtil.getAppId(),BasicUtil.getModelCodeId(ModelCode.CMS_COLUMN));
+		}
+		//获取搜索的总数
+		List<ArticleEntity> articleList = null;articleList = articleBiz.query(app.getAppId(), basicCategoryIds, null, null, null, true, null,null, article);
+		//1、设置模板文件夹路径
+		FileTemplateLoader ft;
+		StringWriter writer = new StringWriter();
+		TagParser tag = null;
+		String content = null;
+		try {
+			ft = new FileTemplateLoader(new File(tmpPath));
+			Configuration cfg = new Configuration();
+			cfg.setTemplateLoader(ft);
+			//2、读取模板文件
+			Template template = cfg.getTemplate(templateName, Const.UTF8);
+			Map<String,Object> parserParams = new HashMap<String,Object>();
+			//设置搜索的标签
+			Map<String,Object> searchParams = new HashMap<String,Object>();
+			searchParams.put("basic_title", value);
+			parserParams.put("title", value);
+			parserParams.put("search", searchParams);
+			try {
+				template.process(null, writer);
+				tag = new TagParser(writer.toString(),parserParams);
+				content = tag.rendering();
+				//3、将pcTag.getContent()写入路径
+				FileUtil.writeString(content, webSiteTmpPath, Const.UTF8);
+			} catch (TemplateException e) {
+				e.printStackTrace();
 			}
+		} catch (IOException e) {
+			e.printStackTrace();
+			this.outJson(response, false);
 		}
-		Map whereMap = this.searchMap(articleFieldName, diyFieldName, fieldList);
-		// 获取符合条件的文章总数
-		int count = articleBiz.getSearchCount(contentModel, whereMap, app.getAppId(), ids);
-		List articleList = new ArrayList();
-		// 读取列表标签中中的
-		Map<String, String> property = ListParser.listProperty(htmlContent, true);
-		// 列表每页显示的数量
-		if (StringUtil.string2Int(property.get(ListParser.LIST_SIZE)) > 0) {
-			size = StringUtil.string2Int(property.get(ListParser.LIST_SIZE));
-		}
-		// 页面对象
-		PageUtil page = new PageUtil(pageNo, size, count, pageUrl);
-		// 判断列表标签中是否存在
-		String isPaging = property.get(ListParser.LIST_ISPAGING);
-		// 判断是否存在分页,不存在则分页对象不存在
-		if (isPaging == null || !isPaging.equals("true")) {
-			page = null;
-		}
-		articleList = articleBiz.queryListForSearch(contentModel, whereMap, page, app.getAppId(), ids, sortMap);
-		Map map = new HashMap();
-		map.put(CmsParser.CUR_PAGE_NO, pageNo);
-		map.put(CmsParser.SEARCH_LIST_ARTICLE, articleList);
-		map.put(CmsParser.REQUEST_PARAM,this.assemblyRequestMap(request));
-		// 移动端与pc端分离
-		if (isMobileDevice(request) && !StringUtil.isBlank(app.getAppMobileStyle())) {
-			// 对模板内容进行解析
-			map.put(CmsParser.MOBILE, IParserRegexConstant.MOBILE);
-			// 对模板内容进行解析
-			htmlContent = cmsParser.parse(htmlContent, app, column, articleList, page, map);
-		} else {
-			// 对模板内容进行解析
-			htmlContent = cmsParser.parse(htmlContent, app, column, articleList, page, map);
-		}
-		this.outString(response, htmlContent);
+		this.outString(response, content);
 	}
 
 	/**
