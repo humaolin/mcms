@@ -348,6 +348,8 @@ public class GeneraterAction extends BaseAction {
 					template = cfg.getTemplate(column.getColumnListUrl(), Const.UTF8);
 					try {
 						parserParams.put("typeid", column.getCategoryId());
+						parserParams.put("begin", 0);
+						parserParams.put("size", 3);
 						template.process(null, writer);
 						TagParser tag = new TagParser(writer.toString(),parserParams);
 						int totalPageSize = PageUtil.totalPage(articleIdList.size(), tag.getPageSize());
@@ -356,14 +358,15 @@ public class GeneraterAction extends BaseAction {
 							if(i==0){
 								//数据库中第一页是从开始0*size
 								//首页路径index.html
-								columnListPath = columnPath + File.separator + INDEX + HTML_SUFFIX;
+								columnListPath = columnPath + File.separator + column.getColumnListUrl() + "l";
 							}else{
 								i+=1;
 								//其他路径list2.html
-								columnListPath = columnPath + File.separator + PAGE_LIST + i + HTML_SUFFIX;
+								columnListPath = columnPath + File.separator + i + HTML_SUFFIX;
 							}
 							//设置分页的起始位置
 							parserParams.put("begin", i);
+							tag = new TagParser(writer.toString(),parserParams);
 							// 读取列表模版地址
 							String content = tag.rendering(parserParams);
 							//3、将tag.getContent()写入路径
