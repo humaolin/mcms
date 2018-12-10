@@ -333,7 +333,8 @@
 			a.ARTICLE_WEBID = #{appId}
 		</if>
 		<if test="categoryId &gt; 0">
-			and b.BASIC_CATEGORYID = #{categoryId}
+			and (b.basic_categoryid=#{categoryId} or b.basic_categoryid in 
+				(select category_id FROM category where find_in_set(#{categoryId},CATEGORY_PARENT_ID)))
 		</if>
 		<if test="beginTime!=null and beginTime!=''">
 			and b.basic_updatetime &gt;= #{beginTime}

@@ -364,7 +364,7 @@ public class GeneraterAction extends BaseAction {
 								columnListPath = columnPath + File.separator + i + HTML_SUFFIX;
 							}
 							//设置分页的起始位置
-							parserParams.put("begin", i);
+							parserParams.put("pageNumber", i);
 							tag = new TagParser(writer.toString(),parserParams);
 							// 读取列表模版地址
 							String content = tag.rendering(parserParams);
