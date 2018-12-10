@@ -321,38 +321,55 @@ public class GeneraterAction extends BaseAction {
 				Template template;
 				StringWriter writer = new StringWriter();
 				Map parserParams = new HashMap();
+				TagParser tag;
 				// 判断列表类型
 				switch (column.getColumnType()) {
 				case ColumnEntity.COLUMN_TYPE_LIST: // 列表
+					//设置栏目编号
+					parserParams.put("typeid", column.getCategoryId());
 					//判断模板文件是否存在
 					if(!FileUtil.exist(tmpPath + File.separator + column.getColumnListUrl())){
 						continue;
 					}
 					// 手机列表模版
 					if (ObjectUtil.isNotNull(mobileStyle)) {
-						// 如果模版不为空就进行标签替换
-						if (!FileUtil.exist(tmpPath + mobilePath + File.separator + File.separator + column.getColumnUrl())) {
-							// 要生成手机的静态页面数
-							int mobilePageSize = 10;//cmsParser.getPageSize(app, mobileListTtmpContent, column);
-							// 根据页面数,循环生成静态页面个数在
-							for (int i = 0; i < mobilePageSize; i++) {
-								String writePath = mobilePath + File.separator + PAGE_LIST + (i + 1) + HTML_SUFFIX;
-								if (i == 0) {
-									writePath = mobilePath + File.separator + INDEX + HTML_SUFFIX;
+						template = cfg.getTemplate(MOBILE +File.separator + column.getColumnListUrl(), Const.UTF8);
+						try {
+							template.process(null, writer);
+							tag = new TagParser(writer.toString(),parserParams);
+							int totalPageSize = PageUtil.totalPage(articleIdList.size(), tag.getPageSize());
+							parserParams.put("size", tag.getPageSize());
+							String columnListPath;
+							for (int i=0; i < totalPageSize;i++) {
+								if(i==0){
+									//数据库中第一页是从开始0*size
+									//首页路径index.html
+									columnListPath = MOBILE +File.separator + columnPath + File.separator + column.getColumnListUrl() + "l";
+								}else{
+									i+=1;
+									//其他路径list2.html
+									columnListPath = MOBILE +File.separator + columnPath + File.separator + i + HTML_SUFFIX;
 								}
-								String pagePath = url + File.separator + mobileStyle + File.separator + column.getColumnPath() + File.separator + PAGE_LIST ;
+								//设置分页的起始位置
+								parserParams.put("begin", i);
+								tag = new TagParser(writer.toString(),parserParams);
+								// 读取列表模版地址
+								String content = tag.rendering(parserParams);
+								//3、将tag.getContent()写入路径
+								FileUtil.writeString(content, columnListPath, Const.UTF8);
 							}
+							this.outJson(response, true);
+						} catch (TemplateException e) {
+							e.printStackTrace();
+							this.outJson(response, false);
 						}
-	
 					}
 					template = cfg.getTemplate(column.getColumnListUrl(), Const.UTF8);
 					try {
-						parserParams.put("typeid", column.getCategoryId());
-						parserParams.put("begin", 0);
-						parserParams.put("size", 3);
 						template.process(null, writer);
-						TagParser tag = new TagParser(writer.toString(),parserParams);
+						tag = new TagParser(writer.toString(),parserParams);
 						int totalPageSize = PageUtil.totalPage(articleIdList.size(), tag.getPageSize());
+						parserParams.put("size", tag.getPageSize());
 						String columnListPath;
 						for (int i=0; i < totalPageSize;i++) {
 							if(i==0){
@@ -396,7 +413,7 @@ public class GeneraterAction extends BaseAction {
 						writer = new StringWriter();
 						parserParams.put("id", article.getBasicId());
 						template.process(null, writer);
-						TagParser tag = new TagParser(writer.toString(),parserParams);
+						tag = new TagParser(writer.toString(),parserParams);
 						// 读取列表模版地址
 						String content = tag.rendering();
 						//3、将tag.getContent()写入路径
@@ -559,7 +576,7 @@ public class GeneraterAction extends BaseAction {
 									parserParams.put("nextId",articleIdList.get(ai+1));
 								}
 								tag = new TagParser(writer.toString(),parserParams);
-								content = tag.rendering(parserParams);
+								content = tag.rendering();
 								//3、将pcTag.getContent()写入路径
 								FileUtil.writeString(content, writePath, Const.UTF8);
 							} catch (TemplateException e) {
