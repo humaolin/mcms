@@ -165,7 +165,7 @@
                         $.ajax({
                             type: "post",
                             data: $("#ms-login-form").serialize(),
-                            url: "checkLogin.do",
+                            url: "{ms:global.host/}/checkLogin.do",
                             success: function(msg) {
                                 if(msg.result != true) {
                                     alert(msg.resultMsg);
