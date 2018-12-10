@@ -21,7 +21,7 @@
 
                     <div class="ms-content-main-div">
                         <ul class="ms-content-main-ul">
-                            {ms:arclist size=6 ispaging=true }
+                            {ms:arclist size=3 ispaging=true }
                             <li>
                                 <a href="{ms:global.url/}[field.link/]">
                                     <!-- <span class="ms-content-main-li-span">·</span> -->
@@ -34,7 +34,14 @@
                     </div>
                 </div>
             </div>
-            
+            <div class="ms-content-main-page">
+               <a class="ms-content-main-page-first" href="{ms:global.url/}/{ms:page.index/}">首页</a>
+               <a class="ms-content-main-page-upper" href="{ms:global.url/}/{ms:page.pre/}">上一页</a>
+               <a class="ms-content-main-page-next" href="{ms:global.url/}/{ms:page.next/}">下一页</a>
+               <a class="ms-content-main-page-last" href="{ms:global.url/}/{ms:page.last/}">末页</a>
+           </div>
+           <p>当前页/总页数<span>{ms:page.cur/}/{ms:page.total/}</span></p>
+    	   <p>本页有：<span>{ms:page.rcount/}</span>篇文章</p>
         </div>
         <#include "footer.htm"/>
     </body>
