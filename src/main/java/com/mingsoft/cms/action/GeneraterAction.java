@@ -60,8 +60,10 @@ import com.mingsoft.cms.constant.e.ColumnTypeEnum;
 import com.mingsoft.cms.entity.ArticleEntity;
 import com.mingsoft.mdiy.biz.IContentModelBiz;
 import com.mingsoft.mdiy.biz.IContentModelFieldBiz;
+import com.mingsoft.mdiy.biz.IPageBiz;
 import com.mingsoft.mdiy.entity.ContentModelEntity;
 import com.mingsoft.mdiy.entity.ContentModelFieldEntity;
+import com.mingsoft.mdiy.entity.PageEntity;
 import com.mingsoft.util.StringUtil;
 
 import cn.hutool.core.io.FileUtil;
@@ -148,6 +150,11 @@ public class GeneraterAction extends BaseAction {
 	 */
 	@Autowired
 	protected IContentModelBiz contentBiz;
+	/**
+	 * 自定义页面业务层
+	 */
+	@Autowired
+	protected IPageBiz pageBiz;
 
 	/**
 	 * 一键更新所有
@@ -203,17 +210,18 @@ public class GeneraterAction extends BaseAction {
 			this.outJson(response, false,"模板不存在");
 		} else {
 			// 当前模版的物理路径
-				try {
-					//1、设置模板文件夹路径
-					FileTemplateLoader ft = new FileTemplateLoader(new File(webSiteTmpPath));
-					Configuration cfg = new Configuration();
-					cfg.setTemplateLoader(ft);
-					this.generateHtml(cfg,tmpFileName,generateFileName);
-					this.outJson(response, true);
-				} catch (IOException e) {
-					e.printStackTrace();
-					this.outJson(response, false);
-				}
+			try {
+				//1、设置模板文件夹路径
+				FileTemplateLoader ft = new FileTemplateLoader(new File(webSiteTmpPath));
+				Configuration cfg = new Configuration();
+				cfg.setTemplateLoader(ft);
+				this.generateHtml(cfg,tmpFileName,generateFileName);
+				generateMdiyPageHtml();
+				this.outJson(response, true);
+			} catch (IOException e) {
+				e.printStackTrace();
+				this.outJson(response, false);
+			}
 		} 
 	}
 	/**
@@ -222,11 +230,29 @@ public class GeneraterAction extends BaseAction {
 	private void generateMdiyPageHtml(){
 		AppEntity app = BasicUtil.getApp();
 		//要生成html地址的文件夹
-		String filePath = BasicUtil.getRealPath(HTML) + File.separator + app.getAppId() + File.separator;
+		String templatePath = BasicUtil.getRealPath(TEMPLATES);
 		// 生成地址
 		String generatePath;
 		String generateMobilePath;
-		
+		// 当前模版的物理路径
+		try {
+			//1、设置模板文件夹路径
+			FileTemplateLoader ft = new FileTemplateLoader(new File(templatePath));
+			Configuration cfg = new Configuration();
+			cfg.setTemplateLoader(ft);
+			PageEntity page = new PageEntity();
+			page.setPageAppId(app.getAppId());
+			List<PageEntity> pageList = pageBiz.query(page);
+			for (PageEntity pageEntity : pageList) {
+				//判断模板文件是否存在
+				if(!FileUtil.exist(templatePath + File.separator + pageEntity.getPagePath())){
+					continue;
+				}
+				this.generateHtml(cfg,pageEntity.getPagePath(),null);
+			}
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
 //		if(ObjectUtil.isNotNull(generateFileName)){
 //			generatePath = filePath + generateFileName;
 //			generateMobilePath = filePath + MOBILE + File.separator + generateFileName;

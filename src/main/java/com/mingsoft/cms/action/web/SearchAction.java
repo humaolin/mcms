@@ -59,6 +59,7 @@ import com.mingsoft.parser.IParserRegexConstant;
 import com.mingsoft.util.StringUtil;
 
 import cn.hutool.core.io.FileUtil;
+import cn.hutool.core.util.PageUtil;
 import freemarker.cache.FileTemplateLoader;
 import freemarker.template.Configuration;
 import freemarker.template.Template;
@@ -246,9 +247,28 @@ public class SearchAction extends BaseAction {
 			try {
 				template.process(null, writer);
 				tag = new TagParser(writer.toString(),parserParams);
-				content = tag.rendering();
-				//3、将pcTag.getContent()写入路径
-				FileUtil.writeString(content, webSiteTmpPath, Const.UTF8);
+				int totalPageSize = PageUtil.totalPage(articleList.size(), tag.getPageSize());
+				parserParams.put("size", tag.getPageSize());
+				String columnListPath;
+				String htmlPath = BasicUtil.getRealPath("html");
+				for (int i=0; i < totalPageSize;i++) {
+					if(i==0){
+						//数据库中第一页是从开始0*size
+						//首页路径list-1.html
+						columnListPath = htmlPath + File.separator +"list-1.html" ;
+					}else{
+						i+=1;
+						//其他路径list-2.html
+						columnListPath = htmlPath + File.separator + "list-" + i + ".html";
+					}
+					//设置分页的起始位置
+					parserParams.put("pageNumber", i);
+					tag = new TagParser(writer.toString(),parserParams);
+					// 读取列表模版地址
+					 content = tag.rendering(parserParams);
+					//3、将tag.getContent()写入路径
+					FileUtil.writeString(content, columnListPath, Const.UTF8);
+				}
 			} catch (TemplateException e) {
 				e.printStackTrace();
 			}
