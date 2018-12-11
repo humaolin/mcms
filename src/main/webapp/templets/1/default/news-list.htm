@@ -15,17 +15,17 @@
                 <div class="ms-content-right-position">
                     <a href="{ms:global.host/}">首页</a>
                     <span>></span>
-                    <a href="{ms:field.typelink/}">公司动态</a>
+                    <a href="{ms:field.typelink/}">{ms:field.typetitle/}</a>
                 </div>
                 <div class="ms-content-main-list">
 
                     <div class="ms-content-main-div">
                         <ul class="ms-content-main-ul">
-                            {ms:arclist size=3 ispaging=true }
+                            {ms:arclist size=6 ispaging=true }
                             <li>
                                 <a href="{ms:global.url/}[field.link/]">
                                     <!-- <span class="ms-content-main-li-span">·</span> -->
-                                    <span class="ms-content-main-li-title">[field.title/]</span>
+                                    <span class="ms-content-main-li-title">[field.title/]--[field.as/]</span>
                                     <span class="ms-content-main-li-time">[field.date?string("yyyy-mm-dd")/]</span>
                                 </a>
                             </li>

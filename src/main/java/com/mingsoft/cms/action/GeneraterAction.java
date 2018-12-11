@@ -53,6 +53,7 @@ import com.mingsoft.basic.biz.IModelBiz;
 import com.mingsoft.basic.entity.AppEntity;
 import com.mingsoft.basic.entity.CategoryEntity;
 import com.mingsoft.basic.entity.ColumnEntity;
+import com.mingsoft.cms.bean.ArticleColumnBean;
 import com.mingsoft.cms.biz.IArticleBiz;
 import com.mingsoft.cms.constant.ModelCode;
 import com.mingsoft.cms.constant.e.ColumnTypeEnum;
@@ -110,7 +111,7 @@ public class GeneraterAction extends BaseAction {
 	/**
 	 * 生成的静态列表页面名;例如：list1.html
 	 */
-	final String PAGE_LIST = "list";
+	final String PAGE_LIST = "list-";
 	/**
 	 * 模版文件后缀名;例如：index.html
 	 */
@@ -215,6 +216,32 @@ public class GeneraterAction extends BaseAction {
 				}
 		} 
 	}
+	/**
+	 * 
+	 */
+	private void generateMdiyPageHtml(){
+		AppEntity app = BasicUtil.getApp();
+		//要生成html地址的文件夹
+		String filePath = BasicUtil.getRealPath(HTML) + File.separator + app.getAppId() + File.separator;
+		// 生成地址
+		String generatePath;
+		String generateMobilePath;
+		
+//		if(ObjectUtil.isNotNull(generateFileName)){
+//			generatePath = filePath + generateFileName;
+//			generateMobilePath = filePath + MOBILE + File.separator + generateFileName;
+//		}else{
+//			generatePath = filePath + File.separator + templateName +"l";
+//			generateMobilePath = filePath + MOBILE + File.separator + templateName +"l";
+//		}
+	}
+	/**
+	 * 生成静态文件
+	 * @param cfg
+	 * @param templateName 模板文件名
+	 * @param generateFileName 生成的文件名
+	 * @return
+	 */
 	private boolean generateHtml(Configuration cfg,String templateName,String generateFileName){
 		AppEntity app = BasicUtil.getApp();
 		//要生成html地址的文件夹
@@ -292,7 +319,7 @@ public class GeneraterAction extends BaseAction {
 			//获取所有的内容管理栏目
 			columns = columnBiz.queryAll(app.getAppId(),modelId);
 		}
-		List<Integer> articleIdList = null;
+		List<ArticleColumnBean> articleIdList = null;
 		FileTemplateLoader ft;
 		try {
 			//1、设置模板文件夹路径
@@ -356,12 +383,12 @@ public class GeneraterAction extends BaseAction {
 						for (int i=0; i < totalPageSize;i++) {
 							if(i==0){
 								//数据库中第一页是从开始0*size
-								//首页路径index.html
-								columnListPath = columnPath + File.separator + column.getColumnListUrl() + "l";
+								//首页路径list-1.html
+								columnListPath = columnPath + File.separator + PAGE_LIST +"1" + HTML_SUFFIX;
 							}else{
 								i+=1;
-								//其他路径list2.html
-								columnListPath = columnPath + File.separator + i + HTML_SUFFIX;
+								//其他路径list-2.html
+								columnListPath = columnPath + File.separator + PAGE_LIST + i + HTML_SUFFIX;
 							}
 							//设置分页的起始位置
 							parserParams.put("pageNumber", i);
@@ -402,10 +429,10 @@ public class GeneraterAction extends BaseAction {
 						// 判断是否为顶级栏目
 						if (column.getCategoryCategoryId() == 0) {
 							FileUtil.mkdir(generatePath + column.getCategoryId());
-							writePath = generatePath + String.valueOf(column.getCategoryId()) + File.separator + INDEX + HTML_SUFFIX;
+							writePath = generatePath + String.valueOf(column.getCategoryId()) + File.separator + PAGE_LIST+"1" + HTML_SUFFIX;
 							mobileWritePath = generatePath + mobileStyle + File.separator + String.valueOf(column.getCategoryId()) + File.separator + INDEX + HTML_SUFFIX;
 						} else {// 子栏目，子栏目需要获取父级栏目的编号
-							writePath = generatePath + column.getColumnPath() + File.separator + INDEX + HTML_SUFFIX;
+							writePath = generatePath + column.getColumnPath() + File.separator + PAGE_LIST+"1" + HTML_SUFFIX;
 							mobileWritePath = generatePath + mobileStyle + File.separator + column.getColumnPath() + File.separator + INDEX + HTML_SUFFIX;
 						}
 						FileUtil.writeString(content, writePath, Const.UTF8);
@@ -494,7 +521,7 @@ public class GeneraterAction extends BaseAction {
 		String generatePath = getRealPath(request, HTML) + File.separator + app.getAppId() + File.separator;
 		// 网站风格物理路径
 		String tmpPath = getRealPath(request, TEMPLATES) + File.separator + app.getAppId() + File.separator + app.getAppStyle(); 
-		List<Integer> articleIdList = null;
+		List<ArticleColumnBean> articleIdList = null;
 		List<ColumnEntity> columns = new ArrayList<ColumnEntity>();
 		Integer modelId = modelBiz.getEntityByModelCode(ModelCode.CMS_COLUMN).getModelId(); // 查询当前模块编号
 		
@@ -523,6 +550,11 @@ public class GeneraterAction extends BaseAction {
 				if(!FileUtil.exist(columnPath)){
 					continue;
 				}
+				ContentModelEntity contentModel = null;
+				//判断当前栏目是否有自定义模型
+				if(tempColumn.getColumnContentModelId()>0){
+					contentModel = (ContentModelEntity) contentBiz.getEntity(tempColumn.getColumnContentModelId());
+				}
 				String writePath = null;
 				articleIdList = articleBiz.queryIdsByCategoryId(tempColumn.getCategoryId(), dateTime, null);
 				// 有符合条件的新闻就更新
@@ -531,7 +563,12 @@ public class GeneraterAction extends BaseAction {
 					switch (tempColumn.getColumnType()) {
 					case ColumnEntity.COLUMN_TYPE_LIST: // 列表
 						for (int ai = 0; ai < articleIdList.size();) {
-							int articleId = articleIdList.get(ai);
+							//判断栏目编号是否相同，不同当前栏目编号就是父栏目，不生成内容页
+							if(articleIdList.get(ai).getCategoryId()!=tempColumn.getCategoryId()){
+								ai++;
+								continue;
+							}
+							int articleId = articleIdList.get(ai).getArticleId();
 							if (tempColumn.getCategoryCategoryId() == 0) { // 如果是顶级下面有文章，那么文章的生成地址就是　分类id/文章编号
 								// 组合文章路径如:html/站点id/栏目id/文章id.html
 								writePath = generatePath + tempColumn.getColumnPath() + File.separator + articleId + HTML_SUFFIX;
@@ -540,6 +577,10 @@ public class GeneraterAction extends BaseAction {
 								writePath = generatePath + tempColumn.getColumnPath() + File.separator + path;
 							}
 							Map<String,Object> parserParams = new HashMap<String,Object>();
+							if(ObjectUtil.isNotNull(contentModel)){
+								parserParams.put("tableName", contentModel.getCmTableName());
+							}
+							parserParams.put("id", articleId);
 							parserParams.put("id", articleId);
 							//2、读取模板文件
 							Template template = cfg.getTemplate(tempColumn.getColumnUrl(), Const.UTF8);
@@ -551,11 +592,11 @@ public class GeneraterAction extends BaseAction {
 								template.process(null, writer);
 								//第一篇文章没有上一篇
 								if(ai>0){
-									parserParams.put("preId",articleIdList.get(ai-1));
+									parserParams.put("preId",articleIdList.get(ai-1).getArticleId());
 								}
 								//最后一篇文章没有下一篇
 								if(ai+1 < articleIdList.size()){
-									parserParams.put("nextId",articleIdList.get(ai+1));
+									parserParams.put("nextId",articleIdList.get(ai+1).getArticleId());
 								}
 								tag = new TagParser(writer.toString(),parserParams);
 								content = tag.rendering();
@@ -589,7 +630,6 @@ public class GeneraterAction extends BaseAction {
 							}
 							ai++;
 						}
-						this.outJson(response, true);
 						break;
 					// case ColumnEntity.COLUMN_TYPE_COVER:// 单页
 					// writePath = null;
@@ -668,7 +708,6 @@ public class GeneraterAction extends BaseAction {
 					// break;
 					}
 				}
-	
 				/*
 				 * else { switch (tempColumn.getColumnType()) { case
 				 * ColumnEntity.COLUMN_TYPE_COVER: String coverTtmpContent =
@@ -684,6 +723,7 @@ public class GeneraterAction extends BaseAction {
 				 * break; } }
 				 */
 			}
+			this.outJson(response, true);
 		} catch (IOException e) {
 			e.printStackTrace();
 			this.outJson(response, false);
