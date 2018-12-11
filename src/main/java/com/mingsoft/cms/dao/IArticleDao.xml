@@ -45,12 +45,6 @@
 		</association>
 	</resultMap>
 	<!-- 获取表字段 结束 -->
-	<!-- 获取表字段 开始 -->
-	<resultMap type="com.mingsoft.cms.bean.ArticleColumnBean" id="resultBean">
-		<id column="ARTICLE_BASICID" property="articleId" /><!-- 文章编号 -->	
-		<id column="CATEGORY_ID" property="categoryId" />	<!-- 栏目编号 -->			
-	</resultMap>
-	<!-- 获取表字段 结束 -->
 	<!-- 通过视图查询返回结果集 开始 -->
 	<resultMap type="com.mingsoft.cms.entity.ArticleEntity" id="viewResultMap">
 		<id column="ARTICLE_BASICID" property="articleID" />				<!-- 与cms_article表绑定id -->
@@ -327,9 +321,9 @@
 	</select>
 
 	<!-- 根据站点编号、开始、结束时间和栏目编号查询文章编号集合 -->
-	<select id="queryIdsByCategoryId" resultMap="resultBean" >
+	<select id="queryIdsByCategoryId" resultType="java.util.HashMap" >
 		select
-		ARTICLE_BASICID,CATEGORY_ID
+		ARTICLE_BASICID as id,COLUMN_PATH as columnPath
 		FROM cms_article a LEFT JOIN basic b  ON a.ARTICLE_BASICID = b.BASIC_ID 
 		LEFT JOIN basic_column cl ON b.BASIC_CATEGORYID = cl.COLUMN_CATEGORY_ID 
 		JOIN category c ON c.CATEGORY_ID = cl.COLUMN_CATEGORY_ID

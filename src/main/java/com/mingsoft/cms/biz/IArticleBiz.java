@@ -147,7 +147,7 @@ public interface IArticleBiz extends IBasicBiz {
 	 * @param endTime 结束时间
 	 * @return
 	 */
-	public List<ArticleColumnBean> queryIdsByCategoryId(int categoryId, String beginTime,String endTime);
+	public List<Map> queryIdsByCategoryId(int categoryId, String beginTime,String endTime);
 
 	/**
 	 * 根据页面栏目的id获取与其绑定的文章实体

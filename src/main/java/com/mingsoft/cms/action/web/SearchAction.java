@@ -243,32 +243,17 @@ public class SearchAction extends BaseAction {
 			Map<String,Object> searchParams = new HashMap<String,Object>();
 			searchParams.put("basic_title", value);
 			parserParams.put("title", value);
+			parserParams.put("pageNumber", pageNo);
 			parserParams.put("search", searchParams);
 			try {
 				template.process(null, writer);
 				tag = new TagParser(writer.toString(),parserParams);
-				int totalPageSize = PageUtil.totalPage(articleList.size(), tag.getPageSize());
 				parserParams.put("size", tag.getPageSize());
-				String columnListPath;
-				String htmlPath = BasicUtil.getRealPath("html");
-				for (int i=0; i < totalPageSize;i++) {
-					if(i==0){
-						//数据库中第一页是从开始0*size
-						//首页路径list-1.html
-						columnListPath = htmlPath + File.separator +"list-1.html" ;
-					}else{
-						i+=1;
-						//其他路径list-2.html
-						columnListPath = htmlPath + File.separator + "list-" + i + ".html";
-					}
-					//设置分页的起始位置
-					parserParams.put("pageNumber", i);
-					tag = new TagParser(writer.toString(),parserParams);
-					// 读取列表模版地址
-					 content = tag.rendering(parserParams);
-					//3、将tag.getContent()写入路径
-					FileUtil.writeString(content, columnListPath, Const.UTF8);
-				}
+				//设置分页的起始位置
+				tag = new TagParser(writer.toString(),parserParams);
+				// 读取列表模版地址
+				 content = tag.rendering(parserParams);
+				 this.outString(response, content);
 			} catch (TemplateException e) {
 				e.printStackTrace();
 			}
@@ -276,7 +261,6 @@ public class SearchAction extends BaseAction {
 			e.printStackTrace();
 			this.outJson(response, false);
 		}
-		this.outString(response, content);
 	}
 
 	/**

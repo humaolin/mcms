@@ -214,7 +214,7 @@ public class ArticleBizImpl extends BasicBizImpl implements IArticleBiz {
 
 
 	@Override
-	public List<ArticleColumnBean> queryIdsByCategoryId(int categoryId, String beginTime,String endTime) {
+	public List<Map> queryIdsByCategoryId(int categoryId, String beginTime,String endTime) {
 		return this.articleDao.queryIdsByCategoryId(categoryId,BasicUtil.getAppId(), beginTime, endTime);
 	}
 }

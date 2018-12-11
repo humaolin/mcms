@@ -28,24 +28,24 @@ package com.mingsoft.cms.bean;
  */
 public class ArticleColumnBean {
 	/**
-	 * 分类编号
+	 * 栏目保存路径
 	 */
-	private int categoryId;
+	private String columnPath;
 	/**
 	 * 文章Id
 	 */
 	private int articleId;
-	public int getCategoryId() {
-		return categoryId;
-	}
-	public void setCategoryId(int categoryId) {
-		this.categoryId = categoryId;
-	}
 	public int getArticleId() {
 		return articleId;
 	}
 	public void setArticleId(int articleId) {
 		this.articleId = articleId;
+	}
+	public String getColumnPath() {
+		return columnPath;
+	}
+	public void setColumnPath(String columnPath) {
+		this.columnPath = columnPath;
 	}
 	
 }
