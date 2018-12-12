@@ -194,11 +194,17 @@ public class GeneraterAction extends BaseAction {
 	@RequiresPermissions("cms:generate:index")
 	@ResponseBody
 	public void generateIndex(HttpServletRequest request, HttpServletResponse response) {
-		String tmpFileName = request.getParameter("url"); // 模版文件名称
-		String generateFileName = request.getParameter("position");// 生成后的文件名称
-
 		// 获取站点信息
 		AppEntity app = BasicUtil.getApp();
+		// 模版文件名称
+		String tmpFileName = request.getParameter("url");
+		// 生成后的文件名称
+		String generateFileName = request.getParameter("position");
+		//要生成html地址的文件夹
+		String filePath = BasicUtil.getRealPath(HTML) + File.separator + app.getAppId() + File.separator;
+		// 生成地址
+		String generatePath = filePath + generateFileName;
+		String generateMobilePath = filePath + MOBILE + File.separator + generateFileName;
 		// 根据站点id组装站点信息路径　格式：templets／站点ID/模版风格
 		String webSiteTmpPath = getRealPath(request, TEMPLATES) + File.separator + app.getAppId() + File.separator + app.getAppStyle();
 		// 模版路径加上(用户选择的主页的模版的路径)default/index.html
@@ -215,8 +221,30 @@ public class GeneraterAction extends BaseAction {
 				FileTemplateLoader ft = new FileTemplateLoader(new File(webSiteTmpPath));
 				Configuration cfg = new Configuration();
 				cfg.setTemplateLoader(ft);
-				this.generateHtml(cfg,tmpFileName,generateFileName);
-				generateMdiyPageHtml();
+				Map map = new HashMap();
+				//2、读取模板文件
+				Template template = cfg.getTemplate(tmpFileName, Const.UTF8);
+				//pc端内容
+				StringWriter writer = new StringWriter();
+				try {
+					template.process(null, writer);
+					TagParser tag = new TagParser(writer.toString());
+					String content = tag.rendering(map);
+					//3、将tag.getContent()写入路径
+					FileUtil.writeString(content, generatePath, Const.UTF8);
+					if(ObjectUtil.isNotNull(app.getAppMobileStyle())){
+						//手机端m
+						writer = new StringWriter();
+						template = cfg.getTemplate(app.getAppMobileStyle() + File.separator +tmpFileName, Const.UTF8);
+						template.process(null, writer);
+						map.put(MOBILE, app.getAppMobileStyle());
+						tag = new TagParser(writer.toString(),map);
+						content = tag.rendering();
+						FileUtil.writeString(content, generateMobilePath, Const.UTF8);
+					}
+				} catch (TemplateException e) {
+					e.printStackTrace();
+				}
 				this.outJson(response, true);
 			} catch (IOException e) {
 				e.printStackTrace();
@@ -224,91 +252,58 @@ public class GeneraterAction extends BaseAction {
 			}
 		} 
 	}
+	
 	/**
-	 * 
-	 */
-	private void generateMdiyPageHtml(){
-		AppEntity app = BasicUtil.getApp();
-		//要生成html地址的文件夹
-		String templatePath = BasicUtil.getRealPath(TEMPLATES);
-		// 生成地址
-		String generatePath;
-		String generateMobilePath;
-		// 当前模版的物理路径
-		try {
-			//1、设置模板文件夹路径
-			FileTemplateLoader ft = new FileTemplateLoader(new File(templatePath));
-			Configuration cfg = new Configuration();
-			cfg.setTemplateLoader(ft);
-			PageEntity page = new PageEntity();
-			page.setPageAppId(app.getAppId());
-			List<PageEntity> pageList = pageBiz.query(page);
-			for (PageEntity pageEntity : pageList) {
-				//判断模板文件是否存在
-				if(!FileUtil.exist(templatePath + File.separator + pageEntity.getPagePath())){
-					continue;
-				}
-				this.generateHtml(cfg,pageEntity.getPagePath(),null);
-			}
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-//		if(ObjectUtil.isNotNull(generateFileName)){
-//			generatePath = filePath + generateFileName;
-//			generateMobilePath = filePath + MOBILE + File.separator + generateFileName;
-//		}else{
-//			generatePath = filePath + File.separator + templateName +"l";
-//			generateMobilePath = filePath + MOBILE + File.separator + templateName +"l";
-//		}
-	}
-	/**
-	 * 生成静态文件
-	 * @param cfg
-	 * @param templateName 模板文件名
-	 * @param generateFileName 生成的文件名
+	 * 生成静态列表页
+	 * @param template
+	 * @param column
+	 * @param articleIdTotal
+	 * @param mobile
 	 * @return
 	 */
-	private boolean generateHtml(Configuration cfg,String templateName,String generateFileName){
+	private boolean generateListHtml(Template template,ColumnEntity column,int articleIdTotal,String mobile){
 		AppEntity app = BasicUtil.getApp();
-		//要生成html地址的文件夹
-		String filePath = BasicUtil.getRealPath(HTML) + File.separator + app.getAppId() + File.separator;
-		// 生成地址
-		String generatePath;
-		String generateMobilePath;
-		if(ObjectUtil.isNotNull(generateFileName)){
-			generatePath = filePath + generateFileName;
-			generateMobilePath = filePath + MOBILE + File.separator + generateFileName;
-		}else{
-			generatePath = filePath + File.separator + templateName +"l";
-			generateMobilePath = filePath + MOBILE + File.separator + templateName +"l";
-		}
+		Map parserParams = new HashMap();
+		StringWriter writer = new StringWriter();
+		// 站点生成后保存的html地址
+		String generatePath = BasicUtil.getRealPath(HTML) + File.separator + app.getAppId() + File.separator;
 		try {
-			Map map = new HashMap();
-			//2、读取模板文件
-			Template template = cfg.getTemplate(templateName, Const.UTF8);
-			//pc端内容
-			StringWriter writer = new StringWriter();
+			parserParams.put("typeid", column.getCategoryId());
 			try {
 				template.process(null, writer);
-				TagParser tag = new TagParser(writer.toString());
-				String content = tag.rendering(map);
-				//LOG.debug(tag.getContent());
-				//3、将tag.getContent()写入路径
-				FileUtil.writeString(content, generatePath, Const.UTF8);
-				if(ObjectUtil.isNotNull(app.getAppMobileStyle())){
-					//手机端m
-					writer = new StringWriter();
-					template = cfg.getTemplate(app.getAppMobileStyle() + File.separator +templateName, Const.UTF8);
-					template.process(null, writer);
-					map.put(MOBILE, app.getAppMobileStyle());
-					tag = new TagParser(writer.toString(),map);
-					content = tag.rendering();
-					FileUtil.writeString(content, generateMobilePath, Const.UTF8);
-				}
-			} catch (TemplateException e) {
+			} catch (IOException e) {
 				e.printStackTrace();
 			}
-		} catch (IOException e) {
+			TagParser tag = new TagParser(writer.toString(),parserParams);
+			int totalPageSize = PageUtil.totalPage(articleIdTotal, tag.getPageSize());
+			parserParams.put("size", tag.getPageSize());
+			String columnListPath;
+			String mobilePath;
+			for (int i=0; i < totalPageSize;i++) {
+				if(i==0){
+					//数据库中第一页是从开始0*size
+					//首页路径list-1.html
+					mobilePath = generatePath + MOBILE + column.getColumnPath() + File.separator + PAGE_LIST +"1" + HTML_SUFFIX;
+					columnListPath = generatePath + column.getColumnPath() + File.separator + PAGE_LIST +"1" + HTML_SUFFIX;
+				}else{
+					//其他路径list-2.html
+					mobilePath = generatePath + MOBILE + column.getColumnPath() + File.separator + PAGE_LIST + (i+1) + HTML_SUFFIX;
+					columnListPath = generatePath + column.getColumnPath() + File.separator + PAGE_LIST + (i+1) + HTML_SUFFIX;
+				}
+				//设置分页的起始位置
+				parserParams.put("pageNumber", i);
+				tag = new TagParser(writer.toString(),parserParams);
+				// 读取列表模版地址
+				String content = tag.rendering(parserParams);
+				//判断是手机端生成还是pc端,防止重复生成
+				if(ObjectUtil.isNotNull(mobile)){
+					//将tag.getContent()写入路径
+					FileUtil.writeString(content, mobilePath, Const.UTF8);
+				}else{
+					FileUtil.writeString(content, columnListPath, Const.UTF8);
+				}
+			}
+		} catch (TemplateException e) {
 			e.printStackTrace();
 		}
 		return true;
@@ -369,7 +364,6 @@ public class GeneraterAction extends BaseAction {
 					}
 					columnPath = generatePath + column.getColumnPath();
 				}
-				Map map = new HashMap();
 				//2、读取模板文件
 				Template template;
 				StringWriter writer = new StringWriter();
@@ -383,52 +377,11 @@ public class GeneraterAction extends BaseAction {
 					}
 					// 手机列表模版
 					if (ObjectUtil.isNotNull(mobileStyle)) {
-						// 如果模版不为空就进行标签替换
-						if (!FileUtil.exist(tmpPath + mobilePath + File.separator + File.separator + column.getColumnUrl())) {
-							// 要生成手机的静态页面数
-							int mobilePageSize = 10;//cmsParser.getPageSize(app, mobileListTtmpContent, column);
-							// 根据页面数,循环生成静态页面个数在
-							for (int i = 0; i < mobilePageSize; i++) {
-								String writePath = mobilePath + File.separator + PAGE_LIST + (i + 1) + HTML_SUFFIX;
-								if (i == 0) {
-									writePath = mobilePath + File.separator + INDEX + HTML_SUFFIX;
-								}
-								String pagePath = url + File.separator + mobileStyle + File.separator + column.getColumnPath() + File.separator + PAGE_LIST ;
-							}
-						}
-	
+						template = cfg.getTemplate(mobileStyle+File.separator+column.getColumnListUrl(), Const.UTF8);
+						this.generateListHtml(template, column, articleIdList.size(), mobileStyle);
 					}
 					template = cfg.getTemplate(column.getColumnListUrl(), Const.UTF8);
-					try {
-						parserParams.put("typeid", column.getCategoryId());
-						template.process(null, writer);
-						TagParser tag = new TagParser(writer.toString(),parserParams);
-						int totalPageSize = PageUtil.totalPage(articleIdList.size(), tag.getPageSize());
-						parserParams.put("size", tag.getPageSize());
-						String columnListPath;
-						for (int i=0; i < totalPageSize;i++) {
-							if(i==0){
-								//数据库中第一页是从开始0*size
-								//首页路径list-1.html
-								columnListPath = columnPath + File.separator + PAGE_LIST +"1" + HTML_SUFFIX;
-							}else{
-								i+=1;
-								//其他路径list-2.html
-								columnListPath = columnPath + File.separator + PAGE_LIST + i + HTML_SUFFIX;
-							}
-							//设置分页的起始位置
-							parserParams.put("pageNumber", i);
-							tag = new TagParser(writer.toString(),parserParams);
-							// 读取列表模版地址
-							String content = tag.rendering(parserParams);
-							//3、将tag.getContent()写入路径
-							FileUtil.writeString(content, columnListPath, Const.UTF8);
-						}
-						this.outJson(response, true);
-					} catch (TemplateException e) {
-						e.printStackTrace();
-						this.outJson(response, false);
-					}
+					this.generateListHtml(template, column, articleIdList.size(), null);
 					break;
 				case ColumnEntity.COLUMN_TYPE_COVER:// 单页
 					//判断模板文件是否存在
@@ -456,17 +409,17 @@ public class GeneraterAction extends BaseAction {
 						if (column.getCategoryCategoryId() == 0) {
 							FileUtil.mkdir(generatePath + column.getCategoryId());
 							writePath = generatePath + String.valueOf(column.getCategoryId()) + File.separator + PAGE_LIST+"1" + HTML_SUFFIX;
-							mobileWritePath = generatePath + mobileStyle + File.separator + String.valueOf(column.getCategoryId()) + File.separator + INDEX + HTML_SUFFIX;
+							mobileWritePath = generatePath + mobileStyle + File.separator + String.valueOf(column.getCategoryId()) + File.separator + PAGE_LIST+"1" + HTML_SUFFIX;
 						} else {// 子栏目，子栏目需要获取父级栏目的编号
 							writePath = generatePath + column.getColumnPath() + File.separator + PAGE_LIST+"1" + HTML_SUFFIX;
-							mobileWritePath = generatePath + mobileStyle + File.separator + column.getColumnPath() + File.separator + INDEX + HTML_SUFFIX;
+							mobileWritePath = generatePath + mobileStyle + File.separator + column.getColumnPath() + File.separator + PAGE_LIST+"1" + HTML_SUFFIX;
 						}
 						FileUtil.writeString(content, writePath, Const.UTF8);
 						// 手机端
 						if (!StringUtil.isBlank(mobileStyle)) {
 							String mobileTemplatePath = mobileStyle + File.separator + column.getColumnUrl();
 							//判断模板文件是否存在
-							if(!FileUtil.exist(tmpPath + mobileTemplatePath)){
+							if(!FileUtil.exist(tmpPath + File.separator + mobileTemplatePath)){
 								continue;
 							}
 							//2、读取单页模板文件
@@ -480,7 +433,6 @@ public class GeneraterAction extends BaseAction {
 							String mobileContent = mobileTag.rendering();
 							FileUtil.writeString(mobileContent, mobileWritePath, Const.UTF8);
 						}
-						this.outJson(response, true);
 						break;
 					} catch (TemplateException e) {
 						e.printStackTrace();
