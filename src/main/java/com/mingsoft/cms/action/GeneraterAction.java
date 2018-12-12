@@ -63,7 +63,6 @@ import com.mingsoft.mdiy.biz.IContentModelFieldBiz;
 import com.mingsoft.mdiy.biz.IPageBiz;
 import com.mingsoft.mdiy.entity.ContentModelEntity;
 import com.mingsoft.mdiy.entity.ContentModelFieldEntity;
-import com.mingsoft.mdiy.entity.PageEntity;
 import com.mingsoft.util.StringUtil;
 
 import cn.hutool.core.io.FileUtil;
@@ -283,8 +282,8 @@ public class GeneraterAction extends BaseAction {
 				if(i==0){
 					//数据库中第一页是从开始0*size
 					//首页路径list-1.html
-					mobilePath = generatePath + MOBILE + column.getColumnPath() + File.separator + PAGE_LIST +"1" + HTML_SUFFIX;
-					columnListPath = generatePath + column.getColumnPath() + File.separator + PAGE_LIST +"1" + HTML_SUFFIX;
+					mobilePath = generatePath + MOBILE + column.getColumnPath() + File.separator + INDEX + HTML_SUFFIX;
+					columnListPath = generatePath + column.getColumnPath() + File.separator + INDEX + HTML_SUFFIX;
 				}else{
 					//其他路径list-2.html
 					mobilePath = generatePath + MOBILE + column.getColumnPath() + File.separator + PAGE_LIST + (i+1) + HTML_SUFFIX;
@@ -408,11 +407,11 @@ public class GeneraterAction extends BaseAction {
 						// 判断是否为顶级栏目
 						if (column.getCategoryCategoryId() == 0) {
 							FileUtil.mkdir(generatePath + column.getCategoryId());
-							writePath = generatePath + String.valueOf(column.getCategoryId()) + File.separator + PAGE_LIST+"1" + HTML_SUFFIX;
-							mobileWritePath = generatePath + mobileStyle + File.separator + String.valueOf(column.getCategoryId()) + File.separator + PAGE_LIST+"1" + HTML_SUFFIX;
+							writePath = generatePath + String.valueOf(column.getCategoryId()) + File.separator + INDEX + HTML_SUFFIX;
+							mobileWritePath = generatePath + mobileStyle + File.separator + String.valueOf(column.getCategoryId()) + File.separator + INDEX + HTML_SUFFIX;
 						} else {// 子栏目，子栏目需要获取父级栏目的编号
-							writePath = generatePath + column.getColumnPath() + File.separator + PAGE_LIST+"1" + HTML_SUFFIX;
-							mobileWritePath = generatePath + mobileStyle + File.separator + column.getColumnPath() + File.separator + PAGE_LIST+"1" + HTML_SUFFIX;
+							writePath = generatePath + column.getColumnPath() + File.separator + INDEX + HTML_SUFFIX;
+							mobileWritePath = generatePath + mobileStyle + File.separator + column.getColumnPath() + File.separator + INDEX + HTML_SUFFIX;
 						}
 						FileUtil.writeString(content, writePath, Const.UTF8);
 						// 手机端
@@ -534,6 +533,7 @@ public class GeneraterAction extends BaseAction {
 					contentModel = (ContentModelEntity) contentBiz.getEntity(tempColumn.getColumnContentModelId());
 				}
 				String writePath = null;
+				//
 				articleIdList = articleBiz.queryIdsByCategoryId(tempColumn.getCategoryId(), dateTime, null);
 				// 有符合条件的新闻就更新
 				if (articleIdList.size() > 0) {
