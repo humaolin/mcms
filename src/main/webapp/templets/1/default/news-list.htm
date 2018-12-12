@@ -15,17 +15,17 @@
                 <div class="ms-content-right-position">
                     <a href="{ms:global.host/}">首页</a>
                     <span>></span>
-                    <a href="{ms:field.typelink/}">公司动态</a>
+                    <a href="{ms:field.typelink/}">{ms:field.typetitle/}</a>
                 </div>
                 <div class="ms-content-main-list">
 
                     <div class="ms-content-main-div">
                         <ul class="ms-content-main-ul">
-                            {ms:arclist size=6 ispaging=true }
+                            {ms:arclist size=2 ispaging=true }
                             <li>
                                 <a href="{ms:global.url/}[field.link/]">
                                     <!-- <span class="ms-content-main-li-span">·</span> -->
-                                    <span class="ms-content-main-li-title">[field.title/]</span>
+                                    <span class="ms-content-main-li-title">[field.title/]--[field.as/]</span>
                                     <span class="ms-content-main-li-time">[field.date?string("yyyy-mm-dd")/]</span>
                                 </a>
                             </li>
@@ -34,7 +34,14 @@
                     </div>
                 </div>
             </div>
-            
+            <div class="ms-content-main-page">
+               <a class="ms-content-main-page-first" href="{ms:global.url/}/{ms:page.index/}">首页</a>
+               <a class="ms-content-main-page-upper" href="{ms:global.url/}/{ms:page.pre/}">上一页</a>
+               <a class="ms-content-main-page-next" href="{ms:global.url/}/{ms:page.next/}">下一页</a>
+               <a class="ms-content-main-page-last" href="{ms:global.url/}/{ms:page.last/}">末页</a>
+           </div>
+           <p>当前页/总页数<span>{ms:page.cur/}/{ms:page.total/}</span></p>
+    	   <p>本页有：<span>{ms:page.rcount/}</span>篇文章</p>
         </div>
         <#include "footer.htm"/>
     </body>

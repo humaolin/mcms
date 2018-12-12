@@ -27,6 +27,7 @@ import java.util.Map;
 import org.apache.ibatis.annotations.Param;
 
 import com.mingsoft.base.dao.IBaseDao;
+import com.mingsoft.cms.bean.ArticleColumnBean;
 import com.mingsoft.cms.entity.ArticleEntity;
 import com.mingsoft.util.PageUtil;
 
@@ -162,5 +163,5 @@ public interface IArticleDao extends IBaseDao {
 	 * @param endTime 结束时间
 	 * @return
 	 */
-	public List<Integer> queryIdsByCategoryId(@Param("categoryId")int categoryId,@Param("appId")int appId , @Param("beginTime") String beginTime,@Param("endTime") String endTime);
+	public List<ArticleColumnBean> queryIdsByCategoryId(@Param("categoryId")int categoryId,@Param("appId")int appId , @Param("beginTime") String beginTime,@Param("endTime") String endTime);
 }
