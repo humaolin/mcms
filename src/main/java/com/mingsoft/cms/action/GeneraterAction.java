@@ -500,8 +500,6 @@ public class GeneraterAction extends BaseAction {
 		String tmpPath = getRealPath(request, TEMPLATES) + File.separator + app.getAppId() + File.separator + app.getAppStyle(); 
 		List<ColumnArticleIdBean> articleIdList = null;
 		Map<Object,Object> contentModelMap = new HashMap<Object,Object>();
-		List<ColumnEntity> columns = new ArrayList<ColumnEntity>();
-		Integer modelId = modelBiz.getEntityByModelCode(ModelCode.CMS_COLUMN).getModelId(); // 查询当前模块编号
 		//1、设置模板文件夹路径
 		FileTemplateLoader ft;
 		File file;
