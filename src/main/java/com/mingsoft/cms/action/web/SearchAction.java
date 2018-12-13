@@ -43,15 +43,12 @@ import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.mingsoft.base.constant.Const;
 import com.mingsoft.basic.action.BaseAction;
-import com.mingsoft.basic.biz.ICategoryBiz;
 import com.mingsoft.basic.biz.IColumnBiz;
-import com.mingsoft.basic.biz.IModelBiz;
 import com.mingsoft.basic.entity.AppEntity;
 import com.mingsoft.basic.entity.ColumnEntity;
 import com.mingsoft.cms.biz.IArticleBiz;
 import com.mingsoft.cms.constant.ModelCode;
 import com.mingsoft.cms.entity.ArticleEntity;
-import com.mingsoft.cms.parser.CmsParser;
 import com.mingsoft.mdiy.biz.IContentModelBiz;
 import com.mingsoft.mdiy.biz.IContentModelFieldBiz;
 import com.mingsoft.mdiy.biz.ISearchBiz;
@@ -62,6 +59,7 @@ import com.mingsoft.parser.IParserRegexConstant;
 import com.mingsoft.util.StringUtil;
 
 import cn.hutool.core.io.FileUtil;
+import cn.hutool.core.util.PageUtil;
 import freemarker.cache.FileTemplateLoader;
 import freemarker.template.Configuration;
 import freemarker.template.Template;
@@ -245,13 +243,17 @@ public class SearchAction extends BaseAction {
 			Map<String,Object> searchParams = new HashMap<String,Object>();
 			searchParams.put("basic_title", value);
 			parserParams.put("title", value);
+			parserParams.put("pageNumber", pageNo);
 			parserParams.put("search", searchParams);
 			try {
 				template.process(null, writer);
 				tag = new TagParser(writer.toString(),parserParams);
-				content = tag.rendering();
-				//3、将pcTag.getContent()写入路径
-				FileUtil.writeString(content, webSiteTmpPath, Const.UTF8);
+				parserParams.put("size", tag.getPageSize());
+				//设置分页的起始位置
+				tag = new TagParser(writer.toString(),parserParams);
+				// 读取列表模版地址
+				 content = tag.rendering(parserParams);
+				 this.outString(response, content);
 			} catch (TemplateException e) {
 				e.printStackTrace();
 			}
@@ -259,7 +261,6 @@ public class SearchAction extends BaseAction {
 			e.printStackTrace();
 			this.outJson(response, false);
 		}
-		this.outString(response, content);
 	}
 
 	/**
