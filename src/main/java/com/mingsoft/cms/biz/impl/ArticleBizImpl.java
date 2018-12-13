@@ -33,7 +33,7 @@ import com.mingsoft.basic.biz.ICategoryBiz;
 import com.mingsoft.basic.biz.IColumnBiz;
 import com.mingsoft.basic.biz.IModelBiz;
 import com.mingsoft.basic.biz.impl.BasicBizImpl;
-import com.mingsoft.cms.bean.ArticleColumnBean;
+import com.mingsoft.cms.bean.ColumnArticleIdBean;
 import com.mingsoft.cms.biz.IArticleBiz;
 import com.mingsoft.cms.dao.IArticleDao;
 import com.mingsoft.cms.entity.ArticleEntity;
@@ -214,7 +214,7 @@ public class ArticleBizImpl extends BasicBizImpl implements IArticleBiz {
 
 
 	@Override
-	public List<Map> queryIdsByCategoryId(int categoryId, String beginTime,String endTime) {
-		return this.articleDao.queryIdsByCategoryId(categoryId,BasicUtil.getAppId(), beginTime, endTime);
+	public List<ColumnArticleIdBean> queryIdsByCategoryIdForParser(int categoryId, String beginTime,String endTime) {
+		return this.articleDao.queryIdsByCategoryIdForParser(categoryId,BasicUtil.getAppId(), beginTime, endTime);
 	}
 }

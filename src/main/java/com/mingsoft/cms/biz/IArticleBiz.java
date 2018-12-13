@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.mingsoft.basic.biz.IBasicBiz;
-import com.mingsoft.cms.bean.ArticleColumnBean;
+import com.mingsoft.cms.bean.ColumnArticleIdBean;
 import com.mingsoft.cms.entity.ArticleEntity;
 import com.mingsoft.mdiy.entity.ContentModelEntity;
 import com.mingsoft.util.PageUtil;
@@ -147,7 +147,7 @@ public interface IArticleBiz extends IBasicBiz {
 	 * @param endTime 结束时间
 	 * @return
 	 */
-	public List<Map> queryIdsByCategoryId(int categoryId, String beginTime,String endTime);
+	public List<ColumnArticleIdBean> queryIdsByCategoryIdForParser(int categoryId, String beginTime,String endTime);
 
 	/**
 	 * 根据页面栏目的id获取与其绑定的文章实体

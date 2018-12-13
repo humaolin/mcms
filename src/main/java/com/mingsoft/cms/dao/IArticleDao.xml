@@ -46,6 +46,17 @@
 	</resultMap>
 	<!-- 获取表字段 结束 -->
 	<!-- 通过视图查询返回结果集 开始 -->
+	<resultMap type="com.mingsoft.cms.bean.ColumnArticleIdBean" id="resultMapBean">
+		<result column="ARTICLE_BASICID" property="articleId" />	
+		<result column="column_path" property="columnPath"/>			
+		<result column="column_url" property="columnUrl" />
+		<result column="category_title" property="categoryTitle" />
+		<result column="category_id" property="categoryId" />
+		<result column="COLUMN_CM_ID" property="columnContentModelId" />
+		<result column="COLUMN_TYPE" property="columnType" />
+	</resultMap>
+	<!-- 通过视图查询返回结果集 结束 -->
+	<!-- 通过视图查询返回结果集 开始 -->
 	<resultMap type="com.mingsoft.cms.entity.ArticleEntity" id="viewResultMap">
 		<id column="ARTICLE_BASICID" property="articleID" />				<!-- 与cms_article表绑定id -->
 		<result column="ARTICLE_CONTENT" property="articleContent" />	<!-- 文章内容 -->
@@ -96,31 +107,6 @@
 		CATEGORY_TITLE,CATEGORY_APPID,CATEGORY_ID
 	</sql>
 	<!-- 文章基础数据返回数据列表结束 -->
-
-	<!-- 通过查询文章bean开始 -->
-	<resultMap type="com.mingsoft.cms.bean.ArticleBean" id="articleBeanMap">
-		<result column="ARTICLE_CONTENT" property="articleContent" />	<!-- 文章内容 -->
-		<result column="ARTICLE_AUTHOR" property="articleAuthor" />		<!-- 文章作者 -->
-		<result column="ARTICLE_TYPE" property="articleType" />			<!-- 文章属性 -->
-		<result column="ARTICLE_SOURCE" property="articleSource" />		<!-- 文章来源 -->
-		<result column="ARTICLE_URL" property="articleUrl" />			<!-- 文章跳转链接地址 -->
-		<result column="ARTICLE_KEYWORD" property="articleKeyword" />	<!-- 文章关键字 -->
-		<result column="ARTICLE_FREEORDER" property="articleFreeOrder" /><!-- 
-			文章自定义显示顺序 -->
-
-		<result column="BASIC_TITLE" property="articleTitle" />			<!-- 文章标题 -->
-		<result column="BASIC_DESCRIPTION" property="articleDescription" /><!-- 
-			文章描述 -->
-		<result column="BASIC_THUMBNAILS" property="articleThumbnails" />	<!-- 文章缩略图 -->
-		<result column="BASIC_HIT" property="articleHit" />				<!-- 文章点击次数 -->
-		<result column="BASIC_DATETIME" property="articleDateTime" />		<!-- 文章发布时间 -->
-		<result column="BASIC_UPDATETIME" property="articleUpdateTime" />	<!-- 文章更新时间 -->
-		<result column="BASIC_CATEGORYID" property="articleCategoryId" />	<!-- 文章所属主栏目id -->
-		<result column="BASIC_DISPLAY" property="basicDisplay" />
-	</resultMap>
-	<!-- 通过查询文章bean结束 -->
-
-
 
 	<!-- 添加文章信息 开始 -->
 	<insert id="saveEntity" parameterType="com.mingsoft.base.entity.BaseEntity">
@@ -321,9 +307,9 @@
 	</select>
 
 	<!-- 根据站点编号、开始、结束时间和栏目编号查询文章编号集合 -->
-	<select id="queryIdsByCategoryId" resultType="java.util.HashMap" >
+	<select id="queryIdsByCategoryIdForParser" resultMap="resultMapBean" >
 		select
-		ARTICLE_BASICID as id,COLUMN_PATH as columnPath
+		ARTICLE_BASICID,cl.*
 		FROM cms_article a LEFT JOIN basic b  ON a.ARTICLE_BASICID = b.BASIC_ID 
 		LEFT JOIN basic_column cl ON b.BASIC_CATEGORYID = cl.COLUMN_CATEGORY_ID 
 		JOIN category c ON c.CATEGORY_ID = cl.COLUMN_CATEGORY_ID
@@ -331,6 +317,7 @@
 		<if test="appId &gt; 0">
 			a.ARTICLE_WEBID = #{appId}
 		</if>
+		<!-- 查询子栏目数据 -->
 		<if test="categoryId &gt; 0">
 			and (b.basic_categoryid=#{categoryId} or b.basic_categoryid in 
 				(select category_id FROM category where find_in_set(#{categoryId},CATEGORY_PARENT_ID)))

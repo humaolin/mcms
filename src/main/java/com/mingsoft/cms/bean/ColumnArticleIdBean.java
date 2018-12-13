@@ -21,31 +21,25 @@ The MIT License (MIT) * Copyright (c) 2016 铭飞科技(mingsoft.net)
 
 package com.mingsoft.cms.bean;
 
+import com.mingsoft.basic.entity.ColumnEntity;
+
 /**
- * 用于文章解析生成，不参与表结构
+ * 文章解析生成
  * @author 铭飞开源团队  
- * @date 2018年12月11日
+ * @date 2018年12月13日
  */
-public class ArticleColumnBean {
+public class ColumnArticleIdBean extends ColumnEntity{
 	/**
-	 * 栏目保存路径
-	 */
-	private String columnPath;
-	/**
-	 * 文章Id
+	 * 文章编号
 	 */
 	private int articleId;
+
 	public int getArticleId() {
 		return articleId;
 	}
+
 	public void setArticleId(int articleId) {
 		this.articleId = articleId;
-	}
-	public String getColumnPath() {
-		return columnPath;
-	}
-	public void setColumnPath(String columnPath) {
-		this.columnPath = columnPath;
 	}
 	
 }
