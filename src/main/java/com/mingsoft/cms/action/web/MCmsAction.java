@@ -22,6 +22,12 @@ The MIT License (MIT) * Copyright (c) 2016 铭飞科技(mingsoft.net)
 package com.mingsoft.cms.action.web;
 
 
+import java.io.File;
+import java.io.IOException;
+import java.io.StringWriter;
+import java.util.HashMap;
+import java.util.Map;
+
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
@@ -31,8 +37,18 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import com.mingsoft.basic.entity.AppEntity;
 import com.mingsoft.cms.parser.CmsParser;
 import com.mingsoft.util.StringUtil;
+
+import cn.hutool.core.io.FileUtil;
+import cn.hutool.core.util.ObjectUtil;
+import freemarker.cache.FileTemplateLoader;
+import freemarker.template.Configuration;
+import freemarker.template.Template;
+import freemarker.template.TemplateException;
+import net.mingsoft.basic.util.BasicUtil;
+import net.mingsoft.mdiy.parser.TagParser;
 
 /**
  * 
@@ -90,15 +106,55 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction{
 	@RequestMapping("/{diy}.do")
 	@ExceptionHandler(java.lang.NullPointerException.class) 
 	public void diy(@PathVariable(value = "diy") String diy, HttpServletRequest req, HttpServletResponse resp) {
-		String content = this.generaterPage("mcms/" + diy,cmsParser,req);
-		if (StringUtil.isBlank(content)) {
+		String people = "people";
+		AppEntity app = BasicUtil.getApp();
+		Map<String,Object> map = new HashMap<String,Object>();
+		String templetsPath = BasicUtil.getRealPath("templets") + File.separator + app.getAppId() + File.separator + app.getAppStyle()+File.separator;
+		//设置当前模板路径templets/1/**/login.htm
+		String templetNamePath; 
+		//设置当前模板名login.htm
+		String templetName;
+		// 移动端与pc端分离
+		if (isMobileDevice(req) && !StringUtil.isBlank(app.getAppMobileStyle())) {
+			// 对模板内容进行解析m
+			map.put("m", app.getAppMobileStyle());
+			templetNamePath = templetsPath + app.getAppMobileStyle() + File.separator + people + diy+".htm";
+			templetName = app.getAppMobileStyle() + File.separator + people + File.separator + diy+".htm";
+		}else{
+			templetNamePath = templetsPath + people + File.separator + diy + ".htm";
+			templetName = people + File.separator + diy+".htm";
+		}
+		//判断模板是否存在
+		File file = new File(templetNamePath);
+		if(!file.exists()){
 			this.outString(resp, this.getResString("err.not.exist","mcms/"+diy));
 			return;
+		} 
+		try {
+			FileTemplateLoader ft = new FileTemplateLoader(new File(templetsPath));
+			Configuration cfg = new Configuration();
+			cfg.setTemplateLoader(ft);
+			try {
+				Template template = cfg.getTemplate(templetName,"UTF-8");
+				StringWriter writer = new StringWriter();
+				try {
+					template.process(null, writer);
+					TagParser tag = new TagParser(writer.toString());
+					String content = tag.rendering(map);
+					this.outString(resp, content);
+				} catch (TemplateException e) {
+					e.printStackTrace();
+				}
+			} catch (IOException e) {
+				e.printStackTrace();
+			}
+		} catch (IOException e) {
+			e.printStackTrace();
 		}
 		//增加时间
-		content =  content.replace(date, StringUtil.getDateSimpleStr());
-		content =  content.replace(host, this.getApp(req).getAppHostUrl());
-		this.outString(resp, content);
+//		content =  content.replace(date, StringUtil.getDateSimpleStr());
+//		content =  content.replace(host, this.getApp(req).getAppHostUrl());
+//		this.outString(resp, content);
 	}
 	
 }
