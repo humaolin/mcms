@@ -294,7 +294,7 @@ public class GeneraterAction extends BaseAction {
 				parserParams.put("pageNumber", i);
 				tag = new TagParser(writer.toString(),parserParams);
 				// 读取列表模版地址
-				String content = tag.rendering(parserParams);
+				String content = tag.rendering();
 				//判断是手机端生成还是pc端,防止重复生成
 				if(ObjectUtil.isNotNull(mobile)){
 					//将tag.getContent()写入路径
@@ -430,7 +430,7 @@ public class GeneraterAction extends BaseAction {
 			e.printStackTrace();
 			this.outJson(response, false);
 		}
-		this.outJson(response, false);
+		this.outJson(response, true);
 	}
 
 	/**
