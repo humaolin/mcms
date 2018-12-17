@@ -513,7 +513,6 @@ public class GeneraterAction extends BaseAction {
 	/**
 	 * 拼接文章或列表页生成路径
 	 * 
-	 * @param path
 	 * @return
 	 */
 	private String buildTempletPath() {
@@ -524,7 +523,6 @@ public class GeneraterAction extends BaseAction {
 	/**
 	 * 拼接文章或列表页生成路径
 	 * 
-	 * @param path
 	 * @return
 	 */
 	private String buildMobileHtmlPath(String path) {
@@ -535,7 +533,6 @@ public class GeneraterAction extends BaseAction {
 	/**
 	 * 拼接文章或列表页生成路径
 	 * 
-	 * @param path
 	 * @return
 	 */
 	private String buildHtmlPath(String path) {
