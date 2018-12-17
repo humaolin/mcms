@@ -214,7 +214,6 @@ public class SearchAction extends BaseAction {
 						if (!StringUtil.isBlank(value)) {
 							diyFieldName.put(entry.getKey(), value);
 						}
-
 					}
 				}
 			}
@@ -245,6 +244,7 @@ public class SearchAction extends BaseAction {
 			parserParams.put("title", value);
 			parserParams.put("pageNumber", pageNo);
 			parserParams.put("search", searchParams);
+			parserParams.put("column", column);
 			try {
 				template.process(null, writer);
 				tag = new TagParser(writer.toString(),parserParams);

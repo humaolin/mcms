@@ -294,7 +294,7 @@ public class GeneraterAction extends BaseAction {
 				parserParams.put("pageNumber", i);
 				tag = new TagParser(writer.toString(),parserParams);
 				// 读取列表模版地址
-				String content = tag.rendering(parserParams);
+				String content = tag.rendering();
 				//判断是手机端生成还是pc端,防止重复生成
 				if(ObjectUtil.isNotNull(mobile)){
 					//将tag.getContent()写入路径
@@ -430,7 +430,7 @@ public class GeneraterAction extends BaseAction {
 			e.printStackTrace();
 			this.outJson(response, false);
 		}
-		this.outJson(response, false);
+		this.outJson(response, true);
 	}
 
 	/**
@@ -500,8 +500,6 @@ public class GeneraterAction extends BaseAction {
 		String tmpPath = getRealPath(request, TEMPLATES) + File.separator + app.getAppId() + File.separator + app.getAppStyle(); 
 		List<ColumnArticleIdBean> articleIdList = null;
 		Map<Object,Object> contentModelMap = new HashMap<Object,Object>();
-		List<ColumnEntity> columns = new ArrayList<ColumnEntity>();
-		Integer modelId = modelBiz.getEntityByModelCode(ModelCode.CMS_COLUMN).getModelId(); // 查询当前模块编号
 		//1、设置模板文件夹路径
 		FileTemplateLoader ft;
 		File file;
