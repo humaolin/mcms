@@ -184,7 +184,7 @@ public class GeneraterAction extends BaseAction {
 		// 根据站点id组装站点信息路径　格式：templets／站点ID/模版风格
 		String webSiteTmpPath = this.buildTempletPath();
 		// 模版路径加上(用户选择的主页的模版的路径)default/index.html
-		String tmpFilePath = buildTempletPath() + File.separator + tmpFileName;
+		String tmpFilePath = webSiteTmpPath + File.separator + tmpFileName;
 		// 获取文件所在路径 首先判断用户输入的模版文件是否存在
 		File file = new File(tmpFilePath);
 		// 判断文件是否存在，若不存在弹出返回信息
