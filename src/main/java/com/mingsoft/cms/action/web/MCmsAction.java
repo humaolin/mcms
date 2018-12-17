@@ -38,7 +38,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.mingsoft.basic.entity.AppEntity;
-import com.mingsoft.cms.parser.CmsParser;
 import com.mingsoft.util.StringUtil;
 
 import cn.hutool.core.io.FileUtil;
@@ -89,11 +88,6 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction{
 	 * 替换主机地址
 	 */
 	private String host = "{host/}"; 
-	/**
-	 *文章解析器
-	 */
-	@Autowired
-	private CmsParser cmsParser;
 	
 	
 	//该类作废，自定义页面路径请填写对应模块下面的DynamicPageAction的路径
