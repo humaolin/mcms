@@ -66,6 +66,43 @@ public class ParserUtil {
 
 	public static FileTemplateLoader ftl = null;
 
+	/**
+	 * 根据模板生成内容，主要提供给动态解析模板内容
+	 * @param templatePath 模板路径
+	 * @param map 自定义变量，可以再整个标签内部使用
+	 * @return
+	 * @throws IOException
+	 */
+	public static String generate(String templatePath,Map map) throws IOException {
+		// 只初始化一次cfg
+		if (ftl == null) {
+			ftl = new FileTemplateLoader(new File(ParserUtil.buildTempletPath()));
+			cfg.setTemplateLoader(ftl);
+		}
+		// 端模板
+		Template template = cfg.getTemplate(File.separator + templatePath, Const.UTF8);
+		
+		// pc端内容
+		StringWriter writer = new StringWriter();
+		try {
+			//生成pc页面
+			template.process(null, writer);
+			TagParser tag = new TagParser(writer.toString());
+			String content = tag.rendering(map);
+			return content;
+			
+		} catch (TemplateException e) {
+			e.printStackTrace();
+		}
+		return null;
+	}
+	
+	/**
+	 * 指定模板，指定路径进行生成静态页面，会自定识别pc与移动端
+	 * @param templatePath 模板路径
+	 * @param targetPath 生成后的路径，默认生成的html文件，所以不能带.html后缀，
+	 * @throws IOException
+	 */
 	public static void generate(String templatePath, String targetPath) throws IOException {
 		// 只初始化一次cfg
 		if (ftl == null) {
