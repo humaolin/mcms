@@ -77,7 +77,7 @@ public class ParserUtil {
 	 */
 	public static void generate(String templatePath, String targetPath) throws IOException {
 		Map map = new HashMap();
-		String content = ParserUtil.generate(templatePath, map, true);
+		String content = ParserUtil.generate(templatePath, map, false);
 		FileUtil.writeString(content, ParserUtil.buildHtmlPath(targetPath), Const.UTF8);
 		// 生成移动页面
 		if (ObjectUtil.isNotNull(BasicUtil.getApp().getAppMobileStyle())) {
@@ -279,8 +279,7 @@ public class ParserUtil {
 			cfg.setTemplateLoader(ftl);
 		}
 		// 读取模板文件
-		Template template = cfg.getTemplate(
-				isMobile ? (BasicUtil.getApp().getAppMobileStyle() + File.separator) : "" + templatePath, Const.UTF8);
+		Template template = cfg.getTemplate((isMobile ? (BasicUtil.getApp().getAppMobileStyle() + File.separator) : "") + templatePath, Const.UTF8);
 		// pc端内容
 		StringWriter writer = new StringWriter();
 		TagParser tag = null;

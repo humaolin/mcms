@@ -209,7 +209,6 @@ public class GeneraterAction extends BaseAction {
 					ParserUtil.generateList(column, articleIdList.size());
 					break;
 				case ColumnEntity.COLUMN_TYPE_COVER:// 单页
-					articleIdList = articleBiz.queryIdsByCategoryIdForParser(column.getCategoryId(), null, null);
 					ParserUtil.generateBasic(articleIdList);
 					break;
 				}
