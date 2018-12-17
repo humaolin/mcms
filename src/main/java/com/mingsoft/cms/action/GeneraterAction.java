@@ -182,7 +182,7 @@ public class GeneraterAction extends BaseAction {
 		String filePath = BasicUtil.getRealPath(HTML) + File.separator + app.getAppId() + File.separator;
 		// 生成地址
 		String generatePath = this.buildHtmlPath(generateFileName);
-		String generateMobilePath = this.buildHtmlPath(MOBILE + File.separator + generateFileName);
+		String generateMobilePath = this.buildMobileHtmlPath(generateFileName);
 		// 根据站点id组装站点信息路径　格式：templets／站点ID/模版风格
 		String webSiteTmpPath = getRealPath(request, TEMPLATES) + File.separator + app.getAppId() + File.separator + app.getAppStyle();
 		// 模版路径加上(用户选择的主页的模版的路径)default/index.html
@@ -259,11 +259,11 @@ public class GeneraterAction extends BaseAction {
 				if(i==0){
 					//数据库中第一页是从开始0*size
 					//首页路径index.html
-					mobilePath = this.buildHtmlPath(MOBILE + column.getColumnPath() + File.separator + INDEX);
+					mobilePath = this.buildMobileHtmlPath( column.getColumnPath() + File.separator + INDEX);
 					columnListPath = this.buildHtmlPath(column.getColumnPath() + File.separator + INDEX);
 				}else{
 					//其他路径list-2.html
-					mobilePath = this.buildHtmlPath(MOBILE + column.getColumnPath() + File.separator + PAGE_LIST + (i+1));
+					mobilePath = this.buildMobileHtmlPath( column.getColumnPath() + File.separator + PAGE_LIST + (i+1));
 					columnListPath = this.buildHtmlPath(column.getColumnPath() + File.separator + PAGE_LIST + (i+1));
 				}
 				//设置分页的起始位置
@@ -366,7 +366,7 @@ public class GeneraterAction extends BaseAction {
 						//3、将tag.getContent()写入路径
 						// 判断是否为顶级栏目
 						writePath = this.buildHtmlPath(column.getColumnPath() + File.separator + INDEX);
-						mobileWritePath = this.buildHtmlPath(MOBILE + column.getColumnPath() + File.separator + INDEX);
+						mobileWritePath = this.buildMobileHtmlPath( column.getColumnPath() + File.separator + INDEX);
 						FileUtil.writeString(content, writePath, Const.UTF8);
 						// 手机端
 						if (!StringUtil.isBlank(mobileStyle)) {
@@ -501,7 +501,7 @@ public class GeneraterAction extends BaseAction {
 						}
 						// 手机端
 						if (!StringUtil.isBlank(mobileStyle)) {
-							writePath = this.buildHtmlPath(MOBILE +File.separator +articleColumnPath + File.separator + articleId);
+							writePath = this.buildMobileHtmlPath(articleColumnPath + File.separator + articleId);
 							writer = new StringWriter();
 							file = new File(tmpPath+MOBILE + File.separator +columnUrl);
 							// 判断文件是否存在，若不存在弹出返回信息
@@ -632,6 +632,16 @@ public class GeneraterAction extends BaseAction {
 		String indexPosition = app.getAppHostUrl() +  File.separator + HTML + File.separator + app.getAppId() + File.separator + position;
 		return "redirect:" + indexPosition;
 	}
+	
+	/**
+	 * 拼接文章或列表页生成路径
+	 * @param path
+	 * @return
+	 */
+	private String buildMobileHtmlPath(String path) {
+		return BasicUtil.getRealPath(HTML) + File.separator + BasicUtil.getAppId() + File.separator + MOBILE + File.separator + path + HTML_SUFFIX;
+	}
+	
 	/**
 	 * 拼接文章或列表页生成路径
 	 * @param path
