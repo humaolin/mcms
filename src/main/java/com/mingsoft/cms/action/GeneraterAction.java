@@ -392,12 +392,9 @@ public class GeneraterAction extends BaseAction {
 	}
 	
 	/**
-	 * 生成静态列表页
+	 * 生成内容
 	 * 
-	 * @param template
-	 * @param column
-	 * @param articleIdTotal
-	 * @param mobile
+	 * @param articleIdList 文章集合
 	 * @return
 	 * @throws IOException 
 	 * @throws ParseException 
