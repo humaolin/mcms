@@ -156,7 +156,6 @@ public class GeneraterAction extends BaseAction {
 		if (!FileUtil.exist(ParserUtil.buildTempletPath())) {
 			this.outJson(response, false, "模板不存在");
 		} else {
-			// 当前模版的物理路径
 			try {
 				ParserUtil.generate(tmpFileName, generateFileName);
 				this.outJson(response, true);

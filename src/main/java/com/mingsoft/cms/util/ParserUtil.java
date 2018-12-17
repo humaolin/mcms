@@ -67,76 +67,24 @@ public class ParserUtil {
 	public static FileTemplateLoader ftl = null;
 
 	/**
-	 * 根据模板生成内容，主要提供给动态解析模板内容
-	 * @param templatePath 模板路径
-	 * @param map 自定义变量，可以再整个标签内部使用
-	 * @return
-	 * @throws IOException
-	 */
-	public static String generate(String templatePath,Map map) throws IOException {
-		// 只初始化一次cfg
-		if (ftl == null) {
-			ftl = new FileTemplateLoader(new File(ParserUtil.buildTempletPath()));
-			cfg.setTemplateLoader(ftl);
-		}
-		// 端模板
-		Template template = cfg.getTemplate(File.separator + templatePath, Const.UTF8);
-		
-		// pc端内容
-		StringWriter writer = new StringWriter();
-		try {
-			//生成pc页面
-			template.process(null, writer);
-			TagParser tag = new TagParser(writer.toString());
-			String content = tag.rendering(map);
-			return content;
-			
-		} catch (TemplateException e) {
-			e.printStackTrace();
-		}
-		return null;
-	}
-	
-	/**
 	 * 指定模板，指定路径进行生成静态页面，会自定识别pc与移动端
-	 * @param templatePath 模板路径
-	 * @param targetPath 生成后的路径，默认生成的html文件，所以不能带.html后缀，
+	 * 
+	 * @param templatePath
+	 *            模板路径
+	 * @param targetPath
+	 *            生成后的路径，默认生成的html文件，所以不能带.html后缀，
 	 * @throws IOException
 	 */
 	public static void generate(String templatePath, String targetPath) throws IOException {
-		// 只初始化一次cfg
-		if (ftl == null) {
-			ftl = new FileTemplateLoader(new File(ParserUtil.buildTempletPath()));
-			cfg.setTemplateLoader(ftl);
-		}
-		// pc端模板
-		Template template = cfg.getTemplate(File.separator + templatePath, Const.UTF8);
-		
 		Map map = new HashMap();
-		// 2、读取模板文件
-		// pc端内容
-		StringWriter writer = new StringWriter();
-		try {
-			//生成pc页面
-			template.process(null, writer);
-			TagParser tag = new TagParser(writer.toString());
-			String content = tag.rendering(map);
-			FileUtil.writeString(content, ParserUtil.buildHtmlPath(targetPath), Const.UTF8);
-			
-			//生成移动页面
-			if (ObjectUtil.isNotNull(BasicUtil.getApp().getAppMobileStyle())) {
-				// 手机端m
-				writer = new StringWriter();
-				template = cfg.getTemplate(BasicUtil.getApp().getAppMobileStyle() + File.separator + templatePath,
-						Const.UTF8);
-				template.process(null, writer);
-				map.put(ParserUtil.MOBILE, BasicUtil.getApp().getAppMobileStyle());
-				tag = new TagParser(writer.toString());
-				content = tag.rendering(map);
-				FileUtil.writeString(content, ParserUtil.buildMobileHtmlPath(targetPath), Const.UTF8);
-			}
-		} catch (TemplateException e) {
-			e.printStackTrace();
+		String content = ParserUtil.generate(templatePath, map, true);
+		FileUtil.writeString(content, ParserUtil.buildHtmlPath(targetPath), Const.UTF8);
+		// 生成移动页面
+		if (ObjectUtil.isNotNull(BasicUtil.getApp().getAppMobileStyle())) {
+			// 手机端m
+			map.put(ParserUtil.MOBILE, BasicUtil.getApp().getAppMobileStyle());
+			content = ParserUtil.generate(templatePath, map, true);
+			FileUtil.writeString(content, ParserUtil.buildMobileHtmlPath(targetPath), Const.UTF8);
 		}
 	}
 
@@ -202,6 +150,7 @@ public class ParserUtil {
 
 				// 读取列表模版地址
 				String content = tag.rendering(parserParams);
+
 				FileUtil.writeString(content, columnListPath, Const.UTF8);
 
 				// 判断是手机端生成还是pc端,防止重复生成
@@ -213,6 +162,7 @@ public class ParserUtil {
 				}
 
 			}
+
 		} catch (TemplateException e) {
 			e.printStackTrace();
 		}
@@ -231,10 +181,7 @@ public class ParserUtil {
 	 */
 	public static void generateBasic(List<ColumnArticleIdBean> articleIdList)
 			throws TemplateNotFoundException, MalformedTemplateNameException, ParseException, IOException {
-		if (ftl == null) {
-			ftl = new FileTemplateLoader(new File(ParserUtil.buildTempletPath()));
-			cfg.setTemplateLoader(ftl);
-		}
+
 		Map<Object, Object> contentModelMap = new HashMap<Object, Object>();
 		ContentModelEntity contentModel = null;
 		String writePath = null;
@@ -257,7 +204,7 @@ public class ParserUtil {
 			}
 
 			// 判断文件是否存在，若不存在弹出返回信息
-			if (!FileUtil.exist(ParserUtil.buildTempletPath(columnUrl) )) {
+			if (!FileUtil.exist(ParserUtil.buildTempletPath(columnUrl))) {
 				ai++;
 				continue;
 			}
@@ -280,70 +227,96 @@ public class ParserUtil {
 					parserParams.put("tableName", contentModel.getCmTableName());
 				}
 			}
+
 			parserParams.put("id", articleId);
-			// 2、读取模板文件
-			Template template = cfg.getTemplate(columnUrl, Const.UTF8);
-			// pc端内容
-			StringWriter writer = new StringWriter();
-			TagParser tag = null;
-			String content = null;
-			try {
-				template.process(null, writer);
-				// 第一篇文章没有上一篇
-				if (ai > 0) {
-					parserParams.put("preId", articleIdList.get(ai - 1).getArticleId());
-				}
-				// 最后一篇文章没有下一篇
-				if (ai + 1 < articleIdList.size()) {
-					parserParams.put("nextId", articleIdList.get(ai + 1).getArticleId());
-				}
-				tag = new TagParser(writer.toString(), parserParams);
-				content = tag.rendering();
-				// 3、将pcTag.getContent()写入路径
-				FileUtil.writeString(content, writePath, Const.UTF8);
-			} catch (TemplateException e) {
-				e.printStackTrace();
+			// 第一篇文章没有上一篇
+			if (ai > 0) {
+				parserParams.put("preId", articleIdList.get(ai - 1).getArticleId());
 			}
+			// 最后一篇文章没有下一篇
+			if (ai + 1 < articleIdList.size()) {
+				parserParams.put("nextId", articleIdList.get(ai + 1).getArticleId());
+			}
+
+			String content = ParserUtil.generate(articleIdList.get(ai).getColumnUrl(), parserParams, false);
+			FileUtil.writeString(content, writePath, Const.UTF8);
+
 			// 手机端
 			if (StringUtils.isNotEmpty(BasicUtil.getApp().getAppMobileStyle())) {
 				writePath = ParserUtil.buildMobileHtmlPath(articleColumnPath + File.separator + articleId);
-				writer = new StringWriter();
 				// 判断文件是否存在，若不存在弹出返回信息
 				if (!FileUtil.exist(ParserUtil.buildTempletPath(MOBILE + File.separator + columnUrl))) {
 					ai++;
 					continue;
 				}
-				template = cfg.getTemplate(BasicUtil.getApp().getAppMobileStyle() + File.separator + columnUrl,
-						Const.UTF8);
 				parserParams.put(MOBILE, BasicUtil.getApp().getAppMobileStyle());
-				try {
-					template.process(null, writer);
-					tag = new TagParser(writer.toString(), parserParams);
-					content = tag.rendering();
-					FileUtil.writeString(content, writePath, Const.UTF8);
-				} catch (TemplateException e) {
-					e.printStackTrace();
-				}
+				content = ParserUtil.generate(articleIdList.get(ai).getColumnUrl(), parserParams, true);
+				FileUtil.writeString(content, writePath, Const.UTF8);
 			}
 			ai++;
 		}
 	}
-	
+
+	/**
+	 * 根据模板路径，参数生成，主要提供给动态解析模板内容
+	 * 
+	 * @param templatePath
+	 *            模板路径
+	 * @param params
+	 *            参数
+	 * @param isMobile
+	 *            是否是移动端
+	 * @return
+	 * @throws TemplateNotFoundException
+	 * @throws MalformedTemplateNameException
+	 * @throws ParseException
+	 * @throws IOException
+	 */
+	public static String generate(String templatePath, Map params, boolean isMobile)
+			throws TemplateNotFoundException, MalformedTemplateNameException, ParseException, IOException {
+		if (ftl == null) {
+			ftl = new FileTemplateLoader(new File(ParserUtil.buildTempletPath()));
+			cfg.setTemplateLoader(ftl);
+		}
+		// 读取模板文件
+		Template template = cfg.getTemplate(
+				isMobile ? (BasicUtil.getApp().getAppMobileStyle() + File.separator) : "" + templatePath, Const.UTF8);
+		// pc端内容
+		StringWriter writer = new StringWriter();
+		TagParser tag = null;
+		String content = null;
+		try {
+			template.process(null, writer);
+			tag = new TagParser(writer.toString(), params);
+			content = tag.rendering();
+			return content;
+		} catch (TemplateException e) {
+			e.printStackTrace();
+		}
+		return null;
+	}
+
+	/**
+	 * 拼接模板文件路径
+	 * 
+	 * @return
+	 */
 	public static String buildTempletPath() {
 		return ParserUtil.buildTempletPath(null);
 	}
+
 	/**
-	 * 拼接文章或列表页生成路径
+	 * 拼接模板文件路径
 	 * 
 	 * @return
 	 */
 	public static String buildTempletPath(String path) {
 		return BasicUtil.getRealPath(TEMPLATES) + File.separator + BasicUtil.getAppId() + File.separator
-				+ BasicUtil.getApp().getAppStyle()+ (path!=null?(File.separator + path):"");
+				+ BasicUtil.getApp().getAppStyle() + (path != null ? (File.separator + path) : "");
 	}
 
 	/**
-	 * 拼接文章或列表页生成路径
+	 * 拼接移动端生成后的地址
 	 * 
 	 * @return
 	 */
@@ -353,7 +326,7 @@ public class ParserUtil {
 	}
 
 	/**
-	 * 拼接生成
+	 * 拼接生成后的路径地址
 	 * 
 	 * @return
 	 */
