@@ -181,8 +181,8 @@ public class GeneraterAction extends BaseAction {
 		//要生成html地址的文件夹
 		String filePath = BasicUtil.getRealPath(HTML) + File.separator + app.getAppId() + File.separator;
 		// 生成地址
-		String generatePath = this.buildPath(generateFileName);
-		String generateMobilePath = this.buildPath(MOBILE + File.separator + generateFileName);
+		String generatePath = this.buildHtmlPath(generateFileName);
+		String generateMobilePath = this.buildHtmlPath(MOBILE + File.separator + generateFileName);
 		// 根据站点id组装站点信息路径　格式：templets／站点ID/模版风格
 		String webSiteTmpPath = getRealPath(request, TEMPLATES) + File.separator + app.getAppId() + File.separator + app.getAppStyle();
 		// 模版路径加上(用户选择的主页的模版的路径)default/index.html
@@ -631,14 +631,6 @@ public class GeneraterAction extends BaseAction {
 		//组织主页预览地址
 		String indexPosition = app.getAppHostUrl() +  File.separator + HTML + File.separator + app.getAppId() + File.separator + position;
 		return "redirect:" + indexPosition;
-	}
-	/**
-	 * 拼接网站生成路径
-	 * @param path
-	 * @return
-	 */
-	private String buildPath(String path) {
-		return BasicUtil.getRealPath(HTML) + File.separator + BasicUtil.getAppId() + File.separator + path;
 	}
 	/**
 	 * 拼接文章或列表页生成路径

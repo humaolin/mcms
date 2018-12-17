@@ -20,7 +20,7 @@
 					<select class="form-control" id="select_id"></select>
 					<input type="hidden" name="url"/>				
 			</@ms.formRow>
-			<@ms.text  id="position" label="选择主页位置	" width="300" value="index.html" placeholder="输入主页位置" name="position"  help="注:主页位置htm文件名一般为index.html或default.html"/>
+			<@ms.text  id="position" label="选择主页位置	" width="300" value="index" placeholder="输入主页位置" name="position"  help="注:主页位置htm文件名一般为index.html或default.html"/>
 			<div class="form-group ms-form-group"><div class="col-sm-2"></div><div class="col-sm-9 ms-from-group-input ms-form-input">
 			<@shiro.hasPermission name="cms:generate:index">	  
 				<@ms.button class="btn btn-primary" id="updateIndex" value="生成主页" /> 	
