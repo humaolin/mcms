@@ -60,6 +60,7 @@ import com.mingsoft.mdiy.entity.SearchEntity;
 import com.mingsoft.parser.IParserRegexConstant;
 import com.mingsoft.util.StringUtil;
 
+import cn.hutool.core.util.PageUtil;
 import freemarker.cache.FileTemplateLoader;
 import freemarker.core.ParseException;
 import freemarker.template.Configuration;
@@ -121,18 +122,45 @@ public class SearchAction extends BaseAction {
 	@RequestMapping(value = "/{searchId}/search")
 	@ResponseBody
 	public void search(HttpServletRequest request, @PathVariable int searchId, HttpServletResponse response) {
-
 		Map map = BasicUtil.assemblyRequestMap();
+		// 读取请求字段
+		Map<String, String[]> field =  request.getParameterMap(); 
+		Map<String, String> basicField = getMapByProperties(com.mingsoft.mdiy.constant.Const.BASIC_FIELD);
+		// 文章字段集合
+		Map<String, Object> articleFieldName = new HashMap<String, Object>();
+		// 遍历取字段集合
+		if (field != null) {
+			for (Entry<String, String[]> entry : field.entrySet()) {
+				if (entry != null) {
+					String value = entry.getValue()[0]; // 处理由get方法请求中文乱码问题
+					if (StringUtil.isBlank(value)) {
+						continue;
+					}
+					if (request.getMethod().equals(RequestMethod.GET)) { // 如果是get方法需要将请求地址参数转吗
+						value = StringUtil.isoToUTF8(value);
+					}
+					// 若为文章字段，则保存至文章字段集合；否则保存至自定义字段集合
+					if (!StringUtil.isBlank(basicField.get(entry.getKey())) && !StringUtil.isBlank(value)) {
+						articleFieldName.put(entry.getKey(), value);
+					} 
+				}
+			}
+		}
+		Map whereMap = this.searchMap(articleFieldName, null, null);
+		// 获取符合条件的文章总数
+		int count = articleBiz.getSearchCount(null, whereMap, BasicUtil.getAppId(), null);
+		int typeId = BasicUtil.getInt("categoryId",0);
 		//根据栏目确定模版
-		ColumnEntity column = (ColumnEntity) columnBiz.getEntity(Integer.parseInt(map.get("typeid")+""));
-		//获取文章总数
-		List<ColumnArticleIdBean> columnArticles = articleBiz.queryIdsByCategoryIdForParser(BasicUtil.getInt("typeid"), null, null);
-		map.put("column", column);
+		if(typeId>0){
+			ColumnEntity column = (ColumnEntity) columnBiz.getEntity(Integer.parseInt(map.get("typeid")+""));
+			map.put("column", column);
+			//设置栏目编号
+			map.put("typeid", typeId);
+		}
+		int size = BasicUtil.getInt("size",10);
 		//获取总数
-		map.put("total", columnArticles.size());
-		map.put("rcount", BasicUtil.getInt("size",10));
-		//设置栏目编号
-		map.put("typeid", column.getCategoryId());
+		map.put("total", PageUtil.totalPage(count, size));
+		map.put("rcount", size);
 		//设置列表当前页
 		map.put("pageNumber", BasicUtil.getInt("pageNumber",1));
 		
@@ -328,48 +356,48 @@ public class SearchAction extends BaseAction {
 		}
 
 		// 遍历字段自定义字段
-		for (Iterator iter = diyFieldName.keySet().iterator(); iter.hasNext();) {
-			String key = iter.next().toString();
-			String fieldValue = diyFieldName.get(key);
-			// 获取字段实体
-			ContentModelFieldEntity field = this.get(key, fields);
-			if (field != null) {
-				List list = new ArrayList();
-				// 是否为自定义字段0
-				list.add(0, true);
-				List listValue = new ArrayList();
-				// 字段的值
-				if (field.getFieldType() == IContentModelFieldBiz.INT || field.getFieldType() == IContentModelFieldBiz.FLOAT) {
-					// 判断是否为区间查询
-
-					if (diyFieldName.get(key).toString().indexOf("-") > 0) {
-						String[] values = fieldValue.toString().split("-");
-						// 是否是数字类型，false:是
-						list.add(false);
-						// 是否是区间比较 false:是
-						list.add(false);
-						// 字段值1
-						listValue.add(values[0]);
-						listValue.add(values[1]);
-					} else {
-						// 是否是数字类型，false:是2
-						list.add(false);
-						// 是否是区间比较 true:不是3
-						list.add(true);
-						// 字段值 1
-						listValue.add(fieldValue);
-					}
-				} else {
-					// 是否是数字类型，true:不是2
-					list.add(true);
-					list.add(false);
-					// 字段值 1
-					listValue.add(fieldValue);
-				}
-				list.add(listValue);
-				map.put(key, list);
-			}
-		}
+//		for (Iterator iter = diyFieldName.keySet().iterator(); iter.hasNext();) {
+//			String key = iter.next().toString();
+//			String fieldValue = diyFieldName.get(key);
+//			// 获取字段实体
+//			ContentModelFieldEntity field = this.get(key, fields);
+//			if (field != null) {
+//				List list = new ArrayList();
+//				// 是否为自定义字段0
+//				list.add(0, true);
+//				List listValue = new ArrayList();
+//				// 字段的值
+//				if (field.getFieldType() == IContentModelFieldBiz.INT || field.getFieldType() == IContentModelFieldBiz.FLOAT) {
+//					// 判断是否为区间查询
+//
+//					if (diyFieldName.get(key).toString().indexOf("-") > 0) {
+//						String[] values = fieldValue.toString().split("-");
+//						// 是否是数字类型，false:是
+//						list.add(false);
+//						// 是否是区间比较 false:是
+//						list.add(false);
+//						// 字段值1
+//						listValue.add(values[0]);
+//						listValue.add(values[1]);
+//					} else {
+//						// 是否是数字类型，false:是2
+//						list.add(false);
+//						// 是否是区间比较 true:不是3
+//						list.add(true);
+//						// 字段值 1
+//						listValue.add(fieldValue);
+//					}
+//				} else {
+//					// 是否是数字类型，true:不是2
+//					list.add(true);
+//					list.add(false);
+//					// 字段值 1
+//					listValue.add(fieldValue);
+//				}
+//				list.add(listValue);
+//				map.put(key, list);
+//			}
+//		}
 		return map;
 	}
 
