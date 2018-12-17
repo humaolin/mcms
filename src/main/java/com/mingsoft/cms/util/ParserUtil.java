@@ -1,0 +1,194 @@
+package com.mingsoft.cms.util;
+
+import java.io.File;
+import java.io.IOException;
+import java.io.StringWriter;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.apache.commons.lang3.StringUtils;
+
+import com.mingsoft.base.constant.Const;
+import com.mingsoft.cms.bean.ColumnArticleIdBean;
+import com.mingsoft.mdiy.biz.IContentModelBiz;
+import com.mingsoft.mdiy.entity.ContentModelEntity;
+
+import cn.hutool.core.io.FileUtil;
+import freemarker.cache.FileTemplateLoader;
+import freemarker.core.ParseException;
+import freemarker.template.Configuration;
+import freemarker.template.MalformedTemplateNameException;
+import freemarker.template.Template;
+import freemarker.template.TemplateException;
+import freemarker.template.TemplateNotFoundException;
+import net.mingsoft.basic.util.BasicUtil;
+import net.mingsoft.basic.util.SpringUtil;
+import net.mingsoft.mdiy.parser.TagParser;
+
+public class ParserUtil {
+	
+	/**
+	 * 存放模版的文件夹
+	 */
+	public static final String TEMPLATES = "templets";
+	/**
+	 * 静态文件生成路径;例如：mcms/html/1
+	 */
+	public static final String HTML = "html";
+	/**
+	 * 移动端生成的目录
+	 */
+	public static final String MOBILE = "m";
+	/**
+	 * index
+	 */
+	public static final String INDEX = "index";
+	/**
+	 * 文件夹路径名;例如：1/58/71.html
+	 */
+	public static final String HTML_SUFFIX = ".html";
+	/**
+	 * 生成的静态列表页面名;例如：list1.html
+	 */
+	public static final String PAGE_LIST = "list-";
+	/**
+	 * 模版文件后缀名;例如：index.html
+	 */
+	public static final String HTM_SUFFIX = ".htm";
+	/**
+	 * 生成内容
+	 * 
+	 * @param articleIdList 文章集合
+	 * @return
+	 * @throws IOException 
+	 * @throws ParseException 
+	 * @throws MalformedTemplateNameException 
+	 * @throws TemplateNotFoundException 
+	 */
+	public static void generateBasic(List<ColumnArticleIdBean> articleIdList) throws TemplateNotFoundException, MalformedTemplateNameException, ParseException, IOException {
+		FileTemplateLoader ft = new FileTemplateLoader(new File(ParserUtil.buildTempletPath()));
+		Configuration cfg = new Configuration();
+		cfg.setTemplateLoader(ft);
+		Map<Object, Object> contentModelMap = new HashMap<Object, Object>();
+		ContentModelEntity contentModel = null;
+		String writePath = null;
+		// 记录已经生成了文章编号
+		List<Integer> generateIds = new ArrayList<>();
+		// 生成文档
+		for (int ai = 0; ai < articleIdList.size();) {
+			// 文章编号
+			int articleId = articleIdList.get(ai).getArticleId();
+			// 文章的栏目路径
+			String articleColumnPath = articleIdList.get(ai).getColumnPath();
+			// 文章的模板路径
+			String columnUrl = articleIdList.get(ai).getColumnUrl();
+			// 文章的栏目模型编号
+			int columnContentModelId = articleIdList.get(ai).getColumnContentModelId();
+			// 文章是否已经生成了，生成了就跳过
+			if (generateIds.contains(articleId)) {
+				ai++;
+				continue;
+			}
+			
+			// 判断文件是否存在，若不存在弹出返回信息
+			if (!FileUtil.exist(ParserUtil.buildTempletPath() + File.separator + columnUrl)) {
+				ai++;
+				continue;
+			}
+			// 将
+			generateIds.add(articleId);
+			// 组合文章路径如:html/站点id/栏目id/文章id.html
+			writePath = ParserUtil.buildHtmlPath(articleColumnPath + File.separator + articleId);
+			Map<String, Object> parserParams = new HashMap<String, Object>();
+			// 判断当前栏目是否有自定义模型
+			if (columnContentModelId > 0) {
+				// 通过当前栏目的模型编号获取，自定义模型表名
+				if (contentModelMap.containsKey(columnContentModelId)) {
+					parserParams.put("tableName", contentModel.getCmTableName());
+				} else {
+					// 通过栏目模型编号获取自定义模型实体
+					contentModel = (ContentModelEntity) SpringUtil.getBean(IContentModelBiz.class).getEntity(columnContentModelId);
+					// 将自定义模型编号设置为key值
+					contentModelMap.put(columnContentModelId, contentModel.getCmTableName());
+					parserParams.put("tableName", contentModel.getCmTableName());
+				}
+			}
+			parserParams.put("id", articleId);
+			// 2、读取模板文件
+			Template template = cfg.getTemplate(columnUrl, Const.UTF8);
+			// pc端内容
+			StringWriter writer = new StringWriter();
+			TagParser tag = null;
+			String content = null;
+			try {
+				template.process(null, writer);
+				// 第一篇文章没有上一篇
+				if (ai > 0) {
+					parserParams.put("preId", articleIdList.get(ai - 1).getArticleId());
+				}
+				// 最后一篇文章没有下一篇
+				if (ai + 1 < articleIdList.size()) {
+					parserParams.put("nextId", articleIdList.get(ai + 1).getArticleId());
+				}
+				tag = new TagParser(writer.toString(), parserParams);
+				content = tag.rendering();
+				// 3、将pcTag.getContent()写入路径
+				FileUtil.writeString(content, writePath, Const.UTF8);
+			} catch (TemplateException e) {
+				e.printStackTrace();
+			}
+			// 手机端
+			if (StringUtils.isNotEmpty(BasicUtil.getApp().getAppMobileStyle())) {
+				writePath = ParserUtil.buildMobileHtmlPath(articleColumnPath + File.separator + articleId);
+				writer = new StringWriter();
+				// 判断文件是否存在，若不存在弹出返回信息
+				if (!FileUtil.exist(ParserUtil.buildTempletPath() + MOBILE + File.separator + columnUrl)) {
+					ai++;
+					continue;
+				}
+				template = cfg.getTemplate(BasicUtil.getApp().getAppMobileStyle() + File.separator + columnUrl, Const.UTF8);
+				parserParams.put(MOBILE, BasicUtil.getApp().getAppMobileStyle());
+				try {
+					template.process(null, writer);
+					tag = new TagParser(writer.toString(), parserParams);
+					content = tag.rendering();
+					FileUtil.writeString(content, writePath, Const.UTF8);
+				} catch (TemplateException e) {
+					e.printStackTrace();
+				}
+			}
+			ai++;
+		}
+	}
+	
+	/**
+	 * 拼接文章或列表页生成路径
+	 * 
+	 * @return
+	 */
+	public static String buildTempletPath() {
+		return BasicUtil.getRealPath(TEMPLATES) + File.separator + BasicUtil.getAppId() + File.separator
+				+ BasicUtil.getApp().getAppStyle();
+	}
+
+	/**
+	 * 拼接文章或列表页生成路径
+	 * 
+	 * @return
+	 */
+	public static String buildMobileHtmlPath(String path) {
+		return BasicUtil.getRealPath(HTML) + File.separator + BasicUtil.getAppId() + File.separator + MOBILE
+				+ File.separator + path + HTML_SUFFIX;
+	}
+
+	/**
+	 * 拼接生成
+	 * @return
+	 */
+	public static String buildHtmlPath(String path) {
+		return BasicUtil.getRealPath(HTML) + File.separator + BasicUtil.getAppId() + File.separator + path
+				+ HTML_SUFFIX;
+	}
+}

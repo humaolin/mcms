@@ -151,4 +151,19 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction{
 //		this.outString(resp, content);
 	}
 	
+	/**
+	 * 动态列表页
+	 */
+	@RequestMapping("/list.do")
+	public void list() {
+		
+	}
+	
+	/**
+	 * 动态详情页
+	 */
+	@RequestMapping("/view.do")
+	public void view() {
+		
+	}
 }
