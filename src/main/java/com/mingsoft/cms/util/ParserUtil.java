@@ -62,6 +62,10 @@ public class ParserUtil {
 	 */
 	public static final String HTM_SUFFIX = ".htm";
 	
+	public static Configuration cfg = new Configuration();
+	
+	public static FileTemplateLoader ftl = null;
+	
 	/**
 	 * 生成静态列表页
 	 * 
@@ -70,23 +74,39 @@ public class ParserUtil {
 	 * @param articleIdTotal
 	 * @param mobile
 	 * @return
+	 * @throws IOException 
+	 * @throws ParseException 
+	 * @throws MalformedTemplateNameException 
+	 * @throws TemplateNotFoundException 
 	 */
-	public static void generateList(Template template, ColumnEntity column, int articleIdTotal) {
+	public static void generateList(ColumnEntity column, int articleIdTotal) throws TemplateNotFoundException, MalformedTemplateNameException, ParseException, IOException {
+		//只初始化一次cfg
+		if(ftl == null) {
+			ftl = new FileTemplateLoader(new File(ParserUtil.buildTempletPath()));
+			cfg.setTemplateLoader(ftl);
+		}
+		//移动端模板
+		Template mobileTemplate = cfg.getTemplate(BasicUtil.getApp().getAppMobileStyle() + File.separator + column.getColumnListUrl(),Const.UTF8);
+		//pc端模板
+		Template template = cfg.getTemplate(File.separator + column.getColumnListUrl(),Const.UTF8);
+		
 		Map parserParams = new HashMap();
 		StringWriter writer = new StringWriter();
 		try {
 			//为了分页添加column,判断栏目是否为父栏目
 			parserParams.put("column", column);
-			try {
-				template.process(null, writer);
-			} catch (IOException e) {
-				e.printStackTrace();
-			}
-			TagParser tag = new TagParser(writer.toString(), parserParams);
+			template.process(null, writer);
+			
+			
+			TagParser tag = new TagParser(writer.toString());
+			
 			int totalPageSize = PageUtil.totalPage(articleIdTotal, tag.getPageSize());
 			parserParams.put("size", tag.getPageSize());
+			
 			String columnListPath;
 			String mobilePath;
+			
+			//遍历分页
 			for (int i = 0; i < totalPageSize; i++) {
 				if (i == 0) {
 					// 数据库中第一页是从开始0*size
@@ -100,16 +120,19 @@ public class ParserUtil {
 				}
 				// 设置分页的起始位置
 				parserParams.put("pageNumber", i);
-				tag = new TagParser(writer.toString(), parserParams);
+				
 				// 读取列表模版地址
-				String content = tag.rendering();
+				String content = tag.rendering(parserParams);
+				FileUtil.writeString(content, columnListPath, Const.UTF8);
+				
 				// 判断是手机端生成还是pc端,防止重复生成
 				if (ObjectUtil.isNotNull(BasicUtil.getApp().getAppMobileStyle())) {
+					mobileTemplate.process(null, writer);
+					tag = new TagParser(writer.toString());
 					// 将tag.getContent()写入路径
 					FileUtil.writeString(content, mobilePath, Const.UTF8);
-				} else {
-					FileUtil.writeString(content, columnListPath, Const.UTF8);
 				}
+				
 			}
 		} catch (TemplateException e) {
 			e.printStackTrace();

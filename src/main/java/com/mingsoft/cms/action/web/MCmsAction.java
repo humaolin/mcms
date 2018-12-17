@@ -34,6 +34,7 @@ import javax.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
@@ -154,7 +155,16 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction{
 	/**
 	 * 动态列表页
 	 */
-	@RequestMapping("/list.do")
+	@GetMapping("/index.do")
+	public void index() {
+		
+	}
+		
+	
+	/**
+	 * 动态列表页
+	 */
+	@GetMapping("/list.do")
 	public void list() {
 		
 	}
@@ -162,7 +172,7 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction{
 	/**
 	 * 动态详情页
 	 */
-	@RequestMapping("/view.do")
+	@GetMapping("/view.do")
 	public void view() {
 		
 	}
