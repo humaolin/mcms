@@ -375,11 +375,6 @@ public class GeneraterAction extends BaseAction {
 	@ResponseBody
 	public void generateArticle(HttpServletRequest request, HttpServletResponse response, @PathVariable int columnId) {
 		String dateTime = request.getParameter("dateTime");
-		AppEntity app = BasicUtil.getApp();
-		String mobileStyle = null;
-		if (app != null) {
-			mobileStyle = app.getAppMobileStyle(); // 手机端模版
-		}
 		// 网站风格物理路径
 		List<ColumnArticleIdBean> articleIdList = null;
 		try {
