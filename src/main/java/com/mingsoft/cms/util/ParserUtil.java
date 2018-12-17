@@ -149,9 +149,10 @@ public class ParserUtil {
 	 * @throws TemplateNotFoundException 
 	 */
 	public static void generateBasic(List<ColumnArticleIdBean> articleIdList) throws TemplateNotFoundException, MalformedTemplateNameException, ParseException, IOException {
-		FileTemplateLoader ft = new FileTemplateLoader(new File(ParserUtil.buildTempletPath()));
-		Configuration cfg = new Configuration();
-		cfg.setTemplateLoader(ft);
+		if(ftl == null) {
+			ftl = new FileTemplateLoader(new File(ParserUtil.buildTempletPath()));
+			cfg.setTemplateLoader(ftl);
+		}
 		Map<Object, Object> contentModelMap = new HashMap<Object, Object>();
 		ContentModelEntity contentModel = null;
 		String writePath = null;
