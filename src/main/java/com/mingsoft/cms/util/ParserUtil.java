@@ -11,7 +11,6 @@ import java.util.Map;
 import org.apache.commons.lang3.StringUtils;
 
 import com.mingsoft.base.constant.Const;
-import com.mingsoft.basic.entity.AppEntity;
 import com.mingsoft.basic.entity.ColumnEntity;
 import com.mingsoft.cms.bean.ColumnArticleIdBean;
 import com.mingsoft.mdiy.biz.IContentModelBiz;
@@ -54,14 +53,41 @@ public class ParserUtil {
 	 */
 	public static final String HTML_SUFFIX = ".html";
 	/**
-	 * 生成的静态列表页面名;例如：list1.html
+	 * 生成的静态列表页面名;例如：list-1.html
 	 */
 	public static final String PAGE_LIST = "list-";
 	/**
-	 * 模版文件后缀名;例如：index.html
+	 * 模版文件后缀名;例如：index.htm
 	 */
 	public static final String HTM_SUFFIX = ".htm";
-
+	/**
+	 * 文章列表显示的条数;例如：size=6 
+	 */
+	public static final String SIZE = "size";
+	/**
+	 * 文章列表页的当前页数;
+	 */
+	public static final String PAGE_NUMBER = "pageNumber";
+	/**
+	 * 自定义模型表名;
+	 */
+	public static final String TABLE_NAME = "tableName";
+	/**
+	 * 基础表编号
+	 */
+	public static final String ID = "id";
+	/**
+	 * 上一篇文章编号;
+	 */
+	public static final String PRE_ID = "preId";
+	/**
+	 * 下一篇文章编号;
+	 */
+	public static final String NEXT_ID = "nextId";
+	/**
+	 * 下一篇文章编号;
+	 */
+	public static final String COLUMN = "column";
 	public static Configuration cfg = new Configuration();
 
 	public static FileTemplateLoader ftl = null;
@@ -77,7 +103,7 @@ public class ParserUtil {
 	 */
 	public static void generate(String templatePath, String targetPath) throws IOException {
 		Map map = new HashMap();
-		String content = ParserUtil.generate(templatePath, map, true);
+		String content = ParserUtil.generate(templatePath, map, false);
 		FileUtil.writeString(content, ParserUtil.buildHtmlPath(targetPath), Const.UTF8);
 		// 生成移动页面
 		if (ObjectUtil.isNotNull(BasicUtil.getApp().getAppMobileStyle())) {
@@ -118,13 +144,13 @@ public class ParserUtil {
 		StringWriter writer = new StringWriter();
 		try {
 			// 为了分页添加column,判断栏目是否为父栏目
-			parserParams.put("column", column);
+			parserParams.put(COLUMN, column);
 			template.process(null, writer);
 
 			TagParser tag = new TagParser(writer.toString());
 
 			int totalPageSize = PageUtil.totalPage(articleIdTotal, tag.getPageSize());
-			parserParams.put("size", tag.getPageSize());
+			parserParams.put(SIZE, tag.getPageSize());
 
 			String columnListPath;
 			String mobilePath;
@@ -146,7 +172,7 @@ public class ParserUtil {
 							.buildHtmlPath(column.getColumnPath() + File.separator + ParserUtil.PAGE_LIST + (i + 1));
 				}
 				// 设置分页的起始位置
-				parserParams.put("pageNumber", i);
+				parserParams.put(PAGE_NUMBER, i);
 
 				// 读取列表模版地址
 				String content = tag.rendering(parserParams);
@@ -217,25 +243,25 @@ public class ParserUtil {
 			if (columnContentModelId > 0) {
 				// 通过当前栏目的模型编号获取，自定义模型表名
 				if (contentModelMap.containsKey(columnContentModelId)) {
-					parserParams.put("tableName", contentModel.getCmTableName());
+					parserParams.put(TABLE_NAME, contentModel.getCmTableName());
 				} else {
 					// 通过栏目模型编号获取自定义模型实体
 					contentModel = (ContentModelEntity) SpringUtil.getBean(IContentModelBiz.class)
 							.getEntity(columnContentModelId);
 					// 将自定义模型编号设置为key值
 					contentModelMap.put(columnContentModelId, contentModel.getCmTableName());
-					parserParams.put("tableName", contentModel.getCmTableName());
+					parserParams.put(TABLE_NAME, contentModel.getCmTableName());
 				}
 			}
 
-			parserParams.put("id", articleId);
+			parserParams.put(ID, articleId);
 			// 第一篇文章没有上一篇
 			if (ai > 0) {
-				parserParams.put("preId", articleIdList.get(ai - 1).getArticleId());
+				parserParams.put(PRE_ID, articleIdList.get(ai - 1).getArticleId());
 			}
 			// 最后一篇文章没有下一篇
 			if (ai + 1 < articleIdList.size()) {
-				parserParams.put("nextId", articleIdList.get(ai + 1).getArticleId());
+				parserParams.put(NEXT_ID, articleIdList.get(ai + 1).getArticleId());
 			}
 
 			String content = ParserUtil.generate(articleIdList.get(ai).getColumnUrl(), parserParams, false);
@@ -280,7 +306,7 @@ public class ParserUtil {
 		}
 		// 读取模板文件
 		Template template = cfg.getTemplate(
-				isMobile ? (BasicUtil.getApp().getAppMobileStyle() + File.separator) : "" + templatePath, Const.UTF8);
+				isMobile ? (BasicUtil.getApp().getAppMobileStyle() + File.separator + templatePath) : "" + templatePath, Const.UTF8);
 		// pc端内容
 		StringWriter writer = new StringWriter();
 		TagParser tag = null;
