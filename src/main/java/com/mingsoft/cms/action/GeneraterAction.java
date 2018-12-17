@@ -178,15 +178,13 @@ public class GeneraterAction extends BaseAction {
 		String tmpFileName = request.getParameter("url");
 		// 生成后的文件名称
 		String generateFileName = request.getParameter("position");
-		//要生成html地址的文件夹
-		String filePath = BasicUtil.getRealPath(HTML) + File.separator + app.getAppId() + File.separator;
 		// 生成地址
 		String generatePath = this.buildHtmlPath(generateFileName);
 		String generateMobilePath = this.buildMobileHtmlPath(generateFileName);
 		// 根据站点id组装站点信息路径　格式：templets／站点ID/模版风格
-		String webSiteTmpPath = getRealPath(request, TEMPLATES) + File.separator + app.getAppId() + File.separator + app.getAppStyle();
+		String webSiteTmpPath = this.buildTempletPath();
 		// 模版路径加上(用户选择的主页的模版的路径)default/index.html
-		String tmpFilePath = webSiteTmpPath + File.separator + tmpFileName;
+		String tmpFilePath = buildTempletPath() + File.separator + tmpFileName;
 		// 获取文件所在路径 首先判断用户输入的模版文件是否存在
 		File file = new File(tmpFilePath);
 		// 判断文件是否存在，若不存在弹出返回信息
@@ -259,7 +257,7 @@ public class GeneraterAction extends BaseAction {
 				if(i==0){
 					//数据库中第一页是从开始0*size
 					//首页路径index.html
-					mobilePath = this.buildMobileHtmlPath( column.getColumnPath() + File.separator + INDEX);
+					mobilePath = this.buildMobileHtmlPath(column.getColumnPath() + File.separator + INDEX);
 					columnListPath = this.buildHtmlPath(column.getColumnPath() + File.separator + INDEX);
 				}else{
 					//其他路径list-2.html
@@ -300,7 +298,7 @@ public class GeneraterAction extends BaseAction {
 		AppEntity app = BasicUtil.getApp();
 		String mobileStyle = app.getAppMobileStyle(); // 手机端模版
 		// 网站风格物理路径
-		String tmpPath = getRealPath(request, TEMPLATES) + File.separator + app.getAppId() + File.separator + app.getAppStyle();
+		String tmpPath = this.buildTempletPath();
 		List<ColumnEntity> columns = new ArrayList<ColumnEntity>();
 		// 如果栏目id小于0则更新所有的栏目，否则只更新选中的栏目
 		int modelId = BasicUtil.getModelCodeId(ModelCode.CMS_COLUMN); // 查询当前模块编号
@@ -418,7 +416,7 @@ public class GeneraterAction extends BaseAction {
 			mobileStyle = app.getAppMobileStyle(); // 手机端模版
 		}
 		// 网站风格物理路径
-		String tmpPath = getRealPath(request, TEMPLATES) + File.separator + app.getAppId() + File.separator + app.getAppStyle(); 
+		String tmpPath = this.buildTempletPath();
 		List<ColumnArticleIdBean> articleIdList = null;
 		Map<Object,Object> contentModelMap = new HashMap<Object,Object>();
 		//1、设置模板文件夹路径
@@ -631,6 +629,15 @@ public class GeneraterAction extends BaseAction {
 		//组织主页预览地址
 		String indexPosition = app.getAppHostUrl() +  File.separator + HTML + File.separator + app.getAppId() + File.separator + position;
 		return "redirect:" + indexPosition;
+	}
+	
+	/**
+	 * 拼接文章或列表页生成路径
+	 * @param path
+	 * @return
+	 */
+	private String buildTempletPath() {
+		return BasicUtil.getRealPath(TEMPLATES) + File.separator + BasicUtil.getAppId() + File.separator + BasicUtil.getApp().getAppStyle();
 	}
 	
 	/**
