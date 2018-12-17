@@ -33,6 +33,7 @@ import java.util.Map;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import org.apache.commons.lang3.StringUtils;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -64,9 +65,12 @@ import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.PageUtil;
 import freemarker.cache.FileTemplateLoader;
+import freemarker.core.ParseException;
 import freemarker.template.Configuration;
+import freemarker.template.MalformedTemplateNameException;
 import freemarker.template.Template;
 import freemarker.template.TemplateException;
+import freemarker.template.TemplateNotFoundException;
 import net.mingsoft.basic.util.BasicUtil;
 import net.mingsoft.mdiy.parser.TagParser;
 
@@ -227,6 +231,8 @@ public class GeneraterAction extends BaseAction {
 			}
 		}
 	}
+	
+
 
 	/**
 	 * 生成静态列表页
@@ -237,7 +243,7 @@ public class GeneraterAction extends BaseAction {
 	 * @param mobile
 	 * @return
 	 */
-	private boolean generateListHtml(Template template, ColumnEntity column, int articleIdTotal) {
+	private void generateList(Template template, ColumnEntity column, int articleIdTotal) {
 		AppEntity app = BasicUtil.getApp();
 		Map parserParams = new HashMap();
 		StringWriter writer = new StringWriter();
@@ -281,7 +287,6 @@ public class GeneraterAction extends BaseAction {
 		} catch (TemplateException e) {
 			e.printStackTrace();
 		}
-		return true;
 	}
 
 	/**
@@ -336,61 +341,19 @@ public class GeneraterAction extends BaseAction {
 					// 手机列表模版
 					if (ObjectUtil.isNotNull(mobileStyle)) {
 						template = cfg.getTemplate(mobileStyle + File.separator + column.getColumnListUrl(),Const.UTF8);
-						this.generateListHtml(template, column, articleIdList.size());
+						this.generateList(template, column, articleIdList.size());
 					}
 					
 					template = cfg.getTemplate(column.getColumnListUrl(), Const.UTF8);
-					this.generateListHtml(template, column, articleIdList.size());
+					this.generateList(template, column, articleIdList.size());
 					break;
 				case ColumnEntity.COLUMN_TYPE_COVER:// 单页
 					// 判断模板文件是否存在
 					if (!FileUtil.exist(tmpPath + File.separator + column.getColumnUrl())) {
 						continue;
 					}
-					// 取该栏目的最后一篇新闻作为显示内容
-					List<ArticleEntity> list = articleBiz.queryListByColumnId(column.getCategoryId());
-					// 取一篇文章作为封面栏目的内容
-					ArticleEntity article = list.get(0);
-					// 手机端路径
-					String mobileWritePath = "";
-					String writePath = "";
-					try {
-						// 2、读取单页模板文件
-						template = cfg.getTemplate(column.getColumnUrl(), Const.UTF8);
-						writer = new StringWriter();
-						parserParams.put("id", article.getBasicId());
-						template.process(null, writer);
-						TagParser tag = new TagParser(writer.toString(), parserParams);
-						// 读取列表模版地址
-						String content = tag.rendering();
-						// 3、将tag.getContent()写入路径
-						// 判断是否为顶级栏目
-						writePath = this.buildHtmlPath(column.getColumnPath() + File.separator + INDEX);
-						mobileWritePath = this.buildMobileHtmlPath(column.getColumnPath() + File.separator + INDEX);
-						FileUtil.writeString(content, writePath, Const.UTF8);
-						// 手机端
-						if (!StringUtil.isBlank(mobileStyle)) {
-							String mobileTemplatePath = mobileStyle + File.separator + column.getColumnUrl();
-							// 判断模板文件是否存在
-							if (!FileUtil.exist(tmpPath + File.separator + mobileTemplatePath)) {
-								continue;
-							}
-							// 2、读取单页模板文件
-							template = cfg.getTemplate(mobileTemplatePath, Const.UTF8);
-							writer = new StringWriter();
-							template.process(null, writer);
-							// 设置手机端style
-							parserParams.put(MOBILE, mobileStyle);
-							TagParser mobileTag = new TagParser(writer.toString(), parserParams);
-							// 读取列表模版地址
-							String mobileContent = mobileTag.rendering();
-							FileUtil.writeString(mobileContent, mobileWritePath, Const.UTF8);
-						}
-						break;
-					} catch (TemplateException e) {
-						e.printStackTrace();
-						this.outJson(response, false);
-					}
+					articleIdList = articleBiz.queryIdsByCategoryIdForParser(column.getCategoryId(), null, null);
+					this.generateBasic(articleIdList);
 				}
 			}
 		} catch (IOException e) {
@@ -418,117 +381,127 @@ public class GeneraterAction extends BaseAction {
 			mobileStyle = app.getAppMobileStyle(); // 手机端模版
 		}
 		// 网站风格物理路径
-		String tmpPath = this.buildTempletPath();
 		List<ColumnArticleIdBean> articleIdList = null;
-		Map<Object, Object> contentModelMap = new HashMap<Object, Object>();
-		// 1、设置模板文件夹路径
-		FileTemplateLoader ft;
-		File file;
 		try {
-			ft = new FileTemplateLoader(new File(tmpPath));
-			Configuration cfg = new Configuration();
-			cfg.setTemplateLoader(ft);
-			// 记录已经生成了文章编号
-			List<Integer> generateIds = new ArrayList<>();
-			ContentModelEntity contentModel = null;
-			String writePath = null;
 			// 查出所有文章（根据选择栏目）包括子栏目
 			articleIdList = articleBiz.queryIdsByCategoryIdForParser(columnId, dateTime, null);
 			// 有符合条件的新闻就更新
 			if (articleIdList.size() > 0) {
-				// 生成文档
-				for (int ai = 0; ai < articleIdList.size();) {
-					// 文章编号
-					int articleId = articleIdList.get(ai).getArticleId();
-					// 文章的栏目路径
-					String articleColumnPath = articleIdList.get(ai).getColumnPath();
-					// 文章的模板路径
-					String columnUrl = articleIdList.get(ai).getColumnUrl();
-					// 文章的栏目模型编号
-					int columnContentModelId = articleIdList.get(ai).getColumnContentModelId();
-					// 文章是否已经生成了，生成了就跳过
-					if (generateIds.contains(articleId)) {
-						ai++;
-						continue;
-					}
-					file = new File(tmpPath + File.separator + columnUrl);
-					// 判断文件是否存在，若不存在弹出返回信息
-					if (!file.exists()) {
-						ai++;
-						continue;
-					}
-					// 将
-					generateIds.add(articleId);
-					// 组合文章路径如:html/站点id/栏目id/文章id.html
-					writePath = buildHtmlPath(articleColumnPath + File.separator + articleId);
-					Map<String, Object> parserParams = new HashMap<String, Object>();
-					// 判断当前栏目是否有自定义模型
-					if (columnContentModelId > 0) {
-						// 通过当前栏目的模型编号获取，自定义模型表名
-						if (contentModelMap.containsKey(columnContentModelId)) {
-							parserParams.put("tableName", contentModel.getCmTableName());
-						} else {
-							// 通过栏目模型编号获取自定义模型实体
-							contentModel = (ContentModelEntity) contentBiz.getEntity(columnContentModelId);
-							// 将自定义模型编号设置为key值
-							contentModelMap.put(columnContentModelId, contentModel.getCmTableName());
-							parserParams.put("tableName", contentModel.getCmTableName());
-						}
-					}
-					parserParams.put("id", articleId);
-					// 2、读取模板文件
-					Template template = cfg.getTemplate(columnUrl, Const.UTF8);
-					// pc端内容
-					StringWriter writer = new StringWriter();
-					TagParser tag = null;
-					String content = null;
-					try {
-						template.process(null, writer);
-						// 第一篇文章没有上一篇
-						if (ai > 0) {
-							parserParams.put("preId", articleIdList.get(ai - 1).getArticleId());
-						}
-						// 最后一篇文章没有下一篇
-						if (ai + 1 < articleIdList.size()) {
-							parserParams.put("nextId", articleIdList.get(ai + 1).getArticleId());
-						}
-						tag = new TagParser(writer.toString(), parserParams);
-						content = tag.rendering();
-						// 3、将pcTag.getContent()写入路径
-						FileUtil.writeString(content, writePath, Const.UTF8);
-					} catch (TemplateException e) {
-						e.printStackTrace();
-					}
-					// 手机端
-					if (!StringUtil.isBlank(mobileStyle)) {
-						writePath = this.buildMobileHtmlPath(articleColumnPath + File.separator + articleId);
-						writer = new StringWriter();
-						file = new File(tmpPath + MOBILE + File.separator + columnUrl);
-						// 判断文件是否存在，若不存在弹出返回信息
-						if (!file.exists()) {
-							ai++;
-							continue;
-						}
-						template = cfg.getTemplate(app.getAppMobileStyle() + File.separator + columnUrl, Const.UTF8);
-						parserParams.put(MOBILE, app.getAppMobileStyle());
-						try {
-							template.process(null, writer);
-							tag = new TagParser(writer.toString(), parserParams);
-							content = tag.rendering();
-							FileUtil.writeString(content, writePath, Const.UTF8);
-						} catch (TemplateException e) {
-							e.printStackTrace();
-							this.outJson(response, false);
-						}
-					}
-					ai++;
-				}
-
+				this.generateBasic(articleIdList);
 			}
 			this.outJson(response, true);
 		} catch (IOException e) {
 			e.printStackTrace();
 			this.outJson(response, false);
+		}
+	}
+	
+	/**
+	 * 生成静态列表页
+	 * 
+	 * @param template
+	 * @param column
+	 * @param articleIdTotal
+	 * @param mobile
+	 * @return
+	 * @throws IOException 
+	 * @throws ParseException 
+	 * @throws MalformedTemplateNameException 
+	 * @throws TemplateNotFoundException 
+	 */
+	private void generateBasic(List<ColumnArticleIdBean> articleIdList) throws TemplateNotFoundException, MalformedTemplateNameException, ParseException, IOException {
+		FileTemplateLoader ft = new FileTemplateLoader(new File(this.buildTempletPath()));
+		Configuration cfg = new Configuration();
+		cfg.setTemplateLoader(ft);
+		Map<Object, Object> contentModelMap = new HashMap<Object, Object>();
+		ContentModelEntity contentModel = null;
+		String writePath = null;
+		// 记录已经生成了文章编号
+		List<Integer> generateIds = new ArrayList<>();
+		// 生成文档
+		for (int ai = 0; ai < articleIdList.size();) {
+			// 文章编号
+			int articleId = articleIdList.get(ai).getArticleId();
+			// 文章的栏目路径
+			String articleColumnPath = articleIdList.get(ai).getColumnPath();
+			// 文章的模板路径
+			String columnUrl = articleIdList.get(ai).getColumnUrl();
+			// 文章的栏目模型编号
+			int columnContentModelId = articleIdList.get(ai).getColumnContentModelId();
+			// 文章是否已经生成了，生成了就跳过
+			if (generateIds.contains(articleId)) {
+				ai++;
+				continue;
+			}
+			
+			// 判断文件是否存在，若不存在弹出返回信息
+			if (!FileUtil.exist(this.buildTempletPath() + File.separator + columnUrl)) {
+				ai++;
+				continue;
+			}
+			// 将
+			generateIds.add(articleId);
+			// 组合文章路径如:html/站点id/栏目id/文章id.html
+			writePath = buildHtmlPath(articleColumnPath + File.separator + articleId);
+			Map<String, Object> parserParams = new HashMap<String, Object>();
+			// 判断当前栏目是否有自定义模型
+			if (columnContentModelId > 0) {
+				// 通过当前栏目的模型编号获取，自定义模型表名
+				if (contentModelMap.containsKey(columnContentModelId)) {
+					parserParams.put("tableName", contentModel.getCmTableName());
+				} else {
+					// 通过栏目模型编号获取自定义模型实体
+					contentModel = (ContentModelEntity) contentBiz.getEntity(columnContentModelId);
+					// 将自定义模型编号设置为key值
+					contentModelMap.put(columnContentModelId, contentModel.getCmTableName());
+					parserParams.put("tableName", contentModel.getCmTableName());
+				}
+			}
+			parserParams.put("id", articleId);
+			// 2、读取模板文件
+			Template template = cfg.getTemplate(columnUrl, Const.UTF8);
+			// pc端内容
+			StringWriter writer = new StringWriter();
+			TagParser tag = null;
+			String content = null;
+			try {
+				template.process(null, writer);
+				// 第一篇文章没有上一篇
+				if (ai > 0) {
+					parserParams.put("preId", articleIdList.get(ai - 1).getArticleId());
+				}
+				// 最后一篇文章没有下一篇
+				if (ai + 1 < articleIdList.size()) {
+					parserParams.put("nextId", articleIdList.get(ai + 1).getArticleId());
+				}
+				tag = new TagParser(writer.toString(), parserParams);
+				content = tag.rendering();
+				// 3、将pcTag.getContent()写入路径
+				FileUtil.writeString(content, writePath, Const.UTF8);
+			} catch (TemplateException e) {
+				e.printStackTrace();
+			}
+			// 手机端
+			if (StringUtils.isNotEmpty(BasicUtil.getApp().getAppMobileStyle())) {
+				writePath = this.buildMobileHtmlPath(articleColumnPath + File.separator + articleId);
+				writer = new StringWriter();
+				// 判断文件是否存在，若不存在弹出返回信息
+				if (!FileUtil.exist(this.buildTempletPath() + MOBILE + File.separator + columnUrl)) {
+					ai++;
+					continue;
+				}
+				template = cfg.getTemplate(BasicUtil.getApp().getAppMobileStyle() + File.separator + columnUrl, Const.UTF8);
+				parserParams.put(MOBILE, BasicUtil.getApp().getAppMobileStyle());
+				try {
+					template.process(null, writer);
+					tag = new TagParser(writer.toString(), parserParams);
+					content = tag.rendering();
+					FileUtil.writeString(content, writePath, Const.UTF8);
+				} catch (TemplateException e) {
+					e.printStackTrace();
+				}
+			}
+			ai++;
 		}
 	}
 
