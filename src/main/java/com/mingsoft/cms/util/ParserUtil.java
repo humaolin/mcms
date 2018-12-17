@@ -90,16 +90,12 @@ public class ParserUtil {
 
 	/**
 	 * 生成静态列表页
-	 * 
-	 * @param template
 	 * @param column
 	 * @param articleIdTotal
-	 * @param mobile
-	 * @return
-	 * @throws IOException
-	 * @throws ParseException
-	 * @throws MalformedTemplateNameException
 	 * @throws TemplateNotFoundException
+	 * @throws MalformedTemplateNameException
+	 * @throws ParseException
+	 * @throws IOException
 	 */
 	public static void generateList(ColumnEntity column, int articleIdTotal)
 			throws TemplateNotFoundException, MalformedTemplateNameException, ParseException, IOException {
@@ -114,23 +110,28 @@ public class ParserUtil {
 		// pc端模板
 		Template template = cfg.getTemplate(File.separator + column.getColumnListUrl(), Const.UTF8);
 
-		Map parserParams = new HashMap();
+		
 		StringWriter writer = new StringWriter();
 		try {
 			// 为了分页添加column,判断栏目是否为父栏目
-			parserParams.put("column", column);
+			
 			template.process(null, writer);
+			String content = writer.toString();
 
-			TagParser tag = new TagParser(writer.toString());
-
-			int totalPageSize = PageUtil.totalPage(articleIdTotal, tag.getPageSize());
-			parserParams.put("size", tag.getPageSize());
-
+			int totalPageSize = PageUtil.totalPage(articleIdTotal, TagParser.getPageSize(content));
+		
+			
 			String columnListPath;
 			String mobilePath;
-
+			
+			int pageNumber = 1;
 			// 遍历分页
 			for (int i = 0; i < totalPageSize; i++) {
+				Map parserParams = new HashMap();
+				parserParams.put("column", column);
+				parserParams.put("total", totalPageSize);
+				parserParams.put("rcount", totalPageSize);
+				parserParams.put("typeid", column.getCategoryId());
 				if (i == 0) {
 					// 数据库中第一页是从开始0*size
 					// 首页路径index.html
@@ -141,26 +142,28 @@ public class ParserUtil {
 				} else {
 					// 其他路径list-2.html
 					mobilePath = ParserUtil.buildMobileHtmlPath(
-							column.getColumnPath() + File.separator + ParserUtil.PAGE_LIST + (i + 1));
+							column.getColumnPath() + File.separator + ParserUtil.PAGE_LIST + pageNumber);
 					columnListPath = ParserUtil
-							.buildHtmlPath(column.getColumnPath() + File.separator + ParserUtil.PAGE_LIST + (i + 1));
+							.buildHtmlPath(column.getColumnPath() + File.separator + ParserUtil.PAGE_LIST + pageNumber);
 				}
+				
 				// 设置分页的起始位置
-				parserParams.put("pageNumber", i);
+				parserParams.put("pageNumber", pageNumber);
+				TagParser tag = new TagParser(content,parserParams);
 
-				// 读取列表模版地址
-				String content = tag.rendering(parserParams);
-
-				FileUtil.writeString(content, columnListPath, Const.UTF8);
+				FileUtil.writeString(tag.rendering(), columnListPath, Const.UTF8);
 
 				// 判断是手机端生成还是pc端,防止重复生成
 				if (ObjectUtil.isNotNull(BasicUtil.getApp().getAppMobileStyle())) {
+					writer = new StringWriter();
 					mobileTemplate.process(null, writer);
-					tag = new TagParser(writer.toString());
+					tag = new TagParser(writer.toString(),parserParams);
 					// 将tag.getContent()写入路径
-					FileUtil.writeString(content, mobilePath, Const.UTF8);
+					FileUtil.writeString(tag.rendering(), mobilePath, Const.UTF8);
 				}
-
+				
+				writer = new StringWriter();
+				pageNumber++;
 			}
 
 		} catch (TemplateException e) {
