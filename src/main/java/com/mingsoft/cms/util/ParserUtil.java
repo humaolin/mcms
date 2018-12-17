@@ -72,10 +72,10 @@ public class ParserUtil {
 	 * @return
 	 */
 	public static void generateList(Template template, ColumnEntity column, int articleIdTotal) {
-		AppEntity app = BasicUtil.getApp();
 		Map parserParams = new HashMap();
 		StringWriter writer = new StringWriter();
 		try {
+			//为了分页添加column,判断栏目是否为父栏目
 			parserParams.put("column", column);
 			try {
 				template.process(null, writer);
