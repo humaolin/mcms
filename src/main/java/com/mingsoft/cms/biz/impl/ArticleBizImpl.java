@@ -22,33 +22,26 @@ The MIT License (MIT) * Copyright (c) 2016 铭飞科技(mingsoft.net)
 package com.mingsoft.cms.biz.impl;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.ibatis.annotations.Param;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.mingsoft.base.dao.IBaseDao;
-import com.mingsoft.base.entity.BaseEntity;
 import com.mingsoft.basic.biz.ICategoryBiz;
 import com.mingsoft.basic.biz.IColumnBiz;
 import com.mingsoft.basic.biz.IModelBiz;
 import com.mingsoft.basic.biz.impl.BasicBizImpl;
-import com.mingsoft.basic.entity.CategoryEntity;
-import com.mingsoft.basic.entity.ColumnEntity;
+import com.mingsoft.cms.bean.ColumnArticleIdBean;
 import com.mingsoft.cms.biz.IArticleBiz;
-import com.mingsoft.cms.constant.ModelCode;
 import com.mingsoft.cms.dao.IArticleDao;
 import com.mingsoft.cms.entity.ArticleEntity;
 import com.mingsoft.mdiy.biz.IContentModelBiz;
 import com.mingsoft.mdiy.entity.ContentModelEntity;
 import com.mingsoft.util.PageUtil;
-import com.mingsoft.util.StringUtil;
 
-import cn.hutool.core.util.ArrayUtil;
+import net.mingsoft.basic.util.BasicUtil;
 
 /**
  * 
@@ -95,15 +88,11 @@ public class ArticleBizImpl extends BasicBizImpl implements IArticleBiz {
 	private IModelBiz modelBiz;
 
 	@Override
+	@Deprecated
 	public int count(int webId, int[] basicCategoryId, String flag, String noFlag,ArticleEntity article) {
 		return articleDao.count(webId, basicCategoryId, flag, noFlag,article);
 	}
 
-	@Override
-	public int countByCategoryId(int categoryId) {
-		// TODO Auto-generated method stub
-		return articleDao.countByCategoryId(categoryId);
-	}
 
 	/**
 	 * 获取Article的持久化层
@@ -115,6 +104,7 @@ public class ArticleBizImpl extends BasicBizImpl implements IArticleBiz {
 	}
 
 	@Override
+	@Deprecated
 	public ArticleEntity getByCategoryId(int categoryId) {
 		// TODO Auto-generated method stub
 		List list = articleDao.getByCategoryId(categoryId);
@@ -144,28 +134,6 @@ public class ArticleBizImpl extends BasicBizImpl implements IArticleBiz {
 
 
 	/**
-	 * 根据站点Id,栏目列表Id，栏目属性，和栏目不推荐属性查找栏目下的文章总数
-	 * 
-	 * @param webId
-	 *            :站点id
-	 * @param basicCategoryIds
-	 *            :栏目列表id
-	 * @param flag
-	 *            :文章推荐属性
-	 * @param noFlag
-	 *            :文章不推荐属性
-	 * @return 文章总数
-	 */
-	@Override
-	public int getCountByColumnId(int webId,int[] basicCategoryIds, String flag, String noFlag) {
-		if(basicCategoryIds==null || basicCategoryIds.length==0 ) {
-			return 0;
-		}
-		return articleDao.getCountByColumnId(webId, basicCategoryIds, flag, noFlag);
-	} 
-
-
-	/**
 	 * 获取IBaseDao的持久化层
 	 * 
 	 * @return 返回持articleDao的久化对象
@@ -177,17 +145,20 @@ public class ArticleBizImpl extends BasicBizImpl implements IArticleBiz {
 	}
 
 	@Override
+	@Deprecated
 	public ArticleEntity getNext(int appId, int basicId,Integer categoryId) {
 		// TODO Auto-generated method stub
 		return articleDao.getNextOrPrevious(appId, basicId, true,categoryId);
 	}
 
 	@Override
+	@Deprecated
 	public ArticleEntity getPrevious(int appId, int basicId,Integer categoryId) {
 		// TODO Auto-generated method stub
 		return articleDao.getNextOrPrevious(appId, basicId, false,categoryId);
 	}
-
+	@Override
+	@Deprecated
 	public int getSearchCount(ContentModelEntity contentModel,Map wherMap, int websiteId,List  ids) {
 		if (contentModel!=null) {
 			return articleDao.getSearchCount(contentModel.getCmTableName(),wherMap, websiteId,ids);
@@ -197,43 +168,12 @@ public class ArticleBizImpl extends BasicBizImpl implements IArticleBiz {
 
 	@Override
 	public List<ArticleEntity> query(int webId, int[] basicCategoryIds, String flag, String noFlag, String orderBy,
-			boolean order, ArticleEntity article) {
+			boolean order,String beginTime,String endTime, ArticleEntity article) {
 		// TODO Auto-generated method stub
 		if(article == null) {
 			article = new ArticleEntity();
 		}
-		return articleDao.query(webId, basicCategoryIds, flag, noFlag, orderBy, order, article);
-	}
-
-	@Override
-	public List<ArticleEntity> query(int categoryId, String dateTime,int appId) {
-		return articleDao.queryListByTime(categoryId, dateTime,appId);
-	}
-
-
-
-	/**
-	 * 根据文章标题查询文章
-	 * 
-	 * @param articleTitle
-	 *            文章标题
-	 * @param webId
-	 *            应用Id
-	 * @param modelCode
-	 *            模块编号
-	 * @return 文章集合
-	 */
-	public List queryListByArticleTitle(String articleTitle, int webId, ModelCode modelCode) {
-		// 将文章标题截断
-		String[] _articleTitle = articleTitle.split(",");
-		if (_articleTitle.length > 1) {
-			articleTitle = _articleTitle[1];
-		} else {
-			articleTitle = _articleTitle[0];
-		}
-		// 查询文章集合
-		List<ArticleEntity> articleList = this.articleDao.queryByArticleTitle(articleTitle, webId, modelCode.toString());
-		return articleList;
+		return articleDao.query(webId, basicCategoryIds, flag, noFlag, orderBy, order, beginTime, endTime, article);
 	}
 
 	/**
@@ -243,13 +183,14 @@ public class ArticleBizImpl extends BasicBizImpl implements IArticleBiz {
 	 * @return 文章实体
 	 */
 	@Override
+	@Deprecated
 	public List<ArticleEntity> queryListByColumnId(int basicCategoryId) {
 		// TODO Auto-generated method stub
 		return articleDao.queryListByColumnId(basicCategoryId);
 	}
 
 
-
+	@Deprecated
 	public List<ArticleEntity> queryListForSearch(ContentModelEntity conntentModel, Map whereMap, PageUtil page, int websiteId,List ids,Map orders) {
 		List<ArticleEntity> articleList = new ArrayList<ArticleEntity>();
 		String tableName = null;
@@ -261,37 +202,6 @@ public class ArticleBizImpl extends BasicBizImpl implements IArticleBiz {
 		return articleList;
 	}
 
-	@Override
-	public List<BaseEntity> queryPageByCategoryId(int categoryId,int appId, PageUtil page, boolean _isHasChilds) {
-		// TODO Auto-generated method stub
-		// return articleDao.queryByView(categoryId, page);
-		Integer modelId = modelBiz.getEntityByModelCode(ModelCode.CMS_COLUMN).getModelId(); // 查询当前模块编号
-		List list = categoryBiz.queryChildrenCategory(categoryId,appId,modelId);
-		// 分类不存在直接返回
-		if (list == null || list.size() == 0) {
-			return null;
-		}
-
-		// 如果是最低级栏目需要查询该栏目是否存在自定义模型，如果存在需要再关联自定义模型查询
-		if (list.size() == 1) { // 最低级栏目
-			ColumnEntity column = (ColumnEntity) columnBiz.getEntity(categoryId);
-			if (column.getColumnContentModelId() != 0) { // 存在自定义模型
-				ContentModelEntity contentModel = (ContentModelEntity) contentModelBiz.getEntity(column.getColumnContentModelId());
-				return articleDao.queryPageByCategoryId(categoryId, null, page, contentModel.getCmTableName());
-			} else {
-				return articleDao.queryPageByCategoryId(categoryId, null, page, null);
-			}
-		} else {
-			if (_isHasChilds) {
-				return articleDao.queryPageByCategoryId(categoryId, list, page, null);
-			} else {
-				return articleDao.queryPageByCategoryId(categoryId, null, page, null);
-			}
-		}
-
-	}
-
-
 	/**
 	 * 设置Article的持久化层
 	 * 
@@ -301,38 +211,10 @@ public class ArticleBizImpl extends BasicBizImpl implements IArticleBiz {
 	public void setArticleDao(IArticleDao articleDao) {
 		this.articleDao = articleDao;
 	}
-	
-	/**
-	 * 显示本网站下文章列表
-	 * 
-	 * @param webId网站id
-	 * @param page
-	 *            PageUtil对象，主要封装分页的方法 <br/>
-	 * @param orderBy
-	 *            排序字段 <br/>
-	 * @param order
-	 *            排序方式true:asc false:desc <br/>
-	 * @return 返回所查询的文章集合
-	 */
-	@Override
-	@Deprecated
-	public List<ArticleEntity> queryPageListByWebsiteId(int webId, PageUtil page, String orderBy, boolean order) {
-		// TODO Auto-generated method stub
-		return articleDao.queryPageListByWebsiteId(webId, page.getPageNo(), page.getPageSize(), orderBy, order);
-	}
-	/**
-	 * 查询本网站下文章列表数目
-	 * 
-	 * @param webId网站id
-	 * @return 文章条数
-	 */
-	@Override
-	@Deprecated
-	public int getCountByWebsiteId(int webId) {
-		// TODO Auto-generated method stub
-		return articleDao.getCountByWebsiteId(webId);
-	}
-	
 
 
+	@Override
+	public List<ColumnArticleIdBean> queryIdsByCategoryIdForParser(int categoryId, String beginTime,String endTime) {
+		return this.articleDao.queryIdsByCategoryIdForParser(categoryId,BasicUtil.getAppId(), beginTime, endTime);
+	}
 }

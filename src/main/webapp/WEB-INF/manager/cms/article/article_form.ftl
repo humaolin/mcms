@@ -13,6 +13,10 @@
 			<#if articleType?has_content>
 				<@ms.checkboxlist colSm="2" name="checkbox" label="文章属性" list=articleType listKey="dictValue"  listValue="dictLabel" />
 			</#if>
+			<@ms.radio name="basicDisplay" 
+			    list=[{"id":"0","value":"是"},{"id":"1","value":"否"}] value="${article.basicDisplay?c?default()}" 
+			    listKey="id" listValue="value" label="是否显示" help="选择否后前端将不显示，需要重新生成才有效果"
+			/>
 			<@ms.formRow colSm="2" label="文章缩略图" width="400" >
 					<@ms.uploadImg path="article" uploadFloderPath="${articleImagesUrl?default('')}" inputName="basicThumbnails" size="1" msg="提示:文章缩略图,支持jpg格式"  imgs="${article.basicThumbnails?default('')}"  />
 			</@ms.formRow>
@@ -37,10 +41,6 @@
 			<@ms.hidden name="articleTypeJson" />
 			<@ms.editor colSm="2" name="articleContent" label="文章内容" content="${article.articleContent?default('')}"  appId="${appId?default(0)}"/>			
 			<@ms.hidden name="modelId"  value="${Session.model_id_session?default('0')}" />
-			<@ms.radio name="basicDisplay" 
-			    list=[{"id":"0","value":"是"},{"id":"1","value":"否"}] value="${article.basicDisplay?c?default()}" 
-			    listKey="id" listValue="value" label="是否显示" help="选择否后前端将不显示，需要重新生成才有效果"
-			/>		
 		</@ms.form>
 	</@ms.panel>
 </@ms.html5>     

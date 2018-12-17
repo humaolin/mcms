@@ -337,7 +337,7 @@ public class CmsParser extends IGeneralParser {
 				columnIds = columnBiz.queryChildrenCategoryIds(columnId, app.getAppId(),modelId);
 			}
 			// 数据库中该栏目下文章的总数
-			int articleCount = articleBiz.getCountByColumnId(app.getAppId(), columnIds, flag, noFlag);
+			int articleCount = 0;//articleBiz.getCountByColumnId(app.getAppId(), columnIds, flag, noFlag);
 
 			// 如果没有指定文章每页显示数量则显示所有数量
 			if (size <= 0 || size > articleCount) {
@@ -353,7 +353,7 @@ public class CmsParser extends IGeneralParser {
 				}
 				// 从数据库取出文章列表数组
 				BasicUtil.startPage(0,size,false);
-				List<ArticleEntity> listArticles = articleBiz.query(app.getAppId(), columnIds, flag, noFlag,orderBy, order.equals("desc") ? true : false,null);
+				List<ArticleEntity> listArticles = articleBiz.query(app.getAppId(), columnIds, flag, noFlag,orderBy, order.equals("desc") ? true : false,null,null,null);
 				BasicUtil.endPage(listArticles);
 				// 替换列表标签
 				htmlContent = new com.mingsoft.cms.parser.impl.ListParser(app,htmlContent, listArticles,  this.getWebsiteUrl(), property, false, fieldBiz, contentBiz).parse();
@@ -679,7 +679,7 @@ public class CmsParser extends IGeneralParser {
 				String orderBy = property.get(ListParser.LIST_ORDERBY);
 				String order = property.get(ListParser.LIST_ORDER);
 				// 数据库中该栏目下文章的总数
-				int articleCount = articleBiz.getCountByColumnId(app.getAppId(), columnIds, flag, noFlag);
+				int articleCount =0;// articleBiz.getCountByColumnId(app.getAppId(), columnIds, flag, noFlag);
 				// 如果没有指定文章每页显示数量则显示所有数量
 				if (size <= 0 || size > articleCount) {
 					size = articleCount;
@@ -699,7 +699,7 @@ public class CmsParser extends IGeneralParser {
 					
 					BasicUtil.startPage(page.getPageNo()+1,page.getPageSize(),false);
 					// 从数据库取出文章列表数组
-					List<ArticleEntity> listArticles = articleBiz.query(this.app.getAppId(), columnIds, flag, noFlag,  orderBy, order.equals("desc") ? true : false,null);
+					List<ArticleEntity> listArticles = articleBiz.query(this.app.getAppId(), columnIds, flag, noFlag,  orderBy, order.equals("desc") ? true : false,null,null,null);
 					// 替换列表标签
 					htmlContent = new com.mingsoft.cms.parser.impl.ListParser(app,htmlContent, listArticles,  this.getWebsiteUrl(), property, true, fieldBiz, contentBiz).parse();
 				}else{

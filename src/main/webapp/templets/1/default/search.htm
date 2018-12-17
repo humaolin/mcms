@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html>
     <head>
-        {ms:include filename=head-file.htm/}
+        <#include "head-file.htm"/>
     </head>
     <body>
-        {ms:include filename=head.htm/}
+        <#include "head.htm"/>
         <div class="ms-banner">
-            <img src="{ms:globalskin.url/}/images/search.jpg">
+            <img src="{ms:global.host/}/{ms:global.style/}/images/search.jpg">
         </div>
         <div class="ms-content">
             <div class="ms-content-main-list" id="ms-content-search">
@@ -16,25 +16,25 @@
                         <!-- 共7个结果 -->
                     </div>
                     <ul class="ms-content-main-ul">
-                        {ms:arclist size=100 ispaging=true}
+                        {ms:arclist size=3 ispaging=true}
                         <li>
-                            <a href="[field.link/]">
+                            <a href="{ms:global.url/}/[field.link/]">
                                 [field.title/]
-                                <span class="ms-content-main-li-time">[field.date fmt=yyyy-MM-dd/]</span>
+                                <span class="ms-content-main-li-time">[field.date?string("yyyy-mm-dd")/]</span>
                             </a>
                         </li>
                         {/ms:arclist}
                     </ul>
                 </div>
-            </div>
-            <div class="ms-content-main-page">
-                <a class="ms-content-main-page-first" href="{ms:page.index/}">首页</a>
-                <a class="ms-content-main-page-upper" href="{ms:page.pre/}">上一页</a>
-                <a class="ms-content-main-page-next" href="{ms:page.next/}">下一页</a>
-                <a class="ms-content-main-page-last" href="{ms:page.last/}">末页</a>
+                <div class="ms-content-main-page">
+	                <a class="ms-content-main-page-first" href="{ms:page.index/}">首页</a>
+	                <a class="ms-content-main-page-upper" href="{ms:page.pre/}">上一页</a>
+	                <a class="ms-content-main-page-next" href="{ms:page.next/}">下一页</a>
+	                <a class="ms-content-main-page-last" href="{ms:page.last/}">末页</a>
+	            </div>
             </div>
         </div>
-        {ms:include filename=footer.htm/}
+        <#include "footer.htm"/>
     </body>
 </html>
 <script>

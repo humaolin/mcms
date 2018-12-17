@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html>
     <head>
-        {ms:include filename=head-file.htm/}
+        <#include "head-file.htm"/>
     </head>
     <body>
-        {ms:include filename=head.htm/}
-        <div class="ms-banner" style="background:url({ms:globalskin.url/}images/contact_us.jpeg) no-repeat center;">
+        <#include "head.htm"/>
+        <div class="ms-banner" style="background:url({ms:global.host/}/{ms:global.style/}/images/contact_us.jpeg) no-repeat center;">
             <p class="banner_tit_other animated fadeInLeft" >联系我们</p>
             <p class="banner_tit_other_des animated fadeInRight">Contact us</p>
         </div>
         <div class="ms-content-about">
             <div class="ms-content-main">
-                {ms:include filename=menu-left.htm/}
+                <#include "menu-left.htm"/>
                 <div class="ms-content-right">
                     <div class="ms-content-right-position">
                         <a href="{ms:global.host/}">首页</a>
@@ -127,7 +127,7 @@
 							    }
 							    //创建一个Icon
 							    function createIcon(json){
-							        var icon = new BMap.Icon("{ms:globalskin.url/}/images/img-2.png", new BMap.Size(json.w,json.h),{imageOffset: new BMap.Size(-json.l,-json.t),infoWindowOffset:new BMap.Size(json.lb+5,1),offset:new BMap.Size(json.x,json.h)})
+							        var icon = new BMap.Icon("{ms:global.host/}/{ms:global.style/}/images/img-2.png", new BMap.Size(json.w,json.h),{imageOffset: new BMap.Size(-json.l,-json.t),infoWindowOffset:new BMap.Size(json.lb+5,1),offset:new BMap.Size(json.x,json.h)})
 							        return icon;
 							    }
 							    
@@ -138,6 +138,6 @@
                 </div>
             </div>
         </div>
-        {ms:include filename=footer.htm/}
+        <#include "footer.htm"/>
     </body>
 </html>
