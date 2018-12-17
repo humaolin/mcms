@@ -147,53 +147,18 @@ public class GeneraterAction extends BaseAction {
 	@RequiresPermissions("cms:generate:index")
 	@ResponseBody
 	public void generateIndex(HttpServletRequest request, HttpServletResponse response) {
-		// 获取站点信息
-		AppEntity app = BasicUtil.getApp();
 		// 模版文件名称
 		String tmpFileName = request.getParameter("url");
 		// 生成后的文件名称
 		String generateFileName = request.getParameter("position");
-		// 根据站点id组装站点信息路径 格式：templets／站点ID/模版风格
-		String webSiteTmpPath = ParserUtil.buildTempletPath();
 		
-		// 模版路径加上(用户选择的主页的模版的路径)default/index.html
-		String tmpFilePath = webSiteTmpPath + File.separator + tmpFileName;
 		// 获取文件所在路径 首先判断用户输入的模版文件是否存在
-		File file = new File(tmpFilePath);
-		// 判断文件是否存在，若不存在弹出返回信息
-		if (!file.exists()) {
+		if (!FileUtil.exist(ParserUtil.buildTempletPath())) {
 			this.outJson(response, false, "模板不存在");
 		} else {
 			// 当前模版的物理路径
 			try {
-				// 1、设置模板文件夹路径
-				FileTemplateLoader ft = new FileTemplateLoader(new File(webSiteTmpPath));
-				Configuration cfg = new Configuration();
-				cfg.setTemplateLoader(ft);
-				Map map = new HashMap();
-				// 2、读取模板文件
-				Template template = cfg.getTemplate(tmpFileName, Const.UTF8);
-				// pc端内容
-				StringWriter writer = new StringWriter();
-				try {
-					template.process(null, writer);
-					TagParser tag = new TagParser(writer.toString());
-					String content = tag.rendering(map);
-					// 3、将tag.getContent()写入路径
-					FileUtil.writeString(content, ParserUtil.buildHtmlPath(generateFileName), Const.UTF8);
-					if (ObjectUtil.isNotNull(app.getAppMobileStyle())) {
-						// 手机端m
-						writer = new StringWriter();
-						template = cfg.getTemplate(app.getAppMobileStyle() + File.separator + tmpFileName, Const.UTF8);
-						template.process(null, writer);
-						map.put(ParserUtil.MOBILE, app.getAppMobileStyle());
-						tag = new TagParser(writer.toString(), map);
-						content = tag.rendering();
-						FileUtil.writeString(content, ParserUtil.buildMobileHtmlPath(generateFileName), Const.UTF8);
-					}
-				} catch (TemplateException e) {
-					e.printStackTrace();
-				}
+				ParserUtil.generate(tmpFileName, generateFileName);
 				this.outJson(response, true);
 			} catch (IOException e) {
 				e.printStackTrace();
@@ -217,7 +182,6 @@ public class GeneraterAction extends BaseAction {
 	public void genernateColumn(HttpServletRequest request, HttpServletResponse response, @PathVariable int columnId) {
 		// 获取站点id
 		AppEntity app = BasicUtil.getApp();
-		String mobileStyle = app.getAppMobileStyle(); // 手机端模版
 		List<ColumnEntity> columns = new ArrayList<ColumnEntity>();
 		// 如果栏目id小于0则更新所有的栏目，否则只更新选中的栏目
 		int modelId = BasicUtil.getModelCodeId(ModelCode.CMS_COLUMN); // 查询当前模块编号
@@ -236,7 +200,7 @@ public class GeneraterAction extends BaseAction {
 			// 获取栏目列表模版
 			for (ColumnEntity column : columns) {
 				// 判断模板文件是否存在
-				if (!FileUtil.exist(ParserUtil.buildTempletPath() + File.separator + column.getColumnUrl())) {
+				if (!FileUtil.exist(ParserUtil.buildTempletPath(column.getColumnUrl()))) {
 					continue;
 				}
 				articleIdList = articleBiz.queryIdsByCategoryIdForParser(column.getCategoryId(), null, null);

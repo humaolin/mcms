@@ -32,7 +32,7 @@ import net.mingsoft.basic.util.SpringUtil;
 import net.mingsoft.mdiy.parser.TagParser;
 
 public class ParserUtil {
-	
+
 	/**
 	 * 存放模版的文件夹
 	 */
@@ -61,11 +61,48 @@ public class ParserUtil {
 	 * 模版文件后缀名;例如：index.html
 	 */
 	public static final String HTM_SUFFIX = ".htm";
-	
+
 	public static Configuration cfg = new Configuration();
-	
+
 	public static FileTemplateLoader ftl = null;
-	
+
+	public static void generate(String templatePath, String targetPath) throws IOException {
+		// 只初始化一次cfg
+		if (ftl == null) {
+			ftl = new FileTemplateLoader(new File(ParserUtil.buildTempletPath()));
+			cfg.setTemplateLoader(ftl);
+		}
+		// pc端模板
+		Template template = cfg.getTemplate(File.separator + templatePath, Const.UTF8);
+		
+		Map map = new HashMap();
+		// 2、读取模板文件
+		// pc端内容
+		StringWriter writer = new StringWriter();
+		try {
+			//生成pc页面
+			template.process(null, writer);
+			TagParser tag = new TagParser(writer.toString());
+			String content = tag.rendering(map);
+			FileUtil.writeString(content, ParserUtil.buildHtmlPath(targetPath), Const.UTF8);
+			
+			//生成移动页面
+			if (ObjectUtil.isNotNull(BasicUtil.getApp().getAppMobileStyle())) {
+				// 手机端m
+				writer = new StringWriter();
+				template = cfg.getTemplate(BasicUtil.getApp().getAppMobileStyle() + File.separator + templatePath,
+						Const.UTF8);
+				template.process(null, writer);
+				map.put(ParserUtil.MOBILE, BasicUtil.getApp().getAppMobileStyle());
+				tag = new TagParser(writer.toString());
+				content = tag.rendering(map);
+				FileUtil.writeString(content, ParserUtil.buildMobileHtmlPath(targetPath), Const.UTF8);
+			}
+		} catch (TemplateException e) {
+			e.printStackTrace();
+		}
+	}
+
 	/**
 	 * 生成静态列表页
 	 * 
@@ -74,57 +111,62 @@ public class ParserUtil {
 	 * @param articleIdTotal
 	 * @param mobile
 	 * @return
-	 * @throws IOException 
-	 * @throws ParseException 
-	 * @throws MalformedTemplateNameException 
-	 * @throws TemplateNotFoundException 
+	 * @throws IOException
+	 * @throws ParseException
+	 * @throws MalformedTemplateNameException
+	 * @throws TemplateNotFoundException
 	 */
-	public static void generateList(ColumnEntity column, int articleIdTotal) throws TemplateNotFoundException, MalformedTemplateNameException, ParseException, IOException {
-		//只初始化一次cfg
-		if(ftl == null) {
+	public static void generateList(ColumnEntity column, int articleIdTotal)
+			throws TemplateNotFoundException, MalformedTemplateNameException, ParseException, IOException {
+		// 只初始化一次cfg
+		if (ftl == null) {
 			ftl = new FileTemplateLoader(new File(ParserUtil.buildTempletPath()));
 			cfg.setTemplateLoader(ftl);
 		}
-		//移动端模板
-		Template mobileTemplate = cfg.getTemplate(BasicUtil.getApp().getAppMobileStyle() + File.separator + column.getColumnListUrl(),Const.UTF8);
-		//pc端模板
-		Template template = cfg.getTemplate(File.separator + column.getColumnListUrl(),Const.UTF8);
-		
+		// 移动端模板
+		Template mobileTemplate = cfg.getTemplate(
+				BasicUtil.getApp().getAppMobileStyle() + File.separator + column.getColumnListUrl(), Const.UTF8);
+		// pc端模板
+		Template template = cfg.getTemplate(File.separator + column.getColumnListUrl(), Const.UTF8);
+
 		Map parserParams = new HashMap();
 		StringWriter writer = new StringWriter();
 		try {
-			//为了分页添加column,判断栏目是否为父栏目
+			// 为了分页添加column,判断栏目是否为父栏目
 			parserParams.put("column", column);
 			template.process(null, writer);
-			
-			
+
 			TagParser tag = new TagParser(writer.toString());
-			
+
 			int totalPageSize = PageUtil.totalPage(articleIdTotal, tag.getPageSize());
 			parserParams.put("size", tag.getPageSize());
-			
+
 			String columnListPath;
 			String mobilePath;
-			
-			//遍历分页
+
+			// 遍历分页
 			for (int i = 0; i < totalPageSize; i++) {
 				if (i == 0) {
 					// 数据库中第一页是从开始0*size
 					// 首页路径index.html
-					mobilePath = ParserUtil.buildMobileHtmlPath(column.getColumnPath() + File.separator + ParserUtil.INDEX);
-					columnListPath = ParserUtil.buildHtmlPath(column.getColumnPath() + File.separator + ParserUtil.INDEX);
+					mobilePath = ParserUtil
+							.buildMobileHtmlPath(column.getColumnPath() + File.separator + ParserUtil.INDEX);
+					columnListPath = ParserUtil
+							.buildHtmlPath(column.getColumnPath() + File.separator + ParserUtil.INDEX);
 				} else {
 					// 其他路径list-2.html
-					mobilePath = ParserUtil.buildMobileHtmlPath(column.getColumnPath() + File.separator + ParserUtil.PAGE_LIST + (i + 1));
-					columnListPath = ParserUtil.buildHtmlPath(column.getColumnPath() + File.separator + ParserUtil.PAGE_LIST + (i + 1));
+					mobilePath = ParserUtil.buildMobileHtmlPath(
+							column.getColumnPath() + File.separator + ParserUtil.PAGE_LIST + (i + 1));
+					columnListPath = ParserUtil
+							.buildHtmlPath(column.getColumnPath() + File.separator + ParserUtil.PAGE_LIST + (i + 1));
 				}
 				// 设置分页的起始位置
 				parserParams.put("pageNumber", i);
-				
+
 				// 读取列表模版地址
 				String content = tag.rendering(parserParams);
 				FileUtil.writeString(content, columnListPath, Const.UTF8);
-				
+
 				// 判断是手机端生成还是pc端,防止重复生成
 				if (ObjectUtil.isNotNull(BasicUtil.getApp().getAppMobileStyle())) {
 					mobileTemplate.process(null, writer);
@@ -132,24 +174,27 @@ public class ParserUtil {
 					// 将tag.getContent()写入路径
 					FileUtil.writeString(content, mobilePath, Const.UTF8);
 				}
-				
+
 			}
 		} catch (TemplateException e) {
 			e.printStackTrace();
 		}
 	}
+
 	/**
 	 * 生成内容
 	 * 
-	 * @param articleIdList 文章集合
+	 * @param articleIdList
+	 *            文章集合
 	 * @return
-	 * @throws IOException 
-	 * @throws ParseException 
-	 * @throws MalformedTemplateNameException 
-	 * @throws TemplateNotFoundException 
+	 * @throws IOException
+	 * @throws ParseException
+	 * @throws MalformedTemplateNameException
+	 * @throws TemplateNotFoundException
 	 */
-	public static void generateBasic(List<ColumnArticleIdBean> articleIdList) throws TemplateNotFoundException, MalformedTemplateNameException, ParseException, IOException {
-		if(ftl == null) {
+	public static void generateBasic(List<ColumnArticleIdBean> articleIdList)
+			throws TemplateNotFoundException, MalformedTemplateNameException, ParseException, IOException {
+		if (ftl == null) {
 			ftl = new FileTemplateLoader(new File(ParserUtil.buildTempletPath()));
 			cfg.setTemplateLoader(ftl);
 		}
@@ -173,9 +218,9 @@ public class ParserUtil {
 				ai++;
 				continue;
 			}
-			
+
 			// 判断文件是否存在，若不存在弹出返回信息
-			if (!FileUtil.exist(ParserUtil.buildTempletPath() + File.separator + columnUrl)) {
+			if (!FileUtil.exist(ParserUtil.buildTempletPath(columnUrl) )) {
 				ai++;
 				continue;
 			}
@@ -191,7 +236,8 @@ public class ParserUtil {
 					parserParams.put("tableName", contentModel.getCmTableName());
 				} else {
 					// 通过栏目模型编号获取自定义模型实体
-					contentModel = (ContentModelEntity) SpringUtil.getBean(IContentModelBiz.class).getEntity(columnContentModelId);
+					contentModel = (ContentModelEntity) SpringUtil.getBean(IContentModelBiz.class)
+							.getEntity(columnContentModelId);
 					// 将自定义模型编号设置为key值
 					contentModelMap.put(columnContentModelId, contentModel.getCmTableName());
 					parserParams.put("tableName", contentModel.getCmTableName());
@@ -226,11 +272,12 @@ public class ParserUtil {
 				writePath = ParserUtil.buildMobileHtmlPath(articleColumnPath + File.separator + articleId);
 				writer = new StringWriter();
 				// 判断文件是否存在，若不存在弹出返回信息
-				if (!FileUtil.exist(ParserUtil.buildTempletPath() + MOBILE + File.separator + columnUrl)) {
+				if (!FileUtil.exist(ParserUtil.buildTempletPath(MOBILE + File.separator + columnUrl))) {
 					ai++;
 					continue;
 				}
-				template = cfg.getTemplate(BasicUtil.getApp().getAppMobileStyle() + File.separator + columnUrl, Const.UTF8);
+				template = cfg.getTemplate(BasicUtil.getApp().getAppMobileStyle() + File.separator + columnUrl,
+						Const.UTF8);
 				parserParams.put(MOBILE, BasicUtil.getApp().getAppMobileStyle());
 				try {
 					template.process(null, writer);
@@ -245,14 +292,17 @@ public class ParserUtil {
 		}
 	}
 	
+	public static String buildTempletPath() {
+		return ParserUtil.buildTempletPath(null);
+	}
 	/**
 	 * 拼接文章或列表页生成路径
 	 * 
 	 * @return
 	 */
-	public static String buildTempletPath() {
+	public static String buildTempletPath(String path) {
 		return BasicUtil.getRealPath(TEMPLATES) + File.separator + BasicUtil.getAppId() + File.separator
-				+ BasicUtil.getApp().getAppStyle();
+				+ BasicUtil.getApp().getAppStyle()+ (path!=null?(File.separator + path):"");
 	}
 
 	/**
@@ -267,6 +317,7 @@ public class ParserUtil {
 
 	/**
 	 * 拼接生成
+	 * 
 	 * @return
 	 */
 	public static String buildHtmlPath(String path) {
