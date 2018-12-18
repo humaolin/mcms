@@ -21,11 +21,8 @@ The MIT License (MIT) * Copyright (c) 2016 铭飞科技(mingsoft.net)
 
 package com.mingsoft.cms.action.web;
 
-
-import java.io.File;
 import java.io.IOException;
-import java.io.StringWriter;
-import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import javax.servlet.http.HttpServletRequest;
@@ -38,142 +35,168 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import com.mingsoft.basic.entity.AppEntity;
-import com.mingsoft.util.StringUtil;
+import com.mingsoft.basic.biz.IColumnBiz;
+import com.mingsoft.basic.entity.ColumnEntity;
+import com.mingsoft.cms.bean.ColumnArticleIdBean;
+import com.mingsoft.cms.biz.IArticleBiz;
+import com.mingsoft.cms.entity.ArticleEntity;
+import com.mingsoft.cms.util.ParserUtil;
+import com.mingsoft.mdiy.biz.IPageBiz;
+import com.mingsoft.mdiy.entity.PageEntity;
 
-import cn.hutool.core.io.FileUtil;
-import cn.hutool.core.util.ObjectUtil;
-import freemarker.cache.FileTemplateLoader;
-import freemarker.template.Configuration;
-import freemarker.template.Template;
-import freemarker.template.TemplateException;
+import freemarker.core.ParseException;
+import freemarker.template.MalformedTemplateNameException;
+import freemarker.template.TemplateNotFoundException;
 import net.mingsoft.basic.util.BasicUtil;
-import net.mingsoft.mdiy.parser.TagParser;
 
 /**
+ * 动态生成页面，需要后台配置自定义页数据
  * 
- * 
- * 
- * <p>
- * <b>铭飞科技</b>
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2014 - 2015
- * </p>
- * 
- * @author killfen
- * 
- * <p>
- * Comments:该类作废，自定义页面请调用对应模块下面的DynamicPageAction
- * </p>
- * 
- * <p>
- * Create Date:2015-4-20
- * </p>
- * 
- * <p>
- * Modification history:动态生成页面，需要后台配置自定义页数据
- * </p>
+ * @author 铭飞开源团队
+ * @date 2018年12月17日
  */
 @Controller("dynamicPageAction")
 @RequestMapping("/mcms")
-public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction{
-	
-	
+public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction {
+
 	/**
-	 * 替换时间的字符
+	 * 自定义页面业务层
 	 */
-	private String date = "{date/}";
+	@Autowired
+	private IPageBiz pageBiz;
+
 	/**
-	 * 替换主机地址
+	 * 文章管理业务处理层
 	 */
-	private String host = "{host/}"; 
-	
-	
-	//该类作废，自定义页面路径请填写对应模块下面的DynamicPageAction的路径
-	//如商城就为:/mall/{key}.do
+	@Autowired
+	private IArticleBiz articleBiz;
+
 	/**
-	 * 前段会员中心所有页面都可以使用该方法 请求地址例如：　／{diy}.do,例如登陆界面，与注册界面都可以使用
+	 * 栏目业务层
+	 */
+	@Autowired
+	private IColumnBiz columnBiz;
+
+	/**
+	 * 移动端生成的目录
+	 */
+	public static final String MOBILE = "m";
+
+	// 如商城就为:/mall/{key}.do
+	/**
+	 * 前段会员中心所有页面都可以使用该方法 请求地址例如： ／{diy}.do,例如登陆界面，与注册界面都可以使用
 	 * 
 	 * @param key
 	 */
 	@RequestMapping("/{diy}.do")
-	@ExceptionHandler(java.lang.NullPointerException.class) 
+	@ExceptionHandler(java.lang.NullPointerException.class)
 	public void diy(@PathVariable(value = "diy") String diy, HttpServletRequest req, HttpServletResponse resp) {
-		String people = "people";
-		AppEntity app = BasicUtil.getApp();
-		Map<String,Object> map = new HashMap<String,Object>();
-		String templetsPath = BasicUtil.getRealPath("templets") + File.separator + app.getAppId() + File.separator + app.getAppStyle()+File.separator;
-		//设置当前模板路径templets/1/**/login.htm
-		String templetNamePath; 
-		//设置当前模板名login.htm
-		String templetName;
-		// 移动端与pc端分离
-		if (isMobileDevice(req) && !StringUtil.isBlank(app.getAppMobileStyle())) {
-			// 对模板内容进行解析m
-			map.put("m", app.getAppMobileStyle());
-			templetNamePath = templetsPath + app.getAppMobileStyle() + File.separator + people + diy+".htm";
-			templetName = app.getAppMobileStyle() + File.separator + people + File.separator + diy+".htm";
-		}else{
-			templetNamePath = templetsPath + people + File.separator + diy + ".htm";
-			templetName = people + File.separator + diy+".htm";
-		}
-		//判断模板是否存在
-		File file = new File(templetNamePath);
-		if(!file.exists()){
-			this.outString(resp, this.getResString("err.not.exist","mcms/"+diy));
-			return;
-		} 
+		//解析后的内容
+		String content = "";
+		PageEntity page = new PageEntity();
+		page.setPageKey(diy);
+		//根据请求路径查询模版文件
+		PageEntity _page = (PageEntity) pageBiz.getEntity(page);
 		try {
-			FileTemplateLoader ft = new FileTemplateLoader(new File(templetsPath));
-			Configuration cfg = new Configuration();
-			cfg.setTemplateLoader(ft);
-			try {
-				Template template = cfg.getTemplate(templetName,"UTF-8");
-				StringWriter writer = new StringWriter();
-				try {
-					template.process(null, writer);
-					TagParser tag = new TagParser(writer.toString());
-					String content = tag.rendering(map);
-					this.outString(resp, content);
-				} catch (TemplateException e) {
-					e.printStackTrace();
-				}
-			} catch (IOException e) {
-				e.printStackTrace();
-			}
+			content = ParserUtil.generate(_page.getPagePath(), BasicUtil.assemblyRequestMap(), isMobileDevice(req));
+		} catch (TemplateNotFoundException e) {
+			e.printStackTrace();
+		} catch (MalformedTemplateNameException e) {
+			e.printStackTrace();
+		} catch (ParseException e) {
+			e.printStackTrace();
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
-		//增加时间
-//		content =  content.replace(date, StringUtil.getDateSimpleStr());
-//		content =  content.replace(host, this.getApp(req).getAppHostUrl());
-//		this.outString(resp, content);
+		this.outString(resp, content);
 	}
-	
+
 	/**
 	 * 动态列表页
 	 */
 	@GetMapping("/index.do")
-	public void index() {
-		
+	public void index(HttpServletRequest req, HttpServletResponse resp) {
+		//解析后的内容
+		String content = "";
+		try {
+			//根据模板路径，参数生成
+			content = ParserUtil.generate("index.htm", BasicUtil.assemblyRequestMap(), isMobileDevice(req));
+		} catch (TemplateNotFoundException e) {
+			e.printStackTrace();
+		} catch (MalformedTemplateNameException e) {
+			e.printStackTrace();
+		} catch (ParseException e) {
+			e.printStackTrace();
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+		this.outString(resp, content);
 	}
-		
-	
+
 	/**
 	 * 动态列表页
+	 * @param req
+	 * @param resp
+	 * @param pageNumber 设置列表当前页
+	 * @param typeid 栏目编号
+	 * @param size 显示条数
 	 */
 	@GetMapping("/list.do")
-	public void list() {
-		
+	public void list(HttpServletRequest req, HttpServletResponse resp) {
+		Map map = BasicUtil.assemblyRequestMap();
+		//根据栏目确定模版
+		ColumnEntity column = (ColumnEntity) columnBiz.getEntity(Integer.parseInt(map.get("typeid")+""));
+		//获取文章总数
+		List<ColumnArticleIdBean> columnArticles = articleBiz.queryIdsByCategoryIdForParser(BasicUtil.getInt("typeid"), null, null);
+		map.put("column", column);
+		//获取总数
+		map.put("total", columnArticles.size());
+		map.put("rcount", BasicUtil.getInt("size"));
+		//设置栏目编号
+		map.put("typeid", column.getCategoryId());
+		//设置列表当前页
+		map.put("pageNumber", BasicUtil.getInt("pageNumber"));
+		//解析后的内容
+		String content = "";
+		try {
+			//根据模板路径，参数生成
+			content = ParserUtil.generate(column.getColumnListUrl(),map, isMobileDevice(req));
+		} catch (TemplateNotFoundException e) {
+			e.printStackTrace();
+		} catch (MalformedTemplateNameException e) {
+			e.printStackTrace();
+		} catch (ParseException e) {
+			e.printStackTrace();
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+		this.outString(resp, content);
 	}
 	
 	/**
 	 * 动态详情页
+	 * @param id 文章编号
 	 */
 	@GetMapping("/view.do")
-	public void view() {
-		
+	public void view(HttpServletRequest req, HttpServletResponse resp) {
+		//参数文章编号
+		ArticleEntity article = (ArticleEntity) articleBiz.getEntity(BasicUtil.getInt("id"));
+		//根据文章编号查询栏目详情模版
+		ColumnEntity column = (ColumnEntity) columnBiz.getEntity(article.getBasicCategoryId());
+		//解析后的内容
+		String content = "";
+		try {
+			//根据模板路径，参数生成
+			content = ParserUtil.generate(column.getColumnUrl(), BasicUtil.assemblyRequestMap(), isMobileDevice(req));
+		} catch (TemplateNotFoundException e) {
+			e.printStackTrace();
+		} catch (MalformedTemplateNameException e) {
+			e.printStackTrace();
+		} catch (ParseException e) {
+			e.printStackTrace();
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+		this.outString(resp, content);
 	}
 }
