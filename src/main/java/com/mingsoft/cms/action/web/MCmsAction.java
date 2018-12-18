@@ -91,6 +91,8 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction {
 	@RequestMapping("/{diy}.do")
 	@ExceptionHandler(java.lang.NullPointerException.class)
 	public void diy(@PathVariable(value = "diy") String diy, HttpServletRequest req, HttpServletResponse resp) {
+		Map map = BasicUtil.assemblyRequestMap();
+		map.put(ParserUtil.IS_DO,false);
 		//解析后的内容
 		String content = "";
 		PageEntity page = new PageEntity();
@@ -98,7 +100,7 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction {
 		//根据请求路径查询模版文件
 		PageEntity _page = (PageEntity) pageBiz.getEntity(page);
 		try {
-			content = ParserUtil.generate(_page.getPagePath(), BasicUtil.assemblyRequestMap(), isMobileDevice(req));
+			content = ParserUtil.generate(_page.getPagePath(), map, isMobileDevice(req));
 		} catch (TemplateNotFoundException e) {
 			e.printStackTrace();
 		} catch (MalformedTemplateNameException e) {
@@ -116,11 +118,15 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction {
 	 */
 	@GetMapping("/index.do")
 	public void index(HttpServletRequest req, HttpServletResponse resp) {
+		Map map = BasicUtil.assemblyRequestMap();
+		map.put("url", BasicUtil.getUrl());
+		//动态解析
+		map.put(ParserUtil.IS_DO,true);
 		//解析后的内容
 		String content = "";
 		try {
 			//根据模板路径，参数生成
-			content = ParserUtil.generate("index.htm", BasicUtil.assemblyRequestMap(), isMobileDevice(req));
+			content = ParserUtil.generate("index.htm", map, isMobileDevice(req));
 		} catch (TemplateNotFoundException e) {
 			e.printStackTrace();
 		} catch (MalformedTemplateNameException e) {
