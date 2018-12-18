@@ -63,7 +63,15 @@ public class ParserUtil {
 	 */
 	public static final String HTM_SUFFIX = ".htm";
 	
+	/**
+	 * 是否是动态解析
+	 */
 	public static final String IS_DO = "isDo";
+	
+	/**
+	 * 当前系统访问路径
+	 */
+	public static final String URL = "url";
 
 	public static Configuration cfg = new Configuration();
 

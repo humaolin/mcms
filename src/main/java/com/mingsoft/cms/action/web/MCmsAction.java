@@ -119,7 +119,7 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction {
 	@GetMapping("/index.do")
 	public void index(HttpServletRequest req, HttpServletResponse resp) {
 		Map map = BasicUtil.assemblyRequestMap();
-		map.put("url", BasicUtil.getUrl());
+		map.put(ParserUtil.URL, BasicUtil.getUrl());
 		//动态解析
 		map.put(ParserUtil.IS_DO,true);
 		//解析后的内容
