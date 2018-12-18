@@ -146,8 +146,7 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction {
 		Map map = BasicUtil.assemblyRequestMap();
 		//根据栏目确定模版
 		ColumnEntity column = (ColumnEntity) columnBiz.getEntity(Integer.parseInt(map.get("typeid")+""));
-		//参数栏目编号
-		//根据栏目确定模版
+		//获取文章总数
 		List<ColumnArticleIdBean> columnArticles = articleBiz.queryIdsByCategoryIdForParser(BasicUtil.getInt("typeid"), null, null);
 		map.put("column", column);
 		//获取总数
