@@ -46,9 +46,11 @@ import com.mingsoft.basic.action.BaseAction;
 import com.mingsoft.basic.biz.IColumnBiz;
 import com.mingsoft.basic.entity.AppEntity;
 import com.mingsoft.basic.entity.ColumnEntity;
+import com.mingsoft.cms.bean.ColumnArticleIdBean;
 import com.mingsoft.cms.biz.IArticleBiz;
 import com.mingsoft.cms.constant.ModelCode;
 import com.mingsoft.cms.entity.ArticleEntity;
+import com.mingsoft.cms.util.ParserUtil;
 import com.mingsoft.mdiy.biz.IContentModelBiz;
 import com.mingsoft.mdiy.biz.IContentModelFieldBiz;
 import com.mingsoft.mdiy.biz.ISearchBiz;
@@ -58,41 +60,20 @@ import com.mingsoft.mdiy.entity.SearchEntity;
 import com.mingsoft.parser.IParserRegexConstant;
 import com.mingsoft.util.StringUtil;
 
-import cn.hutool.core.io.FileUtil;
-import cn.hutool.core.util.PageUtil;
 import freemarker.cache.FileTemplateLoader;
+import freemarker.core.ParseException;
 import freemarker.template.Configuration;
+import freemarker.template.MalformedTemplateNameException;
 import freemarker.template.Template;
 import freemarker.template.TemplateException;
+import freemarker.template.TemplateNotFoundException;
 import net.mingsoft.basic.util.BasicUtil;
 import net.mingsoft.mdiy.parser.TagParser;
 
 /**
- * 
- * 
- * 
- * 
- * <p>
- * <b>铭飞科技</b>
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2014 - 2015
- * </p>
- * 
- * @author killfen
- * 
- *         <p>
- *         Comments: 搜索，根据搜索结果生成html页面
- *         </p>
- * 
- *         <p>
- *         Create Date:2015-4-21
- *         </p>
- * 
- *         <p>
- *         Modification history:
- *         </p>
+ * 根据搜索结果动态解析模版内容
+ * @author 铭飞开源团队-Administrator  
+ * @date 2018年12月18日
  */
 @Controller(value = "webSearchAction")
 @RequestMapping("/cms")
@@ -129,7 +110,6 @@ public class SearchAction extends BaseAction {
 	 */
 	@Autowired
 	private IColumnBiz columnBiz;
-
 	/**
 	 * 实现前端页面的文章搜索
 	 * 
@@ -141,6 +121,54 @@ public class SearchAction extends BaseAction {
 	@RequestMapping(value = "/{searchId}/search")
 	@ResponseBody
 	public void search(HttpServletRequest request, @PathVariable int searchId, HttpServletResponse response) {
+
+		Map map = BasicUtil.assemblyRequestMap();
+		//根据栏目确定模版
+		ColumnEntity column = (ColumnEntity) columnBiz.getEntity(Integer.parseInt(map.get("typeid")+""));
+		//获取文章总数
+		List<ColumnArticleIdBean> columnArticles = articleBiz.queryIdsByCategoryIdForParser(BasicUtil.getInt("typeid"), null, null);
+		map.put("column", column);
+		//获取总数
+		map.put("total", columnArticles.size());
+		map.put("rcount", BasicUtil.getInt("size",10));
+		//设置栏目编号
+		map.put("typeid", column.getCategoryId());
+		//设置列表当前页
+		map.put("pageNumber", BasicUtil.getInt("pageNumber",1));
+		
+		map.put("url", BasicUtil.getUrl());
+		Map searchMap = new HashMap<>();
+		searchMap.put("basic_title", BasicUtil.getString("basic_title"));
+		map.put("search", searchMap);
+		//动态解析
+		map.put(ParserUtil.IS_DO,true);
+		//解析后的内容
+		String content = "";
+		try {
+			//根据模板路径，参数生成
+			content = ParserUtil.generate("search.htm",map, isMobileDevice(request));
+		} catch (TemplateNotFoundException e) {
+			e.printStackTrace();
+		} catch (MalformedTemplateNameException e) {
+			e.printStackTrace();
+		} catch (ParseException e) {
+			e.printStackTrace();
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+		this.outString(response, content);
+	}
+	/**
+	 * 实现前端页面的文章搜索
+	 * 
+	 * @param request
+	 * @param searchId
+	 *            搜索id
+	 * @param response
+	 */
+	@RequestMapping(value = "/{searchId}/search1")
+	@ResponseBody
+	public void search(HttpServletRequest request, @PathVariable int searchId, HttpServletResponse response,String str) {
 
 		Map<String, String> basicField = getMapByProperties(com.mingsoft.mdiy.constant.Const.BASIC_FIELD);
 		Map<String, String[]> field = new HashMap<String, String[]>();
