@@ -14,6 +14,7 @@ import com.mingsoft.base.constant.Const;
 import com.mingsoft.basic.entity.AppEntity;
 import com.mingsoft.basic.entity.ColumnEntity;
 import com.mingsoft.cms.bean.ColumnArticleIdBean;
+import com.mingsoft.cms.constant.e.ColumnTypeEnum;
 import com.mingsoft.mdiy.biz.IContentModelBiz;
 import com.mingsoft.mdiy.entity.ContentModelEntity;
 
@@ -215,6 +216,10 @@ public class ParserUtil {
 			generateIds.add(articleId);
 			// 组合文章路径如:html/站点id/栏目id/文章id.html
 			writePath = ParserUtil.buildHtmlPath(articleColumnPath + File.separator + articleId);
+			//如果是封面就生成index.html
+			if(articleIdList.get(ai).getColumnType() == ColumnTypeEnum.COLUMN_TYPE_COVER.toInt()) {
+				writePath = ParserUtil.buildHtmlPath(articleColumnPath + File.separator + ParserUtil.INDEX);
+			}
 			Map<String, Object> parserParams = new HashMap<String, Object>();
 			// 判断当前栏目是否有自定义模型
 			if (columnContentModelId > 0) {
