@@ -80,7 +80,9 @@ public class ParserUtil {
 	 */
 	public static void generate(String templatePath, String targetPath) throws IOException {
 		Map map = new HashMap();
+		map.put(IS_DO, false);
 		String content = ParserUtil.generate(templatePath, map, false);
+		
 		FileUtil.writeString(content, ParserUtil.buildHtmlPath(targetPath), Const.UTF8);
 		// 生成移动页面
 		if (ObjectUtil.isNotNull(BasicUtil.getApp().getAppMobileStyle())) {
@@ -135,6 +137,7 @@ public class ParserUtil {
 				parserParams.put("total", totalPageSize);
 				parserParams.put("rcount", totalPageSize);
 				parserParams.put("typeid", column.getCategoryId());
+				parserParams.put(IS_DO, false);
 				if (i == 0) {
 					// 数据库中第一页是从开始0*size
 					// 首页路径index.html
@@ -248,6 +251,8 @@ public class ParserUtil {
 				parserParams.put("nextId", articleIdList.get(ai + 1).getArticleId());
 			}
 
+			parserParams.put(IS_DO, false);
+			
 			String content = ParserUtil.generate(articleIdList.get(ai).getColumnUrl(), parserParams, false);
 			FileUtil.writeString(content, writePath, Const.UTF8);
 
