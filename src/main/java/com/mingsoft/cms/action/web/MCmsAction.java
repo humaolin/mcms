@@ -151,11 +151,16 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction {
 		map.put("column", column);
 		//获取总数
 		map.put("total", columnArticles.size());
-		map.put("rcount", BasicUtil.getInt("size"));
+		map.put("rcount", BasicUtil.getInt("size",10));
 		//设置栏目编号
 		map.put("typeid", column.getCategoryId());
 		//设置列表当前页
-		map.put("pageNumber", BasicUtil.getInt("pageNumber"));
+		map.put("pageNumber", BasicUtil.getInt("pageNumber",1));
+		
+		map.put("url", BasicUtil.getUrl());
+		
+		//动态解析
+		map.put(ParserUtil.IS_DO,true);
 		//解析后的内容
 		String content = "";
 		try {
@@ -185,9 +190,13 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction {
 		ColumnEntity column = (ColumnEntity) columnBiz.getEntity(article.getBasicCategoryId());
 		//解析后的内容
 		String content = "";
+		Map map = BasicUtil.assemblyRequestMap();
+		//动态解析
+		map.put(ParserUtil.IS_DO,true);
+		map.put("url", BasicUtil.getUrl());
 		try {
 			//根据模板路径，参数生成
-			content = ParserUtil.generate(column.getColumnUrl(), BasicUtil.assemblyRequestMap(), isMobileDevice(req));
+			content = ParserUtil.generate(column.getColumnUrl(), map, isMobileDevice(req));
 		} catch (TemplateNotFoundException e) {
 			e.printStackTrace();
 		} catch (MalformedTemplateNameException e) {

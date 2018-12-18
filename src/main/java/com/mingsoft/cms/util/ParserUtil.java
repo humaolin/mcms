@@ -62,6 +62,8 @@ public class ParserUtil {
 	 * 模版文件后缀名;例如：index.html
 	 */
 	public static final String HTM_SUFFIX = ".htm";
+	
+	public static final String IS_DO = "isDo";
 
 	public static Configuration cfg = new Configuration();
 
