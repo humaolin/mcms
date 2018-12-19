@@ -29,7 +29,7 @@ import org.apache.ibatis.annotations.Param;
 import com.mingsoft.base.dao.IBaseDao;
 import com.mingsoft.cms.bean.ColumnArticleIdBean;
 import com.mingsoft.cms.entity.ArticleEntity;
-import com.mingsoft.util.PageUtil;
+
 
 /**
  * 

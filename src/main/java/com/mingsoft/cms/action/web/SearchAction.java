@@ -204,7 +204,7 @@ public class SearchAction extends BaseAction {
 //		// 站点生成后保存的html地址
 //		String webSiteTmpPath = getRealPath(request, "html") + File.separator + app.getAppId() + File.separator;
 //		// 获取系统模版存放物理路径
-//		String tmpPath = getRealPath(request, IParserRegexConstant.REGEX_SAVE_TEMPLATE) + File.separator + app.getAppId() + File.separator + app.getAppStyle();
+//		String tmpPath = getRealPath(request, ParserUtil.TEMPLATES) + File.separator + app.getAppId() + File.separator + app.getAppStyle();
 //		// 排序参数格式 字段名称-方式
 //		String sort = request.getParameter("sort");
 //		Map<String, String> sortMap = null;
