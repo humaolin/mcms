@@ -40,7 +40,7 @@ import com.mingsoft.basic.entity.ColumnEntity;
 import com.mingsoft.cms.bean.ColumnArticleIdBean;
 import com.mingsoft.cms.biz.IArticleBiz;
 import com.mingsoft.cms.entity.ArticleEntity;
-import com.mingsoft.cms.util.ParserUtil;
+import com.mingsoft.cms.util.CmsParserUtil;
 import com.mingsoft.mdiy.biz.IPageBiz;
 import com.mingsoft.mdiy.entity.PageEntity;
 
@@ -48,6 +48,7 @@ import freemarker.core.ParseException;
 import freemarker.template.MalformedTemplateNameException;
 import freemarker.template.TemplateNotFoundException;
 import net.mingsoft.basic.util.BasicUtil;
+import net.mingsoft.mdiy.util.ParserUtil;
 
 /**
  * 动态生成页面，需要后台配置自定义页数据
@@ -100,7 +101,7 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction {
 		//根据请求路径查询模版文件
 		PageEntity _page = (PageEntity) pageBiz.getEntity(page);
 		try {
-			content = ParserUtil.generate(_page.getPagePath(), map, isMobileDevice(req));
+			content = CmsParserUtil.generate(_page.getPagePath(), map, isMobileDevice(req));
 		} catch (TemplateNotFoundException e) {
 			e.printStackTrace();
 		} catch (MalformedTemplateNameException e) {
@@ -126,7 +127,7 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction {
 		String content = "";
 		try {
 			//根据模板路径，参数生成
-			content = ParserUtil.generate("index.htm", map, isMobileDevice(req));
+			content = CmsParserUtil.generate("index.htm", map, isMobileDevice(req));
 		} catch (TemplateNotFoundException e) {
 			e.printStackTrace();
 		} catch (MalformedTemplateNameException e) {
@@ -150,20 +151,24 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction {
 	@GetMapping("/list.do")
 	public void list(HttpServletRequest req, HttpServletResponse resp) {
 		Map map = BasicUtil.assemblyRequestMap();
-		//根据栏目确定模版
-		ColumnEntity column = (ColumnEntity) columnBiz.getEntity(Integer.parseInt(map.get("typeid")+""));
+		//获取栏目编号
+		int typeId = BasicUtil.getInt(ParserUtil.TYPE_ID,0);
 		//获取文章总数
-		List<ColumnArticleIdBean> columnArticles = articleBiz.queryIdsByCategoryIdForParser(BasicUtil.getInt("typeid"), null, null);
-		map.put("column", column);
+		List<ColumnArticleIdBean> columnArticles = articleBiz.queryIdsByCategoryIdForParser(typeId, null, null);
+		//判断栏目下是否有文章
+		if(columnArticles.size()==0){
+			this.outJson(resp, false);
+		}
+		map.put(ParserUtil.COLUMN, columnArticles.get(0));
 		//获取总数
-		map.put("total", columnArticles.size());
-		map.put("rcount", BasicUtil.getInt("size",10));
+		map.put(ParserUtil.TOTAL, columnArticles.size());
+		map.put(ParserUtil.RCOUNT, BasicUtil.getInt(ParserUtil.SIZE,10));
 		//设置栏目编号
-		map.put("typeid", column.getCategoryId());
+		map.put(ParserUtil.TYPE_ID, typeId);
 		//设置列表当前页
-		map.put("pageNumber", BasicUtil.getInt("pageNumber",1));
+		map.put(ParserUtil.PAGE_NO, BasicUtil.getInt(ParserUtil.PAGE_NO,1));
 		
-		map.put("url", BasicUtil.getUrl());
+		map.put(ParserUtil.URL, BasicUtil.getUrl());
 		
 		//动态解析
 		map.put(ParserUtil.IS_DO,true);
@@ -171,7 +176,7 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction {
 		String content = "";
 		try {
 			//根据模板路径，参数生成
-			content = ParserUtil.generate(column.getColumnListUrl(),map, isMobileDevice(req));
+			content = CmsParserUtil.generate(columnArticles.get(0).getColumnListUrl(),map, isMobileDevice(req));
 		} catch (TemplateNotFoundException e) {
 			e.printStackTrace();
 		} catch (MalformedTemplateNameException e) {
@@ -191,7 +196,7 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction {
 	@GetMapping("/view.do")
 	public void view(HttpServletRequest req, HttpServletResponse resp) {
 		//参数文章编号
-		ArticleEntity article = (ArticleEntity) articleBiz.getEntity(BasicUtil.getInt("id"));
+		ArticleEntity article = (ArticleEntity) articleBiz.getEntity(BasicUtil.getInt(ParserUtil.ID));
 		//根据文章编号查询栏目详情模版
 		ColumnEntity column = (ColumnEntity) columnBiz.getEntity(article.getBasicCategoryId());
 		//解析后的内容
@@ -199,10 +204,10 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction {
 		Map map = BasicUtil.assemblyRequestMap();
 		//动态解析
 		map.put(ParserUtil.IS_DO,true);
-		map.put("url", BasicUtil.getUrl());
+		map.put(ParserUtil.URL, BasicUtil.getUrl());
 		try {
 			//根据模板路径，参数生成
-			content = ParserUtil.generate(column.getColumnUrl(), map, isMobileDevice(req));
+			content = CmsParserUtil.generate(column.getColumnUrl(), map, isMobileDevice(req));
 		} catch (TemplateNotFoundException e) {
 			e.printStackTrace();
 		} catch (MalformedTemplateNameException e) {

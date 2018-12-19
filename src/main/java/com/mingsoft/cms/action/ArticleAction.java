@@ -56,6 +56,7 @@ import com.mingsoft.cms.biz.IArticleBiz;
 import com.mingsoft.cms.constant.ModelCode;
 import com.mingsoft.cms.constant.e.ColumnTypeEnum;
 import com.mingsoft.cms.entity.ArticleEntity;
+import com.mingsoft.cms.util.ArrysUtil;
 import com.mingsoft.mdiy.biz.IContentModelBiz;
 import com.mingsoft.mdiy.biz.IContentModelFieldBiz;
 import com.mingsoft.mdiy.entity.ContentModelEntity;
@@ -64,7 +65,6 @@ import com.mingsoft.parser.IParserRegexConstant;
 import com.mingsoft.util.StringUtil;
 
 import net.mingsoft.basic.bean.EUListBean;
-import net.mingsoft.basic.util.ArrysUtil;
 import net.mingsoft.basic.util.BasicUtil;
 import net.mingsoft.basic.util.FileUtil;
 import net.mingsoft.mdiy.util.DictUtil;

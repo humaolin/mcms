@@ -23,17 +23,13 @@ package com.mingsoft.cms.action;
 
 import java.io.File;
 import java.io.IOException;
-import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import org.apache.commons.lang3.StringUtils;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -45,7 +41,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.alibaba.fastjson.JSONArray;
-import com.mingsoft.base.constant.Const;
 import com.mingsoft.basic.action.BaseAction;
 import com.mingsoft.basic.biz.IColumnBiz;
 import com.mingsoft.basic.biz.IModelBiz;
@@ -55,23 +50,13 @@ import com.mingsoft.basic.entity.ColumnEntity;
 import com.mingsoft.cms.bean.ColumnArticleIdBean;
 import com.mingsoft.cms.biz.IArticleBiz;
 import com.mingsoft.cms.constant.ModelCode;
-import com.mingsoft.cms.util.ParserUtil;
+import com.mingsoft.cms.util.CmsParserUtil;
 import com.mingsoft.mdiy.biz.IContentModelBiz;
 import com.mingsoft.mdiy.biz.IContentModelFieldBiz;
-import com.mingsoft.mdiy.entity.ContentModelEntity;
 
 import cn.hutool.core.io.FileUtil;
-import cn.hutool.core.util.ObjectUtil;
-import cn.hutool.core.util.PageUtil;
-import freemarker.cache.FileTemplateLoader;
-import freemarker.core.ParseException;
-import freemarker.template.Configuration;
-import freemarker.template.MalformedTemplateNameException;
-import freemarker.template.Template;
-import freemarker.template.TemplateException;
-import freemarker.template.TemplateNotFoundException;
 import net.mingsoft.basic.util.BasicUtil;
-import net.mingsoft.mdiy.parser.TagParser;
+import net.mingsoft.mdiy.util.ParserUtil;
 
 /**
  * 
@@ -154,10 +139,10 @@ public class GeneraterAction extends BaseAction {
 		
 		// 获取文件所在路径 首先判断用户输入的模版文件是否存在
 		if (!FileUtil.exist(ParserUtil.buildTempletPath())) {
-			this.outJson(response, false, "模板不存在");
+			this.outJson(response, false, getResString("templet.file"));
 		} else {
 			try {
-				ParserUtil.generate(tmpFileName, generateFileName);
+				CmsParserUtil.generate(tmpFileName, generateFileName);
 				this.outJson(response, true);
 			} catch (IOException e) {
 				e.printStackTrace();
@@ -206,10 +191,10 @@ public class GeneraterAction extends BaseAction {
 				// 判断列表类型
 				switch (column.getColumnType()) {
 				case ColumnEntity.COLUMN_TYPE_LIST: // 列表
-					ParserUtil.generateList(column, articleIdList.size());
+					CmsParserUtil.generateList(column, articleIdList.size());
 					break;
 				case ColumnEntity.COLUMN_TYPE_COVER:// 单页
-					ParserUtil.generateBasic(articleIdList);
+					CmsParserUtil.generateBasic(articleIdList);
 					break;
 				}
 			}
@@ -239,7 +224,7 @@ public class GeneraterAction extends BaseAction {
 			articleIdList = articleBiz.queryIdsByCategoryIdForParser(columnId, dateTime, null);
 			// 有符合条件的新闻就更新
 			if (articleIdList.size() > 0) {
-				ParserUtil.generateBasic(articleIdList);
+				CmsParserUtil.generateBasic(articleIdList);
 			}
 			this.outJson(response, true);
 		} catch (IOException e) {
