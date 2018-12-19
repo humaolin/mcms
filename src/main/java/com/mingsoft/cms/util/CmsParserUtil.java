@@ -31,51 +31,9 @@ import freemarker.template.TemplateNotFoundException;
 import net.mingsoft.basic.util.BasicUtil;
 import net.mingsoft.basic.util.SpringUtil;
 import net.mingsoft.mdiy.parser.TagParser;
+import net.mingsoft.mdiy.util.ParserUtil;
 
-public class ParserUtil {
-
-	/**
-	 * 存放模版的文件夹
-	 */
-	public static final String TEMPLATES = "templets";
-	/**
-	 * 静态文件生成路径;例如：mcms/html/1
-	 */
-	public static final String HTML = "html";
-	/**
-	 * 移动端生成的目录
-	 */
-	public static final String MOBILE = "m";
-	/**
-	 * index
-	 */
-	public static final String INDEX = "index";
-	/**
-	 * 文件夹路径名;例如：1/58/71.html
-	 */
-	public static final String HTML_SUFFIX = ".html";
-	/**
-	 * 生成的静态列表页面名;例如：list1.html
-	 */
-	public static final String PAGE_LIST = "list-";
-	/**
-	 * 模版文件后缀名;例如：index.html
-	 */
-	public static final String HTM_SUFFIX = ".htm";
-	
-	/**
-	 * 是否是动态解析
-	 */
-	public static final String IS_DO = "isDo";
-	
-	/**
-	 * 当前系统访问路径
-	 */
-	public static final String URL = "url";
-
-	public static Configuration cfg = new Configuration();
-
-	public static FileTemplateLoader ftl = null;
+public class CmsParserUtil extends ParserUtil {
 
 	/**
 	 * 指定模板，指定路径进行生成静态页面，会自定识别pc与移动端
@@ -320,44 +278,5 @@ public class ParserUtil {
 			e.printStackTrace();
 		}
 		return null;
-	}
-
-	/**
-	 * 拼接模板文件路径
-	 * 
-	 * @return
-	 */
-	public static String buildTempletPath() {
-		return ParserUtil.buildTempletPath(null);
-	}
-
-	/**
-	 * 拼接模板文件路径
-	 * 
-	 * @return
-	 */
-	public static String buildTempletPath(String path) {
-		return BasicUtil.getRealPath(TEMPLATES) + File.separator + BasicUtil.getAppId() + File.separator
-				+ BasicUtil.getApp().getAppStyle() + (path != null ? (File.separator + path) : "");
-	}
-
-	/**
-	 * 拼接移动端生成后的地址
-	 * 
-	 * @return
-	 */
-	public static String buildMobileHtmlPath(String path) {
-		return BasicUtil.getRealPath(HTML) + File.separator + BasicUtil.getAppId() + File.separator + MOBILE
-				+ File.separator + path + HTML_SUFFIX;
-	}
-
-	/**
-	 * 拼接生成后的路径地址
-	 * 
-	 * @return
-	 */
-	public static String buildHtmlPath(String path) {
-		return BasicUtil.getRealPath(HTML) + File.separator + BasicUtil.getAppId() + File.separator + path
-				+ HTML_SUFFIX;
 	}
 }
