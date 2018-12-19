@@ -11,7 +11,6 @@ import java.util.Map;
 import org.apache.commons.lang3.StringUtils;
 
 import com.mingsoft.base.constant.Const;
-import com.mingsoft.basic.entity.AppEntity;
 import com.mingsoft.basic.entity.ColumnEntity;
 import com.mingsoft.cms.bean.ColumnArticleIdBean;
 import com.mingsoft.cms.constant.e.ColumnTypeEnum;
@@ -23,7 +22,6 @@ import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.PageUtil;
 import freemarker.cache.FileTemplateLoader;
 import freemarker.core.ParseException;
-import freemarker.template.Configuration;
 import freemarker.template.MalformedTemplateNameException;
 import freemarker.template.Template;
 import freemarker.template.TemplateException;
@@ -47,14 +45,14 @@ public class CmsParserUtil extends ParserUtil {
 	public static void generate(String templatePath, String targetPath) throws IOException {
 		Map map = new HashMap();
 		map.put(IS_DO, false);
-		String content = ParserUtil.generate(templatePath, map, false);
+		String content = CmsParserUtil.generate(templatePath, map, false);
 		
 		FileUtil.writeString(content, ParserUtil.buildHtmlPath(targetPath), Const.UTF8);
 		// 生成移动页面
 		if (ObjectUtil.isNotNull(BasicUtil.getApp().getAppMobileStyle())) {
 			// 手机端m
 			map.put(ParserUtil.MOBILE, BasicUtil.getApp().getAppMobileStyle());
-			content = ParserUtil.generate(templatePath, map, true);
+			content = CmsParserUtil.generate(templatePath, map, true);
 			FileUtil.writeString(content, ParserUtil.buildMobileHtmlPath(targetPath), Const.UTF8);
 		}
 	}
@@ -88,21 +86,23 @@ public class CmsParserUtil extends ParserUtil {
 			
 			template.process(null, writer);
 			String content = writer.toString();
-
-			int totalPageSize = PageUtil.totalPage(articleIdTotal, TagParser.getPageSize(content));
+			//获取列表页显示的文章数量
+			int pageSize = TagParser.getPageSize(content);
+			//获取总数
+			int totalPageSize = PageUtil.totalPage(articleIdTotal, pageSize);
 		
 			
 			String columnListPath;
 			String mobilePath;
 			
-			int pageNumber = 1;
+			int pageNo = 1;
 			// 遍历分页
 			for (int i = 0; i < totalPageSize; i++) {
 				Map parserParams = new HashMap();
-				parserParams.put("column", column);
-				parserParams.put("total", totalPageSize);
-				parserParams.put("rcount", totalPageSize);
-				parserParams.put("typeid", column.getCategoryId());
+				parserParams.put(COLUMN, column);
+				parserParams.put(TOTAL, totalPageSize);
+				parserParams.put(RCOUNT, pageSize);
+				parserParams.put(TYPE_ID, column.getCategoryId());
 				parserParams.put(IS_DO, false);
 				if (i == 0) {
 					// 数据库中第一页是从开始0*size
@@ -114,13 +114,13 @@ public class CmsParserUtil extends ParserUtil {
 				} else {
 					// 其他路径list-2.html
 					mobilePath = ParserUtil.buildMobileHtmlPath(
-							column.getColumnPath() + File.separator + ParserUtil.PAGE_LIST + pageNumber);
+							column.getColumnPath() + File.separator + ParserUtil.PAGE_LIST + pageNo);
 					columnListPath = ParserUtil
-							.buildHtmlPath(column.getColumnPath() + File.separator + ParserUtil.PAGE_LIST + pageNumber);
+							.buildHtmlPath(column.getColumnPath() + File.separator + ParserUtil.PAGE_LIST + pageNo);
 				}
 				
 				// 设置分页的起始位置
-				parserParams.put("pageNumber", pageNumber);
+				parserParams.put(PAGE_NO, pageNo);
 				TagParser tag = new TagParser(content,parserParams);
 
 				FileUtil.writeString(tag.rendering(), columnListPath, Const.UTF8);
@@ -135,7 +135,7 @@ public class CmsParserUtil extends ParserUtil {
 				}
 				
 				writer = new StringWriter();
-				pageNumber++;
+				pageNo++;
 			}
 
 		} catch (TemplateException e) {
@@ -196,30 +196,30 @@ public class CmsParserUtil extends ParserUtil {
 			if (columnContentModelId > 0) {
 				// 通过当前栏目的模型编号获取，自定义模型表名
 				if (contentModelMap.containsKey(columnContentModelId)) {
-					parserParams.put("tableName", contentModel.getCmTableName());
+					parserParams.put(TABLE_NAME, contentModel.getCmTableName());
 				} else {
 					// 通过栏目模型编号获取自定义模型实体
 					contentModel = (ContentModelEntity) SpringUtil.getBean(IContentModelBiz.class)
 							.getEntity(columnContentModelId);
 					// 将自定义模型编号设置为key值
 					contentModelMap.put(columnContentModelId, contentModel.getCmTableName());
-					parserParams.put("tableName", contentModel.getCmTableName());
+					parserParams.put(TABLE_NAME, contentModel.getCmTableName());
 				}
 			}
 
-			parserParams.put("id", articleId);
+			parserParams.put(ID, articleId);
 			// 第一篇文章没有上一篇
 			if (ai > 0) {
-				parserParams.put("preId", articleIdList.get(ai - 1).getArticleId());
+				parserParams.put(PRE_ID, articleIdList.get(ai - 1).getArticleId());
 			}
 			// 最后一篇文章没有下一篇
 			if (ai + 1 < articleIdList.size()) {
-				parserParams.put("nextId", articleIdList.get(ai + 1).getArticleId());
+				parserParams.put(NEXT_ID, articleIdList.get(ai + 1).getArticleId());
 			}
 
 			parserParams.put(IS_DO, false);
 			
-			String content = ParserUtil.generate(articleIdList.get(ai).getColumnUrl(), parserParams, false);
+			String content = CmsParserUtil.generate(articleIdList.get(ai).getColumnUrl(), parserParams, false);
 			FileUtil.writeString(content, writePath, Const.UTF8);
 
 			// 手机端
@@ -235,7 +235,7 @@ public class CmsParserUtil extends ParserUtil {
 					continue;
 				}
 				parserParams.put(MOBILE, BasicUtil.getApp().getAppMobileStyle());
-				content = ParserUtil.generate(articleIdList.get(ai).getColumnUrl(), parserParams, true);
+				content = CmsParserUtil.generate(articleIdList.get(ai).getColumnUrl(), parserParams, true);
 				FileUtil.writeString(content, writePath, Const.UTF8);
 			}
 			ai++;
