@@ -241,42 +241,4 @@ public class CmsParserUtil extends ParserUtil {
 			ai++;
 		}
 	}
-
-	/**
-	 * 根据模板路径，参数生成，主要提供给动态解析模板内容
-	 * 
-	 * @param templatePath
-	 *            模板路径
-	 * @param params
-	 *            参数
-	 * @param isMobile
-	 *            是否是移动端
-	 * @return
-	 * @throws TemplateNotFoundException
-	 * @throws MalformedTemplateNameException
-	 * @throws ParseException
-	 * @throws IOException
-	 */
-	public static String generate(String templatePath, Map params, boolean isMobile)
-			throws TemplateNotFoundException, MalformedTemplateNameException, ParseException, IOException {
-		if (ftl == null) {
-			ftl = new FileTemplateLoader(new File(ParserUtil.buildTempletPath()));
-			cfg.setTemplateLoader(ftl);
-		}
-		// 读取模板文件
-		Template template = cfg.getTemplate((isMobile ? (BasicUtil.getApp().getAppMobileStyle() + File.separator) : "") + templatePath, Const.UTF8);
-		// pc端内容
-		StringWriter writer = new StringWriter();
-		TagParser tag = null;
-		String content = null;
-		try {
-			template.process(null, writer);
-			tag = new TagParser(writer.toString(), params);
-			content = tag.rendering();
-			return content;
-		} catch (TemplateException e) {
-			e.printStackTrace();
-		}
-		return null;
-	}
 }

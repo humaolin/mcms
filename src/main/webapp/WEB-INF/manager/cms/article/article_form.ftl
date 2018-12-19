@@ -176,31 +176,22 @@ $(function(){
 					//执行加载状态
 					$("#saveUpdate").button('loading');
 					if(obj.result){
-						var generateUrl =  base+"${baseManager}/cms/generate/"+obj.resultMsg+"/genernateForArticle.do";
-						$(this).request({url:generateUrl,loadingText:"生成中....",method:"post",type:"json",func:function(re) {
-							if(re.result){
-				   				<#if article.basicId !=0>
-				   					<@ms.notify msg="更新文章成功，并已生成" type="success"/>
-					   			<#else>
-					   				<@ms.notify msg="保存文章成功，并已生成" type="success"/>
-					   			</#if>
-					   			var columnType = ${columnType?default(0)};
-				   			    if(columnType == 1){
-				   			    	//更新并生成之后路径进行跳转
-							    	location.href=managerPath+"/cms/article/${categoryId?default(0)}/main.do";
-				   			    }else{
-				   			    	var dataId = obj.resultData;
-				   			    	if(dataId!=""){
-				   			    		location.href = base+"${baseManager}/cms/article/"+dataId+"/edit.do";
-				   			    	}
-				   			    };
-				   			    $("#saveUpdate").button('reset');
-				   			}else{
-				   				//生成失败则将按钮信息返回默认
-				   				<@ms.notify msg="生成文件失败" type="warning"/>
-				   			}
-				   			
-						}});
+						<#if article.basicId !=0>
+		   					<@ms.notify msg="更新文章成功" type="success"/>
+			   			<#else>
+			   				<@ms.notify msg="保存文章成功" type="success"/>
+			   			</#if>
+			   			var columnType = ${columnType?default(0)};
+		   			    if(columnType == 1){
+		   			    	//更新并生成之后路径进行跳转
+					    	location.href=managerPath+"/cms/article/${categoryId?default(0)}/main.do";
+		   			    }else{
+		   			    	var dataId = obj.resultData;
+		   			    	if(dataId!=""){
+		   			    		location.href = base+"${baseManager}/cms/article/"+dataId+"/edit.do";
+		   			    	}
+		   			    };
+		   			    $("#saveUpdate").button('reset');
 					}else{
 						$('.ms-notifications').offset({top:43}).notify({
 					    	type:'warning',

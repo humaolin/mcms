@@ -93,6 +93,7 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction {
 	@ExceptionHandler(java.lang.NullPointerException.class)
 	public void diy(@PathVariable(value = "diy") String diy, HttpServletRequest req, HttpServletResponse resp) {
 		Map map = BasicUtil.assemblyRequestMap();
+		//动态解析
 		map.put(ParserUtil.IS_DO,false);
 		//解析后的内容
 		String content = "";
@@ -127,7 +128,7 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction {
 		String content = "";
 		try {
 			//根据模板路径，参数生成
-			content = CmsParserUtil.generate("index.htm", map, isMobileDevice(req));
+			content = CmsParserUtil.generate(ParserUtil.INDEX+ParserUtil.HTM_SUFFIX, map, isMobileDevice(req));
 		} catch (TemplateNotFoundException e) {
 			e.printStackTrace();
 		} catch (MalformedTemplateNameException e) {
