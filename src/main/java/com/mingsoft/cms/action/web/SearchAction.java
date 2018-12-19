@@ -49,7 +49,7 @@ import com.mingsoft.mdiy.biz.IContentModelFieldBiz;
 import com.mingsoft.mdiy.biz.ISearchBiz;
 import com.mingsoft.mdiy.entity.ContentModelFieldEntity;
 import com.mingsoft.mdiy.entity.SearchEntity;
-import com.mingsoft.util.StringUtil;
+import org.apache.commons.lang3.StringUtils;
 
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.PageUtil;
@@ -208,7 +208,7 @@ public class SearchAction extends BaseAction {
 //		// 排序参数格式 字段名称-方式
 //		String sort = request.getParameter("sort");
 //		Map<String, String> sortMap = null;
-//		if (!StringUtil.isBlank(sort) && sort.indexOf("-") > 0) {
+//		if (!StringUtils.isBlank(sort) && sort.indexOf("-") > 0) {
 //			sortMap = new HashMap();
 //			String[] tmp = sort.split("-");
 //			sortMap.put("order", tmp[0]);
@@ -232,7 +232,7 @@ public class SearchAction extends BaseAction {
 //			}
 //		}
 //		String templateName = "";
-//		if (isMobileDevice(request) && !StringUtil.isBlank(app.getAppMobileStyle())) {
+//		if (isMobileDevice(request) && !StringUtils.isBlank(app.getAppMobileStyle())) {
 //			// 根据站点id组装站点信息路径 格式：templets／站点ID/模版风格
 //			webSiteTmpPath += app.getAppMobileStyle() + File.separator + "search.html";
 //			templateName = app.getAppMobileStyle() + File.separator + "search.htm";
@@ -250,17 +250,17 @@ public class SearchAction extends BaseAction {
 //			for (Entry<String, String[]> entry : field.entrySet()) {
 //				if (entry != null) {
 //					value = entry.getValue()[0]; // 处理由get方法请求中文乱码问题
-//					if (StringUtil.isBlank(value)) {
+//					if (StringUtils.isBlank(value)) {
 //						continue;
 //					}
 //					if (request.getMethod().equals(RequestMethod.GET)) { // 如果是get方法需要将请求地址参数转吗
 //						value = StringUtil.isoToUTF8(value);
 //					}
 //					// 若为文章字段，则保存至文章字段集合；否则保存至自定义字段集合
-//					if (!StringUtil.isBlank(basicField.get(entry.getKey())) && !StringUtil.isBlank(value)) {
+//					if (!StringUtils.isBlank(basicField.get(entry.getKey())) && !StringUtils.isBlank(value)) {
 //						articleFieldName.put(entry.getKey(), value);
 //					} else {
-//						if (!StringUtil.isBlank(value)) {
+//						if (!StringUtils.isBlank(value)) {
 //							diyFieldName.put(entry.getKey(), value);
 //						}
 //					}

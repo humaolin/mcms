@@ -32,7 +32,7 @@ import com.mingsoft.basic.entity.CategoryEntity;
 import com.mingsoft.basic.entity.ColumnEntity;
 import com.mingsoft.basic.entity.ManagerEntity;
 import com.mingsoft.parser.IParserRegexConstant;
-import com.mingsoft.util.StringUtil;
+import org.apache.commons.lang3.StringUtils;
 
 import net.mingsoft.basic.bean.EUListBean;
 import net.mingsoft.basic.util.BasicUtil;
@@ -103,7 +103,7 @@ public class ColumnAction extends BaseAction{
 	 */
 	private boolean checkForm(ColumnEntity column, HttpServletResponse response){
 		//栏目标题空值验证
-		if(StringUtil.isBlank(column.getCategoryTitle())){
+		if(StringUtils.isBlank(column.getCategoryTitle())){
 			this.outJson( response, ModelCode.COLUMN, false, getResString("err.empty", this.getResString("categoryTitle")));
 			return false;
 		}
@@ -113,7 +113,7 @@ public class ColumnAction extends BaseAction{
 			return false;
 		}
 		//栏目属性空值验证
-		if(StringUtil.isBlank(column.getColumnType())){
+		if(StringUtils.isBlank(column.getColumnType())){
 			this.outJson( response, ModelCode.COLUMN, false, getResString("err.empty", this.getResString("columnType")));
 			return false;
 		}
@@ -140,7 +140,7 @@ public class ColumnAction extends BaseAction{
 		//修改栏目路径时，删除已存在的文件夹
 		column = (ColumnEntity) columnBiz.getEntity(column.getCategoryId());
 		delFile = file + column.getColumnPath();
-		if(!StringUtil.isBlank(delFile)){
+		if(!StringUtils.isBlank(delFile)){
 			File delFileName = new File(delFile);
 			delFileName.delete();
 		}
@@ -150,7 +150,7 @@ public class ColumnAction extends BaseAction{
 			file = file + File.separator + column.getCategoryId();
 		} else {
 			List<ColumnEntity> list = columnBiz.queryParentColumnByColumnId(column.getCategoryId());
-			if(!StringUtil.isBlank(list)){
+			if(!StringUtils.isBlank(list)){
 				StringBuffer temp = new StringBuffer();
 				for(int i = list.size()-1; i>=0; i--){
 					ColumnEntity entity = list.get(i);

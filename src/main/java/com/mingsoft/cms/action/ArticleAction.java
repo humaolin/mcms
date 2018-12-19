@@ -35,11 +35,11 @@ import java.util.Set;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import org.apache.commons.lang3.StringUtils;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
-import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -62,7 +62,7 @@ import com.mingsoft.mdiy.biz.IContentModelFieldBiz;
 import com.mingsoft.mdiy.entity.ContentModelEntity;
 import com.mingsoft.mdiy.entity.ContentModelFieldEntity;
 import com.mingsoft.parser.IParserRegexConstant;
-import com.mingsoft.util.StringUtil;
+import org.apache.commons.lang3.StringUtils;
 
 import net.mingsoft.basic.bean.EUListBean;
 import net.mingsoft.basic.util.BasicUtil;
@@ -221,7 +221,7 @@ public class ArticleAction extends BaseAction {
 			ColumnEntity column = (ColumnEntity) columnBiz.getEntity(categoryId);
 			columnType = column.getColumnType();
 			// 判断栏目是否为"",如果是"",就重新赋值
-			if (StringUtil.isBlank(categoryTitle)) {
+			if (StringUtils.isBlank(categoryTitle)) {
 				categoryTitle = column.getCategoryTitle();
 			}
 			// 判断栏目是否是单篇
@@ -279,7 +279,7 @@ public class ArticleAction extends BaseAction {
 		}
 		// 问题:由于上传的图片路径后面可能带有｜符合。所以要进行将“｜”替换空
 		// 空值判断
-		if (!StringUtil.isBlank(article.getBasicThumbnails())) {
+		if (!StringUtils.isBlank(article.getBasicThumbnails())) {
 			article.setBasicThumbnails(article.getBasicThumbnails().replace("|", ""));
 		}
 		ColumnEntity column = (ColumnEntity) columnBiz.getEntity(article.getBasicCategoryId());
@@ -333,7 +333,7 @@ public class ArticleAction extends BaseAction {
 	public boolean validateForm(ArticleEntity article, HttpServletResponse response) {
 		// 对表单数据进行再次验证
 		// 验证文章标题是否为空
-		if (StringUtil.isBlank(article.getBasicTitle())) {
+		if (StringUtils.isBlank(article.getBasicTitle())) {
 			this.outJson(response, ModelCode.CMS_ARTICLE, false,
 					getResString("err.empty", this.getResString("basicTitle")));
 			return false;
@@ -351,28 +351,28 @@ public class ArticleAction extends BaseAction {
 			return false;
 		}
 		// 验证文章来源长度,若超过定义长度则截取
-		if (!StringUtil.isBlank(article.getArticleSource())
+		if (!StringUtils.isBlank(article.getArticleSource())
 				&& !StringUtil.checkLength(article.getArticleSource(), 1, 300)) {
 			this.outJson(response, ModelCode.CMS_ARTICLE, false,
 					getResString("err.length", this.getResString("articleSource"), "1", "300"));
 			return false;
 		}
 		// 验证文章作者长度,若超过定义长度则截取
-		if (!StringUtil.isBlank(article.getArticleAuthor())
+		if (!StringUtils.isBlank(article.getArticleAuthor())
 				&& !StringUtil.checkLength(article.getArticleAuthor(), 1, 12)) {
 			this.outJson(response, ModelCode.CMS_ARTICLE, false,
 					getResString("err.length", this.getResString("articleAuthor"), "1", "12"));
 			return false;
 		}
 		// 验证文章描述长度,若超过定义长度则截取
-		if (!StringUtil.isBlank(article.getBasicDescription())
+		if (!StringUtils.isBlank(article.getBasicDescription())
 				&& !StringUtil.checkLength(article.getBasicDescription(), 1, 400)) {
 			this.outJson(response, ModelCode.CMS_ARTICLE, false,
 					getResString("err.length", this.getResString("basicDescription"), "1", "400"));
 			return false;
 		}
 		// 验证文章关键字长度,若超过定义长度则截取
-		if (!StringUtil.isBlank(article.getArticleKeyword())
+		if (!StringUtils.isBlank(article.getArticleKeyword())
 				&& !StringUtil.checkLength(article.getArticleKeyword(), 1, 155)) {
 			this.outJson(response, ModelCode.CMS_ARTICLE, false,
 					getResString("err.length", this.getResString("articleKeyword"), "1", "155"));
@@ -409,14 +409,14 @@ public class ArticleAction extends BaseAction {
 		}
 		// 问题:由于上传的图片路径后面可能带有｜符合。所以要进行将“｜”替换空
 		// 空值判断
-		if (!StringUtil.isBlank(article.getBasicThumbnails())) {
+		if (!StringUtils.isBlank(article.getBasicThumbnails())) {
 			article.setBasicThumbnails(article.getBasicThumbnails().replace("|", ""));
 		}
 		// 获取更改前的文章实体
 		ArticleEntity oldArticle = (ArticleEntity) articleBiz.getEntity(basicId);
 		// 获取栏目实体
 		ColumnEntity column = (ColumnEntity) columnBiz.getEntity(article.getBasicCategoryId());
-		if (!StringUtil.isBlank(oldArticle)) {
+		if (!StringUtils.isBlank(oldArticle)) {
 			// 获取更改前的文章所属栏目实体
 			ColumnEntity oldColumn = (ColumnEntity) columnBiz.getEntity(oldArticle.getBasicCategoryId());
 
@@ -613,7 +613,7 @@ public class ArticleAction extends BaseAction {
 					mapParams.put(field.getFieldFieldName(), langtyp);
 				}
 			} else {
-				if (StringUtil.isBlank(request.getParameter(field.getFieldFieldName()))) {
+				if (StringUtils.isBlank(request.getParameter(field.getFieldFieldName()))) {
 					mapParams.put(field.getFieldFieldName(), null);
 				} else {
 					mapParams.put(field.getFieldFieldName(), request.getParameter(field.getFieldFieldName()));

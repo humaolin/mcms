@@ -47,7 +47,7 @@ import com.mingsoft.cms.entity.ArticleEntity;
 import com.mingsoft.mdiy.biz.IContentModelBiz;
 import com.mingsoft.mdiy.biz.IContentModelFieldBiz;
 import com.mingsoft.mdiy.entity.ContentModelEntity;
-import com.mingsoft.util.StringUtil;
+import org.apache.commons.lang3.StringUtils;
 
 import cn.hutool.core.util.ObjectUtil;
 import net.mingsoft.basic.bean.ListBean;
@@ -192,7 +192,7 @@ public class ArticleAction extends BaseAction {
 		}
 		//默认为desc排序
 		boolean isOrder = true;
-		if(!StringUtil.isBlank(article.getOrder())){
+		if(!StringUtils.isBlank(article.getOrder())){
 			String	basicOrder = article.getOrder();
 			if(basicOrder.equalsIgnoreCase("asc")){
 				isOrder = false;

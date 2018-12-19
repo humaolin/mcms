@@ -29,7 +29,7 @@ import com.mingsoft.basic.entity.AppEntity;
 import com.mingsoft.basic.entity.BasicEntity;
 import com.mingsoft.basic.entity.ColumnEntity;
 import com.mingsoft.parser.IParserRegexConstant;
-import com.mingsoft.util.StringUtil;
+import org.apache.commons.lang3.StringUtils;
 
 import cn.hutool.core.util.ArrayUtil;
 
@@ -285,7 +285,7 @@ public class ArticleEntity extends BasicEntity{
 	}
 	
 	public String getArticleUrl(AppEntity app) {
-		if (!StringUtil.isBlank(app.getAppMobileStyle())) {
+		if (!StringUtils.isBlank(app.getAppMobileStyle())) {
 			return app.getAppHostUrl()+IParserRegexConstant.HTML_SAVE_PATH+Const.SEPARATOR+IParserRegexConstant.MOBILE+Const.SEPARATOR+this.getArticleUrl();
 		}
 		return app.getAppHostUrl()+Const.SEPARATOR+IParserRegexConstant.HTML_SAVE_PATH+Const.SEPARATOR+this.getArticleUrl();
