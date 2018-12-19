@@ -152,7 +152,7 @@ public interface IArticleDao extends IBaseDao {
 	 */
 	@Deprecated
 	List<ArticleEntity> queryListForSearch(@Param("tableName") String tableName, @Param("map") Map<String, List> map,
-			@Param("page") PageUtil page, @Param("websiteId") int websiteId, @Param("ids") List ids,
+			 @Param("websiteId") int websiteId, @Param("ids") List ids,
 			@Param("sortMap") Map sortMap);
 
 	/**

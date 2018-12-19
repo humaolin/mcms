@@ -22,6 +22,7 @@ The MIT License (MIT) * Copyright (c) 2016 铭飞科技(mingsoft.net)
 package com.mingsoft.cms.action.web;
 
 import java.io.IOException;
+import java.io.UnsupportedEncodingException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -39,6 +40,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import com.mingsoft.base.constant.Const;
 import com.mingsoft.basic.action.BaseAction;
 import com.mingsoft.basic.biz.IColumnBiz;
 import com.mingsoft.basic.entity.ColumnEntity;
@@ -51,6 +53,7 @@ import com.mingsoft.mdiy.entity.ContentModelFieldEntity;
 import com.mingsoft.mdiy.entity.SearchEntity;
 import org.apache.commons.lang3.StringUtils;
 
+import cn.hutool.core.text.UnicodeUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.PageUtil;
 import freemarker.core.ParseException;
@@ -130,7 +133,12 @@ public class SearchAction extends BaseAction {
 						continue;
 					}
 					if (request.getMethod().equals(RequestMethod.GET)) { // 如果是get方法需要将请求地址参数转吗
-						value = StringUtil.isoToUTF8(value);
+						try {
+							value = new String(value.getBytes("ISO-8859-1"),Const.UTF8);
+						} catch (UnsupportedEncodingException e) {
+							// TODO Auto-generated catch block
+							e.printStackTrace();
+						}
 					}
 					// 若为文章字段，则保存至文章字段集合；否则保存至自定义字段集合
 					if (ObjectUtil.isNotNull(basicField.get(entry.getKey())) && ObjectUtil.isNotNull(value)) {

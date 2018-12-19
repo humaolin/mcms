@@ -61,13 +61,13 @@ import com.mingsoft.mdiy.biz.IContentModelBiz;
 import com.mingsoft.mdiy.biz.IContentModelFieldBiz;
 import com.mingsoft.mdiy.entity.ContentModelEntity;
 import com.mingsoft.mdiy.entity.ContentModelFieldEntity;
-import com.mingsoft.parser.IParserRegexConstant;
-import org.apache.commons.lang3.StringUtils;
 
 import net.mingsoft.basic.bean.EUListBean;
 import net.mingsoft.basic.util.BasicUtil;
 import net.mingsoft.basic.util.FileUtil;
+import net.mingsoft.basic.util.StringUtil;
 import net.mingsoft.mdiy.util.DictUtil;
+import net.mingsoft.mdiy.util.ParserUtil;
 
 /**
  * @ClassName:  ArticleAction   
@@ -293,9 +293,9 @@ public class ArticleAction extends BaseAction {
 
 		articleBiz.saveBasic(article);
 		if (column.getColumnType() == ColumnTypeEnum.COLUMN_TYPE_LIST.toInt()) {// 列表
-			article.setArticleUrl(column.getColumnPath() + File.separator + article.getBasicId() + ".html");
+			article.setArticleUrl(column.getColumnPath() + File.separator + article.getBasicId() + ParserUtil.HTML_SUFFIX);
 		} else if (column.getColumnType() == ColumnTypeEnum.COLUMN_TYPE_COVER.toInt()) {// 单篇
-			article.setArticleUrl(column.getColumnPath() + File.separator + IParserRegexConstant.HTML_INDEX);
+			article.setArticleUrl(column.getColumnPath() + File.separator + ParserUtil.INDEX+ParserUtil.HTML_SUFFIX);
 		}
 		articleBiz.updateBasic(article);
 
@@ -416,7 +416,7 @@ public class ArticleAction extends BaseAction {
 		ArticleEntity oldArticle = (ArticleEntity) articleBiz.getEntity(basicId);
 		// 获取栏目实体
 		ColumnEntity column = (ColumnEntity) columnBiz.getEntity(article.getBasicCategoryId());
-		if (!StringUtils.isBlank(oldArticle)) {
+		if (oldArticle != null) {
 			// 获取更改前的文章所属栏目实体
 			ColumnEntity oldColumn = (ColumnEntity) columnBiz.getEntity(oldArticle.getBasicCategoryId());
 

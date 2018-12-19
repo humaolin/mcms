@@ -191,14 +191,14 @@ public class ArticleBizImpl extends BasicBizImpl implements IArticleBiz {
 
 
 	@Deprecated
-	public List<ArticleEntity> queryListForSearch(ContentModelEntity conntentModel, Map whereMap, PageUtil page, int websiteId,List ids,Map orders) {
+	public List<ArticleEntity> queryListForSearch(ContentModelEntity conntentModel, Map whereMap,  int websiteId,List ids,Map orders) {
 		List<ArticleEntity> articleList = new ArrayList<ArticleEntity>();
 		String tableName = null;
 		if (conntentModel!=null) {
 			tableName = conntentModel.getCmTableName();
 		}
 		// 查找所有符合条件的文章实体
-		articleList = articleDao.queryListForSearch(tableName, whereMap, page, websiteId,ids,orders);
+		articleList = articleDao.queryListForSearch(tableName, whereMap, websiteId,ids,orders);
 		return articleList;
 	}
 

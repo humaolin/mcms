@@ -177,7 +177,7 @@ public interface IArticleBiz extends IBasicBiz {
 	 * @return 记录集合
 	 */
 	@Deprecated
-	public List<ArticleEntity> queryListForSearch(ContentModelEntity conntentModel, Map whereMap, PageUtil page,
+	public List<ArticleEntity> queryListForSearch(ContentModelEntity conntentModel, Map whereMap,
 			int appId, List ids, Map orders);
 
 }

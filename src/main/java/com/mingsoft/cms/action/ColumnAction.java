@@ -9,18 +9,17 @@ import java.util.List;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import org.apache.commons.lang3.StringUtils;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.alibaba.fastjson.JSONArray;
-import com.mingsoft.base.entity.BaseEntity;
 import com.mingsoft.basic.action.BaseAction;
 import com.mingsoft.basic.biz.ICategoryBiz;
 import com.mingsoft.basic.biz.IColumnBiz;
@@ -28,15 +27,14 @@ import com.mingsoft.basic.biz.IModelBiz;
 import com.mingsoft.basic.constant.Const;
 import com.mingsoft.basic.constant.ModelCode;
 import com.mingsoft.basic.constant.e.SessionConstEnum;
-import com.mingsoft.basic.entity.CategoryEntity;
 import com.mingsoft.basic.entity.ColumnEntity;
 import com.mingsoft.basic.entity.ManagerEntity;
-import com.mingsoft.parser.IParserRegexConstant;
-import org.apache.commons.lang3.StringUtils;
 
 import net.mingsoft.basic.bean.EUListBean;
 import net.mingsoft.basic.util.BasicUtil;
 import net.mingsoft.basic.util.FileUtil;
+import net.mingsoft.basic.util.StringUtil;
+import net.mingsoft.mdiy.util.ParserUtil;
 
 
 
@@ -113,18 +111,11 @@ public class ColumnAction extends BaseAction{
 			return false;
 		}
 		//栏目属性空值验证
-		if(StringUtils.isBlank(column.getColumnType())){
+		if(StringUtils.isBlank(column.getColumnType()+"")){
 			this.outJson( response, ModelCode.COLUMN, false, getResString("err.empty", this.getResString("columnType")));
 			return false;
 		}
-		//栏目描述处理
-		if(StringUtil.checkLength(column.getColumnDescrip(), 0, 500)){
-			column.setColumnDescrip(StringUtil.subString(column.getColumnDescrip(), 500));
-		}
-		//栏目简介处理
-		if(StringUtil.checkLength(column.getColumnKeyword(), 0, 500)){
-			column.setColumnKeyword(StringUtil.subString(column.getColumnKeyword(), 500));
-		}
+		
 		return true;
 	}
 
@@ -135,7 +126,7 @@ public class ColumnAction extends BaseAction{
 	 */
 	private void columnPath(HttpServletRequest request,ColumnEntity column){
 		StringBuffer columnPath = new StringBuffer();
-		String file = this.getRealPath(request,null)+IParserRegexConstant.HTML_SAVE_PATH+File.separator+ column.getAppId();
+		String file = this.getRealPath(request,null)+ParserUtil.HTML+File.separator+ column.getAppId();
 		String delFile = "";
 		//修改栏目路径时，删除已存在的文件夹
 		column = (ColumnEntity) columnBiz.getEntity(column.getCategoryId());
@@ -150,7 +141,7 @@ public class ColumnAction extends BaseAction{
 			file = file + File.separator + column.getCategoryId();
 		} else {
 			List<ColumnEntity> list = columnBiz.queryParentColumnByColumnId(column.getCategoryId());
-			if(!StringUtils.isBlank(list)){
+			if(list != null){
 				StringBuffer temp = new StringBuffer();
 				for(int i = list.size()-1; i>=0; i--){
 					ColumnEntity entity = list.get(i);
