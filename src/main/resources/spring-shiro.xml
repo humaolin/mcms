@@ -57,7 +57,7 @@
 	</bean>
 
 	<!-- 項目自定义的Realm -->
-	<bean id="baseAuthRealm" class="com.mingsoft.basic.security.BaseAuthRealm">
+	<bean id="baseAuthRealm" class="net.mingsoft.basic.security.BaseAuthRealm">
 		<property name="cacheManager" ref="cacheManager" />
 	</bean>
 	<!-- 设置系统SESSIONID, 默认为: JSESSIONID -->

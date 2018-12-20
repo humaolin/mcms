@@ -136,7 +136,6 @@ public class SearchAction extends BaseAction {
 						try {
 							value = new String(value.getBytes("ISO-8859-1"),Const.UTF8);
 						} catch (UnsupportedEncodingException e) {
-							// TODO Auto-generated catch block
 							e.printStackTrace();
 						}
 					}
@@ -160,8 +159,9 @@ public class SearchAction extends BaseAction {
 		}
 		int size = BasicUtil.getInt(ParserUtil.SIZE,10);
 		//获取总数
-		map.put("total", PageUtil.totalPage(count, size));
-		map.put("rcount", size);
+		map.put(ParserUtil.TOTAL, PageUtil.totalPage(count, size));
+		//设置页面显示数量
+		map.put(ParserUtil.RCOUNT, size);
 		//设置列表当前页
 		map.put(ParserUtil.PAGE_NO, BasicUtil.getInt(ParserUtil.PAGE_NO,1));
 		
