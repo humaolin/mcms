@@ -1,0 +1,325 @@
+/*
+*这里的值严格按照UI设计图标注值来进行设置
+*/
+/*
+*颜色
+*/
+/*
+*页面的边距
+*/
+/*
+*字体
+*/
+/*
+*头像
+*/
+/*
+*对常见的多行样式进行了方法封装，方便调用，加快开发效率
+*/
+html,
+body {
+  height: 100%;
+  width: 100%;
+  background-color: #eee !important;
+}
+html *,
+body * {
+  text-decoration: none !important;
+  outline: none !important;
+}
+html {
+  overflow-y: auto;
+}
+body {
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  color: #333;
+  font-weight: initial;
+  background: #eee !important;
+}
+.ms-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+.ms-align-center {
+  display: flex;
+  align-items: center;
+}
+.header {
+  width: 100%;
+  height: 60px;
+  padding: 20px;
+  padding-right: 0;
+  background: #0099ff;
+  font-size: 14px;
+  color: #fff;
+  font-weight: initial;
+  color: rgba(255, 255, 255, 0.65);
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+.header .header-logo {
+  width: 180px;
+  height: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-right: 14px;
+}
+.header .header-logo img {
+  width: 54px;
+  height: 23px;
+}
+.header .header-logo i {
+  font-size: 14px;
+  color: #fff;
+  font-weight: bold;
+}
+.header .header-logo i:hover {
+  cursor: pointer;
+}
+.header .header-logo .icon-active {
+  transform: rotate(180deg);
+}
+.header > ul {
+  padding: 0 30px;
+  flex: 1;
+  margin: 0;
+}
+.header > ul > li {
+  display: inline-block;
+  margin-right: 60px;
+}
+.header > ul > li > a {
+  font-size: 14px;
+  color: #fff;
+  font-weight: initial;
+  color: rgba(255, 255, 255, 0.65);
+}
+.header > ul > li > a:hover {
+  color: #fff;
+}
+.header .header-right {
+  margin-left: auto;
+  display: flex;
+  justify-content: flex-end;
+}
+.header .header-right .header-admin {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+.header .header-right .header-admin > img {
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+}
+.header .header-right .header-admin .default-head-img {
+  border-radius: 50%;
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  background: #eee;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.header .header-right .header-admin .default-head-img > i {
+  font-size: 14px;
+  color: #fff;
+  font-weight: normal;
+}
+.header .header-right .header-admin .btn-group {
+  height: 50px;
+}
+.header .header-right .header-admin .btn-group button {
+  height: 50px;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding-left: 8px !important;
+  padding-right: 0px !important;
+}
+.header .header-right .header-admin .btn-group button > span {
+  font-size: 14px !important;
+  color: #fff !important;
+  font-weight: normal !important;
+  text-shadow: none !important;
+}
+.header .header-right .header-admin .btn-group button .caret {
+  margin-left: 4px;
+}
+.header .header-right .header-admin .btn-group .dropdown-menu {
+  min-width: 112px;
+}
+.header .header-right .header-admin .btn-group .dropdown-menu li:hover {
+  cursor: pointer;
+}
+.header .header-right > span {
+  display: inline-block;
+  width: 60px;
+  height: 60px;
+  background: #0080FF;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: 20px;
+}
+.header .header-right > span:hover {
+  cursor: pointer;
+}
+.menu-full,
+.menu-fold {
+  background: #fafafa;
+  width: 200px;
+  height: calc(100% - 60px);
+  border-right: 1px solid #ddd;
+}
+.menu-full > ul,
+.menu-fold > ul {
+  margin: 0;
+}
+.menu-full > ul > li,
+.menu-fold > ul > li {
+  min-height: 40px;
+  display: inline-block;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+}
+.menu-full > ul > li .main-menu,
+.menu-fold > ul > li .main-menu {
+  width: 100%;
+  height: 40px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 0 20px;
+}
+.menu-full > ul > li .main-menu > span,
+.menu-fold > ul > li .main-menu > span {
+  margin-left: 16px;
+}
+.menu-full > ul > li .main-menu > i,
+.menu-fold > ul > li .main-menu > i {
+  font-size: 14px;
+  color: #999;
+  font-weight: initial;
+}
+.menu-full > ul > li .main-menu .icon-zhongdianzhibiaozidingyi,
+.menu-fold > ul > li .main-menu .icon-zhongdianzhibiaozidingyi {
+  font-size: 12px;
+  color: #999;
+  font-weight: initial;
+}
+.menu-full > ul > li .main-menu > i:nth-of-type(2),
+.menu-fold > ul > li .main-menu > i:nth-of-type(2) {
+  display: inline-block;
+  margin-left: auto;
+}
+.menu-full > ul > li .main-menu .active,
+.menu-fold > ul > li .main-menu .active {
+  transform: rotate(180deg);
+}
+.menu-full > ul > li .main-menu:hover,
+.menu-fold > ul > li .main-menu:hover {
+  cursor: pointer;
+  color: #0099ff;
+}
+.menu-full > ul > li > ul,
+.menu-fold > ul > li > ul {
+  display: none;
+  width: 100%;
+  height: auto;
+}
+.menu-full > ul > li > ul > li,
+.menu-fold > ul > li > ul > li {
+  padding: 0 20px 0 50px;
+  width: 100%;
+  height: 40px;
+  text-align: left;
+  line-height: 40px;
+}
+.menu-full > ul > li > ul > li:hover,
+.menu-fold > ul > li > ul > li:hover {
+  cursor: pointer;
+  color: #0099ff;
+}
+.menu-full > ul > li > ul .sub-item-active,
+.menu-fold > ul > li > ul .sub-item-active {
+  border-left: 2px solid #0099ff;
+  background: #fff;
+  color: #0099ff;
+}
+.menu-full > ul > li .sub-active,
+.menu-fold > ul > li .sub-active {
+  display: block;
+  background: #f2f2f2;
+}
+.menu-fold {
+  width: 60px;
+  height: calc(100% - 60px);
+}
+.menu-fold > ul > li {
+  position: relative;
+}
+.menu-fold > ul > li .main-menu span,
+.menu-fold > ul > li .main-menu .icon-xia {
+  display: none !important;
+}
+.menu-fold > ul > li .main-menu-active {
+  border: 1px solid #ddd;
+  border-left: none;
+  border-right: none;
+  background: #fff;
+  position: relative;
+  right: -1px;
+  z-index: 2;
+}
+.menu-fold > ul > li > ul {
+  position: absolute;
+  background: #fff;
+  border: 1px solid #ddd;
+  width: 160px;
+  height: auto;
+  left: 59px;
+  top: 0px;
+  z-index: 5;
+}
+.menu-fold > ul > li > ul > li:hover {
+  font-size: 14px;
+  color: #333;
+  font-weight: bold;
+  background: #fafafa;
+}
+.menu-fold > ul > li > ul .sub-item-active {
+  border-left: none;
+  background: #fafafa;
+  color: #0099ff;
+  font-size: 14px;
+  color: #333;
+  font-weight: bold;
+}
+.menu-fold > ul > li .sub-active {
+  background: #fff !important;
+  box-shadow: 2px 3px 5px 0.1px rgba(0, 0, 0, 0.1);
+}
+.index {
+  margin: 12px !important;
+  background: #fff;
+  margin: 12px;
+  position: absolute;
+  top: 60px;
+  left: 200px;
+  width: calc(100% - 224px);
+  height: calc(100% - 84px);
+}
+.index-active {
+  width: calc(100% - 84px);
+  height: calc(100% - 84px);
+  left: 60px;
+}

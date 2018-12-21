@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title></title>
+		<!--引入头部-->
+		<!--#include virtual="include/head-file.htm" --> 
+
+	</head>
+	<body>
+		<!--#include virtual="include/header.htm" --> 
+
+		<div class="app">{{message}}</div>
+
+		<!--#include virtual="include/footer.htm" --> 
+	</body>
+
+	<script type="module">
+
+		//ES6 写法模拟，script标签的type必须为module ，ie浏览器存在兼容性问题
+		import Model from "./model/Model.js"
+		let model = new Model();
+		
+		new Vue({
+			el:".app",
+			data:{
+				message:"hello word",
+			},
+		})
+	</script>
+</html>

@@ -1,0 +1,130 @@
+<!-- 菜单栏目 -->
+<div :class="['menu-full',{'menu-fold':menuFoldActive}]" id='menu'>
+    <ul>
+        <li v-for='(list,index) of menuList' :key='index'>
+            <div class="main-menu" @click='menuActive(index)' @mouseover='mouseoverMenu(index)'>
+                <i :class="['iconfont',list.icon]"></i>
+                <span v-text='list.title'></span>
+                <i class="iconfont icon-xia" :ref="'icon-xia'+index"></i>
+            </div>
+            <ul v-if='list.subMenu' :ref='index'>
+                <li v-for='(sub,index) of list.subMenu' :key='index' v-text='sub.title' @click.self.stop='subActive(sub)'></li>
+            </ul>
+        </li>
+    </ul>
+</div>
+<script>
+    var menuVue = new Vue({
+        el: '#menu',
+        data: {
+            menuList: [{
+                icon: 'icon-bianji',
+                title: '内容管理',
+                subMenu: [{
+                        title: '文章管理',
+                        url: './article-management.htm'
+                    },
+                    {
+                        title: '栏目管理',
+                        url: './article-management.htm'
+                    }
+                ]
+            }, {
+                icon: 'icon-huiyuandaochudaoru',
+                title: '会员中心',
+                subMenu: [{
+                        title: '用户管理',
+                        url: './article-management.htm'
+                    },
+                    {
+                        title: '用户分类',
+                        url: './article-management.htm'
+                    }
+                ]
+            }, {
+                icon: 'icon-quanxian',
+                title: '权限管理',
+                subMenu: [{
+                        title: '管理员权限',
+                        url: './article-management.htm'
+                    },
+                    {
+                        title: '自定义权限',
+                        url: './article-management.htm'
+                    }
+                ]
+            }, {
+                icon: 'icon-zhongdianzhibiaozidingyi',
+                title: '自定义管理',
+                subMenu: [{
+                        title: '管理员权限',
+                        url: './article-management.htm'
+                    },
+                    {
+                        title: '自定义权限',
+                        url: './article-management.htm'
+                    }
+                ]
+            }, {
+                icon: 'icon-xitongpeizhi',
+                title: '系统管理',
+                subMenu: [{
+                        title: '管理员权限',
+                        url: './article-management.htm'
+                    },
+                    {
+                        title: '自定义权限',
+                        url: './article-management.htm'
+                    }
+                ]
+            }],
+            menuFoldActive: false, //菜单折叠
+        },
+        methods: {
+            // 菜单折叠
+            menuFold: function (event, index) {
+                $('.main-menu').each(function () {
+                    $(this).removeClass('main-menu-active')
+                })
+                $('.sub-active').each(function () {
+                    $(this).removeClass('sub-active')
+                })
+                event.currentTarget.classList.toggle('main-menu-active')
+                this.$refs[index][0].classList.toggle('sub-active') //子菜单
+            },
+            // 鼠标点击菜单栏
+            menuActive: function (index) {
+                let that = this;
+                if (this.menuFoldActive) {
+                    // 菜单折叠
+                    that.menuFold(event, index)
+                } else {
+                    // 菜单未折叠
+                    this.$refs['icon-xia' + index][0].classList.toggle('active') //箭头样式切换
+                    that.$refs[index][0].classList.toggle('sub-active') //子菜单
+                }
+            },
+            mouseoverMenu: function (index) {
+                if (this.menuFoldActive) {
+                    // 菜单折叠
+                    this.menuFold(event, index)
+                }
+            },
+            // 点击子菜单
+            subActive: function (sub) {
+                let that = this
+                // $('li').each(function () {
+                //         $(this).removeClass('sub-item-active')
+                // })
+                // event.target.classList.add('sub-item-active')
+                $('.sub-active').each(function () {
+                    $(this).removeClass('sub-active').fadeOut(200)
+                })
+                $('.main-menu').each(function () {
+                    $(this).removeClass('main-menu-active')
+                })
+                indexVue.tabs.push({title:sub.title,url:sub.url})
+            }
+        }
+    })
+</script>

@@ -1,1 +1,6 @@
 /target/
+.settings/*
+node_modules/
+less.bat
+less.js
+package-lock.json

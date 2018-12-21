@@ -1,0 +1,61 @@
+<!-- 头部导航 -->
+<div class="header">
+    <!-- logo -->
+    <div class="header-logo">
+        <img src="../images/logo.png">
+        <i class="iconfont icon-liebiaoxiangzuo" @click='menuFold' ref='iconActive'></i>
+    </div>
+    <ul>
+        <li><a href="#">内容管理</a></li>
+        <li><a href="#">会员管理</a></li>
+        <li><a href="#">自定义管理</a></li>
+        <li><a href="#">权限管理</a></li>
+        <li><a href="#">系统管理</a></li>
+    </ul>
+    <!-- 导航右部分 -->
+    <div class="header-right">
+        <!-- 搜索 -->
+        <!-- <i class="iconfont"></i> -->
+        <!-- 通知 -->
+        <!-- <i class="iconfont"></i> -->
+        <div class="header-admin">
+            <img v-if='peopleInfo.pubIcon' :src='peopleInfo.pubIcon'>
+            <span v-else class="default-head-img"><i class="icon-yonghu iconfont"></i></span>
+            <div class="btn-group">
+                <button class="btn btn-default btn-lg dropdown-toggle" type="button" data-toggle="dropdown"
+                    aria-haspopup="true" aria-expanded="false">
+                    <span v-text='peopleInfo.name'></span><span class="caret"></span>
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a>修改密码</a></li>
+                    <li><a>退出</a></li>
+                </ul>
+            </div>
+        </div>
+        <span>
+            <i class="iconfont icon-gengduo1"></i>
+        </span>
+    </div>
+</div>
+<script>
+    var headerVue = new Vue({
+        el: '.header',
+        data: {
+            peopleInfo: {
+                name: '铭飞科技',
+                pubIcon: 'http://thirdwx.qlogo.cn/mmopen/vi_32/5Rsap9gwh3P4jedZib3KMcn1Z85U6sLs2robiaOdWJWibIKZeiazVbBUSnDkF2pfSH6MtjhYmebNRoSsMusTENJmrA/132'
+            }
+        },
+        methods:{
+            menuFold:function(){
+               menuVue.menuFoldActive = !menuVue.menuFoldActive;
+               this.$refs.iconActive.classList.toggle('icon-active')
+               indexVue.$refs.indexActive.classList.toggle('index-active');
+               console.log('123',2342);
+            }
+        },
+        mounted: function () {
+
+        }
+    })
+</script>
