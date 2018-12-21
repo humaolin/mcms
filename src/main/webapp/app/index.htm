@@ -1,27 +1,51 @@
 <!DOCTYPE html>
 <html>
-	<head>
-		<meta charset="UTF-8">
-		<title></title>
-		<!--引入头部-->
-		<!--#include virtual="include/head-file.htm" --> 
 
-	</head>
-	<body>
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <!--引入头部-->
+    <!--#include virtual="include/head-file.htm" -->
+	<!-- 引入内容区域组件 -->
+	<!--#include virtual="components/content.htm" -->
+</head>
 
-		<!--#include virtual="include/header.htm" --> 
+<body>
+    <!-- 引入菜单 -->
+    <!--#include virtual="include/menu.htm" -->
+    <!-- 引入头部 -->
+    <!--#include virtual="include/header.htm" -->
+    <div class='index' ref='indexActive'>
+        <div class="index-tabs">
+			<Tabs type="card" closable @on-tab-remove="handleTabRemove" v-if='tabs.length'>
+					<Tab-Pane :label="tab.title" v-if="tab0" v-for="(tab,index) in tabs" :key="tab.index" @getTime='handleClick'>
+						文章页面
+					</Tab-Pane>
+			</Tabs>
+        </div>
+    </div>
+</body>
 
-		<div class="app">{{message}}</div>
-
-		
-	</body>
 </html>
 
 <script>
-	new Vue({
-		el:".app",
-		data:{
-			message:"hello word",
+    var indexVue = new Vue({
+        el: ".index",
+        data: {
+			tabs:[],
+			tab0: true,
+			tab1: true,
+			tab2: true
 		},
-	})
+		methods:{
+			handleTabRemove (name) {
+                this['tab' + name] = false;
+			},
+		},
+		watch:{
+			tabs:function(n,o){
+				console.log('n',n);
+			}
+		},
+    })
 </script>

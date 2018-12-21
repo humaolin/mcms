@@ -46,13 +46,48 @@ body {
     color: rgba(255, 255, 255, .65);
     .ms-flex(flex-start);
     align-items: center;
+    position: absolute;
+    top: 0;
+    left: 0;
     .header-logo {
         .ms-width-height(180px, auto);
         .ms-flex();
         align-items: center;
         padding-right: @listPadding;
+        position: relative;
         img {
             .ms-width-height(54px, 23px);
+        }
+        // 版本号
+        .version{
+            position: absolute;
+            right: 80px;
+            top:-9px;
+            background: #fff;
+            .ms-font(12px, @defalutColor);
+            .ms-width-height(42px, 15px);
+            text-align: center;
+            user-select: none;
+            line-height: 15px;
+            &::after{
+                .ms-width-height(42px, 15px);
+                content: '';
+                display: block;
+                background: transparent;
+                border: 1px solid #fff;
+                position: absolute;
+                left: 2px;
+                top: 2px;
+                border-top: none;
+            }
+            // 三角形
+            .icon-zhijiao-triangle{
+                .ms-font(8px, #fff);
+                position: absolute;
+                left: -1px;
+                top: 10px;
+                transform: rotate(90deg);
+            }
         }
         i {
             .ms-font(@defalutSize, #fff, bold);
@@ -69,18 +104,72 @@ body {
         padding: 0 30px;
         flex: 1;
         margin: 0;
+        user-select: none;
         >li {
             display: inline-block;
             margin-right: 60px;
-            >a {
-                .ms-font(@defalutSize, #fff);
+            .ms-font(@defalutSize, #fff);
+            color: rgba(255, 255, 255, .65);
+            &:hover {
+                color: #fff;
+                cursor: pointer;
+            }
+            // 更多图标
+            .icon-gengduo2{
+                .ms-font(14px, #fff, normal);
                 color: rgba(255, 255, 255, .65);
                 &:hover {
                     color: #fff;
+                    cursor: pointer;
                 }
             }
         }
-    } // 头部右部分
+    } 
+    // 快捷菜单
+    .shortcut-menu{
+        position: absolute;
+        background: #fff;
+        color: #333;
+        width: 680px;
+        left: 200px;
+        top: 0;
+        padding: 20px;
+        z-index: 9;
+        .ms-flex(flex-start);
+        flex-wrap: wrap;
+        border:1px solid @borderColor;
+        box-shadow: 2px 3px 5px 0.1px rgba(0,0,0,.1);
+        user-select: none;
+        >li{
+            min-width: 100px;
+            .ms-line-height(50px);
+            .ms-font(@defalutSize, @defalutColor, normal);
+            margin: 0;
+            text-align: center;
+            &:hover{
+                cursor: pointer;
+                color: @themeColor;
+            }
+        }
+        // 更多图标
+        i{
+            .ms-font(@defalutSize, @defalutColor, normal);
+            position: absolute;
+            top: 19px;
+            right: 34px;
+            &:hover{
+                cursor: pointer;
+            }
+        }
+    }
+    // 快捷菜单过渡
+    .shortcutMenu-enter-active, .shortcutMenu-leave-active{
+        transition: all .4s ease;
+    }
+    .shortcutMenu-enter, .shortcutMenu-leave-to {
+        opacity: 0;
+      }
+    // 头部右部分
     .header-right {
         margin-left: auto;
         .ms-flex(flex-end);
@@ -147,9 +236,14 @@ body {
 .menu-full,.menu-fold {
     background: #fafafa;
 	.ms-width-height(200px, calc(~'100% - 60px'));
-	border-right: 1px solid @borderColor;
+    border-right: 1px solid @borderColor;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    // transition: width .4s;
     >ul {
         margin: 0;
+        padding-top: 26px;
         >li {
             min-height: 40px;
             display: inline-block;
@@ -161,18 +255,20 @@ body {
 				.ms-width-height(100%, 40px);
 				.ms-flex(flex-start);
 				align-items: center;
-				padding: 0 20px;
+                padding: 0 20px;
+                margin-bottom: 10px;
                 // 标题文字
                 >span {
                     margin-left: 16px;
                 }
+                // 标题图标
                 >i {
-                    .ms-font(14px, #999);
-				}
+                    .ms-font(18px, #999);
+                }
 				// 调整自定义管理图标
 				.icon-zhongdianzhibiaozidingyi{
 					.ms-font(12px, #999);
-				}
+                }
                 >i:nth-of-type(2) {
                     display: inline-block;
                     margin-left: auto;
@@ -215,7 +311,8 @@ body {
 }
 // 菜单折叠
 .menu-fold{
-	.ms-width-height(60px, calc(~'100% - 60px'));
+    .ms-width-height(60px, calc(~'100% - 60px'));
+    // transition: width .4s ease;
 	>ul{
 		>li{
 			position: relative;
@@ -249,14 +346,15 @@ body {
                         background: #fafafa;
 					}
 				}
-				// 子菜单激活状态
+				// 子菜单列表项激活状态
 				.sub-item-active{
 					border-left: none;
 					background: #fafafa;
 					color: @themeColor;
 					.ms-font(@h2,@titleColor,bold);
 				}
-			}
+            }
+            // 子菜单盒子激活样式
 			.sub-active{
 				background: #fff !important;
 				box-shadow: 2px 3px 5px 0.1px rgba(0,0,0,.1);
@@ -268,19 +366,49 @@ body {
 // 首页基本样式
 .index{
     background: #fff;
-    margin:@warpperMargin !important;
+    // margin:@warpperMargin;
     background: #fff;
-    margin: 12px;
     position: absolute;
     top: 60px;
     left: 200px;
-    .ms-width-height(calc(~'100% - 224px'), calc(~'100% - 84px'));
+    .ms-width-height(calc(~'100% - 200px'), calc(~'100% - 60px'));
     .index-tabs{
-        
+        .ms-width-height(100%);
+        // 打开的tab页面
+        >ul{
+            margin: 0;
+            .ms-width-height(100%,40px);
+            background: #fafafa;
+            >li{
+                min-width: 100px;
+                height: 40px;
+                .ms-font(@defalutSize,@defalutColor);
+                display: inline-block;
+                padding:5px;
+                border:1px solid @borderColor;
+                text-align: center;
+                line-height: 30px;
+                &:hover{
+                    cursor: pointer;
+                }
+                >span{
+                    float: right;
+                }
+                &::after{
+                    content: '';
+                    display: block;
+                    clear: both;
+                }
+            }
+        }
+        // 打开的iframe页面
+        .tab-warp{
+            .ms-width-height(100%, calc(~'100% - 40px'));
+        }
     }
 }
 // 菜单折叠
 .index-active{
-    .ms-width-height(calc(~'100% - 84px'), calc(~'100% - 84px'));
+    .ms-width-height(calc(~'100% - 60px'), calc(~'100% - 60px'));
     left: 60px;
 }
