@@ -94,7 +94,7 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction {
 	public void diy(@PathVariable(value = "diy") String diy, HttpServletRequest req, HttpServletResponse resp) {
 		Map map = BasicUtil.assemblyRequestMap();
 		//动态解析
-		map.put(ParserUtil.IS_DO,false);
+		map.put(ParserUtil.IS_DO,true);
 		//解析后的内容
 		String content = "";
 		PageEntity page = new PageEntity();
