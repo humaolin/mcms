@@ -2,7 +2,7 @@
 <div class="header">
     <!-- logo -->
     <div class="header-logo">
-        <img src="../images/logo.png">
+        <img src="images/logo.png">
         <template><div class="version">{{msVersion}}<i class='iconfont icon-zhijiao-triangle'></i></div></template>
         <i class="iconfont icon-liebiaoxiangzuo" @click='menuFold' ref='iconActive'></i>
     </div>
@@ -36,7 +36,7 @@
                     aria-haspopup="true" aria-expanded="false">
                     <span v-text='peopleInfo.name'></span><span class="caret"></span>
                 </button>
-                <ul class="dropdown-menu">
+                <ul class="dropdown-menu dropdown-menu-right">
                     <li><a>修改密码</a></li>
                     <li><a>退出</a></li>
                 </ul>

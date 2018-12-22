@@ -1,15 +1,97 @@
+<!--引入头部-->
+<!--#include virtual="include/head-file.htm" -->
+<link href="css/article-management.css" type="text/css" rel="stylesheet">
 <!-- 文章管理页面 -->
 <div class="article-management">
-    这是文章管理页面
+    <!-- 左侧菜单 -->
+    <div class="article-management-menu">
+        <!-- 搜索 -->
+        <div class="article-menu-serach">
+            <div class="input-group">
+                <input type="text" class="form-control" placeholder="请输入">
+            </div>
+            <i class="iconfont icon-sousuo"></i>
+        </div>
+    </div>
+    <!-- 右侧 -->
+    <div class="article-management-content">
+        <div class="article-content-head">
+            <!-- 按钮组 -->
+            <div class="btn-group">
+                <button type="button" class="btn btn-default btn-primary" @click.stop='form'>
+                    <i class="iconfont icon-zengjia"></i>添加
+                </button>
+                <button type="button" class="btn btn-default btn-danger">
+                    <i class="iconfont icon-shanchu"></i>删除
+                </button>
+                <div class="btn-right">
+                    <template v-for='(btn,index) of btnGroup'>
+                        <button type="button" class="btn btn-default" :key='index'>
+                            <i :class="['iconfont',btn.iconType]"></i>{{btn.title}}
+                        </button>
+                    </template>
+                </div>
+            </div>
+            <!-- 表单 -->
+            <form class="article-content-form" id='articleAontentForm' role="search">
+                <div class="form-group col-sm-4">
+                    <label class="control-label col-sm-5">文章属性:</label>
+                    <div class="col-sm-8">
+                        <input class="form-control" placeholder="请输入" type="text"/>
+                    </div>
+                </div>
+                <div class="form-group col-sm-5">
+                    <label class="control-label col-sm-4">文章标题:</label>
+                    <div class="col-sm-8">
+                        <select class="form-control">
+                            <option>请输入</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="search-btn-group">
+                    <button class="btn btn-default btn-primary"><i class="iconfont icon-sousuo"></i>查询</button>
+                    <button class="btn btn-default"><i class="iconfont icon-zhongzhi"></i>重置</button>
+                </div>
+            </form>
+        </div>
+        <iframe src="./article-management-detail.htm"></iframe>
+    </div>
 </div>
 <script type="application/javascript">
     var articleManagementVue = new Vue({
         el: '.article-management',
         data: {
-
+            btnGroup: [{
+                    title: '收缩',
+                    iconType: 'icon-shousuoshangjiantou'
+                },
+                {
+                    title: '刷新',
+                    iconType: 'icon-shuaxin'
+                },
+                {
+                    title: '重置',
+                    iconType: 'icon-zhongzhi'
+                },
+                {
+                    title: '返回',
+                    iconType: 'icon-ai207'
+                },
+                {
+                    title: '更多',
+                    iconType: 'icon-ai238'
+                }
+            ]
         },
         methods: {
+            // 打开模态框
+            form:function(){
+                console.log('21',3432423);
+                //请求地址，对应的是表单页面，function是弹窗展开是调用的回调方法
+                openModal('article-add-form.htm', function () {
 
+                });
+            }
         }
     })
 </script>

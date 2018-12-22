@@ -6,8 +6,6 @@
     <title></title>
     <!--引入头部-->
     <!--#include virtual="include/head-file.htm" -->
-	<!-- 引入内容区域组件 -->
-	<!--#include virtual="components/content.htm" -->
 </head>
 
 <body>
@@ -17,9 +15,9 @@
     <!--#include virtual="include/header.htm" -->
     <div class='index' ref='indexActive'>
         <div class="index-tabs">
-			<Tabs type="card" closable @on-tab-remove="handleTabRemove" v-if='tabs.length'>
-					<Tab-Pane :label="tab.title" v-if="tab0" v-for="(tab,index) in tabs" :key="tab.index" @getTime='handleClick'>
-						文章页面
+			<Tabs type="card" closable @on-tab-remove="handleTabRemove" v-if='tabs.length' :animated="false" >
+					<Tab-Pane :label="tab.title"  v-for="(tab,index) in tabs" :key="tab.index" :name='tab.url' v-if="tab0">
+						<iframe :src='tab.url'></iframe>
 					</Tab-Pane>
 			</Tabs>
         </div>
@@ -33,9 +31,8 @@
         el: ".index",
         data: {
 			tabs:[],
-			tab0: true,
-			tab1: true,
-			tab2: true
+			tab0:true,
+			menuList:menuVue.menuList
 		},
 		methods:{
 			handleTabRemove (name) {
@@ -45,7 +42,7 @@
 		watch:{
 			tabs:function(n,o){
 				console.log('n',n);
-			}
+			},
 		},
     })
 </script>

@@ -1,0 +1,142 @@
+@import 'app.less';
+// 文章管理
+.article-management{
+    .ms-flex(flex-start);
+    // 左侧
+    .article-management-menu{
+        .ms-width-height(200px,100%);
+        border-right: 1px solid @borderColor;
+        background: #fff;
+        padding: @listPadding;
+        .article-menu-serach{
+            position: relative;
+            .input-group{
+                input{
+                    border-radius:4px;
+                    height: 30px !important;
+                }
+                input::-webkit-input-placeholder{
+                    .ms-font(12px,@auxiliaryColor);
+                }
+            }
+            .icon-sousuo{
+                position: absolute;
+                right:  @listPadding;
+                top:50%;
+                transform: translateY(-50%);
+                .ms-font(@auxiliarySize,@auxiliaryColor);
+                z-index: 2;
+            }
+            
+        }
+    }
+    // 右侧
+    .article-management-content{
+        flex: 1;
+        .ms-flex(flex-start);
+        flex-direction: column;
+        .article-content-head{
+            .ms-width-height(100%,113px);
+            .ms-flex(flex-start);
+            flex-direction: column;
+            align-items: center;
+            background: #fff;
+            .btn-group{
+                padding: @listPadding;
+                .ms-flex(flex-start);
+                align-items: center;
+                width: 100%;
+                border-bottom:1px solid @borderColor;
+                button{
+                    border-color:@borderColor !important;
+                    box-shadow: none !important;
+                    .ms-flex();
+                    align-items: center;
+                    margin-right:10px;
+                    border-radius: 4px !important;
+                    text-shadow: none !important;
+                    .ms-width-height(70px,30px);
+                    line-height: 18px;
+                    >i{
+                        .ms-font(@defalutSize,#fff);
+                        margin-right:4px;
+                    } 
+                }
+                .btn-right{
+                    .ms-flex(flex-end);
+                    align-items: center;
+                    flex:1;
+                    button{
+                        background: #fafafa;
+                        >i{
+                            .ms-font(@defalutSize,@defalutColor);
+                        }
+                    }
+                    button:last-child{
+                        margin-right: 0;
+                    }
+                }
+                &::after{
+                    content: '';
+                    display: block;
+                    clear: both;
+                }
+            }
+            // 表单
+            >form{
+                .ms-width-height(100%);
+                padding:18px 0 0 20px;
+                input,select{
+                    .ms-width-height(100%,30px);
+                }
+                .form-group{
+                    padding-left:0 !important;
+                }
+                label{
+                    .ms-font(@defalutSize,@defalutColor);
+                    line-height: 30px;
+                    margin: 0;
+                    padding:0;
+                    padding-right: 16px;
+                    width: auto;
+                }
+                .col-sm-8{
+                    margin: 0;
+                    padding: 0;
+                }
+                .search-btn-group{
+                    float: right;
+                    margin-right:@listPadding;
+                    &::after{
+                        content: '';
+                        clear: both;
+                        display: block;
+                    } 
+                    >button{
+                        display: inline-block;
+                        border-color:@borderColor !important;
+                        text-shadow: none !important;
+                        .ms-width-height(70px,30px);
+                        line-height: 18px;
+                        >i{
+                            .ms-font(@defalutSize,#fff);
+                            margin-right:4px;
+                        }
+                        .icon-zhongzhi{
+                            .ms-font(@defalutSize,@defalutColor);
+                        }
+                    }
+                }
+            }
+        }
+        iframe{
+            .ms-width-height(calc(~'100% - 28px'),calc(~'100% - 140px'));
+            margin: @warpperMargin;
+        }
+        
+    }
+    // 主题按钮
+    .btn-primary{
+        background: @themeColor !important;
+    }
+}
