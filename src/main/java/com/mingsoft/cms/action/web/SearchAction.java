@@ -167,6 +167,8 @@ public class SearchAction extends BaseAction {
 		map.put(SEARCH, searchMap);
 		//动态解析
 		map.put(ParserUtil.IS_DO,true);
+		//设置动态请求的模块路径
+		map.put(ParserUtil.MODEL_NAME, "mcms");
 		//解析后的内容
 		String content = "";
 		try {
