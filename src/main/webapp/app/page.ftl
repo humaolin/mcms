@@ -5,14 +5,14 @@
     <meta charset="UTF-8">
     <title></title>
     <!--引入头部-->
-    <!--#include virtual="include/head-file.htm" -->
+    <!--#include virtual="include/head-file.ftl" -->
 </head>
 
 <body>
     <!-- 引入菜单 -->
-    <!--#include virtual="include/menu.htm" -->
+    <!--#include virtual="menu.ftl" -->
     <!-- 引入头部 -->
-    <!--#include virtual="include/header.htm" -->
+    <!--#include virtual="header.ftl" -->
     <div class='index' ref='indexActive'>
         <div class="index-tabs">
 			<Tabs type="card" closable @on-tab-remove="handleTabRemove" v-if='tabs.length' :animated="false" >

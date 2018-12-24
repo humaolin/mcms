@@ -104,33 +104,34 @@ public class ArticleAction extends BaseAction {
 	@RequestMapping("/{basicId}/detail")
 	@ResponseBody
 	public void detail(@PathVariable int basicId, HttpServletRequest request, HttpServletResponse response) {
-		ArticleEntity article = articleBiz.getById(basicId);
-		if (article == null) {
-			this.outJson(response, "");
-			return;
-		}
-		// 获取文章栏目id获取栏目实体
-		ColumnEntity column = (ColumnEntity) columnBiz.getEntity(article.getBasicCategoryId());
-		ContentModelEntity contentModel = (ContentModelEntity) contentModelBiz
-				.getEntity(column.getColumnContentModelId());
-
-		// 判断内容模型的值
-		if (contentModel != null) {
-			Map where = new HashMap();
-			// 压入basicId字段的值
-			where.put("basicId", basicId);
-			// 遍历所有的字段实体,得到字段名列表信息
-			List<String> listFieldName = new ArrayList<String>();
-			listFieldName.add("basicId");
-			// 查询新增字段的信息
-			List fieldLists = fieldBiz.queryBySQL(contentModel.getCmTableName(), listFieldName, where);
-			if (fieldLists.size() > 0) {
-				Map map = (Map) fieldLists.get(0);
-				article.setExtendsFields(map);
-			}
-		}
-
-		this.outJson(response, JSONObject.toJSONStringWithDateFormat(article, "yyyy-MM-dd hh:mm:ss"));
+		System.out.println(BasicUtil.getSession("xxx"));
+		//ArticleEntity article = articleBiz.getById(basicId);
+//		if (article == null) {
+//			this.outJson(response, "");
+//			return;
+//		}
+//		// 获取文章栏目id获取栏目实体
+//		ColumnEntity column = (ColumnEntity) columnBiz.getEntity(article.getBasicCategoryId());
+//		ContentModelEntity contentModel = (ContentModelEntity) contentModelBiz
+//				.getEntity(column.getColumnContentModelId());
+//
+//		// 判断内容模型的值
+//		if (contentModel != null) {
+//			Map where = new HashMap();
+//			// 压入basicId字段的值
+//			where.put("basicId", basicId);
+//			// 遍历所有的字段实体,得到字段名列表信息
+//			List<String> listFieldName = new ArrayList<String>();
+//			listFieldName.add("basicId");
+//			// 查询新增字段的信息
+//			List fieldLists = fieldBiz.queryBySQL(contentModel.getCmTableName(), listFieldName, where);
+//			if (fieldLists.size() > 0) {
+//				Map map = (Map) fieldLists.get(0);
+//				article.setExtendsFields(map);
+//			}
+//		}
+//
+//		this.outJson(response, JSONObject.toJSONStringWithDateFormat(article, "yyyy-MM-dd hh:mm:ss"));
 	}
 
 
