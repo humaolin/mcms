@@ -19,6 +19,21 @@
         data: {
             menuList: [{
                     icon: 'icon-bianji',
+                    title: '模板页面',
+                    subMenu: [{
+                            title: '左右布局',
+                            url: './layout.ftl'
+                        },{
+                            title: '列表',
+                            url: './list.ftl'
+                        },
+                        {
+                            title: '表单',
+                            url: './form.ftl'
+                        }
+                    ]
+                },{
+                    icon: 'icon-bianji',
                     title: '内容管理',
                     subMenu: [{
                             title: '文章管理',

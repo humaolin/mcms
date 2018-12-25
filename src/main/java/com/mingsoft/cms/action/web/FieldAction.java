@@ -39,6 +39,8 @@ import com.mingsoft.basic.entity.ColumnEntity;
 import com.mingsoft.mdiy.entity.ContentModelEntity;
 import com.mingsoft.mdiy.entity.ContentModelFieldEntity;
 
+import net.mingsoft.basic.util.BasicUtil;
+
 /**
  * 
  * 
@@ -96,6 +98,9 @@ public class FieldAction extends BaseAction{
 	@RequestMapping("/{columId}/getEntity")
 	@ResponseBody
 	public void getEntity(@PathVariable int columId,HttpServletRequest request, HttpServletResponse response) {
+		System.out.println("111");
+		BasicUtil.setSession("xxx", "888");
+		System.err.println("session:"+BasicUtil.getSession("xxx"));
 		//获取字段名称
 		String fieldFieldName = request.getParameter("fieldFieldName");
 		//根据栏目id获取栏目实体

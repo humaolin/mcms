@@ -29,64 +29,60 @@
     }
 })(jQuery, window, document);
 
-/**
- * 顶层window
- */
-function topIframe () {
-    return window.top;
-}
-/**
- * 获取projectIframe窗体对象
- */
-// function projectIframe() {
-// 	return $($('#mainFrame', parent.document)[0].contentDocument).find('#projectIframe')[0].contentWindow;
-// }
 
 
-/**
- * 在顶层主界面弹窗显示url内容
- * @param  {[string]} url  [资源文件地址]
- * @param  {[function]} func [弹窗显示后调用的方法]
- * @return {[type]}      [description]
- */
-function openModal(url, func) {
+(function(window) {
+    var bootstrap = {
+        /**
+         * 在顶层主界面弹窗显示url内容
+         * @param  {[string]} url  [资源文件地址]
+         * @param  {[function]} func [弹窗显示后调用的方法]
+         * @return {[type]}      [description]
+         */
+        openModal:function(url, func) {
 
-    var modalId = "modal-"+new Date().getTime();
-    // 为角色管理模态框加宽
-    window.top.$("body").append('<div class="modal fade" tabindex="-1" role="dialog" id="'+modalId+'"><div class="modal-dialog" role="document"><div class="modal-content"></div></div></div>');
+            var modalId = "modal-"+new Date().getTime();
+            // 为角色管理模态框加宽
+            window.top.$("body").append('<div class="modal fade" tabindex="-1" role="dialog" id="'+modalId+'"><div class="modal-dialog" role="document"><div class="modal-content"></div></div></div>');
 
-    count = 0
-    var modal = window.top.$("#"+modalId);
-    modal.find('.modal-content').load(url + "?t=" + new Date().getTime(), function() {
-        modal.modal();
-    });
+            count = 0
+            var modal = window.top.$("#"+modalId);
+            modal.find('.modal-content').load(url + "?t=" + new Date().getTime(), function() {
+                modal.modal();
+            });
 
-    modal.on('show.bs.modal', function(e) {
-        if (++count == 1) { //防止多次调用，boostrap的modalbug
-            var form = modal.find('form');
-            if (form.length > 0) {
-                form[0].reset();
-                var bootstrapValidator = form.data('bootstrapValidator');
-                if (bootstrapValidator != undefined) {
-                    bootstrapValidator.resetForm(true);
+            modal.on('show.bs.modal', function(e) {
+                if (++count == 1) { //防止多次调用，boostrap的modalbug
+                    var form = modal.find('form');
+                    if (form.length > 0) {
+                        form[0].reset();
+                        var bootstrapValidator = form.data('bootstrapValidator');
+                        if (bootstrapValidator != undefined) {
+                            bootstrapValidator.resetForm(true);
+                        }
+                    }
+
+                    if (func != undefined) {
+                        eval(func());
+                    }
                 }
-            }
 
-            if (func != undefined) {
-                eval(func());
-            }
+            })
+
+            modal.on('hidden.bs.modal', function(e) {
+                window.top.$("#"+modalId).remove();
+            })
         }
 
-    })
-
-    modal.on('hidden.bs.modal', function(e) {
-        window.top.$("#"+modalId).remove();
-    })
-}
-
-/**
- * 关闭对应 openModal打开的弹窗
- */
-function closeModal(){
-	window.top.$(".modal").modal("hide");
-}
+        /**
+         * 关闭对应 openModal打开的弹窗
+         */
+        closeModal:function(){
+            window.top.$(".modal").modal("hide");
+        }
+    }
+    if (typeof ms != "object") {
+        window.ms = {};
+    }
+    window.ms.bootstrap = bootstrap;
+})(window);
