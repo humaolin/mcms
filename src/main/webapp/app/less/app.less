@@ -35,7 +35,13 @@ body {
     display: flex;
     align-items: center;
 }
-
+// select2样式重置
+.ms-select2 + .select2-container .select2-selection--single{
+    height:34px !important;
+    .select2-selection__rendered{
+        line-height: 34px !important;
+    }
+}
 // 头部导航样式
 .header {
     .ms-width-height(100%, 60px);
@@ -445,6 +451,21 @@ body {
     }
     
 }
+.ivu-tabs-tab:hover .ivu-icon-ios-close{
+    // width:22px;
+    -webkit-transform:none !important;
+    transform:none !important;
+    margin-right:0px;
+}
+.ivu-tabs-tab{
+    min-width: 100px;
+    .ivu-icon-ios-close{
+        width: 22px !important;
+    }
+    &:hover{
+        width: initial !important;
+    }
+}
 
 //表格基本样式
 .table-base {
@@ -520,5 +541,12 @@ body {
 }
 //隐藏表格的边框
 .fixed-table-container {
+    border: none !important;
+}
+
+// 重写主色调按钮
+.btn-primary{
+    background: @themeColor !important;
+    background-color: @themeColor !important;
     border: none !important;
 }

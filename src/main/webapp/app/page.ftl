@@ -15,8 +15,8 @@
     <!--#include virtual="header.ftl" -->
     <div class='index' ref='indexActive'>
         <div class="index-tabs">
-			<Tabs type="card" closable @on-tab-remove="handleTabRemove" v-if='tabs.length' :animated="false" >
-					<Tab-Pane :label="tab.title"  v-for="(tab,index) in tabs" :key="tab.index" :name='tab.url' v-if="tab0">
+			<Tabs type="card" closable @on-tab-remove="handleTabRemove" :animated="false" @on-tab-remove='TabClose' :value='currentTab'>
+					<Tab-Pane :label="tab.title"  v-for="(tab,index) in tabs" :key="index" :name='tab.url' v-if="tab0" >
 						<iframe :src='tab.url'></iframe>
 					</Tab-Pane>
 			</Tabs>
@@ -32,16 +32,24 @@
         data: {
 			tabs:[],
 			tab0:true,
-			menuList:menuVue.menuList
+			menuList:menuVue.menuList,
+			tabValue:'',
+			currentTab:'',
 		},
 		methods:{
 			handleTabRemove (name) {
                 this['tab' + name] = false;
 			},
+			TabClose:function(name){
+				console.log(name)
+			}
 		},
 		watch:{
 			tabs:function(n,o){
 				console.log('n',n);
+			},
+			tabValue:function(n,o){
+				console.log('tabValuen',n);
 			},
 		},
     })

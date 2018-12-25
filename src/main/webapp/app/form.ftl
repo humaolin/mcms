@@ -1,77 +1,99 @@
-<!-- 新增文章表单 -->
-<div id="article-add-form" class="article-add-form">
-        <div class="modal-header">
-            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
-            <h4 class="modal-title">推荐</h4>
-        </div>
-        <div class="modal-body-padding">
-            <form id="fieldForm" class="form-horizontal">
-                <div class="row">
-                    <div class="form-group col-sm-12">
-                        <label class="col-sm-2 control-label">类型</label>
-                        <div class="col-sm-10">
-                            <select class="form-control" name="tfType" id="tfType" required data-bv-notempty-message="类型选择不能为空">
-                                <option value=""></option>
-                            </select>
-                        </div>
-                    </div>
+<!--引入头部-->
+<!--#include virtual="include/head-file.ftl" -->
+<!-- 表单页面 -->
+<link href="css/form.css" rel="stylesheet" type="text/css">
+<div class='ms-form' id='ms-form'>
+    <form>
+        <div class="row">
+            <div class="form-group col-sm-6">
+                <label class="col-sm-3 control-label">商品名称：</label>
+                <div class="col-sm-9">
+                    <input class="form-control input-sm" />
                 </div>
-                <div class="row">
-                    <div class="form-group col-sm-12">
-                        <label class="col-sm-2 control-label"><span tabindex="0" class="glyphicon glyphicon-question-sign"
-                                data-toggle="popover" role="button" data-trigger="focus" data-container="body"
-                                data-placement="" title="" data-content="字段名称" data-original-title="提示"></span>标签名</label>
-                        <div class="col-sm-10">
-                            <input class="form-control" name="tfName" placeholder="请输入" v-model="fieldForm.tfName"
-                                maxlength="50" required data-bv-notempty-message="标签名不能为空" data-bv-stringlength="true"
-                                data-bv-stringlength-max="50" data-bv-stringlength-message="标签名长度不得超过50" />
-                        </div>
-                    </div>
+            </div>
+            <div class="form-group col-sm-6">
+                <label class="col-sm-3 control-label">排序：</label>
+                <div class="col-sm-9">
+                    <input class="form-control input-sm" />
                 </div>
-                <div class="row">
-                    <div class="form-group col-sm-12 field-sort">
-                        <label class="col-sm-2 control-label"><span tabindex="0" class="glyphicon glyphicon-question-sign"
-                                data-toggle="popover" role="button" data-trigger="focus" data-container="body"
-                                data-placement="" title="" data-content="选择的数据展示排序" data-original-title="提示"></span>排序<span
-                                class="tips">(选填)</span></label>
-                        <div class="col-sm-10">
-                            <input class="form-control" name="tfSort" placeholder="请输入" pattern="^\d{0,3}$"
-                                data-bv-regexp-message="排序不得超过3个字符" v-model="fieldForm.tfSort" />
-                        </div>
-                    </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="form-group col-sm-6">
+                <label class="col-sm-3 control-label">所属栏目：</label>
+                <div class="col-sm-9">
+                    <input class="form-control input-sm" />
                 </div>
-            </form>
+            </div>
+            <div class="form-group col-sm-6">
+                <label class="col-sm-3 control-label">现价：</label>
+                <div class="col-sm-9">
+                    <input class="form-control input-sm" />
+                </div>
+            </div>
         </div>
-        <div class="modal-footer">
-            <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
-            <button type="button" class="btn btn-primary" @click=saveOrUpdate>提交</button>
+        <div class="row">
+            <div class="form-group col-sm-6">
+                <label class="col-sm-3 control-label">品牌：</label>
+                <div class="col-sm-9">
+                    <input class="form-control input-sm" />
+                </div>
+            </div>
+            <div class="form-group col-sm-6">
+                <label class="col-sm-3 control-label">原价：</label>
+                <div class="col-sm-9">
+                    <input class="form-control input-sm" />
+                </div>
+            </div>
         </div>
-    </div>
-    
-    <script type="text/javascript">
-        var articleAddFormVue = new Vue({
-            el: "#article-add-form",
-            data: {
-                fieldForm: {
-                    id: 0,
-                    tableId: 0, // 关联表的编号
-                    tfName: "", //字段名称
-                    tfType: "", //类型 
-                    tfDefault: "", //默认值
-                    tfDescription: "", //描述 
-                    tfUnique: 0, // 0不唯一1唯一
-                    tfRequired: 0, //  0非必填1必填
-                    tfConfig: "", // json配置
-                    tfHelp: "", // 帮助信息
-                    tfSort:""
-                },
-                cmdType:"", //表类型
+        <div class="row">
+            <div class="form-group col-sm-6">
+                <label class="col-sm-3 control-label">编码：</label>
+                <div class="col-sm-9">
+                    <input class="form-control input-sm" />
+                </div>
+            </div>
+            <div class="form-group col-sm-6">
+                <label class="col-sm-3 control-label">库存：</label>
+                <div class="col-sm-9">
+                    <input class="form-control input-sm" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="form-group col-sm-12 ms-single-row">
+                <label class="col-sm-2 control-label">商品详情：</label>
+                <div class="col-sm-10">
+                    <textarea class="form-control input-sm"></textarea>
+                </div>
+            </div>
+        </div>
+    </form>
+    <div class="ms-form-footer">
+        <button class="btn btn-default" @click="msFormcancel()">取消</button>
+        <button class="btn btn-primary" @click="msFormSaveOrUpdate()">保存</button>
+	</div>
+</div>
+<script>
+    var msFormVue = new Vue({
+        el: "#ms-form",
+        data: {
+            msForm: {
+               
             },
-            methods: {
-                
+        },
+        methods:{
+            // 取消
+            msFormcancel:function(){
+
             },
-            mounted() {
-                let that = this;
-            },
-        });
-    </script>
+            // 保存或更新
+            msFormSaveOrUpdate:function(){
+
+            }
+        },
+        mounted:function(){
+            
+        }
+    })
+</script>

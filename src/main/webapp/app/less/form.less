@@ -1,0 +1,47 @@
+// 表单页面
+@import 'app.less';
+
+html{
+    height: calc(~ '100% - 16px');
+}
+.ms-form{
+    padding:@warpperPadding;
+    margin:@warpperMargin;
+    background: #fff;
+    height: calc(~'100% - 49px');
+    position: relative;
+    label{
+        .ms-font(@defalutSize,@defalutColor);
+        line-height: 30px;
+        text-align: right;
+    }
+    textarea{
+        resize: none;
+    }
+    // 单行布局 解决一行只有一种表单控件的类型出现的整体结构混乱
+    .ms-single-row{
+        .ms-flex(flex-start);
+        label{
+            width: calc(~'49% / 4');
+        }
+        div{
+            flex: 1
+        }
+    }
+    // 底部按钮
+    .ms-form-footer{
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        button{
+            .ms-width-height(70px,30px);
+            line-height: 18px;
+        }
+    }
+    // 清除浮动
+    &::after{
+        display: block;
+        content: '';
+        clear: both;
+    }
+}
