@@ -1,4 +1,5 @@
 <!-- 菜单栏目 -->
+<link href="css/menu.css" rel="stylesheet" type="text/css">
 <div :class="['menu-full',{'menu-fold':menuFoldActive}]" id='menu'>
     <ul>
         <li v-for='(list,index) of menuList' :key='index'>
@@ -38,8 +39,8 @@
                             url: './list/list-tree.ftl'
                         },
                         {
-                            title: '表单',
-                            url: './form.ftl'
+                            title: '表单-horizontal',
+                            url: './form/form-horizontal.ftl'
                         }
                     ]
                 },{

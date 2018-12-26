@@ -1,0 +1,131 @@
+@import "app.less";
+// 菜单样式
+.menu-full,.menu-fold {
+    background: #fafafa;
+	.ms-width-height(200px, calc(~'100% - 60px'));
+    border-right: 1px solid @borderColor;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    // transition: width .4s;
+    >ul {
+        margin: 0;
+        padding-top: 26px;
+        >li {
+            min-height: 40px;
+            display: inline-block;
+			.ms-flex(center);
+			flex-direction: column;
+			align-items: center;
+			// 一级菜单
+            .main-menu {
+				.ms-width-height(100%, 40px);
+				.ms-flex(flex-start);
+				align-items: center;
+                padding: 0 20px;
+                margin-bottom: 10px;
+                // 标题文字
+                >span {
+                    margin-left: 16px;
+                }
+                // 标题图标
+                >i {
+                    .ms-font(18px, #999);
+                }
+				// 调整自定义管理图标
+				.icon-zhongdianzhibiaozidingyi{
+					.ms-font(12px, #999);
+                }
+                >i:nth-of-type(2) {
+                    display: inline-block;
+                    margin-left: auto;
+				}
+				// 箭头激活样式
+				.active{
+					transform: rotate(180deg)
+				}
+				&:hover{
+					cursor: pointer;
+					color: @themeColor;
+				}
+            } // 子菜单
+            >ul {
+				display: none;
+				.ms-width-height(100%,auto);
+                >li {
+					padding: 0 20px 0 50px;
+					.ms-width-height(100%, 40px);
+					text-align: left;
+					line-height: 40px;
+					&:hover{
+						cursor: pointer;
+						color: @themeColor;
+					}
+				}
+				.sub-item-active{
+					border-left: 2px solid @themeColor;
+					background: #fff;
+					color: @themeColor;
+				}
+			}
+			// 子菜单激活
+			.sub-active{
+				display: block;
+				background: #f2f2f2;
+			}
+        }
+    }
+}
+// 菜单折叠
+.menu-fold{
+    .ms-width-height(60px, calc(~'100% - 60px'));
+    // transition: width .4s ease;
+	>ul{
+		>li{
+			position: relative;
+			.main-menu{
+				span,.icon-xia{
+					display: none !important;
+				}
+			}
+			// 主菜单激活的样式
+			.main-menu-active{
+				border: 1px solid @borderColor;
+				border-left: none;
+				border-right: none;
+				background: #fff;
+				position: relative;
+				right: -1px;
+				z-index: 2;
+			}
+			// 子菜单
+			>ul{
+				position: absolute;
+				background: #fff;
+				border: 1px solid @borderColor;
+				.ms-width-height(160px, auto);
+				left: 59px;
+                top: 0px;
+                z-index:5;
+				>li{
+					&:hover{
+                        .ms-font(@h2,@titleColor,bold);
+                        background: #fafafa;
+					}
+				}
+				// 子菜单列表项激活状态
+				.sub-item-active{
+					border-left: none;
+					background: #fafafa;
+					color: @themeColor;
+					.ms-font(@h2,@titleColor,bold);
+				}
+            }
+            // 子菜单盒子激活样式
+			.sub-active{
+				background: #fff !important;
+				box-shadow: 2px 3px 5px 0.1px rgba(0,0,0,.1);
+			}
+		}
+	}
+}

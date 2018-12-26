@@ -1,0 +1,211 @@
+@import "app.less";
+// 头部导航样式
+.header {
+    .ms-width-height(100%, 60px);
+    padding: @warpperPadding;
+    padding-right: 0;
+    background: @themeColor;
+    .ms-font(@defalutSize, #fff);
+    color: rgba(255, 255, 255, .65);
+    .ms-flex(flex-start);
+    align-items: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    .header-logo {
+        .ms-width-height(180px, auto);
+        .ms-flex();
+        align-items: center;
+        padding-right: @listPadding;
+        position: relative;
+        img {
+            .ms-width-height(54px, 23px);
+        }
+        // 版本号
+        .version{
+            position: absolute;
+            right: 80px;
+            top:-9px;
+            background: #fff;
+            .ms-font(12px, @defalutColor);
+            .ms-width-height(42px, 15px);
+            text-align: center;
+            user-select: none;
+            line-height: 15px;
+            &::after{
+                .ms-width-height(42px, 15px);
+                content: '';
+                display: block;
+                background: transparent;
+                border: 1px solid #fff;
+                position: absolute;
+                left: 2px;
+                top: 2px;
+                border-top: none;
+            }
+            // 三角形
+            .icon-zhijiao-triangle{
+                .ms-font(8px, #fff);
+                position: absolute;
+                left: -1px;
+                top: 10px;
+                transform: rotate(90deg);
+            }
+        }
+        i {
+            .ms-font(@defalutSize, #fff, bold);
+            &:hover {
+                cursor: pointer;
+            }
+		}
+		// 图标激活
+		.icon-active{
+			transform: rotate(180deg)
+		}
+    } // 列表
+    >ul {
+        padding: 0 30px;
+        flex: 1;
+        margin: 0;
+        user-select: none;
+        >li {
+            display: inline-block;
+            margin-right: 60px;
+            .ms-font(@defalutSize, #fff);
+            color: rgba(255, 255, 255, .65);
+            &:hover {
+                color: #fff;
+                cursor: pointer;
+            }
+            // 更多图标
+            .icon-gengduo2{
+                .ms-font(14px, #fff, normal);
+                color: rgba(255, 255, 255, .65);
+                &:hover {
+                    color: #fff;
+                    cursor: pointer;
+                }
+            }
+        }
+    } 
+    // 快捷菜单
+    .shortcut-menu{
+        position: absolute;
+        background: #fff;
+        color: #333;
+        width: 680px;
+        left: 200px;
+        top: 0;
+        padding: 20px;
+        z-index: 9;
+        .ms-flex(flex-start);
+        flex-wrap: wrap;
+        border:1px solid @borderColor;
+        box-shadow: 2px 3px 5px 0.1px rgba(0,0,0,.1);
+        user-select: none;
+        >li{
+            min-width: 100px;
+            .ms-line-height(50px);
+            .ms-font(@defalutSize, @defalutColor, normal);
+            margin: 0;
+            text-align: center;
+            &:hover{
+                cursor: pointer;
+                color: @themeColor;
+            }
+        }
+        // 更多图标
+        i{
+            .ms-font(@defalutSize, @defalutColor, normal);
+            position: absolute;
+            top: 19px;
+            right: 34px;
+            &:hover{
+                cursor: pointer;
+            }
+        }
+    }
+    // 快捷菜单过渡
+    .shortcutMenu-enter-active, .shortcutMenu-leave-active{
+        transition: all .4s ease;
+    }
+    .shortcutMenu-enter, .shortcutMenu-leave-to {
+        opacity: 0;
+      }
+    // 头部右部分
+    .header-right {
+        margin-left: auto;
+        .ms-flex(flex-end);
+        .header-admin {
+            .ms-flex(flex-start);
+            align-items: center;
+            >img {
+                border-radius: 50%;
+                .ms-width-height(@smallHead);
+            } // 默认头像
+            .default-head-img {
+                border-radius: 50%;
+                display: inline-block;
+                .ms-width-height(@smallHead);
+                background: @backgroundColor;
+                .ms-flex(center);
+                align-items: center;
+                >i {
+                    .ms-font(14px, #fff, normal)
+                }
+            } // 下拉按钮
+            .btn-group {
+                height: 50px;
+                button {
+                    height: 50px;
+                    background-color: transparent !important;
+                    border: none !important;
+                    box-shadow: none !important;
+                    padding-left: 8px !important;
+                    padding-right: 0px !important;
+                    >span {
+                        .ms-font(14px, #fff, normal) !important;
+                        text-shadow: none !important;
+                    }
+                    .caret {
+                        margin-left: 4px;
+                    }
+                }
+                // .dropdown-menu {
+                //     min-width: 112px;
+                //     li {
+                //         &:hover {
+                //             cursor: pointer;
+                //         }
+                //     }
+                // }
+                .dropdown-menu {
+                    top: 52px;
+                    border-radius: 0 0 4px 4px;
+                    padding: 0;
+                    li {
+                        a {
+                            padding: 8px @warpperPadding;
+                            transition: all .3s;
+                            &:hover {
+                                background: #4aa6fc !important;
+                                color: #fff; // padding-left: 32px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        >span {
+            display: inline-block;
+            .ms-width-height(60px);
+            background: #0080FF;
+            .ms-flex(center);
+            align-items: center;
+            margin-left: 20px;
+            &:hover {
+                cursor: pointer;
+            }
+        }
+    }
+}

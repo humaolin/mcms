@@ -1,0 +1,149 @@
+/*
+*这里的值严格按照UI设计图标注值来进行设置
+*/
+/*
+*颜色
+*/
+/*
+*页面的边距
+*/
+/*
+*字体
+*/
+/*
+*头像
+*/
+/*
+*对常见的多行样式进行了方法封装，方便调用，加快开发效率
+*/
+html,
+body {
+  height: 100%;
+  width: 100%;
+  background-color: #eee !important;
+}
+html *,
+body * {
+  text-decoration: none !important;
+  outline: none !important;
+}
+html {
+  overflow-y: auto;
+}
+body {
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  color: #333;
+  font-weight: initial;
+  background: #eee !important;
+}
+.ms-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+.ms-align-center {
+  display: flex;
+  align-items: center;
+}
+.ms-select2 + .select2-container .select2-selection--single {
+  height: 34px !important;
+}
+.ms-select2 + .select2-container .select2-selection--single .select2-selection__rendered {
+  line-height: 34px !important;
+}
+.btn-primary {
+  background: #0099ff !important;
+  background-color: #0099ff !important;
+  border: none !important;
+}
+.ms-container {
+  margin: 12px;
+  height: 100%;
+}
+.index {
+  background: #fff;
+  position: absolute;
+  top: 60px;
+  left: 200px;
+  width: calc(100% - 200px);
+  height: calc(100% - 60px);
+}
+.index .index-tabs {
+  width: 100%;
+  height: 100%;
+}
+.index .index-tabs > ul {
+  margin: 0;
+  width: 100%;
+  height: 40px;
+  background: #fafafa;
+}
+.index .index-tabs > ul > li {
+  min-width: 100px;
+  height: 40px;
+  font-size: 14px;
+  color: #333;
+  font-weight: initial;
+  display: inline-block;
+  padding: 5px;
+  border: 1px solid #ddd;
+  text-align: center;
+  line-height: 30px;
+}
+.index .index-tabs > ul > li:hover {
+  cursor: pointer;
+}
+.index .index-tabs > ul > li > span {
+  float: right;
+}
+.index .index-tabs > ul > li::after {
+  content: '';
+  display: block;
+  clear: both;
+}
+.index .index-tabs .tab-warp {
+  width: 100%;
+  height: calc(100% - 40px);
+}
+.index .index-tabs iframe {
+  width: 100% !important;
+  height: 100% !important;
+}
+.index-active {
+  width: calc(100% - 60px);
+  height: calc(100% - 60px);
+  left: 60px;
+}
+.ivu-tabs,
+.ivu-tabs-tabpane,
+.ivu-tabs-content {
+  width: 100% !important;
+  height: 100% !important;
+}
+.ivu-tabs-bar {
+  margin-bottom: 0 !important;
+}
+.ivu-tabs-bar .ivu-tabs-tab {
+  border-radius: 0px !important;
+  height: 39px !important;
+  line-height: 30px !important;
+}
+.ivu-tabs-bar .ivu-tabs-nav-container {
+  height: 40px !important;
+}
+.ivu-tabs-tab:hover .ivu-icon-ios-close {
+  -webkit-transform: none !important;
+  transform: none !important;
+  margin-right: 0px;
+}
+.ivu-tabs-tab {
+  min-width: 100px;
+}
+.ivu-tabs-tab .ivu-icon-ios-close {
+  width: 22px !important;
+}
+.ivu-tabs-tab:hover {
+  width: initial !important;
+}

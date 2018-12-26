@@ -1,0 +1,83 @@
+@import "app.less";
+// 首页基本样式
+.index{
+    background: #fff;
+    // margin:@warpperMargin;
+    background: #fff;
+    position: absolute;
+    top: 60px;
+    left: 200px;
+    .ms-width-height(calc(~'100% - 200px'), calc(~'100% - 60px'));
+    .index-tabs{
+        .ms-width-height(100%);
+        // 打开的tab页面
+        >ul{
+            margin: 0;
+            .ms-width-height(100%,40px);
+            background: #fafafa;
+            >li{
+                min-width: 100px;
+                height: 40px;
+                .ms-font(@defalutSize,@defalutColor);
+                display: inline-block;
+                padding:5px;
+                border:1px solid @borderColor;
+                text-align: center;
+                line-height: 30px;
+                &:hover{
+                    cursor: pointer;
+                }
+                >span{
+                    float: right;
+                }
+                &::after{
+                    content: '';
+                    display: block;
+                    clear: both;
+                }
+            }
+        }
+        // 打开的iframe页面
+        .tab-warp{
+            .ms-width-height(100%, calc(~'100% - 40px'));
+        }
+        iframe{
+            .ms-width-height(100%)!important;
+        }
+    }
+}
+// 菜单折叠
+.index-active{
+    .ms-width-height(calc(~'100% - 60px'), calc(~'100% - 60px'));
+    left: 60px;
+}
+// 覆盖iview样式
+.ivu-tabs,.ivu-tabs-tabpane,.ivu-tabs-content{
+    .ms-width-height(100%)!important;
+}
+.ivu-tabs-bar{
+    margin-bottom:0 !important;
+    .ivu-tabs-tab{
+        border-radius: 0px !important;
+        .ms-line-height(39px,30px)!important;
+    }
+    .ivu-tabs-nav-container{
+        height: 40px !important;
+    }
+    
+}
+.ivu-tabs-tab:hover .ivu-icon-ios-close{
+    // width:22px;
+    -webkit-transform:none !important;
+    transform:none !important;
+    margin-right:0px;
+}
+.ivu-tabs-tab{
+    min-width: 100px;
+    .ivu-icon-ios-close{
+        width: 22px !important;
+    }
+    &:hover{
+        width: initial !important;
+    }
+}

@@ -10,7 +10,7 @@
 
 <body>
 	<!-- 引入公共样式 -->
-	<link href="css/app.css" rel="stylesheet" type="text/css">
+	<link href="css/page.css" rel="stylesheet" type="text/css">
     <!-- 引入菜单 -->
     <!--#include virtual="menu.ftl" -->
     <!-- 引入头部 -->

@@ -1,8 +1,14 @@
 <!-- 通过url获取列表数据 -->
-<!--引入头部-->
-<!--#include virtual="../include/head-file.ftl" -->
-<!-- 通过data-url属性去异步获取数据 -->
-<table data-toggle="table" data-url="list-html-url.json">
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <!--引入头部-->
+    <!--#include virtual="../include/head-file.ftl" -->
+</head>
+<body>
+    <!-- 通过data-url属性去异步获取数据 -->
+    <table data-toggle="table" data-url="list-html-url.json">
         <thead>
             <tr>
                 <th data-field="id">Item ID</th>
@@ -11,3 +17,8 @@
             </tr>
         </thead>
     </table>
+</body>
+<script>
+    
+</script>
+</html>

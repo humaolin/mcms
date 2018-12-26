@@ -10,39 +10,4 @@ html {
     margin: @warpperMargin;
     background: #fff;
     height: calc(~'100% - 49px'); 
-    //表格覆盖样式
-    .ms-table {
-        border-left: none !important;
-        border-right: none !important;
-        td,
-        th {
-            white-space: nowrap;
-            border-left: none !important;
-            border-right: none !important;
-            height: 54px;
-            vertical-align: middle !important;
-            padding: 0 @warpperPadding  !important;
-            a {
-                color: @themeColor  !important;
-                cursor: pointer;
-                outline: none;
-                margin-right: 6px;
-            }
-        }
-        thead {
-            background: #fafafa !important;
-            border: 1px solid #ddd;
-            border-bottom: none;
-            .ms-font(@contentSize, @defalutColor, bold) !important;
-            tr {
-                height: 54px;
-                .th-inner {
-                    padding: 0 !important;
-                }
-            }
-        }
-        tbody {
-            .ms-font(@contentSize, @defalutColor);
-        }
-    }
 }

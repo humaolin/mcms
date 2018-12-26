@@ -1,9 +1,16 @@
 <!-- 通过JavaScript生成列表 -->
-<!--引入头部-->
-<!--#include virtual="../include/head-file.ftl" -->
-<table id="ms-table"></table>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <!--引入头部-->
+    <!--#include virtual="../include/head-file.ftl" -->
+</head>
+<body>
+    <table id="ms-table"></table>
+</body>
 <script>
-    $('#ms-table').bootstrapTable({
+$('#ms-table').bootstrapTable({
     columns: [{
         field: 'id',
         title: '序号'
@@ -25,3 +32,4 @@
     }]
 });
 </script>
+</html>
