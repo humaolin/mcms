@@ -171,6 +171,7 @@
                         url: sub.url
                     })
                 }
+                indexVue.currentTab = sub.url
                 if (that.menuFoldActive) {
                     // 菜单折叠
                     $('.sub-active').each(function () {
