@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <!--浏览器小图标-->
 <link rel="icon" href="http://cdn.mingsoft.net/global/images/ms.ico" type="x-icon">
 

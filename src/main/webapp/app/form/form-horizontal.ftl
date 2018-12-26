@@ -2,11 +2,10 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
     <!--引入头部-->
     <!--#include virtual="../include/head-file.ftl" -->
     <!-- 表单页面 -->
-    <link href="../css/form.css" rel="stylesheet" type="text/css">
+    <link href="../css/form-horizontal.css" rel="stylesheet" type="text/css">
 </head>
 <body>
     <div class='ms-form'>
@@ -120,6 +119,7 @@
     </div> -->
     </div>
 </body>
+</html>
 <script>
     var msFormVue = new Vue({
         el: ".ms-form",
@@ -155,4 +155,3 @@
         }
     })
 </script>
-</html>

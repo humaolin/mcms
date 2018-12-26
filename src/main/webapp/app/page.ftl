@@ -2,7 +2,7 @@
 <html>
 
 <head>
-    <meta charset="UTF-8">
+     
     <title></title>
     <!--引入头部-->
     <!--#include virtual="include/head-file.ftl" -->
@@ -19,9 +19,7 @@
         <div class="index-tabs">
 			<Tabs type="card" closable @on-tab-remove="handleTabRemove" :animated="false" @on-tab-remove='TabClose' :value='currentTab'>
 					<Tab-Pane :label="tab.title"  v-for="(tab,index) in tabs" :key="index" :name='tab.url' v-if="tab0" >
-						<div class="ms-container">
-							<iframe :src='tab.url'></iframe>
-						</div>
+						<iframe :src='tab.url'></iframe>
 					</Tab-Pane>
 			</Tabs>
         </div>

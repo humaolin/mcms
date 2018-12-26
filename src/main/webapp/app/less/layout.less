@@ -7,12 +7,9 @@ body{
     margin: 0;
 }
 // 整体容器
-.ms-container{
+.ms-layout{
     .ms-flex(flex-start);
-    // padding: @warpperPadding;
-    // margin: @warpperMargin;
     background: #fff;
-    height: calc(~'100% - 49px');
     box-sizing: border-box;
     // 侧边
     .ms-side{
@@ -22,7 +19,7 @@ body{
         background: #fff;
         padding: @listPadding;
     }
-    .ms-detail{
+    .ms-main{
         flex: 1;
     }
 }

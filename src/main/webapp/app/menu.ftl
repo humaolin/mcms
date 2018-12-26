@@ -41,6 +41,10 @@
                         {
                             title: '表单-horizontal',
                             url: './form/form-horizontal.ftl'
+                        },
+                        {
+                            title: '表单-vertical',
+                            url: './form/form-vertical.ftl'
                         }
                     ]
                 },{

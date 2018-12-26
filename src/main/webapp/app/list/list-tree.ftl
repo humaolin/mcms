@@ -1,16 +1,18 @@
 <!-- 树形表格 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
-
 <head>
-	<meta charset="utf-8">
+	 
 	<!--引入头部-->
 	<!--#include virtual="../include/head-file.ftl" -->
+	<link href="../css/list.css" rel="stylesheet" type="text/css">
 </head>
-
 <body>
-	<table id="ms-table-tree" class="table table-hover"></table>
+	<div class="ms-container">
+		<table id="ms-table-tree" class="table table-hover"></table>
+	</div>
 </body>
+</html>
 <script>
 	var tableTreeVue = new Vue({
 		el: '#ms-table-tree',
@@ -39,4 +41,3 @@
 		}
 	})
 </script>
-</html>
