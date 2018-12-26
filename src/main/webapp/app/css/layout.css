@@ -644,8 +644,6 @@ body {
 .ms-container {
   display: flex;
   justify-content: flex-start;
-  padding: 20px;
-  margin: 12px;
   background: #fff;
   height: calc(100% - 49px);
   box-sizing: border-box;
@@ -653,10 +651,10 @@ body {
 .ms-container .ms-side {
   width: 200px;
   height: 100%;
+  box-sizing: border-box;
   border-right: 1px solid #ddd;
   background: #fff;
   padding: 14px;
-  border: 1px solid #ddd;
 }
 .ms-container .ms-detail {
   flex: 1;

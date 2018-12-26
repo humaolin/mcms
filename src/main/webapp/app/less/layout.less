@@ -9,17 +9,18 @@ body{
 // 整体容器
 .ms-container{
     .ms-flex(flex-start);
-    padding: @warpperPadding;
-    margin: @warpperMargin;
+    // padding: @warpperPadding;
+    // margin: @warpperMargin;
     background: #fff;
     height: calc(~'100% - 49px');
     box-sizing: border-box;
     // 侧边
     .ms-side{
         .ms-width-height(200px,100%);
+        box-sizing: border-box;
         border-right: 1px solid @borderColor;
         background: #fff;
-        padding: @listPadding;border:1px solid @borderColor;
+        padding: @listPadding;
     }
     .ms-detail{
         flex: 1;
