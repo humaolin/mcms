@@ -4,9 +4,9 @@
 <head>
     <meta charset="utf-8">
     <!--引入头部-->
-    <!--#include virtual="include/head-file.ftl" -->
+    <!--#include virtual="../include/head-file.ftl" -->
     <!-- 表单页面 -->
-    <link href="css/form.css" rel="stylesheet" type="text/css">
+    <link href="../css/form.css" rel="stylesheet" type="text/css">
 </head>
 <body>
     <div class='ms-form'>
@@ -76,7 +76,7 @@
             </div>
             <div class="row">
                 <div class="form-group col-sm-6">
-                    <label class="col-sm-3 control-label">Select2下拉框：</label>
+                    <label class="col-sm-3 control-label">Select2：</label>
                     <div class="col-sm-9">
                         <select class="form-control input-sm" name="ms-select2" required>
                             <option v-for='(option,index) of msForm.msSelect2Lists' :key='index' :value='option.value'

@@ -26,7 +26,7 @@
 <!-- 引入打开模态框JS -->
 <script src="js/ms.bootstrap.modal.js"></script>
 <!-- select2 -->
-<link href="css/select2.css" rel="stylesheet" type='text/css'>
+<link href="https://cdn.bootcss.com/select2/4.0.3/css/select2.min.css" rel="stylesheet" type='text/css'>
 <script src="https://cdn.bootcss.com/select2/4.0.3/js/select2.min.js"></script>
 <script src="https://cdn.bootcss.com/select2/4.0.3/js/i18n/zh-CN.js"></script>
 
