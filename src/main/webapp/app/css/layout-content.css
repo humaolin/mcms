@@ -1,0 +1,107 @@
+/*
+*这里的值严格按照UI设计图标注值来进行设置
+*/
+/*
+*颜色
+*/
+/*
+*页面的边距
+*/
+/*
+*字体
+*/
+/*
+*头像
+*/
+/*
+*对常见的多行样式进行了方法封装，方便调用，加快开发效率
+*/
+html,
+body {
+  height: 100%;
+  width: 100%;
+  background-color: #eee !important;
+}
+html *,
+body * {
+  text-decoration: none !important;
+  outline: none !important;
+}
+html {
+  overflow-y: auto;
+}
+body {
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  color: #333;
+  font-weight: initial;
+  background: #eee !important;
+}
+.ms-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+.ms-align-center {
+  display: flex;
+  align-items: center;
+}
+.ms-btn-primary {
+  background: #0099ff !important;
+  background-color: #0099ff !important;
+  border: none !important;
+}
+.ms-container {
+  margin: 12px;
+  background: #fff;
+  padding: 14px;
+}
+html {
+  height: calc(100% - 16px);
+}
+body {
+  margin: 0;
+}
+.ms-layout {
+  display: flex;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  height: 100%;
+}
+.ms-layout .ms-aside {
+  width: 200px;
+  height: 100%;
+  box-sizing: border-box;
+  border-right: 1px solid #ddd;
+  background: #fff;
+  padding: 14px;
+}
+.ms-layout .ms-main {
+  flex: 1;
+  display: flex;
+  justify-content: flex-start;
+  flex-direction: column;
+}
+.ms-layout .ms-main .ms-main-header {
+  background: #fff;
+}
+.ms-layout .ms-main .ms-main-header .ms-btn-area {
+  width: 100%;
+  height: 50px;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 12px;
+}
+.ms-layout .ms-main .ms-main-header .ms-btn-area .ms-btn-group {
+  line-height: 50px;
+}
+.ms-layout .ms-main .ms-main-header .ms-shrinkage {
+  padding: 12px;
+  padding-bottom: 0;
+  border-bottom: 1px solid #ddd;
+}
+.ms-layout .ms-main .ms-container {
+  flex: 1;
+}

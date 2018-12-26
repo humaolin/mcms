@@ -1,6 +1,6 @@
 <!-- 菜单栏目 -->
 <link href="css/menu.css" rel="stylesheet" type="text/css">
-<div :class="['menu-full',{'menu-fold':menuFoldActive}]" id='menu'>
+<div :class="['ms-menu-full',{'ms-menu-fold':menuFoldActive}]" id='ms-menu'>
     <ul>
         <li v-for='(list,index) of menuList' :key='index'>
             <div class="main-menu" @click='menuActive(index)' @mouseover='mouseoverMenu(index)'>
@@ -15,15 +15,18 @@
     </ul>
 </div>
 <script>
-    var menuVue = new Vue({
-        el: '#menu',
+    var msMenuVue = new Vue({
+        el: '#ms-menu',
         data: {
             menuList: [{
                     icon: 'icon-bianji',
                     title: '模板页面',
                     subMenu: [{
-                            title: '左右布局',
-                            url: './layout.ftl'
+                            title: '左右布局-default',
+                            url: './layout/layout-default.ftl'
+                        },{
+                            title: '左右布局-content',
+                            url: './layout/layout-content.ftl'
                         },{
                             title: '列表-html',
                             url: './list/list-html.ftl'

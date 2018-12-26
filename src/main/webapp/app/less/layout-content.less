@@ -1,0 +1,63 @@
+// 内容布局
+@import 'app.less';
+html {
+    height: calc(~ '100% - 16px');
+}
+body{
+    margin: 0;
+}
+// 整体容器
+.ms-layout{
+    .ms-flex(flex-start);
+    box-sizing: border-box;
+    height: 100%;
+    // 侧边
+    .ms-aside{
+        .ms-width-height(200px,100%);
+        box-sizing: border-box;
+        border-right: 1px solid @borderColor;
+        background: #fff;
+        padding: @listPadding;
+    }
+    .ms-main{
+        flex: 1;
+        .ms-flex(flex-start);
+        flex-direction: column;
+        // 重写按钮样式
+        // .ms-btn{
+        //     border-color:@borderColor !important;
+        //     box-shadow: none !important;
+        //     align-items: center;
+        //     margin-right:10px;
+        //     border-radius: 4px !important;
+        //     text-shadow: none !important;
+        //     .ms-width-height(70px,30px);
+        //     line-height: 17px;
+        // }
+        // 头部
+        .ms-main-header{
+            background: #fff;
+             // 按钮区域
+            .ms-btn-area{
+                .ms-width-height(100%,50px);
+                border-bottom: 1px solid @borderColor;
+                .ms-flex();
+                padding: 0 @listMargin;
+                // 按钮组
+                .ms-btn-group{
+                    line-height: 50px;
+                }
+            }
+            // 缩收区域
+            .ms-shrinkage{
+                padding: @listMargin;
+                padding-bottom: 0;
+                border-bottom: 1px solid @borderColor;
+            }
+        }
+        // 内容区域
+        .ms-container{
+            flex: 1;
+        }
+    }
+}

@@ -47,123 +47,33 @@ body {
   display: flex;
   align-items: center;
 }
-.ms-select2 + .select2-container .select2-selection--single {
-  height: 34px !important;
-}
-.ms-select2 + .select2-container .select2-selection--single .select2-selection__rendered {
-  line-height: 34px !important;
-}
-.index {
-  background: #fff;
-  position: absolute;
-  top: 60px;
-  left: 200px;
-  width: calc(100% - 200px);
-  height: calc(100% - 60px);
-}
-.index .index-tabs {
-  width: 100%;
-  height: 100%;
-}
-.index .index-tabs > ul {
-  margin: 0;
-  width: 100%;
-  height: 40px;
-  background: #fafafa;
-}
-.index .index-tabs > ul > li {
-  min-width: 100px;
-  height: 40px;
-  font-size: 14px;
-  color: #333;
-  font-weight: initial;
-  display: inline-block;
-  padding: 5px;
-  border: 1px solid #ddd;
-  text-align: center;
-  line-height: 30px;
-}
-.index .index-tabs > ul > li:hover {
-  cursor: pointer;
-}
-.index .index-tabs > ul > li > span {
-  float: right;
-}
-.index .index-tabs > ul > li::after {
-  content: '';
-  display: block;
-  clear: both;
-}
-.index .index-tabs .tab-warp {
-  width: 100%;
-  height: calc(100% - 40px);
-}
-.index .index-tabs iframe {
-  width: 100% !important;
-  height: 100% !important;
-}
-.index-active {
-  width: calc(100% - 60px);
-  height: calc(100% - 60px);
-  left: 60px;
-}
-.ivu-tabs,
-.ivu-tabs-tabpane,
-.ivu-tabs-content {
-  width: 100% !important;
-  height: 100% !important;
-}
-.ivu-tabs-bar {
-  margin-bottom: 0 !important;
-}
-.ivu-tabs-bar .ivu-tabs-tab {
-  border-radius: 0px !important;
-  height: 39px !important;
-  line-height: 30px !important;
-}
-.ivu-tabs-bar .ivu-tabs-nav-container {
-  height: 40px !important;
-}
-.ivu-tabs-tab:hover .ivu-icon-ios-close {
-  -webkit-transform: none !important;
-  transform: none !important;
-  margin-right: 0px;
-}
-.ivu-tabs-tab {
-  min-width: 100px;
-}
-.ivu-tabs-tab .ivu-icon-ios-close {
-  width: 22px !important;
-}
-.ivu-tabs-tab:hover {
-  width: initial !important;
-}
-.btn-primary {
+.ms-btn-primary {
   background: #0099ff !important;
   background-color: #0099ff !important;
   border: none !important;
 }
 .ms-container {
   margin: 12px;
-  height: 100%;
+  background: #fff;
+  padding: 14px;
 }
-.menu-full,
-.menu-fold {
+.ms-menu-full,
+.ms-menu-fold {
   background: #fafafa;
   width: 200px;
-  height: calc(100% - 60px);
+  height: calc(100% - 50px);
   border-right: 1px solid #ddd;
   position: absolute;
-  top: 60px;
+  top: 50px;
   left: 0;
 }
-.menu-full > ul,
-.menu-fold > ul {
+.ms-menu-full > ul,
+.ms-menu-fold > ul {
   margin: 0;
-  padding-top: 26px;
+  padding-top: 16px;
 }
-.menu-full > ul > li,
-.menu-fold > ul > li {
+.ms-menu-full > ul > li,
+.ms-menu-fold > ul > li {
   min-height: 40px;
   display: inline-block;
   display: flex;
@@ -171,88 +81,88 @@ body {
   flex-direction: column;
   align-items: center;
 }
-.menu-full > ul > li .main-menu,
-.menu-fold > ul > li .main-menu {
+.ms-menu-full > ul > li .main-menu,
+.ms-menu-fold > ul > li .main-menu {
   width: 100%;
   height: 40px;
   display: flex;
   justify-content: flex-start;
   align-items: center;
   padding: 0 20px;
-  margin-bottom: 10px;
 }
-.menu-full > ul > li .main-menu > span,
-.menu-fold > ul > li .main-menu > span {
+.ms-menu-full > ul > li .main-menu > span,
+.ms-menu-fold > ul > li .main-menu > span {
   margin-left: 16px;
+  line-height: 1;
 }
-.menu-full > ul > li .main-menu > i,
-.menu-fold > ul > li .main-menu > i {
-  font-size: 18px;
+.ms-menu-full > ul > li .main-menu > i,
+.ms-menu-fold > ul > li .main-menu > i {
+  font-size: 15px;
   color: #999;
   font-weight: initial;
 }
-.menu-full > ul > li .main-menu .icon-zhongdianzhibiaozidingyi,
-.menu-fold > ul > li .main-menu .icon-zhongdianzhibiaozidingyi {
+.ms-menu-full > ul > li .main-menu .icon-zhongdianzhibiaozidingyi,
+.ms-menu-fold > ul > li .main-menu .icon-zhongdianzhibiaozidingyi {
   font-size: 12px;
   color: #999;
   font-weight: initial;
 }
-.menu-full > ul > li .main-menu > i:nth-of-type(2),
-.menu-fold > ul > li .main-menu > i:nth-of-type(2) {
+.ms-menu-full > ul > li .main-menu > i:nth-of-type(2),
+.ms-menu-fold > ul > li .main-menu > i:nth-of-type(2) {
   display: inline-block;
   margin-left: auto;
 }
-.menu-full > ul > li .main-menu .active,
-.menu-fold > ul > li .main-menu .active {
+.ms-menu-full > ul > li .main-menu .active,
+.ms-menu-fold > ul > li .main-menu .active {
   transform: rotate(180deg);
 }
-.menu-full > ul > li .main-menu:hover,
-.menu-fold > ul > li .main-menu:hover {
+.ms-menu-full > ul > li .main-menu:hover,
+.ms-menu-fold > ul > li .main-menu:hover {
   cursor: pointer;
   color: #0099ff;
 }
-.menu-full > ul > li > ul,
-.menu-fold > ul > li > ul {
+.ms-menu-full > ul > li > ul,
+.ms-menu-fold > ul > li > ul {
   display: none;
   width: 100%;
   height: auto;
 }
-.menu-full > ul > li > ul > li,
-.menu-fold > ul > li > ul > li {
+.ms-menu-full > ul > li > ul > li,
+.ms-menu-fold > ul > li > ul > li {
   padding: 0 20px 0 50px;
   width: 100%;
   height: 40px;
   text-align: left;
   line-height: 40px;
 }
-.menu-full > ul > li > ul > li:hover,
-.menu-fold > ul > li > ul > li:hover {
+.ms-menu-full > ul > li > ul > li:hover,
+.ms-menu-fold > ul > li > ul > li:hover {
   cursor: pointer;
   color: #0099ff;
 }
-.menu-full > ul > li > ul .sub-item-active,
-.menu-fold > ul > li > ul .sub-item-active {
+.ms-menu-full > ul > li > ul .sub-item-active,
+.ms-menu-fold > ul > li > ul .sub-item-active {
   border-left: 2px solid #0099ff;
   background: #fff;
   color: #0099ff;
 }
-.menu-full > ul > li .sub-active,
-.menu-fold > ul > li .sub-active {
+.ms-menu-full > ul > li .sub-active,
+.ms-menu-fold > ul > li .sub-active {
   display: block;
   background: #f2f2f2;
 }
-.menu-fold {
+.ms-menu-fold {
   width: 60px;
-  height: calc(100% - 60px);
+  height: calc(100% - 50px);
 }
-.menu-fold > ul > li {
+.ms-menu-fold > ul > li {
   position: relative;
 }
-.menu-fold > ul > li .main-menu span,
-.menu-fold > ul > li .main-menu .icon-xia {
+.ms-menu-fold > ul > li .main-menu span,
+.ms-menu-fold > ul > li .main-menu .icon-xia {
   display: none !important;
 }
-.menu-fold > ul > li .main-menu-active {
+.ms-menu-fold > ul > li .main-menu-active {
   border: 1px solid #ddd;
   border-left: none;
   border-right: none;
@@ -261,7 +171,7 @@ body {
   right: -1px;
   z-index: 2;
 }
-.menu-fold > ul > li > ul {
+.ms-menu-fold > ul > li > ul {
   position: absolute;
   background: #fff;
   border: 1px solid #ddd;
@@ -271,13 +181,13 @@ body {
   top: 0px;
   z-index: 5;
 }
-.menu-fold > ul > li > ul > li:hover {
+.ms-menu-fold > ul > li > ul > li:hover {
   font-size: 14px;
   color: #333;
   font-weight: bold;
   background: #fafafa;
 }
-.menu-fold > ul > li > ul .sub-item-active {
+.ms-menu-fold > ul > li > ul .sub-item-active {
   border-left: none;
   background: #fafafa;
   color: #0099ff;
@@ -285,7 +195,7 @@ body {
   color: #333;
   font-weight: bold;
 }
-.menu-fold > ul > li .sub-active {
+.ms-menu-fold > ul > li .sub-active {
   background: #fff !important;
   box-shadow: 2px 3px 5px 0.1px rgba(0, 0, 0, 0.1);
 }

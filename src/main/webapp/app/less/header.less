@@ -1,18 +1,17 @@
 @import "app.less";
 // 头部导航样式
-.header {
-    .ms-width-height(100%, 60px);
+.ms-header {
+    .ms-width-height(100%, 50px);
     padding: @warpperPadding;
     padding-right: 0;
     background: @themeColor;
-    .ms-font(@defalutSize, #fff);
-    color: rgba(255, 255, 255, .65);
+    .ms-font(@defalutSize, #d0eae9);
     .ms-flex(flex-start);
     align-items: center;
     position: absolute;
     top: 0;
     left: 0;
-    .header-logo {
+    .ms-logo {
         .ms-width-height(180px, auto);
         .ms-flex();
         align-items: center;
@@ -70,9 +69,8 @@
         user-select: none;
         >li {
             display: inline-block;
-            margin-right: 60px;
-            .ms-font(@defalutSize, #fff);
-            color: rgba(255, 255, 255, .65);
+            margin-right: 24px;
+            .ms-font(@defalutSize, #d0eae9);
             &:hover {
                 color: #fff;
                 cursor: pointer;
@@ -80,7 +78,7 @@
             // 更多图标
             .icon-gengduo2{
                 .ms-font(14px, #fff, normal);
-                color: rgba(255, 255, 255, .65);
+                color: #d0eae9;
                 &:hover {
                     color: #fff;
                     cursor: pointer;
@@ -93,7 +91,7 @@
         position: absolute;
         background: #fff;
         color: #333;
-        width: 680px;
+        width: 500px;
         left: 200px;
         top: 0;
         padding: 20px;
@@ -118,25 +116,25 @@
         i{
             .ms-font(@defalutSize, @defalutColor, normal);
             position: absolute;
-            top: 19px;
-            right: 34px;
+            top: 14px;
+            right: 33px;
             &:hover{
                 cursor: pointer;
             }
         }
     }
     // 快捷菜单过渡
-    .shortcutMenu-enter-active, .shortcutMenu-leave-active{
+    .ms-shortcutMenu-enter-active, .ms-shortcutMenu-leave-active{
         transition: all .4s ease;
     }
-    .shortcutMenu-enter, .shortcutMenu-leave-to {
+    .ms-shortcutMenu-enter, .ms-shortcutMenu-leave-to {
         opacity: 0;
       }
     // 头部右部分
-    .header-right {
+    .ms-header-right {
         margin-left: auto;
         .ms-flex(flex-end);
-        .header-admin {
+        .ms-dropdown-box {
             .ms-flex(flex-start);
             align-items: center;
             >img {
@@ -198,7 +196,7 @@
         }
         >span {
             display: inline-block;
-            .ms-width-height(60px);
+            .ms-width-height(50px);
             background: #0080FF;
             .ms-flex(center);
             align-items: center;

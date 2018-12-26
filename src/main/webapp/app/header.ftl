@@ -1,8 +1,8 @@
 <!-- 头部导航 -->
 <link href="css/header.css" rel="stylesheet" type="text/css">
-<div class="header">
+<div class="ms-header">
     <!-- logo -->
-    <div class="header-logo">
+    <div class="ms-logo">
         <img src="images/logo.png">
         <template><div class="version">{{msVersion}}<i class='iconfont icon-zhijiao-triangle'></i></div></template>
         <i class="iconfont icon-liebiaoxiangzuo" @click='menuFold' ref='iconActive'></i>
@@ -12,7 +12,7 @@
         <li><i class="iconfont icon-gengduo2" @click.stop.self='shortcutMenuStatus = !shortcutMenuStatus'></i></li>
     </ul>
     <!-- 快捷菜单 -->
-    <transition name='shortcutMenu'>
+    <transition name='ms-shortcutMenu'>
         <!-- 避免闪烁 -->
         <template>
             <ul class="shortcut-menu" v-if='shortcutMenuStatus'>
@@ -24,12 +24,12 @@
         </template>
     </transition>
     <!-- 导航右部分 -->
-    <div class="header-right">
+    <div class="ms-header-right">
         <!-- 搜索 -->
         <!-- <i class="iconfont"></i> -->
         <!-- 通知 -->
         <!-- <i class="iconfont"></i> -->
-        <div class="header-admin">
+        <div class="ms-dropdown-box">
             <img v-if='peopleInfo.pubIcon' :src='peopleInfo.pubIcon'>
             <span v-else class="default-head-img"><i class="icon-yonghu iconfont"></i></span>
             <div class="btn-group">
@@ -49,21 +49,21 @@
     </div>
 </div>
 <script>
-    var headerVue = new Vue({
-        el: '.header',
+    var msHeaderVue = new Vue({
+        el: '.ms-header',
         data: {
             peopleInfo: {
                 name: '铭飞科技',
                 pubIcon: 'http://thirdwx.qlogo.cn/mmopen/vi_32/5Rsap9gwh3P4jedZib3KMcn1Z85U6sLs2robiaOdWJWibIKZeiazVbBUSnDkF2pfSH6MtjhYmebNRoSsMusTENJmrA/132'
             },
-            shortcutMenuLists:menuVue.menuList,//快捷菜单的数据源
+            shortcutMenuLists:msMenuVue.menuList,//快捷菜单的数据源
             shortcutMenuStatus:false,//快捷菜单显示的切换
             headerList:['内容管理','会员管理','自定义管理','权限管理','系统管理'],//头部菜单
             msVersion:'v4.7.0'//版本号
         },
         methods:{
             menuFold:function(){
-               menuVue.menuFoldActive = !menuVue.menuFoldActive;
+               msMenuVue.menuFoldActive = !msMenuVue.menuFoldActive;
                this.$refs.iconActive.classList.toggle('icon-active')
                indexVue.$refs.indexActive.classList.toggle('index-active');
             },
@@ -72,8 +72,8 @@
 
             },
             openMenu:function(index){
-                menuVue.menuActive(index)
-                // menuVue.subActive(menuVue.menuList[index])
+                msMenuVue.menuActive(index)
+                // msMenuVue.subActive(msMenuVue.menuList[index])
             }
         },
         mounted: function () {

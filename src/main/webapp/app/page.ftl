@@ -34,7 +34,7 @@
         data: {
 			tabs:[],
 			tab0:true,
-			menuList:menuVue.menuList,
+			menuList:msMenuVue.menuList,
 			tabValue:'',
 			currentTab:'',
 		},

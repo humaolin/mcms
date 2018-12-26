@@ -1,16 +1,16 @@
 @import "app.less";
 // 菜单样式
-.menu-full,.menu-fold {
+.ms-menu-full,.ms-menu-fold {
     background: #fafafa;
-	.ms-width-height(200px, calc(~'100% - 60px'));
+	.ms-width-height(200px, calc(~'100% - 50px'));
     border-right: 1px solid @borderColor;
     position: absolute;
-    top: 60px;
+    top: 50px;
     left: 0;
     // transition: width .4s;
     >ul {
         margin: 0;
-        padding-top: 26px;
+        padding-top: 16px;
         >li {
             min-height: 40px;
             display: inline-block;
@@ -23,14 +23,14 @@
 				.ms-flex(flex-start);
 				align-items: center;
                 padding: 0 20px;
-                margin-bottom: 10px;
                 // 标题文字
                 >span {
-                    margin-left: 16px;
+					margin-left: 16px;
+					line-height: 1;
                 }
                 // 标题图标
                 >i {
-                    .ms-font(18px, #999);
+                    .ms-font(15px, #999);
                 }
 				// 调整自定义管理图标
 				.icon-zhongdianzhibiaozidingyi{
@@ -77,8 +77,8 @@
     }
 }
 // 菜单折叠
-.menu-fold{
-    .ms-width-height(60px, calc(~'100% - 60px'));
+.ms-menu-fold{
+    .ms-width-height(60px, calc(~'100% - 50px'));
     // transition: width .4s ease;
 	>ul{
 		>li{

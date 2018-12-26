@@ -47,7 +47,7 @@ body {
   display: flex;
   align-items: center;
 }
-.btn-primary {
+.ms-btn-primary {
   background: #0099ff !important;
   background-color: #0099ff !important;
   border: none !important;
@@ -55,4 +55,5 @@ body {
 .ms-container {
   margin: 12px;
   background: #fff;
+  padding: 14px;
 }

@@ -47,28 +47,23 @@ body {
   display: flex;
   align-items: center;
 }
-.ms-select2 + .select2-container .select2-selection--single {
-  height: 34px !important;
-}
-.ms-select2 + .select2-container .select2-selection--single .select2-selection__rendered {
-  line-height: 34px !important;
-}
-.btn-primary {
+.ms-btn-primary {
   background: #0099ff !important;
   background-color: #0099ff !important;
   border: none !important;
 }
 .ms-container {
   margin: 12px;
-  height: 100%;
+  background: #fff;
+  padding: 14px;
 }
 .index {
   background: #fff;
   position: absolute;
-  top: 60px;
+  top: 50px;
   left: 200px;
   width: calc(100% - 200px);
-  height: calc(100% - 60px);
+  height: calc(100% - 50px);
 }
 .index .index-tabs {
   width: 100%;
