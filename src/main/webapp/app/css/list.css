@@ -509,131 +509,14 @@ body {
 .ivu-tabs-tab:hover {
   width: initial !important;
 }
-.table-base {
-  font-size: 14px;
-  margin: 20px;
-  padding: 20px;
-  margin-top: 0;
-  border: 1px solid #ddd;
-  width: calc(100% - 40px);
-  height: calc(100vh - 20px);
-  background-color: #fff;
-}
-.table-base table {
-  border-left: none !important;
-  border-right: none !important;
-}
-.table-base table td,
-.table-base table th {
-  white-space: nowrap;
-  border-left: none !important;
-  border-right: none !important;
-  height: 54px;
-  vertical-align: middle !important;
-  padding: 0 20px !important;
-}
-.table-base table td a,
-.table-base table th a {
-  color: #0099ff !important;
-  cursor: pointer;
-  outline: none;
-  margin-right: 6px;
-}
-.table-base table thead {
-  background: #fafafa !important;
-  border: 1px solid #ddd;
-  border-bottom: none;
-  font-size: 14px !important;
-  color: #333 !important;
-  font-weight: bold !important;
-}
-.table-base table thead tr {
-  height: 54px;
-}
-.table-base table thead tr .th-inner {
-  padding: 0 !important;
-}
-.table-base table tbody {
-  font-size: 14px;
-  color: #333;
-  font-weight: initial;
-}
-.table-base .fixed-table-body {
-  height: initial;
-  overflow: initial;
-}
-.table-base .lamp-blue,
-.table-base .lamp-red,
-.table-base .lamp {
-  display: flex;
-  align-items: center;
-}
-.table-base .lamp-blue em,
-.table-base .lamp-red em,
-.table-base .lamp em {
-  display: inline-block;
-  background: #0099ff;
-  margin-right: 4px;
-  width: 6px;
-  height: 6px;
-  -webkit-border-radius: 50%;
-  -moz-border-radius: 50%;
-  -ms-border-radius: 50%;
-  -o-border-radius: 50%;
-  border-radius: 50%;
-  text-align: center;
-  line-height: 6px;
-}
-.table-base .pagination .active a {
-  border-color: #ddd !important;
-  background: #4DA7FD !important;
-}
-.table-main {
-  border-left: none !important;
-  border-right: none !important;
-}
-.table-main td,
-.table-main th {
-  white-space: nowrap;
-  border-left: none !important;
-  border-right: none !important;
-  height: 54px;
-  vertical-align: middle !important;
-  padding: 0 20px !important;
-}
-.table-main td a,
-.table-main th a {
-  color: #0099ff !important;
-  cursor: pointer;
-  outline: none;
-  margin-right: 6px;
-}
-.table-main thead {
-  background: #fafafa !important;
-  border: 1px solid #ddd;
-  border-bottom: none;
-  font-size: 14px !important;
-  color: #333 !important;
-  font-weight: bold !important;
-}
-.table-main thead tr {
-  height: 54px;
-}
-.table-main thead tr .th-inner {
-  padding: 0 !important;
-}
-.table-main tbody {
-  font-size: 14px;
-  color: #333;
-  font-weight: initial;
-}
-.fixed-table-container {
-  border: none !important;
-}
 .btn-primary {
   background: #0099ff !important;
   background-color: #0099ff !important;
   border: none !important;
+}
+.ms-container {
+  margin: 12px;
+  height: 100%;
 }
 html {
   height: calc(100% - 16px);

@@ -468,85 +468,91 @@ body {
 }
 
 //表格基本样式
-.table-base {
-    font-size: 14px;
-    .ms-margin-padding(@warpperPadding);
-    margin-top: 0;
-    border: 1px solid #ddd;
-    .ms-width-height(~"calc(100% - 40px)", ~'calc(100vh - 20px)');
-    background-color: #fff;
-    table {
-        .table-main;
-    }
-    .fixed-table-body {
-        height: initial;
-        overflow: initial;
-    }
-    .lamp-blue,
-    .lamp-red,
-    .lamp {
-        display: flex;
-        align-items: center;
-        em {
-            display: inline-block;
-            background: @themeColor;
-            margin-right: 4px;
-            .ms-radius-size(50%, 6px);
-        }
-    }
-    .pagination {
-        .active {
-            a {
-                border-color: #ddd !important;
-                background: #4DA7FD !important;
-            }
-        }
-    }
-}
+// .table-base {
+//     font-size: 14px;
+//     .ms-margin-padding(@warpperPadding);
+//     margin-top: 0;
+//     border: 1px solid #ddd;
+//     .ms-width-height(~"calc(100% - 40px)", ~'calc(100vh - 20px)');
+//     background-color: #fff;
+//     table {
+//         .table-main;
+//     }
+//     .fixed-table-body {
+//         height: initial;
+//         overflow: initial;
+//     }
+//     .lamp-blue,
+//     .lamp-red,
+//     .lamp {
+//         display: flex;
+//         align-items: center;
+//         em {
+//             display: inline-block;
+//             background: @themeColor;
+//             margin-right: 4px;
+//             .ms-radius-size(50%, 6px);
+//         }
+//     }
+//     .pagination {
+//         .active {
+//             a {
+//                 border-color: #ddd !important;
+//                 background: #4DA7FD !important;
+//             }
+//         }
+//     }
+// }
 
 //表格覆盖样式
-.table-main {
-    border-left: none !important;
-    border-right: none !important;
-    td,
-    th {
-        white-space: nowrap;
-        border-left: none !important;
-        border-right: none !important;
-        height: 54px;
-        vertical-align: middle !important;
-        padding: 0 @warpperPadding  !important;
-        a {
-            color: @themeColor  !important;
-            cursor: pointer;
-            outline: none;
-            margin-right: 6px;
-        }
-    }
-    thead {
-        background: #fafafa !important;
-        border: 1px solid #ddd;
-        border-bottom: none;
-        .ms-font(@contentSize, @defalutColor, bold) !important;
-        tr {
-            height: 54px;
-            .th-inner {
-                padding: 0 !important;
-            }
-        }
-    }
-    tbody {
-        .ms-font(@contentSize, @defalutColor);
-    }
-}
+// .table-main {
+//     border-left: none !important;
+//     border-right: none !important;
+//     td,
+//     th {
+//         white-space: nowrap;
+//         border-left: none !important;
+//         border-right: none !important;
+//         height: 54px;
+//         vertical-align: middle !important;
+//         padding: 0 @warpperPadding  !important;
+//         a {
+//             color: @themeColor  !important;
+//             cursor: pointer;
+//             outline: none;
+//             margin-right: 6px;
+//         }
+//     }
+//     thead {
+//         background: #fafafa !important;
+//         border: 1px solid #ddd;
+//         border-bottom: none;
+//         .ms-font(@contentSize, @defalutColor, bold) !important;
+//         tr {
+//             height: 54px;
+//             .th-inner {
+//                 padding: 0 !important;
+//             }
+//         }
+//     }
+//     tbody {
+//         .ms-font(@contentSize, @defalutColor);
+//     }
+// }
 //隐藏表格的边框
-.fixed-table-container {
-    border: none !important;
-}
+// .fixed-table-container {
+//     border: none !important;
+// }
 
 // 重写主色调按钮
 .btn-primary{
     background: @themeColor !important;
     background-color: @themeColor !important;
     border: none !important;
+}
+
+// 铭飞容器
+.ms-container{
+    margin: @warpperMargin;
+    height: 100%;
 }

@@ -72,7 +72,7 @@
             modal.on('hidden.bs.modal', function(e) {
                 window.top.$("#"+modalId).remove();
             })
-        }
+        },
 
         /**
          * 关闭对应 openModal打开的弹窗

@@ -15,8 +15,7 @@
 <link rel="stylesheet" href="//unpkg.com/iview/dist/styles/iview.css" type="text/css">
 <!-- import iView -->
 <script src="//unpkg.com/iview/dist/iview.min.js"></script>
-<!-- 引入公共样式 -->
-<link href="css/app.css" rel="stylesheet" type="text/css">
+
 <!--网络请求框架-->
 <script src="https://cdn.bootcss.com/axios/0.18.0/axios.min.js"></script>
 <script src="https://cdn.bootcss.com/qs/6.5.2/qs.min.js"></script>
@@ -47,6 +46,11 @@
 <script src="https://cdn.bootcss.com/bootstrap-table/1.12.1/bootstrap-table-locale-all.min.js"></script>
 <link href="https://cdn.bootcss.com/bootstrap-table/1.12.1/extensions/tree-column/bootstrap-table-tree-column.css" rel="stylesheet">
 <script src="https://cdn.bootcss.com/bootstrap-table/1.12.1/extensions/tree-column/bootstrap-table-tree-column.min.js"></script>
+
+<!--数据验证-->
+<script src="https://cdn.bootcss.com/validator/10.8.0/validator.min.js"></script>
+<link href="https://cdn.bootcss.com/jquery.bootstrapvalidator/0.5.3/css/bootstrapValidator.css" rel="stylesheet">
+<script src="https://cdn.bootcss.com/jquery.bootstrapvalidator/0.5.3/js/bootstrapValidator.js"></script>
 
 <!--铭飞-->
 <script src="http://cdn.mingsoft.net/ms/1.0/ms.js"></script>

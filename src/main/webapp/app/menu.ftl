@@ -24,8 +24,18 @@
                             title: '左右布局',
                             url: './layout.ftl'
                         },{
-                            title: '列表',
-                            url: './list.ftl'
+                            title: '列表-html',
+                            url: './list/list-html.ftl'
+                        },{
+                            title: '列表-html-url',
+                            url: './list/list-html-url.ftl'
+                        },{
+                            title: '列表-JS',
+                            url: './list/list-js.ftl'
+                        },
+                        {
+                            title: '列表-tree',
+                            url: './list/list-tree.ftl'
                         },
                         {
                             title: '表单',

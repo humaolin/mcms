@@ -9,6 +9,8 @@
 </head>
 
 <body>
+	<!-- 引入公共样式 -->
+	<link href="css/app.css" rel="stylesheet" type="text/css">
     <!-- 引入菜单 -->
     <!--#include virtual="menu.ftl" -->
     <!-- 引入头部 -->
@@ -17,7 +19,9 @@
         <div class="index-tabs">
 			<Tabs type="card" closable @on-tab-remove="handleTabRemove" :animated="false" @on-tab-remove='TabClose' :value='currentTab'>
 					<Tab-Pane :label="tab.title"  v-for="(tab,index) in tabs" :key="index" :name='tab.url' v-if="tab0" >
-						<iframe :src='tab.url'></iframe>
+						<div class="ms-container">
+							<iframe :src='tab.url'></iframe>
+						</div>
 					</Tab-Pane>
 			</Tabs>
         </div>

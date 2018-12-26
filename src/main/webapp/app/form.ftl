@@ -2,19 +2,23 @@
 <!--#include virtual="include/head-file.ftl" -->
 <!-- 表单页面 -->
 <link href="css/form.css" rel="stylesheet" type="text/css">
-<div class='ms-form' id='ms-form'>
-    <form>
+<div class='ms-form'>
+    <form id='ms-form'>
         <div class="row">
             <div class="form-group col-sm-6">
                 <label class="col-sm-3 control-label">商品名称：</label>
                 <div class="col-sm-9">
-                    <input class="form-control input-sm" />
+                    <input class="form-control input-sm" placeholder="请输入商品名称" name="projectName"
+                    data-bv-stringlength="true" required data-bv-notempty-message="商品名称" data-bv-stringlength-max="30"
+                    data-bv-stringlength-message="商品名称长度不得超过30" />
                 </div>
             </div>
             <div class="form-group col-sm-6">
                 <label class="col-sm-3 control-label">排序：</label>
                 <div class="col-sm-9">
-                    <input class="form-control input-sm" />
+                    <input class="form-control input-sm" placeholder="请输入排序" pattern="^[0-9]{3}$"
+                    data-bv-stringlength="true" required data-bv-notempty-message="排序名称" data-bv-stringlength-max="3"
+                    data-bv-stringlength-message="排序长度不得超过3"/>
                 </div>
             </div>
         </div>
@@ -69,14 +73,14 @@
             </div>
         </div>
     </form>
-    <div class="ms-form-footer">
+    <!-- <div class="ms-form-footer">
         <button class="btn btn-default" @click="msFormcancel()">取消</button>
         <button class="btn btn-primary" @click="msFormSaveOrUpdate()">保存</button>
-	</div>
+	</div> -->
 </div>
 <script>
     var msFormVue = new Vue({
-        el: "#ms-form",
+        el: ".ms-form",
         data: {
             msForm: {
                
@@ -93,7 +97,9 @@
             }
         },
         mounted:function(){
-            
+            $('#ms-form').bootstrapValidator({
+
+            })
         }
     })
 </script>
