@@ -47,7 +47,7 @@ body {
   display: flex;
   align-items: center;
 }
-.btn-primary {
+.ms-btn-primary {
   background: #0099ff !important;
   background-color: #0099ff !important;
   border: none !important;
@@ -55,6 +55,7 @@ body {
 .ms-container {
   margin: 12px;
   background: #fff;
+  padding: 14px;
 }
 html {
   height: calc(100% - 16px);
@@ -67,8 +68,9 @@ body {
   justify-content: flex-start;
   background: #fff;
   box-sizing: border-box;
+  height: 100%;
 }
-.ms-layout .ms-side {
+.ms-layout .ms-aside {
   width: 200px;
   height: 100%;
   box-sizing: border-box;
@@ -77,5 +79,39 @@ body {
   padding: 14px;
 }
 .ms-layout .ms-main {
+  flex: 1;
+}
+.ms-layout .ms-main-content {
+  flex: 1;
+  display: flex;
+  justify-content: flex-start;
+  flex-direction: column;
+}
+.ms-layout .ms-main-content .ms-main-header {
+  background: #fff;
+}
+.ms-layout .ms-main-content .ms-main-header .ms-btn-area {
+  width: 100%;
+  height: 50px;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 12px;
+}
+.ms-layout .ms-main-content .ms-main-header .ms-btn-area .ms-btn-group {
+  line-height: 50px;
+}
+.ms-layout .ms-main-content .ms-main-header .ms-shrinkage {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+}
+.ms-layout .ms-main-content .ms-main-header .ms-row .form-group {
+  margin: 0;
+}
+.ms-layout .ms-main-content .ms-main-header .ms-label {
+  margin: 0;
+  line-height: 30px;
+}
+.ms-layout .ms-main-content .ms-container {
   flex: 1;
 }

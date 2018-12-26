@@ -5,7 +5,7 @@
     <!--引入头部-->
     <!--#include virtual="../include/head-file.ftl" -->
     <!-- 表单页面 -->
-    <link href="../css/form-horizontal.css" rel="stylesheet" type="text/css">
+    <link href="../css/form.css" rel="stylesheet" type="text/css">
 </head>
 <body>
     <div class='ms-form'>

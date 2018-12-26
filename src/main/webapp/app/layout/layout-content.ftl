@@ -5,7 +5,7 @@
     <title></title>
     <!-- 引入头部 -->
     <!--#include virtual="../include/head-file.ftl" -->
-    <link href="../css/layout-content.css" rel="stylesheet" type="text/css">
+    <link href="../css/layout.css" rel="stylesheet" type="text/css">
 </head>
 <body>
     <div class="ms-layout">
@@ -14,7 +14,7 @@
             左右布局
         </div>
         <!-- 内容区 -->
-        <div class="ms-main">
+        <div class="ms-main-content">
             <!-- 头部 -->
             <div class="ms-main-header">
                 <!-- 头部按钮组 -->
@@ -34,15 +34,15 @@
                 <!-- 缩收区域 -->
                 <div class="ms-shrinkage">
                     <form>
-                        <div class="row">
+                        <div class="row ms-row">
                             <div class="form-group col-sm-5">
-                                <label class="col-sm-4 control-label">文章属性</label>
+                                <label class="col-sm-4 control-label ms-label">文章属性</label>
                                 <div class="col-sm-8">
                                     <input class="form-control input-sm" placeholder="请输入文本"/>
                                 </div>
                             </div>
                             <div class="form-group col-sm-5">
-                                <label class="col-sm-4 control-label">文章标题</label>
+                                <label class="col-sm-4 control-label ms-label">文章标题</label>
                                 <div class="col-sm-8">
                                     <input class="form-control input-sm" placeholder="请输入数字"/>
                                 </div>

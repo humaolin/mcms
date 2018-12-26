@@ -83,25 +83,3 @@ body {
   justify-content: flex-start;
   flex-direction: column;
 }
-.ms-layout .ms-main .ms-main-header {
-  background: #fff;
-}
-.ms-layout .ms-main .ms-main-header .ms-btn-area {
-  width: 100%;
-  height: 50px;
-  border-bottom: 1px solid #ddd;
-  display: flex;
-  justify-content: space-between;
-  padding: 0 12px;
-}
-.ms-layout .ms-main .ms-main-header .ms-btn-area .ms-btn-group {
-  line-height: 50px;
-}
-.ms-layout .ms-main .ms-main-header .ms-shrinkage {
-  padding: 12px;
-  padding-bottom: 0;
-  border-bottom: 1px solid #ddd;
-}
-.ms-layout .ms-main .ms-container {
-  flex: 1;
-}
