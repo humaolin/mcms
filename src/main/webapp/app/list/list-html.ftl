@@ -7,6 +7,10 @@
     <link href="../css/list.css" rel="stylesheet" type="text/css">
 </head>
 <body>
+    <div class="ms-bth-group">
+        <button class="btn btn-sm ms-btn-primary"><span class="glyphicon glyphicon-plus"></span>&nbsp;新增</button>
+        <button class="btn btn-sm btn-danger"><span class="glyphicon glyphicon-trash"></span>&nbsp;删除</button>
+    </div>
     <div class="ms-container">
         <!-- 直接通过表格结构，写静态数据 -->
         <table data-toggle="table">
@@ -26,6 +30,21 @@
                     <td><a href="https://github.com/wenzhixin/bootstrap-table">bootstrap-table</a></td>
                     <td>Item 1</td>
                     <td>$1</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Item 2</td>
+                    <td>$2</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Item 2</td>
+                    <td>$2</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Item 2</td>
+                    <td>$2</td>
                 </tr>
                 <tr>
                     <td>2</td>
