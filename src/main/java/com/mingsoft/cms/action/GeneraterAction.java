@@ -246,7 +246,7 @@ public class GeneraterAction extends BaseAction {
 		AppEntity app = BasicUtil.getApp();
 		// 组织主页预览地址
 		String indexPosition = app.getAppHostUrl() + File.separator + ParserUtil.HTML + File.separator + app.getAppId()
-				+ File.separator + position;
+				+ File.separator + position + ParserUtil.HTML_SUFFIX;
 		return "redirect:" + indexPosition;
 	}
 }

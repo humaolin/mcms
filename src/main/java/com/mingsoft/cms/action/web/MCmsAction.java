@@ -93,6 +93,8 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction {
 		map.put(ParserUtil.IS_DO,true);
 		//设置动态请求的模块路径
 		map.put(ParserUtil.MODEL_NAME, "mcms");
+		//设置动态域名
+		map.put(ParserUtil.URL, BasicUtil.getUrl());
 		//解析后的内容
 		String content = "";
 		PageEntity page = new PageEntity();
