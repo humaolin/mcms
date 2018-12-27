@@ -47,16 +47,6 @@ body {
   display: flex;
   align-items: center;
 }
-.ms-btn-primary {
-  background: #0099ff !important;
-  background-color: #0099ff !important;
-  border: none !important;
-}
-.ms-container {
-  margin: 12px;
-  background: #fff;
-  padding: 14px;
-}
 .index {
   background: #fff;
   position: absolute;
@@ -128,17 +118,50 @@ body {
 .ivu-tabs-bar .ivu-tabs-nav-container {
   height: 40px !important;
 }
-.ivu-tabs-tab:hover .ivu-icon-ios-close {
-  -webkit-transform: none !important;
-  transform: none !important;
-  margin-right: 0px;
-}
 .ivu-tabs-tab {
   min-width: 100px;
+  transition: all 0s ease-in-out !important;
+  margin: 0 !important;
 }
 .ivu-tabs-tab .ivu-icon-ios-close {
   width: 22px !important;
 }
 .ivu-tabs-tab:hover {
   width: initial !important;
+}
+.ivu-tabs-tab {
+  display: inline-block;
+  height: 100%;
+  padding: 8px 16px;
+  margin-right: -6px;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  cursor: pointer;
+  text-decoration: none;
+  position: relative;
+  -webkit-transition: color 0s ease-in-out !important;
+  transition: color 0s ease-in-out !important;
+}
+.ivu-tabs-tab .ivu-icon-ios-close {
+  width: 22px;
+  height: 22px;
+  font-size: 22px;
+  margin-right: -6px;
+  color: #999;
+  text-align: right;
+  vertical-align: middle;
+  overflow: hidden;
+  position: relative;
+  top: -1px;
+  -webkit-transform-origin: none !important;
+  -ms-transform-origin: none !important;
+  transform-origin: none !important;
+  -webkit-transition: all 0s ease-in-out !important;
+  transition: all 0s ease-in-out !important;
+}
+.ivu-tabs-tab:hover .ivu-icon-ios-close {
+  width: 22px;
+  -webkit-transform: none !important;
+  transform: none !important;
+  margin-right: -6px;
 }

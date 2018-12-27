@@ -1,21 +1,26 @@
 <!-- 树形表格 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
-	 
+
 	<!--引入头部-->
 	<!--#include virtual="../include/head-file.ftl" -->
 	<link href="../css/table.css" rel="stylesheet" type="text/css">
 </head>
+
 <body>
-	<div class="ms-bth-group">
-		<button class="btn btn-sm ms-btn-primary"><span class="glyphicon glyphicon-plus"></span>&nbsp;新增</button>
-		<button class="btn btn-sm btn-danger"><span class="glyphicon glyphicon-trash"></span>&nbsp;删除</button>
-	</div>
-	<div class="ms-container">
-		<table id="ms-table-tree" class="table table-hover"></table>
+	<div class="ms-flex-column-container">
+		<div class="ms-bth-group">
+			<button class="btn btn-sm ms-btn-primary"><span class="glyphicon glyphicon-plus"></span>&nbsp;新增</button>
+			<button class="btn btn-sm btn-danger"><span class="glyphicon glyphicon-trash"></span>&nbsp;删除</button>
+		</div>
+		<div class="ms-container">
+			<table id="ms-table-tree" class="table table-hover"></table>
+		</div>
 	</div>
 </body>
+
 </html>
 <script>
 	var tableTreeVue = new Vue({

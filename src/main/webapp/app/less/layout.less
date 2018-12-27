@@ -71,4 +71,11 @@ body{
     margin: @listMargin;
     background: #fff;
     padding:@listPadding;
+    flex: 1;
+}
+// flex容器
+.ms-flex-column-container{
+    .ms-flex(flex-start);
+    flex-direction: column;
+    height: calc(~'100% - 24px');
 }
