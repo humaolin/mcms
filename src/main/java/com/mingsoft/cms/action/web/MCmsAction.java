@@ -78,10 +78,6 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction {
 	@Autowired
 	private IColumnBiz columnBiz;
 
-	/**
-	 * 移动端生成的目录
-	 */
-	public static final String MOBILE = "m";
 
 	// 如商城就为:/mall/{key}.do
 	/**
@@ -94,7 +90,9 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction {
 	public void diy(@PathVariable(value = "diy") String diy, HttpServletRequest req, HttpServletResponse resp) {
 		Map map = BasicUtil.assemblyRequestMap();
 		//动态解析
-		map.put(ParserUtil.IS_DO,false);
+		map.put(ParserUtil.IS_DO,true);
+		//设置动态请求的模块路径
+		map.put(ParserUtil.MODEL_NAME, "mcms");
 		//解析后的内容
 		String content = "";
 		PageEntity page = new PageEntity();
@@ -124,6 +122,8 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction {
 		map.put(ParserUtil.URL, BasicUtil.getUrl());
 		//动态解析
 		map.put(ParserUtil.IS_DO,true);
+		//设置动态请求的模块路径
+		map.put(ParserUtil.MODEL_NAME, "mcms");
 		//解析后的内容
 		String content = "";
 		try {
@@ -173,6 +173,8 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction {
 		
 		//动态解析
 		map.put(ParserUtil.IS_DO,true);
+		//设置动态请求的模块路径
+		map.put(ParserUtil.MODEL_NAME, "mcms");
 		//解析后的内容
 		String content = "";
 		try {
@@ -205,6 +207,8 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction {
 		Map map = BasicUtil.assemblyRequestMap();
 		//动态解析
 		map.put(ParserUtil.IS_DO,true);
+		//设置动态请求的模块路径
+		map.put(ParserUtil.MODEL_NAME, "mcms");
 		map.put(ParserUtil.URL, BasicUtil.getUrl());
 		try {
 			//根据模板路径，参数生成
