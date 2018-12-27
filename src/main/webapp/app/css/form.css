@@ -47,15 +47,24 @@ body {
   display: flex;
   align-items: center;
 }
+.ms-bth-group {
+  padding: 14px;
+  background: #fff;
+  font-size: 0;
+}
+.ms-bth-group button {
+  margin-right: 10px;
+}
 .ms-btn-primary {
   background: #0099ff !important;
   background-color: #0099ff !important;
   border: none !important;
+  height: 30px;
+  box-sizing: border-box;
+  color: #fff;
 }
-.ms-container {
-  margin: 12px;
-  background: #fff;
-  padding: 14px;
+.ms-btn-primary:hover {
+  color: #fff;
 }
 html {
   height: calc(100% - 16px);

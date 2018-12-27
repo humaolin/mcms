@@ -47,6 +47,19 @@ body {
   display: flex;
   align-items: center;
 }
+.ms-container {
+  margin: 12px;
+  background: #fff;
+  padding: 14px;
+}
+.ms-bth-group {
+  padding: 14px;
+  background: #fff;
+  font-size: 0;
+}
+.ms-bth-group button {
+  margin-right: 10px;
+}
 .ms-btn-primary {
   background: #0099ff !important;
   background-color: #0099ff !important;
@@ -57,26 +70,4 @@ body {
 }
 .ms-btn-primary:hover {
   color: #fff;
-}
-.ms-container {
-  margin: 12px;
-  background: #fff;
-  padding: 14px;
-}
-html {
-  height: calc(100% - 16px);
-}
-.ms-list {
-  padding: 20px;
-  margin: 12px;
-  background: #fff;
-  height: calc(100% - 49px);
-}
-.ms-bth-group {
-  padding: 14px;
-  background: #fff;
-  font-size: 0;
-}
-.ms-bth-group button {
-  margin-right: 10px;
 }

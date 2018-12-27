@@ -5,9 +5,13 @@
 	 
 	<!--引入头部-->
 	<!--#include virtual="../include/head-file.ftl" -->
-	<link href="../css/list.css" rel="stylesheet" type="text/css">
+	<link href="../css/table.css" rel="stylesheet" type="text/css">
 </head>
 <body>
+	<div class="ms-bth-group">
+		<button class="btn btn-sm ms-btn-primary"><span class="glyphicon glyphicon-plus"></span>&nbsp;新增</button>
+		<button class="btn btn-sm btn-danger"><span class="glyphicon glyphicon-trash"></span>&nbsp;删除</button>
+	</div>
 	<div class="ms-container">
 		<table id="ms-table-tree" class="table table-hover"></table>
 	</div>
@@ -21,7 +25,7 @@
 				treeShowField: 'name', //哪一列需要显示树形
 				// 通过url的形式获取数据
 				// 也可以通过data选项去获取异步数据
-				url: 'list-tree.json',
+				url: 'table-tree.json',
 				// 定义表头
 				columns: [{
 					field: 'id', //列标识符 唯一

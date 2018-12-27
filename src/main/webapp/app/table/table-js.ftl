@@ -4,9 +4,13 @@
 <head>
     <!--引入头部-->
     <!--#include virtual="../include/head-file.ftl" -->
-    <link href="../css/list.css" rel="stylesheet" type="text/css">
+    <link href="../css/table.css" rel="stylesheet" type="text/css">
 </head>
 <body>
+    <div class="ms-bth-group">
+        <button class="btn btn-sm ms-btn-primary"><span class="glyphicon glyphicon-plus"></span>&nbsp;新增</button>
+        <button class="btn btn-sm btn-danger"><span class="glyphicon glyphicon-trash"></span>&nbsp;删除</button>
+    </div>
     <div class="ms-container">
         <table id="ms-table"></table>
     </div>

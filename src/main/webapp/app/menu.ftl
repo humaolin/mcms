@@ -28,18 +28,18 @@
                             title: '左右布局-content',
                             url: './layout/layout-content.ftl'
                         },{
-                            title: '列表-html',
-                            url: './list/list-html.ftl'
+                            title: 'table-html',
+                            url: './table/table-html.ftl'
                         },{
-                            title: '列表-html-url',
-                            url: './list/list-html-url.ftl'
+                            title: 'table-html-url',
+                            url: './table/table-html-url.ftl'
                         },{
-                            title: '列表-JS',
-                            url: './list/list-js.ftl'
+                            title: 'table-JS',
+                            url: './table/table-js.ftl'
                         },
                         {
-                            title: '列表-tree',
-                            url: './list/list-tree.ftl'
+                            title: 'table-tree',
+                            url: './table/table-tree.ftl'
                         },
                         {
                             title: '表单-horizontal',

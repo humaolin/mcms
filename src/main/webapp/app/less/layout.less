@@ -1,5 +1,6 @@
 // 左右布局
 @import 'app.less';
+@import 'button.less';
 html {
     height: calc(~ '100% - 16px');
 }
@@ -64,4 +65,10 @@ body{
             flex: 1;
         }
     }
+}
+// 内容容器
+.ms-container{
+    margin: @listMargin;
+    background: #fff;
+    padding:@listPadding;
 }
