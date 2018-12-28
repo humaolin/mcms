@@ -98,7 +98,7 @@ public class CmsParserUtil extends ParserUtil {
 			int pageNo = 1;
 			// 遍历分页
 			for (int i = 0; i < totalPageSize; i++) {
-				Map parserParams = new HashMap();
+				Map<String, Object> parserParams = new HashMap<String, Object>();
 				parserParams.put(COLUMN, column);
 				parserParams.put(TOTAL, totalPageSize);
 				parserParams.put(RCOUNT, pageSize);

@@ -44,6 +44,7 @@ import com.mingsoft.cms.util.CmsParserUtil;
 import com.mingsoft.mdiy.biz.IPageBiz;
 import com.mingsoft.mdiy.entity.PageEntity;
 
+import cn.hutool.core.util.PageUtil;
 import freemarker.core.ParseException;
 import freemarker.template.MalformedTemplateNameException;
 import freemarker.template.TemplateNotFoundException;
@@ -88,7 +89,7 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction {
 	@RequestMapping("/{diy}.do")
 	@ExceptionHandler(java.lang.NullPointerException.class)
 	public void diy(@PathVariable(value = "diy") String diy, HttpServletRequest req, HttpServletResponse resp) {
-		Map map = BasicUtil.assemblyRequestMap();
+		Map<String, Object> map = BasicUtil.assemblyRequestMap();
 		//动态解析
 		map.put(ParserUtil.IS_DO,true);
 		//设置动态请求的模块路径
@@ -120,7 +121,7 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction {
 	 */
 	@GetMapping("/index.do")
 	public void index(HttpServletRequest req, HttpServletResponse resp) {
-		Map map = BasicUtil.assemblyRequestMap();
+		Map<String, Object> map = BasicUtil.assemblyRequestMap();
 		map.put(ParserUtil.URL, BasicUtil.getUrl());
 		//动态解析
 		map.put(ParserUtil.IS_DO,true);
@@ -153,7 +154,7 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction {
 	 */
 	@GetMapping("/list.do")
 	public void list(HttpServletRequest req, HttpServletResponse resp) {
-		Map map = BasicUtil.assemblyRequestMap();
+		Map<String, Object> map = BasicUtil.assemblyRequestMap();
 		//获取栏目编号
 		int typeId = BasicUtil.getInt(ParserUtil.TYPE_ID,0);
 		//获取文章总数
@@ -162,10 +163,13 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction {
 		if(columnArticles.size()==0){
 			this.outJson(resp, false);
 		}
+		int total = columnArticles.size();
 		map.put(ParserUtil.COLUMN, columnArticles.get(0));
-		//获取总数
-		map.put(ParserUtil.TOTAL, columnArticles.size());
-		map.put(ParserUtil.RCOUNT, BasicUtil.getInt(ParserUtil.SIZE,10));
+		//获取列表页显示的文章数量
+		int pageSize = BasicUtil.getInt(ParserUtil.SIZE,10);
+		//设置总页数
+		map.put(ParserUtil.TOTAL, PageUtil.totalPage(total, pageSize));
+		map.put(ParserUtil.RCOUNT, pageSize);
 		//设置栏目编号
 		map.put(ParserUtil.TYPE_ID, typeId);
 		//设置列表当前页
@@ -206,7 +210,7 @@ public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction {
 		ColumnEntity column = (ColumnEntity) columnBiz.getEntity(article.getBasicCategoryId());
 		//解析后的内容
 		String content = "";
-		Map map = BasicUtil.assemblyRequestMap();
+		Map<String, Object> map = BasicUtil.assemblyRequestMap();
 		//动态解析
 		map.put(ParserUtil.IS_DO,true);
 		//设置动态请求的模块路径
