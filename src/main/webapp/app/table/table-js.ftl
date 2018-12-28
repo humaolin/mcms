@@ -22,7 +22,7 @@
                 <ms-button type='pic' click='tableHtmlVue.pic'>上传图片</ms-button>
             </div>
         </div>
-        <div class="ms-layout ms-layout-scroll ms-admin-container">
+        <div class="ms-layout ms-layout-scroll ms-table-container">
             <table id="ms-table"></table>
         </div>
     </div>

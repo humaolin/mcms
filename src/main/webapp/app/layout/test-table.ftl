@@ -10,7 +10,7 @@
 
 <body>
 	<div class="ms-layout">
-		<div class="ms-layout ms-layout-scroll ms-admin-container">
+		<div class="ms-layout ms-layout-scroll ms-table-container">
 			<table id="ms-table-tree" class="table table-hover"></table>
 		</div>
 	</div>

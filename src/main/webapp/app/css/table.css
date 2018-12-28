@@ -16,6 +16,7 @@
 /*
 *对常见的多行样式进行了方法封装，方便调用，加快开发效率
 */
+@import 'layout.css';
 html,
 body {
   height: 100%;
@@ -46,92 +47,6 @@ body {
 .ms-align-center {
   display: flex;
   align-items: center;
-}
-.ms-bth-group {
-  padding: 10px;
-  box-sizing: border-box;
-  background: #fff;
-  font-size: 0;
-}
-.ms-bth-group button {
-  margin-right: 10px;
-  color: #fff !important;
-}
-.ms-btn-primary {
-  background: #0099ff !important;
-  background-color: #0099ff !important;
-  border: none !important;
-  height: 30px;
-  box-sizing: border-box;
-  color: #fff;
-}
-.ms-btn-primary:hover {
-  color: #fff !important;
-}
-.ms-btn-default {
-  height: 30px;
-  box-sizing: border-box;
-  border-color: #ddd;
-  background: #eee;
-}
-.ms-admin-nav-btn {
-  padding: 0 10px;
-  border-bottom: 1px solid #ddd;
-  background: #fff;
-}
-.ms-admin-nav-btn button {
-  margin-right: 10px;
-}
-.ms-admin-btn-group {
-  align-items: center;
-  justify-content: flex-end !important;
-  background: #fff;
-}
-body {
-  margin: 0;
-  overflow: hidden;
-}
-.ms-layout {
-  flex: 1;
-  display: flex;
-  display: -webkit-flex;
-  justify-content: flex-start;
-  height: 100%;
-  box-sizing: border-box;
-  flex-direction: column;
-}
-.ms-layout-top,
-.ms-layout-bottom {
-  display: flex;
-  display: -webkit-flex;
-  justify-content: flex-start;
-  height: 50px;
-  flex-shrink: 0;
-  align-items: center;
-}
-.ms-layout-left {
-  width: 200px;
-  height: 100%;
-}
-.ms-layout-right {
-  flex: 1;
-}
-.ms-layout-row,
-.ms-layout-col {
-  display: flex;
-  display: -webkit-flex;
-  justify-content: flex-start;
-  height: 100%;
-  flex-shrink: 0;
-}
-.ms-layout-col {
-  flex-direction: column;
-}
-.ms-layout-row {
-  flex-direction: row;
-}
-.ms-layout-scroll {
-  overflow: auto;
 }
 .ms-admin-iframe {
   width: 100%;
@@ -166,6 +81,23 @@ body {
 .ms-admin-shrinkage .ms-admin-shrinkage-btn button {
   margin-right: 10px;
 }
+.ms-admin-btn-primary {
+  background: #0099ff !important;
+  background-color: #0099ff !important;
+  border: none !important;
+  height: 30px;
+  box-sizing: border-box;
+  color: #fff;
+}
+.ms-admin-btn-primary:hover {
+  color: #fff !important;
+}
+.ms-admin-btn-default {
+  height: 30px;
+  box-sizing: border-box;
+  border-color: #ddd;
+  background: #eee;
+}
 .ms-admin-nav-btn {
   padding: 0 10px;
   border-bottom: 1px solid #ddd;
@@ -174,14 +106,14 @@ body {
 .ms-admin-nav-btn button {
   margin-right: 10px;
 }
-.ms-admin-container {
-  margin: 12px;
-  padding: 14px;
-  background: #fff;
-  flex: 1;
-}
 .ms-admin-btn-group {
   align-items: center;
   justify-content: flex-end;
   background: #fff;
+}
+.ms-table-container {
+  margin: 12px;
+  padding: 14px;
+  background: #fff;
+  flex: 1;
 }

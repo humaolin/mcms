@@ -10,7 +10,7 @@
 </head>
 
 <body>
-    <div class='ms-layout ms-form'>
+    <div class='ms-layout' id="ms-form-vertical">
         <div class="ms-layout-top ms-admin-nav-btn">
             <ms-button type='add' click='tableHtmlVue.save'>新增</ms-button>
             <ms-button type='del' click='tableHtmlVue.del'>删除</ms-button>
@@ -23,7 +23,7 @@
                 <ms-button type='pic' click='tableHtmlVue.pic'>上传图片</ms-button>
             </div>
         </div>
-        <form id='ms-form' class="ms-layout ms-admin-container">
+        <form id='ms-form' class="ms-layout ms-form-container">
             <div class="form-group col-sm-12">
                 <label class="col-sm-2 control-label">单行文本：</label>
                 <div class="col-sm-10">
@@ -108,7 +108,7 @@
             </div>
             <div class="form-group col-sm-12">
                 <label class="col-sm-2 control-label">文本域：</label>
-                <div class="col-sm-10 ms-single-row">
+                <div class="col-sm-10 ms-form-single-row">
                     <textarea class="form-control input-sm"></textarea>
                 </div>
             </div>
@@ -119,7 +119,7 @@
 </html>
 <script>
     var msFormVue = new Vue({
-        el: ".ms-form",
+        el: "#ms-form-vertical",
         data: {
             msForm: {
                 msSelect2Lists: [{

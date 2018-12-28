@@ -23,7 +23,7 @@
             </div>
         </div>
         <!-- 通过data-url属性去异步获取数据 -->
-        <div class="ms-layout ms-layout-scroll ms-admin-container">
+        <div class="ms-layout ms-layout-scroll ms-table-container">
             <table data-toggle="table" data-url="table-html-url.json" id='ms-table'>
             </table>
         </div>

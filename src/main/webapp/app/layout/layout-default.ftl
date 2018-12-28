@@ -6,6 +6,7 @@
     <!--引入头部-->
     <!--#include virtual="../include/head-file.ftl" -->
     <link href="../css/layout.css" rel="stylesheet" type="text/css">
+    <link href="../css/admin.css" rel="stylesheet" type="text/css">
 </head>
 <body>
     <div class="ms-layout ms-layout-row">

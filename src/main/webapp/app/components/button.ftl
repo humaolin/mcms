@@ -24,12 +24,12 @@
                     // 添加
                     add:{
                         icon:'glyphicon-plus',
-                        class:'ms-btn-primary'
+                        class:'ms-admin-btn-primary'
                     },
                     // 搜索
                     serach:{
                         icon:'glyphicon-search',
-                        class:'ms-btn-primary'
+                        class:'ms-admin-btn-primary'
                     },
                     // 删除
                     del:{
@@ -44,32 +44,32 @@
                     // 收缩
                     shrink:{
                         icon:'glyphicon-menu-up',
-                        class:'ms-btn-default'
+                        class:'ms-admin-btn-default'
                     },
                     // 刷新
                     refresh:{
                         icon:'glyphicon-refresh',
-                        class:'ms-btn-default'
+                        class:'ms-admin-btn-default'
                     },
                     // 重置
                     repeat:{
                         icon:'glyphicon-repeat',
-                        class:'ms-btn-default'
+                        class:'ms-admin-btn-default'
                     },
                     // 返回
                     back:{
                         icon:'glyphicon-share-alt',
-                        class:'ms-btn-default'
+                        class:'ms-admin-btn-default'
                     },
                     // 更多
                     more:{
                         icon:'glyphicon-th',
-                        class:'ms-btn-default'
+                        class:'ms-admin-btn-default'
                     },
                     // 上传图片
                     pic:{
                         icon:'glyphicon-picture',
-                        class:'ms-btn-default'
+                        class:'ms-admin-btn-default'
                     },
                    
                 }

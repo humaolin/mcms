@@ -1,25 +1,10 @@
 // 表单页面
 @import 'app.less';
 @import 'layout.css';
-@import 'button.less';
+@import 'admin.less';
 
-// 按钮组
-.ms-admin-btn-group{
-    align-items: center;
-    justify-content: flex-end;
-    background: #fff;
-}
-// 导航按钮
-.ms-admin-nav-btn{
-    padding: 0 10px;
-    border-bottom:1px solid @borderColor;
-    background: #fff;
-    button{
-        margin-right:10px;
-    }
-}
-// 内容区域
-.ms-admin-container{
+// 表单容器
+.ms-form-container{
     margin:@listMargin;
     padding:@listPadding;
     background: #fff;
@@ -33,7 +18,7 @@
         resize: none;
     }
     // 单行布局 解决一行只有一种表单控件的类型出现的整体结构混乱
-    .ms-single-row{
+    .ms-form-single-row{
         .ms-flex(flex-start);
         label{
             width: calc(~'49% / 4');
