@@ -114,7 +114,7 @@ public class SearchAction extends BaseAction {
 		if (ObjectUtil.isNull(search)) {
 			this.outJson(response, false);
 		}
-		Map map = BasicUtil.assemblyRequestMap();
+		Map<String, Object> map = BasicUtil.assemblyRequestMap();
 		// 读取请求字段
 		Map<String, String[]> field =  request.getParameterMap(); 
 		Map<String, String> basicField = getMapByProperties(com.mingsoft.mdiy.constant.Const.BASIC_FIELD);
@@ -142,7 +142,7 @@ public class SearchAction extends BaseAction {
 				}
 			}
 		}
-		Map whereMap = this.searchMap(articleFieldName, null, null);
+		Map<String, List> whereMap = this.searchMap(articleFieldName, null, null);
 		// 获取符合条件的文章总数
 		int count = articleBiz.getSearchCount(null, whereMap, BasicUtil.getAppId(), null);
 		int typeId = BasicUtil.getInt("categoryId",0);
@@ -162,7 +162,7 @@ public class SearchAction extends BaseAction {
 		map.put(ParserUtil.PAGE_NO, BasicUtil.getInt(ParserUtil.PAGE_NO,1));
 		
 		map.put(ParserUtil.URL, BasicUtil.getUrl());
-		Map searchMap = new HashMap<>();
+		Map<Object, Object> searchMap = new HashMap<>();
 		searchMap.put(BASIC_TITLE, BasicUtil.getString(BASIC_TITLE));
 		map.put(SEARCH, searchMap);
 		//动态解析
