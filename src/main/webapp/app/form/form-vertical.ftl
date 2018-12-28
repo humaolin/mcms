@@ -1,6 +1,7 @@
 <!-- 垂直并列风格表单 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
     <!--引入头部-->
     <!--#include virtual="../include/head-file.ftl" -->
@@ -9,8 +10,20 @@
 </head>
 
 <body>
-    <div class='ms-form'>
-        <form id='ms-form'>
+    <div class='ms-layout ms-form'>
+        <div class="ms-layout-top ms-admin-nav-btn">
+            <ms-button type='add' click='tableHtmlVue.save'>新增</ms-button>
+            <ms-button type='del' click='tableHtmlVue.del'>删除</ms-button>
+            <div class="ms-layout ms-layout-row ms-admin-btn-group">
+                <ms-button type='shrink' click='tableHtmlVue.shrink'>收缩</ms-button>
+                <ms-button type='refresh' click='tableHtmlVue.refresh'>刷新</ms-button>
+                <ms-button type='repeat' click='tableHtmlVue.repeat'>重置</ms-button>
+                <ms-button type='back' click='tableHtmlVue.back'>返回</ms-button>
+                <ms-button type='more' click='tableHtmlVue.more'>更多</ms-button>
+                <ms-button type='pic' click='tableHtmlVue.pic'>上传图片</ms-button>
+            </div>
+        </div>
+        <form id='ms-form' class="ms-layout ms-admin-container">
             <div class="form-group col-sm-12">
                 <label class="col-sm-2 control-label">单行文本：</label>
                 <div class="col-sm-10">
@@ -92,19 +105,17 @@
                     <label class="checkbox-inline"><input type="checkbox" />西瓜</label>
                     <label class="checkbox-inline"><input type="checkbox" />栗子</label>
                 </div>
-                <div class="form-group col-sm-12">
-                    <label class="col-sm-2 control-label">文本域：</label>
-                    <div class="col-sm-10">
-                        <textarea class="form-control input-sm"></textarea>
-                    </div>
+            </div>
+            <div class="form-group col-sm-12">
+                <label class="col-sm-2 control-label">文本域：</label>
+                <div class="col-sm-10 ms-single-row">
+                    <textarea class="form-control input-sm"></textarea>
                 </div>
+            </div>
         </form>
-        <!-- <div class="ms-form-footer">
-            <button class="btn btn-default" @click="msFormcancel()">取消</button>
-            <button class="btn btn-primary" @click="msFormSaveOrUpdate()">保存</button>
-    </div> -->
     </div>
 </body>
+
 </html>
 <script>
     var msFormVue = new Vue({
@@ -140,4 +151,4 @@
             })
         }
     })
-    </script>
+</script>

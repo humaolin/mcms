@@ -1,22 +1,36 @@
 <!-- 水平并列风格表单 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
     <!--引入头部-->
     <!--#include virtual="../include/head-file.ftl" -->
     <!-- 表单页面 -->
     <link href="../css/form.css" rel="stylesheet" type="text/css">
 </head>
+
 <body>
-    <div class='ms-form'>
-        <form id='ms-form'>
+    <div class='ms-layout ms-form'>
+        <div class="ms-layout-top ms-admin-nav-btn">
+            <ms-button type='add' click='msFormVue.save'>新增</ms-button>
+            <ms-button type='del' click='msFormVue.del'>删除</ms-button>
+            <div class="ms-layout ms-layout-row ms-admin-btn-group">
+                <ms-button type='shrink' click='msFormVue.shrink'>收缩</ms-button>
+                <ms-button type='refresh' click='msFormVue.refresh'>刷新</ms-button>
+                <ms-button type='repeat' click='msFormVue.repeat'>重置</ms-button>
+                <ms-button type='back' click='msFormVue.back'>返回</ms-button>
+                <ms-button type='more' click='msFormVue.more'>更多</ms-button>
+                <ms-button type='pic' click='msFormVue.pic'>上传图片</ms-button>
+            </div>
+        </div>
+        <form id='ms-form' class="ms-layout ms-admin-container">
             <div class="row">
                 <div class="form-group col-sm-6">
                     <label class="col-sm-3 control-label">单行文本：</label>
                     <div class="col-sm-9">
                         <input class="form-control input-sm" placeholder="请输入文本" name="projectName"
-                            data-bv-stringlength="true" required data-bv-notempty-message="文本"
-                            data-bv-stringlength-max="30" data-bv-stringlength-message="文本长度不得超过30" />
+                            data-bv-stringlength="true" required data-bv-notempty-message="文本" data-bv-stringlength-max="30"
+                            data-bv-stringlength-message="文本长度不得超过30" />
                     </div>
                 </div>
                 <div class="form-group col-sm-6">
@@ -24,7 +38,7 @@
                     <div class="col-sm-9">
                         <input class="form-control input-sm" placeholder="请输入数字" pattern="^[0-9]{3}$"
                             data-bv-stringlength="true" required data-bv-notempty-message="排序名称"
-                            data-bv-stringlength-max="3" data-bv-stringlength-message="排序长度不得超过3" type="number"/>
+                            data-bv-stringlength-max="3" data-bv-stringlength-message="排序长度不得超过3" type="number" />
                     </div>
                 </div>
             </div>
@@ -32,13 +46,13 @@
                 <div class="form-group col-sm-6">
                     <label class="col-sm-3 control-label">密码框：</label>
                     <div class="col-sm-9">
-                        <input class="form-control input-sm" type="password"/>
+                        <input class="form-control input-sm" type="password" />
                     </div>
                 </div>
                 <div class="form-group col-sm-6">
                     <label class="col-sm-3 control-label">禁用框：</label>
                     <div class="col-sm-9">
-                        <input class="form-control input-sm" disabled='disabled'/>
+                        <input class="form-control input-sm" disabled='disabled' />
                     </div>
                 </div>
             </div>
@@ -46,7 +60,7 @@
                 <div class="form-group col-sm-6">
                     <label class="col-sm-3 control-label">只读框：</label>
                     <div class="col-sm-9">
-                        <input class="form-control input-sm" readonly='readonly'/>
+                        <input class="form-control input-sm" readonly='readonly' />
                     </div>
                 </div>
                 <div class="form-group col-sm-6">
@@ -97,10 +111,10 @@
                 <div class="form-group col-sm-6">
                     <label class="col-sm-3 control-label">复选框：</label>
                     <div class="col-sm-9">
-                        <label class="checkbox-inline"><input type="checkbox"/>苹果</label>
-                        <label class="checkbox-inline"><input type="checkbox"/>香蕉</label>
-                        <label class="checkbox-inline"><input type="checkbox"/>西瓜</label>
-                        <label class="checkbox-inline"><input type="checkbox"/>栗子</label>
+                        <label class="checkbox-inline"><input type="checkbox" />苹果</label>
+                        <label class="checkbox-inline"><input type="checkbox" />香蕉</label>
+                        <label class="checkbox-inline"><input type="checkbox" />西瓜</label>
+                        <label class="checkbox-inline"><input type="checkbox" />栗子</label>
                     </div>
                 </div>
             </div>
@@ -113,12 +127,9 @@
                 </div>
             </div>
         </form>
-<!-- <div class="ms-form-footer">
-            <button class="btn btn-default" @click="msFormcancel()">取消</button>
-            <button class="btn btn-primary" @click="msFormSaveOrUpdate()">保存</button>
-    </div> -->
     </div>
 </body>
+
 </html>
 <script>
     var msFormVue = new Vue({

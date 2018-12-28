@@ -74,3 +74,16 @@ body {
   border-color: #ddd;
   background: #eee;
 }
+.ms-admin-nav-btn {
+  padding: 0 10px;
+  border-bottom: 1px solid #ddd;
+  background: #fff;
+}
+.ms-admin-nav-btn button {
+  margin-right: 10px;
+}
+.ms-admin-btn-group {
+  align-items: center;
+  justify-content: flex-end !important;
+  background: #fff;
+}

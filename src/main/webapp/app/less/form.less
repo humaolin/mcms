@@ -1,16 +1,29 @@
 // 表单页面
 @import 'app.less';
+@import 'layout.css';
 @import 'button.less';
 
-html{
-    height: calc(~ '100% - 16px');
-}
-.ms-form{
-    padding:@warpperPadding;
-    margin:@warpperMargin;
+// 按钮组
+.ms-admin-btn-group{
+    align-items: center;
+    justify-content: flex-end;
     background: #fff;
-    height: calc(~'100% - 49px');
-    position: relative;
+}
+// 导航按钮
+.ms-admin-nav-btn{
+    padding: 0 10px;
+    border-bottom:1px solid @borderColor;
+    background: #fff;
+    button{
+        margin-right:10px;
+    }
+}
+// 内容区域
+.ms-admin-container{
+    margin:@listMargin;
+    padding:@listPadding;
+    background: #fff;
+    flex:1;
     .control-label{
         .ms-font(@defalutSize,@defalutColor);
         line-height: 30px;
