@@ -15,7 +15,6 @@
         flex: 1;
 		flex-direction: column;
 		height: 100%;
-		
 	}
 	
 	.ms-layout-top,.ms-layout-bottom {
@@ -25,21 +24,23 @@
 	.ms-layout-left,.ms-layout-right {
 		width: 300px
 	}
-
+	.ms-layout-row,.ms-layout-col {
+		height: 100%;
+	}
 	.ms-layout-col {
 		flex-direction: column;
-		height: 100%;
+		
 	}
 
 	.ms-layout-row {
 		flex-direction: row;
-		height: 100%;
+		
 	}
 
 
 </style>
 <body>
-	<div class="ms-layout ms-layout-col">
+	<div class="ms-layout">
 			<div class="ms-layout-top">
 				顶部
 			</div>

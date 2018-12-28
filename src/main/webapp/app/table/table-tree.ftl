@@ -10,12 +10,12 @@
 </head>
 
 <body>
-	<div class="ms-flex-column">
-		<div class="ms-bth-group">
+	<div class="ms-layout ms-layout-col">
+		<div class="ms-layout-top ms-admin-nav-btn">
 			<button class="btn btn-sm ms-btn-primary"><span class="glyphicon glyphicon-plus"></span>&nbsp;新增</button>
 			<button class="btn btn-sm btn-danger"><span class="glyphicon glyphicon-trash"></span>&nbsp;删除</button>
 		</div>
-		<div class="ms-container">
+		<div class="ms-container ms-layout-scroll ms-admin-container">
 			<table id="ms-table-tree" class="table table-hover"></table>
 		</div>
 	</div>
