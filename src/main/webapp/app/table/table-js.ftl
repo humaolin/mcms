@@ -21,11 +21,17 @@
 <script>
     $('#ms-table').bootstrapTable({
         columns: [{
+            checkbox: true,
+            align: 'center'
+        },{
             field: 'id',
             title: '序号'
         }, {
             field: 'name',
-            title: '项目名'
+            title: '项目名',
+            formatter:function(value,row,index){
+                return "<a onclick=clickHandler("+row+")>"+value+"</a>"
+            }
         }, {
             field: 'note',
             title: '列表生成方式'
@@ -38,6 +44,14 @@
             id: 2,
             name: 'Item 2',
             note: '$2'
-        }]
+        }],
+        //当用户选择某一行时触发
+		onCheck:function(element,row){
+
+        }
     });
+    // 点击事件
+    var clickHandler = function(row){
+        // do some thinging
+    }
 </script>

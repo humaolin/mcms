@@ -47,13 +47,9 @@ body {
   display: flex;
   align-items: center;
 }
-.ms-container {
-  margin: 12px;
-  background: #fff;
-  padding: 14px;
-}
 .ms-bth-group {
-  padding: 14px;
+  padding: 10px;
+  box-sizing: border-box;
   background: #fff;
   font-size: 0;
 }

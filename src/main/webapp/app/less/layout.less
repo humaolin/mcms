@@ -13,6 +13,35 @@ body{
     background: #fff;
     box-sizing: border-box;
     height: 100%;
+}
+.ms-layout-row{
+    
+}
+.ms-layout-column{
+
+}
+    .ms-layout-side{
+        .ms-width-height(200px,100%);
+        box-sizing: border-box;
+        border-right: 1px solid @borderColor;
+        background: #fff;
+        padding: @listPadding;
+    }
+
+    .ms-layout-top{
+    }
+    .ms-layout-top{
+    }
+
+    .ms-layout-container{
+        flex: 1;
+    }
+
+    .ms-layout-sc{
+        flex: 1;
+    }
+
+
     // 侧边
     .ms-aside{
         .ms-width-height(200px,100%);
@@ -21,6 +50,10 @@ body{
         background: #fff;
         padding: @listPadding;
     }
+
+
+    
+
     .ms-main{
         flex: 1;
     }
@@ -65,17 +98,17 @@ body{
             flex: 1;
         }
     }
-}
 // 内容容器
 .ms-container{
     margin: @listMargin;
     background: #fff;
     padding:@listPadding;
     flex: 1;
+    overflow: auto;
 }
-// flex容器
-.ms-flex-column-container{
+// flex纵向容器
+.ms-flex-column{
     .ms-flex(flex-start);
     flex-direction: column;
-    height: calc(~'100% - 24px');
+    height: calc(~"100% -" @listMargin * 2);
 }

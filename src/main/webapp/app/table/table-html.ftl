@@ -16,7 +16,7 @@
         </div>
         <div class="ms-container">
             <!-- 直接通过表格结构，写静态数据 -->
-            <table data-toggle="table">
+            <table data-toggle="table" id="ms-table">
                 <!-- 表头 -->
                 <thead>
                     <tr>
@@ -35,22 +35,22 @@
                         <td>$1</td>
                     </tr>
                     <tr>
-                        <td>2</td>
+                        <td><a href="https://github.com/wenzhixin/bootstrap-table"></a>2</td>
                         <td>Item 2</td>
                         <td>$2</td>
                     </tr>
                     <tr>
-                        <td>2</td>
+                        <td><a href="https://github.com/wenzhixin/bootstrap-table"></a>2</td>
                         <td>Item 2</td>
                         <td>$2</td>
                     </tr>
                     <tr>
-                        <td>2</td>
+                        <td><a href="https://github.com/wenzhixin/bootstrap-table"></a>2</td>
                         <td>Item 2</td>
                         <td>$2</td>
                     </tr>
                     <tr>
-                        <td>2</td>
+                        <td><a href="https://github.com/wenzhixin/bootstrap-table"></a>2</td>
                         <td>Item 2</td>
                         <td>$2</td>
                     </tr>
@@ -62,4 +62,5 @@
 
 </html>
 <script>
+
 </script>

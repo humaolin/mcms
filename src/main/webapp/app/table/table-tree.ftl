@@ -10,7 +10,7 @@
 </head>
 
 <body>
-	<div class="ms-flex-column-container">
+	<div class="ms-flex-column">
 		<div class="ms-bth-group">
 			<button class="btn btn-sm ms-btn-primary"><span class="glyphicon glyphicon-plus"></span>&nbsp;新增</button>
 			<button class="btn btn-sm btn-danger"><span class="glyphicon glyphicon-trash"></span>&nbsp;删除</button>
@@ -25,6 +25,12 @@
 <script>
 	var tableTreeVue = new Vue({
 		el: '#ms-table-tree',
+		methods:{
+			// 点击事件
+			clickHandler:function(row){
+				// do some thinging
+			}
+		},
 		mounted: function () {
 			$('#ms-table-tree').bootstrapTable({
 				treeShowField: 'name', //哪一列需要显示树形
@@ -33,6 +39,9 @@
 				url: 'table-tree.json',
 				// 定义表头
 				columns: [{
+                    checkbox: true,
+                    align: 'center'
+                },{
 					field: 'id', //列标识符 唯一
 					title: 'id' //列显示文字
 				}, {
@@ -40,11 +49,18 @@
 					title: '树的父级ID'
 				}, {
 					field: 'name',
-					title: 'name'
+					title: 'name',
+					formatter:function(value,row,index){
+                		return "<a onclick=clickHandler("+row+")>"+value+"</a>"
+            		}
 				}, {
 					field: 'price',
 					title: 'price'
-				}]
+				}],
+				//当用户选择某一行时触发
+				onCheck:function(element,row){
+
+				}
 			})
 
 		}
