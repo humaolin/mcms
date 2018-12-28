@@ -55,6 +55,7 @@ body {
 }
 .ms-bth-group button {
   margin-right: 10px;
+  color: #fff !important;
 }
 .ms-btn-primary {
   background: #0099ff !important;
@@ -65,5 +66,11 @@ body {
   color: #fff;
 }
 .ms-btn-primary:hover {
-  color: #fff;
+  color: #fff !important;
+}
+.ms-btn-default {
+  height: 30px;
+  box-sizing: border-box;
+  border-color: #ddd;
+  background: #eee;
 }

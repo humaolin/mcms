@@ -9,15 +9,13 @@ body {
     margin: 0;
 }
 
-// 铭飞布局 && 铭飞容器
-.ms-layout,
-.ms-layout-container {
+// 铭飞布局
+.ms-layout{
     flex: 1;
     .ms-flex(flex-start);
     flex-direction: column;
     height: 100%;
     box-sizing: border-box;
-    border-right: 1px solid @borderColor;
     background: #fff; 
 }
 // 布局顶部 && 布局底部
@@ -38,6 +36,7 @@ body {
 .ms-layout-col {
     .ms-flex(flex-start);
     height: 100%;
+    flex-shrink:0;//解决高度不生效的问题
 }
 // 列布局
 .ms-layout-col {

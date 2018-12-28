@@ -57,3 +57,6 @@
 <script src="http://cdn.mingsoft.net/ms/1.0/ms.js"></script>
 <script src="http://cdn.mingsoft.net/ms/1.0/ms.http.js"></script>
 <script src="http://cdn.mingsoft.net/ms/1.0/ms.util.js"></script>
+
+<!-- 引入组件 -->
+<!--#include virtual="../components/ms.ftl" -->

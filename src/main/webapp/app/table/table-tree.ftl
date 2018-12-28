@@ -3,7 +3,6 @@
 <html lang="zh-CN">
 
 <head>
-
 	<!--引入头部-->
 	<!--#include virtual="../include/head-file.ftl" -->
 	<link href="../css/table.css" rel="stylesheet" type="text/css">
@@ -12,10 +11,18 @@
 <body>
 	<div class="ms-layout ms-layout-col">
 		<div class="ms-layout-top ms-admin-nav-btn">
-			<button class="btn btn-sm ms-btn-primary"><span class="glyphicon glyphicon-plus"></span>&nbsp;新增</button>
-			<button class="btn btn-sm btn-danger"><span class="glyphicon glyphicon-trash"></span>&nbsp;删除</button>
+			<ms-button type='add' click='tableTreeVue.save'>新增</ms-button>
+			<ms-button type='del' click='tableTreeVue.del'>删除</ms-button>
+			<div class="ms-layout ms-layout-row ms-admin-btn-group">
+					<ms-button type='shrink' click='tableTreeVue.shrink'>收缩</ms-button>
+					<ms-button type='refresh' click='tableTreeVue.refresh'>刷新</ms-button>
+					<ms-button type='repeat' click='tableTreeVue.repeat'>重置</ms-button>
+					<ms-button type='back' click='tableTreeVue.back'>返回</ms-button>
+					<ms-button type='more' click='tableTreeVue.more'>更多</ms-button>
+					<ms-button type='pic' click='tableTreeVue.pic'>上传图片</ms-button>
+			</div>
 		</div>
-		<div class="ms-container ms-layout-scroll ms-admin-container">
+		<div class="ms-layout ms-layout-scroll ms-admin-container">
 			<table id="ms-table-tree" class="table table-hover"></table>
 		</div>
 	</div>
@@ -24,12 +31,44 @@
 </html>
 <script>
 	var tableTreeVue = new Vue({
-		el: '#ms-table-tree',
+		el: '.ms-layout',
 		methods:{
-			// 点击事件
-			clickHandler:function(row){
-				// do some thinging
-			}
+			// 新增
+			save:function(){
+
+			},
+			// 删除
+			del:function(){
+
+			},
+			// 收缩
+			shrink:function(){
+
+			},
+			// 刷新
+			refresh:function(){
+
+			},
+			// 重置
+			repeat:function(){
+
+			},
+			// 返回
+			back:function(){
+
+			},
+			// 更多
+			more:function(){
+
+			},
+			// 收缩
+			shrink:function(){
+
+			},
+			// 上传图片
+			pic:function(){
+
+			},
 		},
 		mounted: function () {
 			$('#ms-table-tree').bootstrapTable({
