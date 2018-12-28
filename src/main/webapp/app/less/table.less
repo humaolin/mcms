@@ -5,14 +5,12 @@
 @import 'button.less';
 // 载入布局样式
 @import 'layout.less';
-html {
-    height: calc(~ '100% - 16px');
-}
 
 // 导航按钮
 .ms-admin-nav-btn{
     padding: 0 10px;
     border-bottom:1px solid @borderColor;
+    background: #fff;
     button{
         margin-right:10px;
     }
@@ -21,10 +19,13 @@ html {
 .ms-admin-container{
     margin:@listMargin;
     padding:@listPadding;
+    background: #fff;
+    flex:.97;
 }
 // 按钮组
 .ms-admin-btn-group{
     align-items: center;
     justify-content: flex-end;
+    background: #fff;
 }
 

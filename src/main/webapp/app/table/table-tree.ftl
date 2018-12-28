@@ -82,19 +82,23 @@
                     align: 'center'
                 },{
 					field: 'id', //列标识符 唯一
-					title: 'id' //列显示文字
+					title: '项目名称', //列显示文字
+					align: 'center'
 				}, {
 					field: 'pid',
-					title: '树的父级ID'
+					title: '父项目',
+					align: 'center'
 				}, {
 					field: 'name',
-					title: 'name',
+					title: '建设项目全称',
+					align: 'center',
 					formatter:function(value,row,index){
                 		return "<a onclick=clickHandler("+row+")>"+value+"</a>"
             		}
 				}, {
 					field: 'price',
-					title: 'price'
+					title: '投标价格',
+					align: 'center'
 				}],
 				//当用户选择某一行时触发
 				onCheck:function(element,row){

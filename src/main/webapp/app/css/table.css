@@ -88,7 +88,6 @@ body {
   flex-direction: column;
   height: 100%;
   box-sizing: border-box;
-  background: #fff;
 }
 .ms-layout-top,
 .ms-layout-bottom {
@@ -121,12 +120,10 @@ body {
 .ms-layout-scroll {
   overflow: auto;
 }
-html {
-  height: calc(100% - 16px);
-}
 .ms-admin-nav-btn {
   padding: 0 10px;
   border-bottom: 1px solid #ddd;
+  background: #fff;
 }
 .ms-admin-nav-btn button {
   margin-right: 10px;
@@ -134,8 +131,11 @@ html {
 .ms-admin-container {
   margin: 12px;
   padding: 14px;
+  background: #fff;
+  flex: .97;
 }
 .ms-admin-btn-group {
   align-items: center;
   justify-content: flex-end;
+  background: #fff;
 }
