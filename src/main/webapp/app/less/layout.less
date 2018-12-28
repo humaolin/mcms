@@ -2,11 +2,12 @@
 @import 'app.less';
 @import 'button.less';
 html {
-    height: calc(~ '100% - 16px');
+    // height: calc(~ '100% - 16px');
 }
 
 body {
     margin: 0;
+    overflow: hidden;
 }
 
 // 铭飞布局
@@ -15,6 +16,7 @@ body {
     .ms-flex(flex-start);
     height: 100%;
     box-sizing: border-box;
+    flex-direction: column;
 }
 // 布局顶部 && 布局底部
 .ms-layout-top,
@@ -80,5 +82,13 @@ body {
         margin: 0;
         line-height: 30px;
         font-weight: 400;
+    }
+    // 重写按钮组样式 由于bootstrap栅格布局，导致按钮的位置布局无法达到UI展示的效果
+    .ms-admin-shrinkage-btn{
+        position: absolute;
+        right: 0;
+        button{
+            margin-right: 10px;
+        }
     }
 }

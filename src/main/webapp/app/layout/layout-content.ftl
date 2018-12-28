@@ -10,7 +10,7 @@
 </head>
 
 <body>
-    <div class="ms-layout">
+    <div class="ms-layout ms-layout-row">
         <!-- 侧边 -->
         <div class="ms-layout-left ms-admin-left">
             左右布局
@@ -43,7 +43,7 @@
                                 <input class="form-control input-sm" placeholder="请输入数字" />
                             </div>
                         </div>
-                        <div class="form-group col-sm-2">
+                        <div class="form-group ms-admin-shrinkage-btn">
                             <ms-button type='add' click='msLayoutVue.save'>查询</ms-button>
                             <ms-button type='del' click='msLayoutVue.del'>重置</ms-button>
                         </div>
@@ -64,7 +64,7 @@
     var msLayoutVue = new Vue({
         el: ".ms-layout",
         data: {
-            url: './layout-list.ftl'
+            url: './test-table.ftl'//这个应用时替换地址
         },
         methods: {
             // 新增
