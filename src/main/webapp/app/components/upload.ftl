@@ -1,56 +1,75 @@
 <!-- 上传组件 -->
 <script type="text/x-template" id="ms-upload">
-    <div class="uploadButton col-sm-10">
-            <div class="value_file">
-                <ul class="mod_files">
-                    <li class="cl" v-for="(file, index) in fileList">
-                        <span class="mod_att">
-                            <i :class="['iconfont',file.type]" :type="file.type"></i>
-                        </span>
-                        <div class="info">
-                            <div class="title">
-                                <span class="del" @click="fileManagemenDel(index,file.path)">
-                                    <!-- 图标 -->
-                                    <i class="iconfont icon-shanchu"></i>
-                                    <span>删除</span>
-                                </span>
-                                <a :href="base+file.path" target="_blank">{{file.name}}</a>
+<div class='ms-upload'>
+    <div class="ms-upload-btn col-sm-10">
+        <div class="ms-files">
+            <ul class="ms-file-list">
+                <li class="ms-file-item" v-for="(file, index) in fileList">
+                    <span class="ms-file-type">
+                        <i :class="['iconfont',file.type]" :type="file.type"></i>
+                    </span>
+                    <div class="ms-file-info">
+                        <div class="ms-file-name">
+                            <span class="ms-file-del" @click="fileManagemenDel(index,file.path)">
+                                <!-- 图标 -->
+                                <i class="iconfont icon-shanchu"></i>
+                                <span>删除</span>
+                            </span>
+                            <a :href="base+file.path" target="_blank">{{file.name}}</a>
+                        </div>
+                        <div class="ms-file-desc">
+                            <!-- 进度条 ，上传完隐藏进度条 -->
+                            <div class="progress" v-if='!(file.percent == 100)'>
+                                <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="40"
+                                    aria-valuemin="0" aria-valuemax="100" :style="{width:file.percent +'%'}">
+                                    <span class="sr-only"></span>
+                                </div>
                             </div>
-                            <div class="desc">
-                                <!-- 进度条 ，上传完隐藏进度条 -->
-                                <div class="progress" v-if='!(file.percent == 100)'>
-                                    <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="40"
-                                        aria-valuemin="0" aria-valuemax="100" :style="{width:file.percent +'%'}">
-                                        <span class="sr-only"></span>
-                                    </div>
-                                </div>
-                                <span class="element" v-if='!(file.percent == 100)' v-text="(file.percent != 100)?'上传中':'处理完成'"></span>
-                                <div v-if='file.percent == 100'>
-                                    <span>{{file.size}}| </span>
-                                    <span v-text="file.peopleName + '上传于  '+ getDate(file.uploadTime)"></span>
-                                </div>
+                            <span class="element" v-if='!(file.percent == 100)' v-text="(file.percent != 100)?'上传中':'处理完成'"></span>
+                            <div v-if='file.percent == 100'>
+                                <span>{{file.size}}| </span>
+                                <span v-text="file.peopleName + '上传于  '+ getDate(file.uploadTime)"></span>
                             </div>
                         </div>
-                    </li>
-                </ul>
-                <!-- 上传按钮 -->
-                <div class="value_add" id="fileUpload">
-                    <a class="pn pn_simple">
-                        <i class="iconfont icon-shangchuan1"></i><span>上传文件</span>
-                    </a>
-                    <span class="uploadTips" ref='uploadTips'>每次最多上传10个文件</span>
-                </div>
+                    </div>
+                </li>
+            </ul>
+            <!-- 上传按钮 -->
+            <div class="ms-file-upload-btn" :id="id">
+                <a><i class="iconfont icon-shangchuan1"></i><span>上传文件</span></a>
+                <span class="ms-file-upload-tips" ref='ms-file-upload-tips' v-text="tips"></span>
             </div>
         </div>
+    </div>
+</div>
 </script>
+<!-- 上传控件 -->
+<script src="../js/ms.upload.js"></script>
 <script>
     Vue.component('ms-upload', {
         template: '#ms-upload',
         props: {
-
+            fileUrl:{
+                require:true,
+            },
+            puRealName:{
+                require:true,
+                default:'admin'
+            },
+            id:{
+                require:true,
+                default:'fileUpload'
+            },
+            tips:{
+                require:false,
+                default:"每次最多上传5个文件"
+            }
         },
-        computed: {
-
+        data:function(){
+            return {
+                fileList:[],
+                base: ms.base,
+            }
         },
         methods: {
             //计算发生了多久
@@ -88,7 +107,7 @@
                     var datetime = new Date();
                     datetime.setTime(dateTimeStamp);
                     var Nyear = datetime.getFullYear(),
-                        Nmonth = this.padStart(datetime.getMonth()+1),
+                        Nmonth = this.padStart(datetime.getMonth() + 1),
                         Ndate = this.padStart(datetime.getDate()),
                         Nhour = this.padStart(datetime.getHours()),
                         Nminute = this.padStart(datetime.getMinutes()),
@@ -123,18 +142,18 @@
                     size / 1024 / 1024)) + 'MB'
             },
             // 数字补零
-            padStart:function(num){
+            padStart: function (num) {
                 return num < 10 ? "0" + num : num;
             }
         },
         mounted: function () {
-            ms.upload("fileUpload", {
+            let that = this;
+            ms.upload(that.id, {
                 "mime_types": "file",
                 "allowedFile": "ZIP,zip,DOC,doc,docx,xls,XLS,xlsx,RAR,rar,ppt,pptx,pdf,txt,png,jpg,jpeg",
                 "max_file_size": "10M",
                 "prevent_duplicates": false,
-                "uploadFloderPath": "/upload/" + mainIframe().projectHeadVue.companyId + "/" + that
-                    .archiveForm.projectId + "/project-archive",
+                "uploadFloderPath": that.fileUrl,
                 filesAdded: function (uploader, files) {
                     //开始上传
                     let _file = {
@@ -153,8 +172,9 @@
                         _file.size = that.changeFlieSize(files[i].size);
                         _file.type = that.flieType(files[i].type);
                         // 用户名
-                        _file.peopleName = (headerVue.people.puRealName) ? headerVue.people.puRealName :
-                            headerVue.people.peoplePhone;
+                        _file.peopleName = that.puRealName;
+                        // (headerVue.people.puRealName) ? headerVue.people.puRealName :
+                        //     headerVue.people.peoplePhone;
                         that.fileList.push(_file);
                     }
                     uploader.start();
@@ -170,11 +190,7 @@
                 fileUploaded: function (uploader, file, responseObject) {
                     for (let i = 0; i < that.fileList.length; i++) {
                         if (file.id === that.fileList[i].id) {
-                            that.fileList[i].uploadTime = file.lastModifiedDate.getFullYear() +
-                                '-' +
-                                (Number(new Date().getMonth()) +
-                                    1) + '-' + new Date().getDate() +
-                                ' ' + new Date().getHours() + ':' + new Date().getMinutes();
+                            that.fileList[i].uploadTime = file.lastModifiedDate.getFullYear() +'-' +(Number(new Date().getMonth()) +1) + '-' + new Date().getDate() +' ' + new Date().getHours() + ':' + new Date().getMinutes();
                             that.fileList[i].path = responseObject.response;
                         }
                     }
@@ -183,3 +199,257 @@
         }
     })
 </script>
+<style>
+    .ms-upload {
+        display: flex;
+        align-items: center;
+        padding-bottom: 20px;
+        user-select: none;
+    }
+
+    .ms-upload .ms-upload-btn {
+        justify-content: flex-start !important;
+    }
+
+    .ms-upload .ms-upload-btn .ms-file-upload-btn {
+        position: relative;
+    }
+
+    .ms-upload .ms-upload-btn .ms-file-upload-btn a {
+        width: 96px;
+        height: 30px;
+        float: left;
+        line-height: 30px;
+        vertical-align: middle;
+        border: 1px solid #e4e4e4;
+        background: #fff;
+        color: #333;
+        display: inline-block;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-radius: 4px;
+        padding: 0 8px;
+    }
+
+    .ms-upload .ms-upload-btn .ms-file-upload-btn a i {
+        text-align: center;
+        font-weight: 400 !important;
+        text-decoration: none !important;
+        position: relative;
+        padding-left: 1px;
+        font-size: 14px;
+        color: #333;
+        font-weight: initial;
+        margin-right: 5px;
+    }
+
+    .ms-upload .ms-upload-btn .ms-file-upload-btn a>span {
+        color: #555;
+    }
+
+    .ms-upload .ms-upload-btn .ms-file-upload-btn a:hover {
+        cursor: pointer;
+        background-color: #0099ff;
+    }
+
+    .ms-upload .ms-upload-btn .ms-file-upload-btn a:hover>i {
+        color: #fff !important;
+    }
+
+    .ms-upload .ms-upload-btn .ms-file-upload-btn a:hover>span {
+        color: #fff !important;
+    }
+
+    .ms-upload .ms-upload-btn .ms-file-upload-btn a:hover+.ms-file-upload-tips {
+        display: inline-block !important;
+    }
+
+    .ms-upload .ms-upload-btn .ms-file-upload-btn .ms-file-upload-tips {
+        display: none;
+        top: -35px;
+        left: -26px;
+        background: #4C4C4C;
+        border-radius: 3px;
+        box-sizing: border-box;
+        padding: 4px;
+        font-size: 14px;
+        color: #fff;
+        font-weight: initial;
+        position: absolute;
+        width: 152px;
+        height: 28px;
+        line-height: 19px;
+    }
+
+    .ms-upload .ms-upload-btn .ms-file-upload-btn .ms-file-upload-tips::after {
+        content: "";
+        width: 0;
+        height: 0;
+        position: absolute;
+        left: 50%;
+        margin-left: -3px;
+        top: 25px;
+        border-top: solid 5px transparent;
+        border-left: solid 5px #4C4C4C;
+        border-bottom: solid 5px transparent;
+        transform: rotate(90deg);
+    }
+
+    .ms-upload .ms-upload-btn .moxie-shim,
+    .ms-upload .ms-upload-btn .moxie-shim-html5 {
+        top: 100% !important;
+        margin-top: -30px !important;
+        width: 96px !important;
+    }
+
+    .ms-upload .ms-upload-btn .ms-files {
+        width: 100%;
+    }
+
+    .ms-upload .ms-upload-btn .ms-files .ms-file-list {
+        margin-bottom: 10px !important;
+    }
+
+    .ms-upload .ms-upload-btn .ms-files .ms-file-list .ms-file-item {
+        display: flex;
+        align-items: center;
+        position: relative;
+        padding: 5px 0;
+        height: 51px;
+        box-sizing: border-box;
+        width: 100%;
+    }
+
+    .ms-upload .ms-upload-btn .ms-files .ms-file-list .ms-file-item>.ms-file-type {
+        display: block;
+        width: 36px;
+        height: 36px;
+        margin-right: 5px;
+    }
+
+    .ms-upload .ms-upload-btn .ms-files .ms-file-list .ms-file-item>.ms-file-type>i {
+        font-size: 35px;
+        color: #555;
+        font-weight: initial;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+    }
+
+    .ms-upload .ms-upload-btn .ms-files .ms-file-list .ms-file-item>.ms-file-type .excel {
+        color: #53c455;
+        transform: scale(1.2);
+        position: relative;
+        left: 1px;
+    }
+
+    .ms-upload .ms-upload-btn .ms-files .ms-file-list .ms-file-item>.ms-file-type .word {
+        color: #4d97ff;
+        transform: scale(1.2);
+    }
+
+    .ms-upload .ms-upload-btn .ms-files .ms-file-list .ms-file-item>.ms-file-type .zip {
+        color: #f48337;
+        position: relative;
+        left: 2px;
+    }
+
+    .ms-upload .ms-upload-btn .ms-files .ms-file-list .ms-file-item>.ms-file-type .pdf {
+        color: #ff6770;
+        transform: scale(1.04);
+    }
+
+    .ms-upload .ms-upload-btn .ms-files .ms-file-list .ms-file-item>.ms-file-type .ppt {
+        color: #ff5b5a;
+        transform: scale(1.2);
+    }
+
+    .ms-upload .ms-upload-btn .ms-files .ms-file-list .ms-file-item>.ms-file-type .defaultType {
+        color: #4d97ff;
+        transform: scale(1.05);
+        left: 3px;
+    }
+
+    .ms-upload .ms-upload-btn .ms-files .ms-file-list .ms-file-item>.ms-file-type .txt {
+        color: #ff9f51;
+        transform: scale(1.4);
+    }
+
+    .ms-upload .ms-upload-btn .ms-files .ms-file-list .ms-file-item>.ms-file-type .tupian {
+        color: #e16770;
+        transform: scale(1.2);
+    }
+
+    .ms-upload .ms-upload-btn .ms-files .ms-file-list .ms-file-item .ms-file-info .ms-file-name {
+        line-height: 20px !important;
+    }
+
+    .ms-upload .ms-upload-btn .ms-files .ms-file-list .ms-file-item .ms-file-info .ms-file-name>a {
+        text-decoration: none;
+        font-size: 14px;
+        color: #555;
+        font-weight: initial;
+    }
+
+    .ms-upload .ms-upload-btn .ms-files .ms-file-list .ms-file-item .ms-file-info .ms-file-name .ms-file-del {
+        display: none;
+        position: absolute;
+        top: 8px;
+        right: 8px;
+    }
+
+    .ms-upload .ms-upload-btn .ms-files .ms-file-list .ms-file-item .ms-file-info .ms-file-name .ms-file-del>i,
+    .ms-upload .ms-upload-btn .ms-files .ms-file-list .ms-file-item .ms-file-info .ms-file-name .ms-file-del>span {
+        font-size: 12px;
+        color: #ccc;
+        font-weight: initial;
+    }
+
+    .ms-upload .ms-upload-btn .ms-files .ms-file-list .ms-file-item .ms-file-info .ms-file-name .ms-file-del:hover {
+        cursor: pointer;
+    }
+
+    .ms-upload .ms-upload-btn .ms-files .ms-file-list .ms-file-item .ms-file-info .ms-file-desc {
+        color: #999;
+        position: relative;
+        margin-top: 3px;
+        display: flex;
+        align-items: center;
+        min-width: 142px;
+        line-height: 20px !important;
+    }
+
+    .ms-upload .ms-upload-btn .ms-files .ms-file-list .ms-file-item .ms-file-info .ms-file-desc .progress {
+        height: 5px !important;
+        line-height: 5px !important;
+        display: inline-block;
+        width: 100px;
+        margin-bottom: 0 !important;
+    }
+
+    .ms-upload .ms-upload-btn .ms-files .ms-file-list .ms-file-item .ms-file-info .ms-file-desc .progress>.progress-bar {
+        float: left;
+    }
+
+    .ms-upload .ms-upload-btn .ms-files .ms-file-list .ms-file-item .ms-file-info .ms-file-desc .element {
+        font-size: 12px;
+        position: absolute;
+        right: 0;
+        margin-left: 8px;
+    }
+
+    .ms-upload .ms-upload-btn .ms-files .ms-file-list .ms-file-item .ms-file-info .ms-file-desc .progress-bar-success {
+        background-color: #64e28b !important;
+    }
+
+    .ms-upload .ms-upload-btn .ms-files .ms-file-list .ms-file-item:hover .ms-file-info>.ms-file-name>.ms-file-del {
+        display: block;
+    }
+
+    .ms-upload .ms-upload-btn .ms-files .ms-file-list .ms-file-item:hover {
+        background-color: rgba(235, 247, 255, 0.5);
+    }
+</style>

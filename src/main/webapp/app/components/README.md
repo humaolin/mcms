@@ -24,3 +24,10 @@
     btn:yes显示底部按钮，no不显示
     @ok、@no:保存按钮调用父组件事件 ok => 保存的事件  no => 取消的事件
     submitType:弹窗按钮的显示文字，默认是 保存
+
+<!-- 文件上传组件 -->
+<ms-upload :fileUrl='' :puRealName='' :id='' :tips=''></ms-upload>
+    fileUrl:文件上传保存的路径   必传       默认：‘’
+    puRealName: 文件上传者姓名  必传       默认：admin
+    id: 文件上传按钮控件ID      必传       默认：fileUpload
+    tips: 文件上传按钮提示文本   非必传     默认：每次最多上传5个文件
