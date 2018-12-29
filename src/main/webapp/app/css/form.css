@@ -108,7 +108,7 @@ textarea {
 .ms-admin-nav-btn button {
   margin-right: 10px;
 }
-.ms-admin-btn-group {
+.ms-layout-right-side {
   align-items: center;
   justify-content: flex-end;
   background: #fff;

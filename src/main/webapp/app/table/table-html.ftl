@@ -13,7 +13,7 @@
         <div class="ms-layout-top ms-admin-nav-btn">
             <ms-button type='add' click='tableHtmlVue.save'>新增</ms-button>
             <ms-button type='del' click='tableHtmlVue.del'>删除</ms-button>
-            <div class="ms-layout ms-layout-row ms-admin-btn-group">
+            <div class="ms-layout ms-layout-row ms-layout-right-side">
                 <ms-button type='shrink' click='tableHtmlVue.shrink'>收缩</ms-button>
                 <ms-button type='refresh' click='tableHtmlVue.refresh'>刷新</ms-button>
                 <ms-button type='repeat' click='tableHtmlVue.repeat'>重置</ms-button>

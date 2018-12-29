@@ -75,6 +75,11 @@ body {
 .ms-layout-right {
   flex: 1;
 }
+.ms-layout-right-side {
+  align-items: center;
+  justify-content: flex-end;
+  background: #fff;
+}
 .ms-layout-row,
 .ms-layout-col {
   display: flex;

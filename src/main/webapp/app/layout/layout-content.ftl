@@ -20,7 +20,7 @@
             <div class="ms-layout-top ms-admin-nav-btn">
                 <ms-button type='add' click='msLayoutVue.save'>新增</ms-button>
                 <ms-button type='del' click='msLayoutVue.del'>删除</ms-button>
-                <div class="ms-layout ms-layout-row ms-admin-btn-group">
+                <div class="ms-layout ms-layout-row ms-layout-right-side">
                     <ms-button type='shrink' click='msLayoutVue.shrink'>收缩</ms-button>
                     <ms-button type='refresh' click='msLayoutVue.refresh'>刷新</ms-button>
                     <ms-button type='repeat' click='msLayoutVue.repeat'>重置</ms-button>
