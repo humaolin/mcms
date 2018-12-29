@@ -43,7 +43,8 @@ public class CmsParserUtil extends ParserUtil {
 	 * @throws IOException
 	 */
 	public static void generate(String templatePath, String targetPath) throws IOException {
-		Map map = new HashMap();
+		Map<String, Object> map = new HashMap<String, Object>();
+		//是否动态解析
 		map.put(IS_DO, false);
 		String content = CmsParserUtil.generate(templatePath, map, false);
 		
