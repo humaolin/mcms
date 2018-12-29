@@ -7,6 +7,8 @@
 
 <!-- 引入iconfon -->
 <link href="//at.alicdn.com/t/font_974973_y86i5pfbu3a.css" rel="stylesheet" type="text/css">
+<!-- 组件库iconfont -->
+<link href="//at.alicdn.com/t/font_991332_znkab5a3aqn.css" rel="stylesheet" type="text/css">
 <!--jquery-->
 <script src="https://cdn.bootcss.com/jquery/1.12.4/jquery.min.js"></script>
 

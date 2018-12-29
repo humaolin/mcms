@@ -12,10 +12,6 @@
             type:{
                 require:true,
                 default:'add'
-            },
-            click:{
-                require:true,
-                default:"alert('请传递事件')"
             }
         },
         computed:{
