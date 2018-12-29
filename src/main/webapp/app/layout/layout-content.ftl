@@ -18,15 +18,15 @@
         </div>
         <div class="ms-layout-right">
             <div class="ms-layout-top ms-admin-nav-btn">
-                <ms-button type='add' click='msLayoutVue.save'>新增</ms-button>
-                <ms-button type='del' click='msLayoutVue.del'>删除</ms-button>
+                <ms-button type='add' @btnClick='save'>新增</ms-button>
+                <ms-button type='del' @btnClick='del'>删除</ms-button>
                 <div class="ms-layout ms-layout-row ms-layout-right-side">
-                    <ms-button type='shrink' click='msLayoutVue.shrink'>收缩</ms-button>
-                    <ms-button type='refresh' click='msLayoutVue.refresh'>刷新</ms-button>
-                    <ms-button type='repeat' click='msLayoutVue.repeat'>重置</ms-button>
-                    <ms-button type='back' click='msLayoutVue.back'>返回</ms-button>
-                    <ms-button type='more' click='msLayoutVue.more'>更多</ms-button>
-                    <ms-button type='pic' click='msLayoutVue.pic'>上传图片</ms-button>
+                    <ms-button type='shrink' @btnClick='shrink'>收缩</ms-button>
+                    <ms-button type='refresh' @btnClick='refresh'>刷新</ms-button>
+                    <ms-button type='repeat' @btnClick='repeat'>重置</ms-button>
+                    <ms-button type='back' @btnClick='back'>返回</ms-button>
+                    <ms-button type='more' @btnClick='more'>更多</ms-button>
+                    <ms-button type='pic' @btnClick='pic'>上传图片</ms-button>
                 </div>
             </div>
             <div class="ms-layout-top ms-admin-shrinkage">

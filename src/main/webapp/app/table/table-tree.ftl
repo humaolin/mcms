@@ -11,17 +11,17 @@
 <body>
 	<div class="ms-layout ms-layout-col">
 		<div class="ms-layout-top ms-admin-nav-btn">
-			<ms-button type='add' click='tableTreeVue.save'>新增</ms-button>
-			<ms-button type='del' click='tableTreeVue.del'>删除</ms-button>
-			<div class="ms-layout ms-layout-row ms-layout-right-side">
-					<ms-button type='shrink' click='tableTreeVue.shrink'>收缩</ms-button>
-					<ms-button type='refresh' click='tableTreeVue.refresh'>刷新</ms-button>
-					<ms-button type='repeat' click='tableTreeVue.repeat'>重置</ms-button>
-					<ms-button type='back' click='tableTreeVue.back'>返回</ms-button>
-					<ms-button type='more' click='tableTreeVue.more'>更多</ms-button>
-					<ms-button type='pic' click='tableTreeVue.pic'>上传图片</ms-button>
-			</div>
-		</div>
+            <ms-button type='add' @btnClick='save'>新增</ms-button>
+            <ms-button type='del' @btnClick='del'>删除</ms-button>
+            <div class="ms-layout ms-layout-row ms-layout-right-side">
+                <ms-button type='shrink' @btnClick='shrink'>收缩</ms-button>
+                <ms-button type='refresh' @btnClick='refresh'>刷新</ms-button>
+                <ms-button type='repeat' @btnClick='repeat'>重置</ms-button>
+                <ms-button type='back' @btnClick='back'>返回</ms-button>
+                <ms-button type='more' @btnClick='more'>更多</ms-button>
+                <ms-button type='pic' @btnClick='pic'>上传图片</ms-button>
+            </div>
+        </div>
 		<div class="ms-layout ms-layout-scroll ms-admin-container">
 			<table id="ms-table-tree" class="table table-hover"></table>
 		</div>

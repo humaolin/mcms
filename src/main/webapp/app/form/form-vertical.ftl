@@ -12,15 +12,15 @@
 <body>
     <div class='ms-layout' id="ms-form-vertical">
         <div class="ms-layout-top ms-admin-nav-btn">
-            <ms-button type='add' click='tableHtmlVue.save'>新增</ms-button>
-            <ms-button type='del' click='tableHtmlVue.del'>删除</ms-button>
+            <ms-button type='add' @btnClick='save'>新增</ms-button>
+            <ms-button type='del' @btnClick='del'>删除</ms-button>
             <div class="ms-layout ms-layout-row ms-layout-right-side">
-                <ms-button type='shrink' click='tableHtmlVue.shrink'>收缩</ms-button>
-                <ms-button type='refresh' click='tableHtmlVue.refresh'>刷新</ms-button>
-                <ms-button type='repeat' click='tableHtmlVue.repeat'>重置</ms-button>
-                <ms-button type='back' click='tableHtmlVue.back'>返回</ms-button>
-                <ms-button type='more' click='tableHtmlVue.more'>更多</ms-button>
-                <ms-button type='pic' click='tableHtmlVue.pic'>上传图片</ms-button>
+                <ms-button type='shrink' @btnClick='shrink'>收缩</ms-button>
+                <ms-button type='refresh' @btnClick='refresh'>刷新</ms-button>
+                <ms-button type='repeat' @btnClick='repeat'>重置</ms-button>
+                <ms-button type='back' @btnClick='back'>返回</ms-button>
+                <ms-button type='more' @btnClick='more'>更多</ms-button>
+                <ms-button type='pic' @btnClick='pic'>上传图片</ms-button>
             </div>
         </div>
         <form id='ms-form' class="ms-layout ms-form-container">

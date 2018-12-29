@@ -1,6 +1,6 @@
 <!-- 按钮组件 -->
 <script type="text/x-template" id="ms-button">
-    <button :class="['btn','btn-sm',buttonType.class]" :onclick='click'>
+    <button :class="['btn','btn-sm',buttonType.class]" @click='clickHandler'>
         <span :class="['glyphicon',buttonType.icon]"></span>
         &nbsp;<slot></slot>
     </button>
@@ -78,7 +78,9 @@
             }
         },
         methods: {
-           
+            clickHandler:function(){
+                this.$emit('btnClick')
+            }
         }
     })
 </script>
