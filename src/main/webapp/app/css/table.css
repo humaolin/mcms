@@ -38,48 +38,40 @@ body {
   font-weight: initial;
   background: #eee !important;
 }
+textarea {
+  resize: none;
+}
 .ms-ellipsis {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   display: block;
 }
-.ms-align-center {
-  display: flex;
-  align-items: center;
-}
-.ms-admin-iframe {
-  width: 100%;
-  height: 100%;
-}
+/** --------------------------通用类----------------------------**/
 .ms-admin-left {
   background: #fff;
   width: 200px;
   height: 100%;
   border-right: 1px solid #ddd;
 }
-.ms-admin-shrinkage {
-  padding: 12px;
-  border-bottom: 1px solid #ddd;
+.ms-admin-container {
+  margin: 12px;
+  padding: 14px;
   background: #fff;
-}
-.ms-admin-shrinkage .ms-admin-row {
+  background-color: #fff;
   flex: 1;
 }
-.ms-admin-shrinkage .ms-admin-row .form-group {
-  margin: 0;
+.ms-admin-iframe {
+  width: 100%;
+  height: 100%;
 }
-.ms-admin-shrinkage .ms-admin-label {
+.ms-admin-label {
   margin: 0;
   line-height: 30px;
+  font-size: 14px;
+  color: #333;
   font-weight: 400;
-}
-.ms-admin-shrinkage .ms-admin-shrinkage-btn {
-  position: absolute;
-  right: 0;
-}
-.ms-admin-shrinkage .ms-admin-shrinkage-btn button {
-  margin-right: 10px;
+  text-align: right;
 }
 .ms-admin-btn-primary {
   background: #0099ff !important;
@@ -98,6 +90,11 @@ body {
   border-color: #ddd;
   background: #eee;
 }
+.ms-admin-btn-group {
+  align-items: center;
+  justify-content: flex-end;
+  background: #fff;
+}
 .ms-admin-nav-btn {
   padding: 0 10px;
   border-bottom: 1px solid #ddd;
@@ -106,14 +103,22 @@ body {
 .ms-admin-nav-btn button {
   margin-right: 10px;
 }
-.ms-admin-btn-group {
-  align-items: center;
-  justify-content: flex-end;
+/** --------------------------具体业务类----------------------------**/
+.ms-admin-shrinkage {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
   background: #fff;
 }
-.ms-table-container {
-  margin: 12px;
-  padding: 14px;
-  background: #fff;
+.ms-admin-shrinkage .ms-admin-row {
   flex: 1;
+}
+.ms-admin-shrinkage .ms-admin-row .form-group {
+  margin: 0;
+}
+.ms-admin-shrinkage .ms-admin-shrinkage-btn {
+  position: absolute;
+  right: 0;
+}
+.ms-admin-shrinkage .ms-admin-shrinkage-btn button {
+  margin-right: 10px;
 }

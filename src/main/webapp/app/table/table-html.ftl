@@ -22,7 +22,7 @@
                 <ms-button type='pic' click='tableHtmlVue.pic'>上传图片</ms-button>
             </div>
         </div>
-        <div class="ms-layout ms-layout-scroll ms-table-container">
+        <div class="ms-layout ms-layout-scroll ms-admin-container">
             <!-- 直接通过表格结构，写静态数据 -->
             <table data-toggle="table" id="ms-table">
                 <!-- 表头 -->

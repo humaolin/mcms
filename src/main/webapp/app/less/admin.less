@@ -1,41 +1,33 @@
 @import 'app.less';
 // 铭飞后台UI样式
-// iframe样式
-.ms-admin-iframe{
-    .ms-width-height(100%);
-}
+
+
+/** --------------------------通用类----------------------------**/
+
 // 左边样式
 .ms-admin-left{
     background: #fff;
     .ms-width-height(200px,100%);
     border-right: 1px solid @borderColor;
 }
-// 收缩区域
-.ms-admin-shrinkage{
-    padding: @listMargin;
-    border-bottom: 1px solid @borderColor;
+// 容器
+.ms-admin-container{
+    margin:@listMargin;
+    padding:@listPadding;
     background: #fff;
-    // 重写行样式
-    .ms-admin-row {
-        flex: 1;
-        .form-group {
-            margin: 0;
-        }
-    } 
-    // 重写label样式
-    .ms-admin-label {
-        margin: 0;
-        line-height: 30px;
-        font-weight: 400;
-    }
-    // 重写按钮组样式 由于bootstrap栅格布局，导致按钮的位置布局无法达到UI展示的效果
-    .ms-admin-shrinkage-btn{
-        position: absolute;
-        right: 0;
-        button{
-            margin-right: 10px;
-        }
-    }
+    background-color: #fff;
+    flex:1;
+}
+// iframe样式
+.ms-admin-iframe{
+    .ms-width-height(100%);
+}
+// label样式
+.ms-admin-label {
+    margin: 0;
+    line-height: 30px;
+    .ms-font(@defalutSize,@defalutColor,400);
+    text-align: right;
 }
 // 主色调按钮
 .ms-admin-btn-primary{
@@ -49,6 +41,7 @@
         color:#fff !important;
     }
 }
+
 // 默认按钮
 .ms-admin-btn-default{
     height: 30px;
@@ -56,6 +49,13 @@
     border-color:@borderColor;
     background: @backgroundColor;
 }
+// 按钮组
+.ms-admin-btn-group{
+    align-items: center;
+    justify-content: flex-end;
+    background: #fff;
+}
+
 // 导航按钮
 .ms-admin-nav-btn{
     padding: 0 10px;
@@ -65,11 +65,30 @@
         margin-right:10px;
     }
 }
-// 按钮组
-.ms-admin-btn-group{
-    align-items: center;
-    justify-content: flex-end;
+
+/** --------------------------具体业务类----------------------------**/
+
+// 收缩区域
+.ms-admin-shrinkage{
+    padding: @listMargin;
+    border-bottom: 1px solid @borderColor;
     background: #fff;
+    // 重写行样式
+    .ms-admin-row {
+        flex: 1;
+        .form-group {
+            margin: 0;
+        }
+    } 
+    // 重写按钮组样式 由于bootstrap栅格布局，导致按钮的位置布局无法达到UI展示的效果
+    .ms-admin-shrinkage-btn{
+        position: absolute;
+        right: 0;
+        button{
+            margin-right: 10px;
+        }
+    }
 }
+
 
 

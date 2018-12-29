@@ -3,28 +3,13 @@
 @import 'layout.css';
 @import 'admin.less';
 
-// 表单容器
-.ms-form-container{
-    margin:@listMargin;
-    padding:@listPadding;
-    background: #fff;
-    flex:1;
-    .control-label{
-        .ms-font(@defalutSize,@defalutColor);
-        line-height: 30px;
-        text-align: right;
+// 单行布局 解决一行只有一种表单控件的类型出现的整体结构混乱
+.ms-form-single-row{
+    .ms-flex(flex-start);
+    label{
+        width: calc(~'49% / 4');
     }
-    textarea{
-        resize: none;
-    }
-    // 单行布局 解决一行只有一种表单控件的类型出现的整体结构混乱
-    .ms-form-single-row{
-        .ms-flex(flex-start);
-        label{
-            width: calc(~'49% / 4');
-        }
-        div{
-            flex: 1
-        }
+    div{
+        flex: 1
     }
 }

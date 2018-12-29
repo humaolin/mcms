@@ -1,21 +1,22 @@
 <!-- 头部导航 -->
 <link href="css/header.css" rel="stylesheet" type="text/css">
-<div class="ms-header">
+<div class="ms-layout ms-layout-top ms-layout-row ms-admin-header">
     <!-- logo -->
-    <div class="ms-logo">
+    <div class="ms-layout ms-layout-row ms-layout-left ms-admin-logo">
         <img src="images/logo.png">
         <template><div class="version">{{msVersion}}<i class='iconfont icon-zhijiao-triangle'></i></div></template>
         <i class="iconfont icon-liebiaoxiangzuo" @click='menuFold' ref='iconActive'></i>
     </div>
+    <!-- 菜单列表 -->
     <ul>
         <li @click='openMenu(index)' v-for='(item,index) of headerList' :key='index' v-text='item'></li>
         <li><i class="iconfont icon-gengduo2" @click.stop.self='shortcutMenuStatus = !shortcutMenuStatus'></i></li>
     </ul>
     <!-- 快捷菜单 -->
-    <transition name='ms-shortcutMenu'>
+    <transition name='ms-admin-shortcut-menu'>
         <!-- 避免闪烁 -->
         <template>
-            <ul class="shortcut-menu" v-if='shortcutMenuStatus'>
+            <ul class="ms-layout ms-layout-row ms-admin-shortcut-menu" v-if='shortcutMenuStatus'>
                 <template v-for="(item,index) of shortcutMenuLists">
                     <li v-for='(sub,index) of item.subMenu' :key='sub.title' v-text='sub.title' @click='jumpMenu(sub)'></li>
                 </template>
@@ -24,7 +25,7 @@
         </template>
     </transition>
     <!-- 导航右部分 -->
-    <div class="ms-header-right">
+    <div class="ms-layout ms-layout-row ms-layout-right ms-admin-header-right">
         <!-- 搜索 -->
         <!-- <i class="iconfont"></i> -->
         <!-- 通知 -->
@@ -50,7 +51,7 @@
 </div>
 <script>
     var msHeaderVue = new Vue({
-        el: '.ms-header',
+        el: '.ms-admin-header',
         data: {
             peopleInfo: {
                 name: '铭飞科技',

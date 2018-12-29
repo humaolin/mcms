@@ -78,9 +78,7 @@
             }
         },
         methods: {
-            abc: function () {
-                alert("abc");
-            }
+           
         }
     })
 </script>

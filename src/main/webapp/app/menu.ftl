@@ -20,20 +20,24 @@
         data: {
             menuList: [{
                     icon: 'icon-bianji',
-                    title: '模板页面',
+                    title: '布局模板',
                     subMenu: [{
-                            title: '左右布局-default',
-                            url: './layout/layout-default.ftl'
-                        },{
-                            title: '左右布局-content',
-                            url: './layout/layout-content.ftl'
-                        },{
+                        title: '左右布局-default',
+                        url: './layout/layout-default.ftl'
+                    }, {
+                        title: '左右布局-content',
+                        url: './layout/layout-content.ftl'
+                    }]
+                }, {
+                    icon: 'icon-bianji',
+                    title: 'table模板',
+                    subMenu: [{
                             title: 'table-html',
                             url: './table/table-html.ftl'
-                        },{
+                        }, {
                             title: 'table-html-url',
                             url: './table/table-html-url.ftl'
-                        },{
+                        }, {
                             title: 'table-JS',
                             url: './table/table-js.ftl'
                         },
@@ -41,7 +45,11 @@
                             title: 'table-tree',
                             url: './table/table-tree.ftl'
                         },
-                        {
+                    ]
+                }, {
+                    icon: 'icon-bianji',
+                    title: 'form模板',
+                    subMenu: [{
                             title: '表单-horizontal',
                             url: './form/form-horizontal.ftl'
                         },
@@ -50,7 +58,8 @@
                             url: './form/form-vertical.ftl'
                         }
                     ]
-                },{
+                },
+                {
                     icon: 'icon-bianji',
                     title: '内容管理',
                     subMenu: [{

@@ -22,7 +22,7 @@
 					<ms-button type='pic' click='tableTreeVue.pic'>上传图片</ms-button>
 			</div>
 		</div>
-		<div class="ms-layout ms-layout-scroll ms-table-container">
+		<div class="ms-layout ms-layout-scroll ms-admin-container">
 			<table id="ms-table-tree" class="table table-hover"></table>
 		</div>
 	</div>

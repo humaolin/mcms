@@ -65,7 +65,7 @@
     var msLayoutVue = new Vue({
         el: ".ms-layout",
         data: {
-            url: './test-table.ftl'//这个应用时替换地址
+            url: '../table/table-tree.ftl'//这个应用时替换地址
         },
         methods: {
             // 新增

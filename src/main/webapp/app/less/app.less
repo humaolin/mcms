@@ -21,18 +21,15 @@ body {
     .ms-font(@defalutSize, @titleColor); //默认字体样式
     background: @backgroundColor !important;
 }
-
+// 禁止textarea拉伸
+textarea{
+    resize: none;
+}
 //超文本隐藏
 .ms-ellipsis {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
     display: block;
-}
-
-//垂直居中
-.ms-align-center {
-    display: flex;
-    align-items: center;
 }
 

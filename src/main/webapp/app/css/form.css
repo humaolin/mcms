@@ -38,15 +38,14 @@ body {
   font-weight: initial;
   background: #eee !important;
 }
+textarea {
+  resize: none;
+}
 .ms-ellipsis {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   display: block;
-}
-.ms-align-center {
-  display: flex;
-  align-items: center;
 }
 .ms-admin-iframe {
   width: 100%;
@@ -69,17 +68,20 @@ body {
 .ms-admin-shrinkage .ms-admin-row .form-group {
   margin: 0;
 }
-.ms-admin-shrinkage .ms-admin-label {
-  margin: 0;
-  line-height: 30px;
-  font-weight: 400;
-}
 .ms-admin-shrinkage .ms-admin-shrinkage-btn {
   position: absolute;
   right: 0;
 }
 .ms-admin-shrinkage .ms-admin-shrinkage-btn button {
   margin-right: 10px;
+}
+.ms-admin-label {
+  margin: 0;
+  line-height: 30px;
+  font-size: 14px;
+  color: #333;
+  font-weight: 400;
+  text-align: right;
 }
 .ms-admin-btn-primary {
   background: #0099ff !important;
@@ -111,30 +113,21 @@ body {
   justify-content: flex-end;
   background: #fff;
 }
-.ms-form-container {
+.ms-admin-contanier {
   margin: 12px;
   padding: 14px;
   background: #fff;
+  background-color: #fff;
   flex: 1;
 }
-.ms-form-container .control-label {
-  font-size: 14px;
-  color: #333;
-  font-weight: initial;
-  line-height: 30px;
-  text-align: right;
-}
-.ms-form-container textarea {
-  resize: none;
-}
-.ms-form-container .ms-form-single-row {
+.ms-form-single-row {
   display: flex;
   display: -webkit-flex;
   justify-content: flex-start;
 }
-.ms-form-container .ms-form-single-row label {
+.ms-form-single-row label {
   width: calc(49% / 4);
 }
-.ms-form-container .ms-form-single-row div {
+.ms-form-single-row div {
   flex: 1;
 }

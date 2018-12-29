@@ -37,15 +37,14 @@ body {
   font-weight: initial;
   background: #eee !important;
 }
+textarea {
+  resize: none;
+}
 .ms-ellipsis {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   display: block;
-}
-.ms-align-center {
-  display: flex;
-  align-items: center;
 }
 body {
   margin: 0;

@@ -37,70 +37,172 @@ body {
   font-weight: initial;
   background: #eee !important;
 }
+textarea {
+  resize: none;
+}
 .ms-ellipsis {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   display: block;
 }
-.ms-align-center {
+body {
+  margin: 0;
+  overflow: hidden;
+}
+.ms-layout {
+  flex: 1;
   display: flex;
+  display: -webkit-flex;
+  justify-content: flex-start;
+  height: 100%;
+  box-sizing: border-box;
+  flex-direction: column;
+}
+.ms-layout-top,
+.ms-layout-bottom {
+  display: flex;
+  display: -webkit-flex;
+  justify-content: flex-start;
+  height: 50px;
+  flex-shrink: 0;
   align-items: center;
 }
-.ms-btn-primary {
+.ms-layout-left {
+  width: 200px;
+  height: 100%;
+}
+.ms-layout-right {
+  flex: 1;
+}
+.ms-layout-row,
+.ms-layout-col {
+  display: flex;
+  display: -webkit-flex;
+  justify-content: flex-start;
+  height: 100%;
+  flex-shrink: 0;
+}
+.ms-layout-col {
+  flex-direction: column;
+}
+.ms-layout-row {
+  flex-direction: row;
+}
+.ms-layout-scroll {
+  overflow: auto;
+}
+/** --------------------------通用类----------------------------**/
+.ms-admin-left {
+  background: #fff;
+  width: 200px;
+  height: 100%;
+  border-right: 1px solid #ddd;
+}
+.ms-admin-container {
+  margin: 12px;
+  padding: 14px;
+  background: #fff;
+  background-color: #fff;
+  flex: 1;
+}
+.ms-admin-iframe {
+  width: 100%;
+  height: 100%;
+}
+.ms-admin-label {
+  margin: 0;
+  line-height: 30px;
+  font-size: 14px;
+  color: #333;
+  font-weight: 400;
+  text-align: right;
+}
+.ms-admin-btn-primary {
   background: #0099ff !important;
   background-color: #0099ff !important;
   border: none !important;
+  height: 30px;
+  box-sizing: border-box;
+  color: #fff;
 }
-.ms-container {
-  margin: 12px;
+.ms-admin-btn-primary:hover {
+  color: #fff !important;
+}
+.ms-admin-btn-default {
+  height: 30px;
+  box-sizing: border-box;
+  border-color: #ddd;
+  background: #eee;
+}
+.ms-admin-btn-group {
+  align-items: center;
+  justify-content: flex-end;
   background: #fff;
-  padding: 14px;
 }
-.ms-header {
+.ms-admin-nav-btn {
+  padding: 0 10px;
+  border-bottom: 1px solid #ddd;
+  background: #fff;
+}
+.ms-admin-nav-btn button {
+  margin-right: 10px;
+}
+/** --------------------------具体业务类----------------------------**/
+.ms-admin-shrinkage {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  background: #fff;
+}
+.ms-admin-shrinkage .ms-admin-row {
+  flex: 1;
+}
+.ms-admin-shrinkage .ms-admin-row .form-group {
+  margin: 0;
+}
+.ms-admin-shrinkage .ms-admin-shrinkage-btn {
+  position: absolute;
+  right: 0;
+}
+.ms-admin-shrinkage .ms-admin-shrinkage-btn button {
+  margin-right: 10px;
+}
+.ms-admin-header {
   width: 100%;
   height: 50px;
-  padding: 20px;
-  padding-right: 0;
-  background: #0099ff;
   font-size: 14px;
   color: #d0eae9;
   font-weight: initial;
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-  position: absolute;
-  top: 0;
-  left: 0;
+  padding: 20px 0 20px 20px;
+  background: #0099ff;
 }
-.ms-header .ms-logo {
+.ms-admin-header .ms-admin-logo {
   width: 180px;
   height: auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   padding-right: 14px;
   position: relative;
+  flex: none;
+  justify-content: space-between;
 }
-.ms-header .ms-logo img {
+.ms-admin-header .ms-admin-logo img {
   width: 54px;
   height: 23px;
 }
-.ms-header .ms-logo .version {
-  position: absolute;
-  right: 80px;
-  top: -9px;
-  background: #fff;
+.ms-admin-header .ms-admin-logo .version {
   font-size: 12px;
   color: #333;
   font-weight: initial;
   width: 42px;
   height: 15px;
+  position: absolute;
+  right: 80px;
+  top: -9px;
+  background: #fff;
   text-align: center;
   user-select: none;
   line-height: 15px;
 }
-.ms-header .ms-logo .version::after {
+.ms-admin-header .ms-admin-logo .version::after {
   width: 42px;
   height: 15px;
   content: '';
@@ -112,136 +214,138 @@ body {
   top: 2px;
   border-top: none;
 }
-.ms-header .ms-logo .version .icon-zhijiao-triangle {
-  font-size: 8px;
-  color: #fff;
-  font-weight: initial;
+.ms-admin-header .ms-admin-logo .version .icon-zhijiao-triangle {
   position: absolute;
   left: -1px;
   top: 10px;
   transform: rotate(90deg);
+  font-size: 8px;
+  color: #fff;
+  font-weight: initial;
 }
-.ms-header .ms-logo i {
+.ms-admin-header .ms-admin-logo i {
   font-size: 14px;
   color: #fff;
   font-weight: bold;
 }
-.ms-header .ms-logo i:hover {
+.ms-admin-header .ms-admin-logo i:hover {
   cursor: pointer;
 }
-.ms-header .ms-logo .icon-active {
+.ms-admin-header .ms-admin-logo .icon-active {
   transform: rotate(180deg);
 }
-.ms-header > ul {
+.ms-admin-header > ul {
   padding: 0 30px;
   flex: 1;
   margin: 0;
   user-select: none;
 }
-.ms-header > ul > li {
+.ms-admin-header > ul > li {
   display: inline-block;
   margin-right: 24px;
   font-size: 14px;
   color: #d0eae9;
   font-weight: initial;
 }
-.ms-header > ul > li:hover {
+.ms-admin-header > ul > li:hover {
   color: #fff;
   cursor: pointer;
 }
-.ms-header > ul > li .icon-gengduo2 {
+.ms-admin-header > ul > li .icon-gengduo2 {
   font-size: 14px;
-  color: #fff;
-  font-weight: normal;
   color: #d0eae9;
+  font-weight: normal;
 }
-.ms-header > ul > li .icon-gengduo2:hover {
+.ms-admin-header > ul > li .icon-gengduo2:hover {
   color: #fff;
   cursor: pointer;
 }
-.ms-header .shortcut-menu {
-  position: absolute;
-  background: #fff;
+.ms-admin-header .ms-admin-shortcut-menu {
+  font-size: 14px;
   color: #333;
+  font-weight: normal;
   width: 500px;
+  height: auto;
+  flex-wrap: wrap;
+  position: absolute;
   left: 200px;
   top: 0;
-  padding: 20px;
   z-index: 9;
-  display: flex;
-  justify-content: flex-start;
-  flex-wrap: wrap;
+  background: #fff;
+  padding: 20px;
   border: 1px solid #ddd;
   box-shadow: 2px 3px 5px 0.1px rgba(0, 0, 0, 0.1);
   user-select: none;
 }
-.ms-header .shortcut-menu > li {
+.ms-admin-header .ms-admin-shortcut-menu > li {
+  margin: 0;
   min-width: 100px;
+  text-align: center;
   height: 50px;
   line-height: 50px;
   font-size: 14px;
   color: #333;
   font-weight: normal;
-  margin: 0;
-  text-align: center;
 }
-.ms-header .shortcut-menu > li:hover {
+.ms-admin-header .ms-admin-shortcut-menu > li:hover {
   cursor: pointer;
   color: #0099ff;
 }
-.ms-header .shortcut-menu i {
-  font-size: 14px;
-  color: #333;
-  font-weight: normal;
+.ms-admin-header .ms-admin-shortcut-menu i {
   position: absolute;
   top: 14px;
   right: 33px;
+  font-size: 14px;
+  color: #333;
+  font-weight: normal;
 }
-.ms-header .shortcut-menu i:hover {
+.ms-admin-header .ms-admin-shortcut-menu i:hover {
   cursor: pointer;
 }
-.ms-header .ms-shortcutMenu-enter-active,
-.ms-header .ms-shortcutMenu-leave-active {
+.ms-admin-header .ms-admin-shortcut-menu-enter-active,
+.ms-admin-header .ms-admin-shortcut-menu-leave-active {
   transition: all .4s ease;
 }
-.ms-header .ms-shortcutMenu-enter,
-.ms-header .ms-shortcutMenu-leave-to {
+.ms-admin-header .ms-admin-shortcut-menu-enter,
+.ms-admin-header .ms-admin-shortcut-menu-leave-to {
   opacity: 0;
 }
-.ms-header .ms-header-right {
+.ms-admin-header .ms-admin-header-right {
   margin-left: auto;
-  display: flex;
   justify-content: flex-end;
+  height: 50px;
 }
-.ms-header .ms-header-right .ms-dropdown-box {
+.ms-admin-header .ms-admin-header-right .ms-dropdown-box {
   display: flex;
+  display: -webkit-flex;
   justify-content: flex-start;
   align-items: center;
 }
-.ms-header .ms-header-right .ms-dropdown-box > img {
+.ms-admin-header .ms-admin-header-right .ms-dropdown-box > img {
   border-radius: 50%;
   width: 24px;
   height: 24px;
 }
-.ms-header .ms-header-right .ms-dropdown-box .default-head-img {
+.ms-admin-header .ms-admin-header-right .ms-dropdown-box .default-head-img {
   border-radius: 50%;
   display: inline-block;
   width: 24px;
   height: 24px;
   background: #eee;
   display: flex;
+  display: -webkit-flex;
   justify-content: center;
   align-items: center;
 }
-.ms-header .ms-header-right .ms-dropdown-box .default-head-img > i {
+.ms-admin-header .ms-admin-header-right .ms-dropdown-box .default-head-img > i {
   font-size: 14px;
   color: #fff;
   font-weight: normal;
 }
-.ms-header .ms-header-right .ms-dropdown-box .btn-group {
+.ms-admin-header .ms-admin-header-right .ms-dropdown-box .btn-group {
   height: 50px;
 }
-.ms-header .ms-header-right .ms-dropdown-box .btn-group button {
+.ms-admin-header .ms-admin-header-right .ms-dropdown-box .btn-group button {
   height: 50px;
   background-color: transparent !important;
   border: none !important;
@@ -249,38 +353,39 @@ body {
   padding-left: 8px !important;
   padding-right: 0px !important;
 }
-.ms-header .ms-header-right .ms-dropdown-box .btn-group button > span {
+.ms-admin-header .ms-admin-header-right .ms-dropdown-box .btn-group button > span {
   font-size: 14px !important;
   color: #fff !important;
   font-weight: normal !important;
   text-shadow: none !important;
 }
-.ms-header .ms-header-right .ms-dropdown-box .btn-group button .caret {
+.ms-admin-header .ms-admin-header-right .ms-dropdown-box .btn-group button .caret {
   margin-left: 4px;
 }
-.ms-header .ms-header-right .ms-dropdown-box .btn-group .dropdown-menu {
+.ms-admin-header .ms-admin-header-right .ms-dropdown-box .btn-group .dropdown-menu {
   top: 52px;
   border-radius: 0 0 4px 4px;
   padding: 0;
 }
-.ms-header .ms-header-right .ms-dropdown-box .btn-group .dropdown-menu li a {
+.ms-admin-header .ms-admin-header-right .ms-dropdown-box .btn-group .dropdown-menu li a {
   padding: 8px 20px;
   transition: all .3s;
 }
-.ms-header .ms-header-right .ms-dropdown-box .btn-group .dropdown-menu li a:hover {
+.ms-admin-header .ms-admin-header-right .ms-dropdown-box .btn-group .dropdown-menu li a:hover {
   background: #4aa6fc !important;
   color: #fff;
 }
-.ms-header .ms-header-right > span {
+.ms-admin-header .ms-admin-header-right > span {
   display: inline-block;
   width: 50px;
   height: 50px;
   background: #0080FF;
   display: flex;
+  display: -webkit-flex;
   justify-content: center;
   align-items: center;
   margin-left: 20px;
 }
-.ms-header .ms-header-right > span:hover {
+.ms-admin-header .ms-admin-header-right > span:hover {
   cursor: pointer;
 }
