@@ -82,9 +82,6 @@ body {
 }
 .ms-layout-row,
 .ms-layout-col {
-  display: flex;
-  display: -webkit-flex;
-  justify-content: flex-start;
   height: 100%;
   flex-shrink: 0;
 }
@@ -96,4 +93,9 @@ body {
 }
 .ms-layout-scroll {
   overflow: auto;
+}
+.ms-layout-vertical-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }

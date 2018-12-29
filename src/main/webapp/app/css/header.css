@@ -75,11 +75,13 @@ body {
 .ms-layout-right {
   flex: 1;
 }
+.ms-layout-right-side {
+  align-items: center;
+  justify-content: flex-end;
+  background: #fff;
+}
 .ms-layout-row,
 .ms-layout-col {
-  display: flex;
-  display: -webkit-flex;
-  justify-content: flex-start;
   height: 100%;
   flex-shrink: 0;
 }
@@ -91,6 +93,11 @@ body {
 }
 .ms-layout-scroll {
   overflow: auto;
+}
+.ms-layout-vertical-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 /** --------------------------通用类----------------------------**/
 .ms-admin-left {
@@ -135,11 +142,6 @@ body {
   border-color: #ddd;
   background: #eee;
 }
-.ms-layout-right-side {
-  align-items: center;
-  justify-content: flex-end;
-  background: #fff;
-}
 .ms-admin-nav-btn {
   padding: 0 10px;
   border-bottom: 1px solid #ddd;
@@ -168,68 +170,43 @@ body {
   margin-right: 10px;
 }
 .ms-admin-header {
-  width: 100%;
-  height: 50px;
   font-size: 14px;
   color: #d0eae9;
   font-weight: initial;
   padding: 20px 0 20px 20px;
   background: #0099ff;
+  user-select: none;
 }
 .ms-admin-header .ms-admin-logo {
   width: 180px;
-  height: auto;
   padding-right: 14px;
   position: relative;
   flex: none;
   justify-content: space-between;
+  align-items: center;
 }
 .ms-admin-header .ms-admin-logo img {
   width: 54px;
   height: 23px;
 }
-.ms-admin-header .ms-admin-logo .version {
-  font-size: 12px;
-  color: #333;
-  font-weight: initial;
+.ms-admin-header .ms-admin-logo .ms-admin-version {
   width: 42px;
   height: 15px;
   position: absolute;
   right: 80px;
   top: -9px;
-  background: #fff;
-  text-align: center;
-  user-select: none;
-  line-height: 15px;
 }
-.ms-admin-header .ms-admin-logo .version::after {
-  width: 42px;
-  height: 15px;
-  content: '';
-  display: block;
-  background: transparent;
-  border: 1px solid #fff;
+.ms-admin-header .ms-admin-logo .ms-admin-version img {
   position: absolute;
-  left: 2px;
-  top: 2px;
-  border-top: none;
+  left: 0;
 }
-.ms-admin-header .ms-admin-logo .version .icon-zhijiao-triangle {
-  position: absolute;
-  left: -1px;
-  top: 10px;
-  transform: rotate(90deg);
-  font-size: 8px;
-  color: #fff;
+.ms-admin-header .ms-admin-logo .ms-admin-version span {
+  position: relative;
+  top: -2px;
+  z-index: 1;
+  font-size: 12px;
+  color: #333;
   font-weight: initial;
-}
-.ms-admin-header .ms-admin-logo i {
-  font-size: 14px;
-  color: #fff;
-  font-weight: bold;
-}
-.ms-admin-header .ms-admin-logo i:hover {
-  cursor: pointer;
 }
 .ms-admin-header .ms-admin-logo .icon-active {
   transform: rotate(180deg);
@@ -238,7 +215,6 @@ body {
   padding: 0 30px;
   flex: 1;
   margin: 0;
-  user-select: none;
 }
 .ms-admin-header > ul > li {
   display: inline-block;
@@ -247,23 +223,12 @@ body {
   color: #d0eae9;
   font-weight: initial;
 }
-.ms-admin-header > ul > li:hover {
-  color: #fff;
-  cursor: pointer;
-}
 .ms-admin-header > ul > li .icon-gengduo2 {
   font-size: 14px;
   color: #d0eae9;
   font-weight: normal;
 }
-.ms-admin-header > ul > li .icon-gengduo2:hover {
-  color: #fff;
-  cursor: pointer;
-}
 .ms-admin-header .ms-admin-shortcut-menu {
-  font-size: 14px;
-  color: #333;
-  font-weight: normal;
   width: 500px;
   height: auto;
   flex-wrap: wrap;
@@ -275,7 +240,6 @@ body {
   padding: 20px;
   border: 1px solid #ddd;
   box-shadow: 2px 3px 5px 0.1px rgba(0, 0, 0, 0.1);
-  user-select: none;
 }
 .ms-admin-header .ms-admin-shortcut-menu > li {
   margin: 0;
@@ -288,7 +252,6 @@ body {
   font-weight: normal;
 }
 .ms-admin-header .ms-admin-shortcut-menu > li:hover {
-  cursor: pointer;
   color: #0099ff;
 }
 .ms-admin-header .ms-admin-shortcut-menu i {
@@ -299,9 +262,6 @@ body {
   color: #333;
   font-weight: normal;
 }
-.ms-admin-header .ms-admin-shortcut-menu i:hover {
-  cursor: pointer;
-}
 .ms-admin-header .ms-admin-shortcut-menu-enter-active,
 .ms-admin-header .ms-admin-shortcut-menu-leave-active {
   transition: all .4s ease;
@@ -311,81 +271,18 @@ body {
   opacity: 0;
 }
 .ms-admin-header .ms-admin-header-right {
-  margin-left: auto;
   justify-content: flex-end;
-  height: 50px;
-}
-.ms-admin-header .ms-admin-header-right .ms-dropdown-box {
-  display: flex;
-  display: -webkit-flex;
-  justify-content: flex-start;
-  align-items: center;
-}
-.ms-admin-header .ms-admin-header-right .ms-dropdown-box > img {
-  border-radius: 50%;
-  width: 24px;
-  height: 24px;
-}
-.ms-admin-header .ms-admin-header-right .ms-dropdown-box .default-head-img {
-  border-radius: 50%;
-  display: inline-block;
-  width: 24px;
-  height: 24px;
-  background: #eee;
-  display: flex;
-  display: -webkit-flex;
-  justify-content: center;
-  align-items: center;
-}
-.ms-admin-header .ms-admin-header-right .ms-dropdown-box .default-head-img > i {
-  font-size: 14px;
-  color: #fff;
-  font-weight: normal;
-}
-.ms-admin-header .ms-admin-header-right .ms-dropdown-box .btn-group {
-  height: 50px;
-}
-.ms-admin-header .ms-admin-header-right .ms-dropdown-box .btn-group button {
-  height: 50px;
-  background-color: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  padding-left: 8px !important;
-  padding-right: 0px !important;
-}
-.ms-admin-header .ms-admin-header-right .ms-dropdown-box .btn-group button > span {
-  font-size: 14px !important;
-  color: #fff !important;
-  font-weight: normal !important;
-  text-shadow: none !important;
-}
-.ms-admin-header .ms-admin-header-right .ms-dropdown-box .btn-group button .caret {
-  margin-left: 4px;
-}
-.ms-admin-header .ms-admin-header-right .ms-dropdown-box .btn-group .dropdown-menu {
-  top: 52px;
-  border-radius: 0 0 4px 4px;
-  padding: 0;
-}
-.ms-admin-header .ms-admin-header-right .ms-dropdown-box .btn-group .dropdown-menu li a {
-  padding: 8px 20px;
-  transition: all .3s;
-}
-.ms-admin-header .ms-admin-header-right .ms-dropdown-box .btn-group .dropdown-menu li a:hover {
-  background: #4aa6fc !important;
-  color: #fff;
 }
 .ms-admin-header .ms-admin-header-right > span {
-  display: inline-block;
   width: 50px;
   height: 50px;
   background: #0080FF;
-  display: flex;
-  display: -webkit-flex;
-  justify-content: center;
-  align-items: center;
+  flex: none;
   margin-left: 20px;
 }
-.ms-admin-header .ms-admin-header-right > span:hover {
+.ms-admin-header span:hover,
+.ms-admin-header li:hover,
+.ms-admin-header a:hover,
+.ms-admin-header i:hover {
   cursor: pointer;
 }

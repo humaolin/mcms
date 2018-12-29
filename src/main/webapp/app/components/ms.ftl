@@ -5,3 +5,5 @@
 <!--#include virtual="loading.ftl" -->
 <!-- 上传控件 -->
 <!--#include virtual="upload.ftl" -->
+<!-- 下拉控件 -->
+<!--#include virtual="dropdown.ftl" -->

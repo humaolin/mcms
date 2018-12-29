@@ -37,7 +37,6 @@ body {
 // 行布局 && 列布局
 .ms-layout-row,
 .ms-layout-col {
-    .ms-flex(flex-start);
     height: 100%;
     flex-shrink:0;//解决高度不生效的问题
 }
@@ -52,4 +51,10 @@ body {
 // 铭飞滚动条
 .ms-layout-scroll{
     overflow: auto;
+}
+// 垂直居中布局
+.ms-layout-vertical-center{
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }

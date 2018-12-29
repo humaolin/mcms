@@ -1,10 +1,10 @@
 <!-- 头部导航 -->
 <link href="css/header.css" rel="stylesheet" type="text/css">
-<div class="ms-layout ms-layout-top ms-layout-row ms-admin-header">
+<div class="ms-layout-top ms-admin-header">
     <!-- logo -->
-    <div class="ms-layout ms-layout-row ms-layout-left ms-admin-logo">
+    <div class="ms-layout ms-layout-row ms-admin-logo">
         <img src="images/logo.png">
-        <template><div class="version">{{msVersion}}<i class='iconfont icon-zhijiao-triangle'></i></div></template>
+        <span class="ms-admin-version"><span v-text='msVersion'></span><img src="images/version.png"></span>
         <i class="iconfont icon-liebiaoxiangzuo" @click='menuFold' ref='iconActive'></i>
     </div>
     <!-- 菜单列表 -->
@@ -25,26 +25,9 @@
         </template>
     </transition>
     <!-- 导航右部分 -->
-    <div class="ms-layout ms-layout-row ms-layout-right ms-admin-header-right">
-        <!-- 搜索 -->
-        <!-- <i class="iconfont"></i> -->
-        <!-- 通知 -->
-        <!-- <i class="iconfont"></i> -->
-        <div class="ms-dropdown-box">
-            <img v-if='peopleInfo.pubIcon' :src='peopleInfo.pubIcon'>
-            <span v-else class="default-head-img"><i class="icon-yonghu iconfont"></i></span>
-            <div class="btn-group">
-                <button class="btn btn-default btn-lg dropdown-toggle" type="button" data-toggle="dropdown"
-                    aria-haspopup="true" aria-expanded="false">
-                    <span v-text='peopleInfo.name'></span><span class="caret"></span>
-                </button>
-                <ul class="dropdown-menu dropdown-menu-right">
-                    <li><a>修改密码</a></li>
-                    <li><a>退出</a></li>
-                </ul>
-            </div>
-        </div>
-        <span>
+    <div class="ms-layout ms-layout-row ms-layout-right ms-layout-top ms-admin-header-right">
+        <ms-dropdown :title="peopleInfo.name" :src='peopleInfo.pubIcon'></ms-dropdown>
+        <span class="ms-layout ms-layout-vertical-center">
             <i class="iconfont icon-gengduo1"></i>
         </span>
     </div>

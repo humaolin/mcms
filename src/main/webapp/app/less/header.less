@@ -3,88 +3,59 @@
 @import "admin.less";
 // 头部导航样式
 .ms-admin-header {
-    .ms-width-height(100%, 50px);
     .ms-font(@defalutSize, #d0eae9);
     padding: @warpperPadding 0 @warpperPadding @warpperPadding;
     background: @themeColor;
+    user-select: none;
     .ms-admin-logo {
-        .ms-width-height(180px, auto);
+        width: 180px;
         padding-right: @listPadding;
         position: relative;
         flex: none;
         justify-content: space-between;
+        align-items: center;
         img {
             .ms-width-height(54px, 23px);
         }
         // 版本号
-        .version{
-            .ms-font(12px, @defalutColor);
+        .ms-admin-version{
             .ms-width-height(42px, 15px);
             position: absolute;
             right: 80px;
             top:-9px;
-            background: #fff;
-            text-align: center;
-            user-select: none;
-            line-height: 15px;
-            &::after{
-                .ms-width-height(42px, 15px);
-                content: '';
-                display: block;
-                background: transparent;
-                border: 1px solid #fff;
+            img{
                 position: absolute;
-                left: 2px;
-                top: 2px;
-                border-top: none;
+                left: 0
             }
-            // 三角形
-            .icon-zhijiao-triangle{
-                position: absolute;
-                left: -1px;
-                top: 10px;
-                transform: rotate(90deg);
-                .ms-font(8px, #fff);
+            span{
+                position: relative;
+                top:-2px;
+                z-index: 1;
+                .ms-font(12px, @defalutColor);
             }
         }
-        i {
-            .ms-font(@defalutSize, #fff, bold);
-            &:hover {
-                cursor: pointer;
-            }
-		}
-		// 图标激活
-		.icon-active{
-			transform: rotate(180deg)
-		}
+        // 箭头激活
+        .icon-active{
+            transform: rotate(180deg)
+        }
     } 
     // 列表
     >ul {
         padding: 0 30px;
         flex: 1;
         margin: 0;
-        user-select: none;
         >li {
             display: inline-block;
             margin-right: 24px;
             .ms-font(@defalutSize, #d0eae9);
-            &:hover {
-                color: #fff;
-                cursor: pointer;
-            }
             // 更多图标
             .icon-gengduo2{
                 .ms-font(14px, #d0eae9, normal);
-                &:hover {
-                    color: #fff;
-                    cursor: pointer;
-                }
             }
         }
     } 
     // 快捷菜单
     .ms-admin-shortcut-menu{
-        .ms-font(@defalutSize, @defalutColor, normal);
         .ms-width-height(500px,auto);
         flex-wrap: wrap;
         position: absolute;
@@ -95,7 +66,6 @@
         padding: 20px;
         border:1px solid @borderColor;
         box-shadow: 2px 3px 5px 0.1px rgba(0,0,0,.1);
-        user-select: none;
         >li{
             margin: 0;
             min-width: 100px;
@@ -103,7 +73,6 @@
             .ms-line-height(50px);
             .ms-font(@defalutSize, @defalutColor, normal);
             &:hover{
-                cursor: pointer;
                 color: @themeColor;
             }
         }
@@ -113,9 +82,6 @@
             top: 14px;
             right: 33px;
             .ms-font(@defalutSize, @defalutColor, normal);
-            &:hover{
-                cursor: pointer;
-            }
         }
     }
     // 快捷菜单过渡
@@ -127,79 +93,18 @@
       }
     // 头部右部分
     .ms-admin-header-right {
-        margin-left: auto;
         justify-content: flex-end;
-        height: 50px;
-        .ms-dropdown-box {
-            .ms-flex(flex-start);
-            align-items: center;
-            >img {
-                border-radius: 50%;
-                .ms-width-height(@smallHead);
-            } // 默认头像
-            .default-head-img {
-                border-radius: 50%;
-                display: inline-block;
-                .ms-width-height(@smallHead);
-                background: @backgroundColor;
-                .ms-flex(center);
-                align-items: center;
-                >i {
-                    .ms-font(14px, #fff, normal)
-                }
-            } // 下拉按钮
-            .btn-group {
-                height: 50px;
-                button {
-                    height: 50px;
-                    background-color: transparent !important;
-                    border: none !important;
-                    box-shadow: none !important;
-                    padding-left: 8px !important;
-                    padding-right: 0px !important;
-                    >span {
-                        .ms-font(14px, #fff, normal) !important;
-                        text-shadow: none !important;
-                    }
-                    .caret {
-                        margin-left: 4px;
-                    }
-                }
-                // .dropdown-menu {
-                //     min-width: 112px;
-                //     li {
-                //         &:hover {
-                //             cursor: pointer;
-                //         }
-                //     }
-                // }
-                .dropdown-menu {
-                    top: 52px;
-                    border-radius: 0 0 4px 4px;
-                    padding: 0;
-                    li {
-                        a {
-                            padding: 8px @warpperPadding;
-                            transition: all .3s;
-                            &:hover {
-                                background: #4aa6fc !important;
-                                color: #fff; // padding-left: 32px;
-                            }
-                        }
-                    }
-                }
-            }
-        }
         >span {
-            display: inline-block;
             .ms-width-height(50px);
             background: #0080FF;
-            .ms-flex(center);
-            align-items: center;
+            flex: none;
             margin-left: 20px;
-            &:hover {
-                cursor: pointer;
-            }
+        }
+    }
+    // 鼠标移入效果
+    span,li,a,i{
+        &:hover {
+            cursor: pointer;
         }
     }
 }
