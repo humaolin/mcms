@@ -144,7 +144,7 @@
             // 数字补零
             padStart: function (num) {
                 return num < 10 ? "0" + num : num;
-            }
+            },
         },
         mounted: function () {
             let that = this;
