@@ -67,6 +67,9 @@
                         },{
                             title: 'alert全局提示',
                             url: '/element/alert.ftl'
+                        },{
+                            title: 'modal模态框',
+                            url: '/element/modal.ftl'
                         },
                     ]
                 }, {

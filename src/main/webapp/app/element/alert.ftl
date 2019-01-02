@@ -1,4 +1,4 @@
-<!-- 按钮button元素 -->
+<!-- alert组件 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 

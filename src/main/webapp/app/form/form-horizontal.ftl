@@ -13,7 +13,7 @@
     <div class='ms-layout' id="ms-form-horizontal">
         <div class="ms-layout-top ms-admin-nav-btn">
             <div class="ms-layout ms-layout-row ms-layout-right-side">
-                    <ms-button type='save' @click='save' theme='primary'>保存</ms-button>
+                    <ms-button type='save' @click='save' theme='success'>保存</ms-button>
                     <ms-button type='repeat' @click='repeat' theme='danger'>重置</ms-button>
                     <ms-button type='back' @click='back' theme='default'>返回</ms-button>
             </div>
