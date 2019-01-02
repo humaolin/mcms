@@ -16,7 +16,7 @@
     padding:@listPadding;
     background: #fff;
     background-color: #fff;
-    flex:1;
+    height: calc(~"100% -" @listMargin * 2);
 }
 // iframe样式
 .ms-admin-iframe{
@@ -36,7 +36,7 @@
     border: none !important;
     height: 30px;
     box-sizing: border-box;
-    color:#fff;
+    color:#fff !important;
     &:hover{
         color:#fff !important;
     }
@@ -48,6 +48,8 @@
     box-sizing: border-box;
     border-color:@borderColor;
     background: @backgroundColor;
+    .ms-font(@defalutSize,@defalutColor) !important;
+    box-shadow: none !important;
 }
 
 // 导航按钮

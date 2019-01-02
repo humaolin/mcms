@@ -1,3 +1,5 @@
+<!-- 全局提示组件 -->
+<!--#include virtual="alert.ftl" -->
 <!-- 按钮组件 -->
 <!--#include virtual="button.ftl" -->
 <!-- 菜单组件 -->

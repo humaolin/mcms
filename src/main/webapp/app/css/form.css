@@ -47,33 +47,23 @@ textarea {
   white-space: nowrap;
   display: block;
 }
-.ms-admin-iframe {
-  width: 100%;
-  height: 100%;
-}
+/** --------------------------通用类----------------------------**/
 .ms-admin-left {
   background: #fff;
   width: 200px;
   height: 100%;
   border-right: 1px solid #ddd;
 }
-.ms-admin-shrinkage {
-  padding: 12px;
-  border-bottom: 1px solid #ddd;
+.ms-admin-container {
+  margin: 12px;
+  padding: 14px;
   background: #fff;
-}
-.ms-admin-shrinkage .ms-admin-row {
+  background-color: #fff;
   flex: 1;
 }
-.ms-admin-shrinkage .ms-admin-row .form-group {
-  margin: 0;
-}
-.ms-admin-shrinkage .ms-admin-shrinkage-btn {
-  position: absolute;
-  right: 0;
-}
-.ms-admin-shrinkage .ms-admin-shrinkage-btn button {
-  margin-right: 10px;
+.ms-admin-iframe {
+  width: 100%;
+  height: 100%;
 }
 .ms-admin-label {
   margin: 0;
@@ -108,17 +98,24 @@ textarea {
 .ms-admin-nav-btn button {
   margin-right: 10px;
 }
-.ms-layout-right-side {
-  align-items: center;
-  justify-content: flex-end;
+/** --------------------------具体业务类----------------------------**/
+.ms-admin-shrinkage {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
   background: #fff;
 }
-.ms-admin-contanier {
-  margin: 12px;
-  padding: 14px;
-  background: #fff;
-  background-color: #fff;
+.ms-admin-shrinkage .ms-admin-row {
   flex: 1;
+}
+.ms-admin-shrinkage .ms-admin-row .form-group {
+  margin: 0;
+}
+.ms-admin-shrinkage .ms-admin-shrinkage-btn {
+  position: absolute;
+  right: 0;
+}
+.ms-admin-shrinkage .ms-admin-shrinkage-btn button {
+  margin-right: 10px;
 }
 .ms-form-single-row {
   display: flex;

@@ -58,7 +58,7 @@ textarea {
   padding: 14px;
   background: #fff;
   background-color: #fff;
-  flex: 1;
+  height: calc(100% - 24px);
 }
 .ms-admin-iframe {
   width: 100%;
@@ -78,7 +78,7 @@ textarea {
   border: none !important;
   height: 30px;
   box-sizing: border-box;
-  color: #fff;
+  color: #fff !important;
 }
 .ms-admin-btn-primary:hover {
   color: #fff !important;
@@ -88,6 +88,10 @@ textarea {
   box-sizing: border-box;
   border-color: #ddd;
   background: #eee;
+  font-size: 14px !important;
+  color: #333 !important;
+  font-weight: initial !important;
+  box-shadow: none !important;
 }
 .ms-admin-nav-btn {
   padding: 0 10px;

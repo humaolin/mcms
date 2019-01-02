@@ -23,9 +23,9 @@
                 <ms-button type='pic' @btnClick='pic'>上传图片</ms-button>
             </div>
         </div>
-        <form id='ms-form' class="ms-layout ms-form-container">
+        <form id='ms-form' class="ms-layout ms-admin-container">
             <div class="form-group col-sm-12">
-                <label class="col-sm-2 control-label">单行文本：</label>
+                <label class="col-sm-2 control-label ms-admin-label">单行文本：</label>
                 <div class="col-sm-10">
                     <input class="form-control input-sm" placeholder="请输入文本" name="projectName" data-bv-stringlength="true"
                         required data-bv-notempty-message="文本" data-bv-stringlength-max="30"
@@ -33,7 +33,7 @@
                 </div>
             </div>
             <div class="form-group col-sm-12">
-                <label class="col-sm-2 control-label">数字框：</label>
+                <label class="col-sm-2 control-label ms-admin-label">数字框：</label>
                 <div class="col-sm-10">
                     <input class="form-control input-sm" placeholder="请输入数字" pattern="^[0-9]{3}$" data-bv-stringlength="true"
                         required data-bv-notempty-message="排序名称" data-bv-stringlength-max="3"
@@ -41,46 +41,46 @@
                 </div>
             </div>
             <div class="form-group col-sm-12">
-                <label class="col-sm-2 control-label">密码框：</label>
+                <label class="col-sm-2 control-label ms-admin-label">密码框：</label>
                 <div class="col-sm-10">
                     <input class="form-control input-sm" type="password" />
                 </div>
             </div>
             <div class="form-group col-sm-12">
-                <label class="col-sm-2 control-label">禁用框：</label>
+                <label class="col-sm-2 control-label ms-admin-label">禁用框：</label>
                 <div class="col-sm-10">
                     <input class="form-control input-sm" disabled='disabled' />
                 </div>
             </div>
             <div class="form-group col-sm-12">
-                <label class="col-sm-2 control-label">只读框：</label>
+                <label class="col-sm-2 control-label ms-admin-label">只读框：</label>
                 <div class="col-sm-10">
                     <input class="form-control input-sm" readonly='readonly' />
                 </div>
             </div>
             <div class="form-group col-sm-12">
-                <label class="col-sm-2 control-label">单选框：</label>
+                <label class="col-sm-2 control-label ms-admin-label">单选框：</label>
                 <div class="col-sm-10">
                     <label class="radio-inline"><input type="radio" checked value="man" name='sex'>男</label>
                     <label class="radio-inline"><input type="radio" value="woman" name='sex'> 女</label>
                 </div>
             </div>
             <div class="form-group col-sm-12">
-                <label class="col-sm-2 control-label">开始时间：</label>
+                <label class="col-sm-2 control-label ms-admin-label">开始时间：</label>
                 <div class="col-sm-10">
                     <input class="form-control input-sm" name="ms-bootstrap-datepicker" placeholder="请选择时间" type="text"
                         readonly>
                 </div>
             </div>
             <div class="form-group col-sm-12">
-                <label class="col-sm-2 control-label">结束时间：</label>
+                <label class="col-sm-2 control-label ms-admin-label">结束时间：</label>
                 <div class="col-sm-10">
                     <input class="form-control input-sm" name="ms-bootstrap-datepicker" placeholder="请选择时间" type="text"
                         readonly>
                 </div>
             </div>
             <div class="form-group col-sm-12">
-                <label class="col-sm-2 control-label">Select2：</label>
+                <label class="col-sm-2 control-label ms-admin-label">Select2：</label>
                 <div class="col-sm-10">
                     <select class="form-control input-sm" name="ms-select2" required>
                         <option v-for='(option,index) of msForm.msSelect2Lists' :key='index' :value='option.value'
@@ -89,7 +89,7 @@
                 </div>
             </div>
             <div class="form-group col-sm-12">
-                <label class="col-sm-2 control-label">普通下拉框：</label>
+                <label class="col-sm-2 control-label ms-admin-label">普通下拉框：</label>
                 <div class="col-sm-10">
                     <select class="form-control input-sm">
                         <option>铭飞科技</option>
@@ -98,7 +98,7 @@
                 </div>
             </div>
             <div class="form-group col-sm-12">
-                <label class="col-sm-2 control-label">复选框：</label>
+                <label class="col-sm-2 control-label ms-admin-label">复选框：</label>
                 <div class="col-sm-10">
                     <label class="checkbox-inline"><input type="checkbox" />苹果</label>
                     <label class="checkbox-inline"><input type="checkbox" />香蕉</label>
@@ -107,7 +107,7 @@
                 </div>
             </div>
             <div class="form-group col-sm-12">
-                <label class="col-sm-2 control-label">文本域：</label>
+                <label class="col-sm-2 control-label ms-admin-label">文本域：</label>
                 <div class="col-sm-10 ms-form-single-row">
                     <textarea class="form-control input-sm"></textarea>
                 </div>

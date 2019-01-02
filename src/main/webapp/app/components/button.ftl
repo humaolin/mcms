@@ -1,7 +1,7 @@
 <!-- 按钮组件 -->
 <script type="text/x-template" id="ms-button">
-    <button :class="['btn','btn-sm',buttonType.class]" @click='clickHandler'>
-        <span :class="['glyphicon',buttonType.icon]"></span>
+    <button :class="['btn','btn-sm',buttonType.class,{'ms-admin-btn-primary':!buttonType}]" @click='clickHandler'>
+        <span :class="['glyphicon',buttonType.icon]" v-if='buttonType'></span>
         &nbsp;<slot></slot>
     </button>
   </script>
@@ -11,7 +11,7 @@
         props:{
             type:{
                 require:true,
-                default:'add'
+                default:''
             }
         },
         computed:{
@@ -69,14 +69,18 @@
                     },
                    
                 }
-
-                return type[this.type]
+                return type[this.type] || false
             }
         },
         methods: {
             clickHandler:function(){
-                this.$emit('btnClick')
+                this.$emit('btnClick');
             }
         }
     })
 </script>
+<style>
+    button{
+        height: 30px;
+    }
+</style>

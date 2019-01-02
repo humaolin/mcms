@@ -58,30 +58,13 @@
                             url: './form/form-vertical.ftl'
                         }
                     ]
-                },
-                {
-                    icon: 'icon-bianji',
-                    title: '内容管理',
-                    subMenu: [{
-                            title: '文章管理',
-                            url: './article-management.htm'
-                        },
-                        {
-                            title: '栏目管理',
-                            url: './column-management.htm'
-                        }
-                    ]
                 }, {
                     icon: 'icon-huiyuandaochudaoru',
-                    title: '会员管理',
+                    title: '组件库',
                     subMenu: [{
-                            title: '用户管理',
-                            url: './article-management1.htm'
+                            title: '全局组件',
+                            url: '/components/components-page.ftl'
                         },
-                        {
-                            title: '用户分类',
-                            url: './article-management2.htm'
-                        }
                     ]
                 }, {
                     icon: 'icon-zhongdianzhibiaozidingyi',
