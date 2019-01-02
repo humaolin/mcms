@@ -63,5 +63,6 @@
         mounted: function () {
 
         }
+        
     })
 </script>
