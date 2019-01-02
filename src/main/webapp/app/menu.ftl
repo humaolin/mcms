@@ -62,8 +62,8 @@
                     icon: 'icon-huiyuandaochudaoru',
                     title: '组件库',
                     subMenu: [{
-                            title: '全局组件',
-                            url: '/components/components-page.ftl'
+                            title: '按钮button',
+                            url: '/element/button.ftl'
                         },
                     ]
                 }, {

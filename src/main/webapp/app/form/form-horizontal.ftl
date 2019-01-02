@@ -12,15 +12,9 @@
 <body>
     <div class='ms-layout' id="ms-form-horizontal">
         <div class="ms-layout-top ms-admin-nav-btn">
-            <ms-button type='add' @click='save'>新增</ms-button>
-            <ms-button type='del' @click='del'>删除</ms-button>
             <div class="ms-layout ms-layout-row ms-layout-right-side">
-                <ms-button type='shrink' @click='shrink'>收缩</ms-button>
-                <ms-button type='refresh' @click='refresh'>刷新</ms-button>
-                <ms-button type='repeat' @click='repeat'>重置</ms-button>
+                <ms-button type='save' @click='save'>保存</ms-button>
                 <ms-button type='back' @click='back'>返回</ms-button>
-                <ms-button type='more' @click='more'>更多</ms-button>
-                <ms-button type='pic' @click='pic'>上传图片</ms-button>
             </div>
         </div>
         <form id='ms-form' class="ms-layout ms-admin-container">

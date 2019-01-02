@@ -10,7 +10,8 @@
 
 <body>
 	<div class="ms-layout ms-layout-col">
-		<div class="ms-layout-top ms-admin-nav-btn">
+		<!-- 引用页面如果存在按钮组，请注释这一段 -->
+		<!-- <div class="ms-layout-top ms-admin-nav-btn">
             <ms-button type='add' @click='save'>新增</ms-button>
             <ms-button type='del' @click='del'>删除</ms-button>
             <div class="ms-layout ms-layout-row ms-layout-right-side">
@@ -21,7 +22,7 @@
                 <ms-button type='more' @click='more'>更多</ms-button>
                 <ms-button type='pic' @click='pic'>上传图片</ms-button>
             </div>
-        </div>
+        </div> -->
 		<div class="ms-layout ms-layout-scroll ms-admin-container">
 			<table id="ms-table-tree" class="table table-hover"></table>
 		</div>

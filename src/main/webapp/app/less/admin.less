@@ -29,19 +29,40 @@
     .ms-font(@defalutSize,@defalutColor,400);
     text-align: right;
 }
-// 主色调按钮
-.ms-admin-btn-primary{
-    background: @themeColor !important;
-    background-color: @themeColor !important;
+// 重写按钮
+.ms-admin-btn-primary,.ms-admin-btn-danger,.ms-admin-btn-success,.ms-admin-btn-warning,.ms-admin-btn-info,.ms-admin-btn-default{
     border: none !important;
-    height: 30px;
+    .ms-line-height(30px,10px);
     box-sizing: border-box;
     color:#fff !important;
     &:hover{
         color:#fff !important;
     }
 }
-
+// 主题色按钮
+.ms-admin-btn-primary{
+    background: @themeColor !important;
+    background-color: @themeColor !important;
+}
+.ms-admin-btn-success{
+    background: #5cb85c !important;
+    background-color: #5cb85c !important;
+}
+// 危险按钮
+.ms-admin-btn-danger{
+    background: #d9534f !important;
+    background-color: #d9534f !important;
+}
+// 警示按钮
+.ms-admin-btn-warning{
+    background: #f0ad4e !important;
+    background-color: #f0ad4e !important;
+}
+// 帮助按钮
+.ms-admin-btn-info{
+    background: #5bc0de !important;
+    background-color: #5bc0de !important;
+}
 // 默认按钮
 .ms-admin-btn-default{
     height: 30px;
@@ -50,6 +71,9 @@
     background: @backgroundColor;
     .ms-font(@defalutSize,@defalutColor) !important;
     box-shadow: none !important;
+    &:hover{
+        color:initial !important;
+    }
 }
 
 // 导航按钮

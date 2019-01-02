@@ -72,16 +72,45 @@ textarea {
   font-weight: 400;
   text-align: right;
 }
-.ms-admin-btn-primary {
-  background: #0099ff !important;
-  background-color: #0099ff !important;
+.ms-admin-btn-primary,
+.ms-admin-btn-danger,
+.ms-admin-btn-success,
+.ms-admin-btn-warning,
+.ms-admin-btn-info,
+.ms-admin-btn-default {
   border: none !important;
   height: 30px;
+  line-height: 10px;
   box-sizing: border-box;
   color: #fff !important;
 }
-.ms-admin-btn-primary:hover {
+.ms-admin-btn-primary:hover,
+.ms-admin-btn-danger:hover,
+.ms-admin-btn-success:hover,
+.ms-admin-btn-warning:hover,
+.ms-admin-btn-info:hover,
+.ms-admin-btn-default:hover {
   color: #fff !important;
+}
+.ms-admin-btn-primary {
+  background: #0099ff !important;
+  background-color: #0099ff !important;
+}
+.ms-admin-btn-success {
+  background: #5cb85c !important;
+  background-color: #5cb85c !important;
+}
+.ms-admin-btn-danger {
+  background: #d9534f !important;
+  background-color: #d9534f !important;
+}
+.ms-admin-btn-warning {
+  background: #f0ad4e !important;
+  background-color: #f0ad4e !important;
+}
+.ms-admin-btn-info {
+  background: #5bc0de !important;
+  background-color: #5bc0de !important;
 }
 .ms-admin-btn-default {
   height: 30px;
@@ -92,6 +121,9 @@ textarea {
   color: #333 !important;
   font-weight: initial !important;
   box-shadow: none !important;
+}
+.ms-admin-btn-default:hover {
+  color: initial !important;
 }
 .ms-admin-nav-btn {
   padding: 0 10px;
