@@ -50,7 +50,7 @@
     .alert {
         height: 40px;
         position: absolute;
-        top: 9px;
+        top: -46px;
         left: 50%;
         z-index: 99999 !important;
         transform: translateX(-50%);

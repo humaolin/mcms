@@ -25,6 +25,8 @@
 					</Tab-Pane>
 				</Tabs>
 			</div>
+			<!-- 最顶层引入alert组件 -->
+			<ms-alert ref='alert'></ms-alert>
 		</div>
 	</div>
 </body>

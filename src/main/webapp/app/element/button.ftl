@@ -13,6 +13,7 @@
 <body>
     <div class="ms-layout ms-admin-container ms-layout-scroll" id="element">
         <h4>按钮 - 页面元素</h4>
+        <hr>
         <p>主题按钮</p>
         <div>
             <ms-button theme='primary'>主题按钮</ms-button>
