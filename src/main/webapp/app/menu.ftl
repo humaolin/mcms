@@ -20,7 +20,7 @@
         data: {
             menuList: [{
                     icon: 'icon-bianji',
-                    title: '布局模板',
+                    title: 'layout布局模板',
                     subMenu: [{
                         title: '左右布局-default',
                         url: './layout/layout-default.ftl'
@@ -60,12 +60,12 @@
                     ]
                 }, {
                     icon: 'icon-huiyuandaochudaoru',
-                    title: '组件库',
+                    title: 'element组件库',
                     subMenu: [{
-                            title: '按钮Button',
+                            title: 'button按钮',
                             url: '/element/button.ftl'
                         },{
-                            title: '全局提示alert',
+                            title: 'alert全局提示',
                             url: '/element/alert.ftl'
                         },
                     ]

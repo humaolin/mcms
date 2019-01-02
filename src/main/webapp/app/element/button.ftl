@@ -22,9 +22,6 @@
             <ms-button theme='info'>帮助提示按钮</ms-button>
             <ms-button theme='default'>默认按钮</ms-button>
         </div>
-        <p>
-            <table id="ms-table-theme"></table>
-        </p>
         <hr>
         <p>带图标按钮</p>
         <div>
@@ -35,11 +32,16 @@
             <ms-button theme="info" type='refresh'>帮助提示按钮</ms-button>
             <ms-button theme="default" type='refresh'>默认按钮</ms-button>
         </div>
-        <p>
-            <table id="ms-table-type"></table>
-        </p>
         <hr>
-
+        <p>绑定了事件的按钮</p>
+        <div>
+            <ms-button theme="primary" type='add' @click='alertShow'>主题按钮</ms-button>
+            <ms-button theme="success" type='save' @click='alertShow'>成功按钮</ms-button>
+            <ms-button theme="danger" type='back' @click='alertShow'>失败按钮</ms-button>
+            <ms-button theme="warning" type='pic' @click='alertShow'>警示按钮</ms-button>
+            <ms-button theme="info" type='refresh' @click='alertShow'>帮助提示按钮</ms-button>
+            <ms-button theme="default" type='refresh' @click='alertShow'>默认按钮</ms-button>
+        </div>
     </div>
 </body>
 
@@ -51,109 +53,9 @@
 
         },
         methods: {
-
+            alertShow:function(){
+                alert('你点了' + event.target.innerText)
+            }
         },
-        mounted: function () {
-            $('#ms-table-theme').bootstrapTable({
-                columns: [{
-                    field: 'type',
-                    title: '按钮主题',
-                    algin: 'center'
-                }, {
-                    field: 'typeParm',
-                    title: '参数',
-                    algin: 'center'
-                }, {
-                    field: 'example',
-                    title: '调用示例',
-                    algin: 'center'
-                }],
-                data: [{
-                    type: '主题色',
-                    typeParm: 'primary',
-                    example: "theme='primary'"
-                },{
-                    type: '成功',
-                    typeParm: 'success',
-                    example: "theme='success'"
-                },{
-                    type: '失败',
-                    typeParm: 'danger',
-                    example: "theme='danger'"
-                },{
-                    type: '警告',
-                    typeParm: 'warning',
-                    example: "theme='warning'"
-                },{
-                    type: '帮助提示',
-                    typeParm: 'info',
-                    example: "theme='info'"
-                },{
-                    type: '默认',
-                    typeParm: 'default',
-                    example: "theme='default'"
-                }],
-            });
-            $('#ms-table-type').bootstrapTable({
-                columns: [{
-                    field: 'type',
-                    title: '图标类型',
-                    algin: 'center'
-                }, {
-                    field: 'typeParm',
-                    title: 'type参数',
-                    algin: 'center'
-                }, {
-                    field: 'example',
-                    title: '调用示例',
-                    algin: 'center'
-                }],
-                data: [{
-                    type: '新增',
-                    typeParm: 'add',
-                    example: "type='add'"
-                },{
-                    type: '上传图片',
-                    typeParm: 'pic',
-                    example: "type='pic'"
-                },{
-                    type: '更多',
-                    typeParm: 'more',
-                    example: "type='more'"
-                },{
-                    type: '返回',
-                    typeParm: 'back',
-                    example: "type='back'"
-                },{
-                    type: '重置',
-                    typeParm: 'repeat',
-                    example: "type='repeat'"
-                },{
-                    type: '刷新',
-                    typeParm: 'refresh',
-                    example: "type='refresh'"
-                },{
-                    type: '收缩',
-                    typeParm: 'shrink',
-                    example: "type='shrink'"
-                },{
-                    type: '保存',
-                    typeParm: 'save',
-                    example: "type='save'"
-                },{
-                    type: '删除',
-                    typeParm: 'del',
-                    example: "type='del'"
-                },{
-                    type: '保存',
-                    typeParm: 'save',
-                    example: "type='save'"
-                },{
-                    type: '搜索',
-                    typeParm: 'serach',
-                    example: "type='serach'"
-                }],
-            });
-        }
     })
 </script>
