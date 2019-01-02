@@ -16,30 +16,30 @@
         <div class="ms-layout">
             <h4>全局提示组件</h4>
             <div class="ms-layout ms-layout-row ms-admin-nav-btn">
-                <ms-button @btn-click="alert(545)">全局成功提示</ms-button>
-                <ms-button @btn-click="msAlert('error')">全局失败提示</ms-button>
-                <ms-button @btn-click="msAlert('warning')">全局警示提示</ms-button>
-                <ms-button @btn-click="msAlert('info')">全局帮助提示</ms-button>
+                <ms-button @btn_click="msAlert('success')">全局成功提示</ms-button>
+                <ms-button @btn_click="msAlert('error')">全局失败提示</ms-button>
+                <ms-button @btn_click="msAlert('warning')">全局警示提示</ms-button>
+                <ms-button @btn_click="msAlert('info')">全局帮助提示</ms-button>
             </div>
         </div>
         <div class="ms-layout">
             <h4>全局loading组件</h4>
             <div class="ms-layout ms-layout-row">
                 <ms-loading :ms_loading_show='ms_loading_show'></ms-loading>
-                <ms-button @btn-click="msLoading">触发loading</ms-button>
+                <ms-button @btn_click="msLoading">触发loading</ms-button>
             </div>
         </div>
         <div class="ms-layout">
             <h4>全局button组件</h4>
             <div class="ms-layout ms-layout-row ms-admin-nav-btn">
-                <ms-button type='add' @btn-click='save'>新增</ms-button>
-                <ms-button type='del' @btn-click='del'>删除</ms-button>
-                <ms-button type='shrink' @btn-click='shrink'>收缩</ms-button>
-                <ms-button type='refresh' @btn-click='refresh'>刷新</ms-button>
-                <ms-button type='repeat' @btn-click='repeat'>重置</ms-button>
-                <ms-button type='back' @btn-click='back'>返回</ms-button>
-                <ms-button type='more' @btn-click='more'>更多</ms-button>
-                <ms-button type='pic' @btn-click='pic'>上传图片</ms-button>
+                <ms-button type='add' @btn_click='save'>新增</ms-button>
+                <ms-button type='del' @btn_click='del'>删除</ms-button>
+                <ms-button type='shrink' @btn_click='shrink'>收缩</ms-button>
+                <ms-button type='refresh' @btn_click='refresh'>刷新</ms-button>
+                <ms-button type='repeat' @btn_click='repeat'>重置</ms-button>
+                <ms-button type='back' @btn_click='back'>返回</ms-button>
+                <ms-button type='more' @btn_click='more'>更多</ms-button>
+                <ms-button type='pic' @btn_click='pic'>上传图片</ms-button>
             </div>
         </div>
     </div>
