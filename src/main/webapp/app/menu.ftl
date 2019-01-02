@@ -62,8 +62,11 @@
                     icon: 'icon-huiyuandaochudaoru',
                     title: '组件库',
                     subMenu: [{
-                            title: '按钮button',
+                            title: '按钮Button',
                             url: '/element/button.ftl'
+                        },{
+                            title: '全局提示alert',
+                            url: '/element/alert.ftl'
                         },
                     ]
                 }, {

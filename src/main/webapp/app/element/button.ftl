@@ -11,17 +11,20 @@
 </head>
 
 <body>
-    <div class="ms-layout ms-admin-container" id="element">
+    <div class="ms-layout ms-admin-container ms-layout-scroll" id="element">
         <h4>按钮 - 页面元素</h4>
         <p>主题按钮</p>
         <div>
-            <ms-button theme="primary">主题按钮</ms-button>
-            <ms-button theme="success">成功按钮</ms-button>
-            <ms-button theme="danger">失败按钮</ms-button>
-            <ms-button theme="warning">警示按钮</ms-button>
-            <ms-button theme="info">帮助提示按钮</ms-button>
-            <ms-button theme="default">默认按钮</ms-button>
+            <ms-button theme='primary'>主题按钮</ms-button>
+            <ms-button theme='success'>成功按钮</ms-button>
+            <ms-button theme='danger'>失败按钮</ms-button>
+            <ms-button theme='warning'>警示按钮</ms-button>
+            <ms-button theme='info'>帮助提示按钮</ms-button>
+            <ms-button theme='default'>默认按钮</ms-button>
         </div>
+        <p>
+            <table id="ms-table-theme"></table>
+        </p>
         <hr>
         <p>带图标按钮</p>
         <div>
@@ -33,8 +36,10 @@
             <ms-button theme="default" type='refresh'>默认按钮</ms-button>
         </div>
         <p>
-            <table id="ms-table"></table>
+            <table id="ms-table-type"></table>
         </p>
+        <hr>
+
     </div>
 </body>
 
@@ -49,7 +54,47 @@
 
         },
         mounted: function () {
-            $('#ms-table').bootstrapTable({
+            $('#ms-table-theme').bootstrapTable({
+                columns: [{
+                    field: 'type',
+                    title: '按钮主题',
+                    algin: 'center'
+                }, {
+                    field: 'typeParm',
+                    title: '参数',
+                    algin: 'center'
+                }, {
+                    field: 'example',
+                    title: '调用示例',
+                    algin: 'center'
+                }],
+                data: [{
+                    type: '主题色',
+                    typeParm: 'primary',
+                    example: "theme='primary'"
+                },{
+                    type: '成功',
+                    typeParm: 'success',
+                    example: "theme='success'"
+                },{
+                    type: '失败',
+                    typeParm: 'danger',
+                    example: "theme='danger'"
+                },{
+                    type: '警告',
+                    typeParm: 'warning',
+                    example: "theme='warning'"
+                },{
+                    type: '帮助提示',
+                    typeParm: 'info',
+                    example: "theme='info'"
+                },{
+                    type: '默认',
+                    typeParm: 'default',
+                    example: "theme='default'"
+                }],
+            });
+            $('#ms-table-type').bootstrapTable({
                 columns: [{
                     field: 'type',
                     title: '图标类型',
@@ -108,10 +153,6 @@
                     typeParm: 'serach',
                     example: "type='serach'"
                 }],
-                //当用户选择某一行时触发
-                onCheck: function (element, row) {
-
-                }
             });
         }
     })
