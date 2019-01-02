@@ -29,6 +29,7 @@
                 <ms-button @click="msLoading">触发loading</ms-button>
             </div>
         </div>
+        <hr>
         <div class="ms-layout">
             <h4>全局button组件</h4>
             <div class="ms-layout ms-layout-row ms-admin-nav-btn">
@@ -45,10 +46,18 @@
         <div class="ms-layout">
             <h4>全局modal组件</h4>
             <div class="ms-layout ms-layout-row">
-                <ms-modal id='test_modal' click="alert('保存成功')">这是一个全局的模态框modal</ms-modal>
+                <ms-modal id='test_modal' click="alert('保存成功')" @ok='modalSave' @no='modalCancel'>这是一个全局的模态框modal</ms-modal>
                 <ms-button @click='openModal'>打开模态框</ms-button>
             </div>
         </div>
+        <hr>
+        <div class="ms-layout">
+            <h4>全局文件上传组件</h4>
+            <div class="ms-layout ms-layout-row">
+                <ms-upload :fileUrl="'http://mingsoft/upload/'" :puRealName="'铭飞科技'" :id="'upload'" :tips="'这里只能写10个字2332'"></ms-upload>
+            </div>
+        </div>
+        <hr>
     </div>
 </body>
 
@@ -105,6 +114,14 @@
             // 打开模态框
             openModal:function(){
                 $('#test_modal').modal()
+            },
+            // 模态框保存
+            modalSave:function(){
+                this.$refs.alert.alertShow('success', '你点了保存按钮');
+            },
+            // 模态框取消事件
+            modalCancel:function(){
+                this.$refs.alert.alertShow('success',  '你点了取消按钮');
             }
         },
     })
