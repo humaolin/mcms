@@ -153,17 +153,17 @@
             subActive: function (sub) {
                 let that = this
                 // 传递数据
-                var pass = indexVue.tabs.some(function (item, index) {
+                var pass = pageVue.tabs.some(function (item, index) {
                     // 已经点过了就不要新增
                     return item.title == sub.title
                 })
                 if (!pass) {
-                    indexVue.tabs.push({
+                    pageVue.tabs.push({
                         title: sub.title,
                         url: sub.url
                     })
                 }
-                indexVue.currentTab = sub.url
+                pageVue.currentTab = sub.url
                 if (that.menuFoldActive) {
                     // 菜单折叠
                     $('.sub-active').each(function () {

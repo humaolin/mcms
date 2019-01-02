@@ -1,13 +1,16 @@
 @import "app.less";
+@import 'layout.less';
+@import 'admin.less';
 // 首页基本样式
-.index {
+.page {
     background: #fff; // margin:@warpperMargin;
-    background: #fff;
+    background-color: #fff;
     position: absolute;
     top: 50px;
     left: 200px;
+    height: calc(~'100% - 50px') !important;
     .ms-width-height(calc(~'100% - 200px'), calc(~'100% - 50px'));
-    .index-tabs {
+    .page-tabs {
         .ms-width-height(100%); // 打开的tab页面
         >ul {
             margin: 0;
@@ -45,7 +48,7 @@
 }
 
 // 菜单折叠
-.index-active {
+.page-active {
     .ms-width-height(calc(~'100% - 60px'), calc(~'100% - 60px'));
     left: 60px;
 }

@@ -25,7 +25,7 @@
         </template>
     </transition>
     <!-- 导航右部分 -->
-    <div class="ms-layout ms-layout-row ms-layout-right ms-layout-top ms-admin-header-right">
+    <div class="ms-layout ms-layout-row ms-layout-right ms-admin-header-right">
         <ms-dropdown :title="peopleInfo.name" :src='peopleInfo.pubIcon'></ms-dropdown>
         <span class="ms-layout ms-layout-vertical-center">
             <i class="iconfont icon-gengduo1"></i>
@@ -49,7 +49,7 @@
             menuFold:function(){
                msMenuVue.menuFoldActive = !msMenuVue.menuFoldActive;
                this.$refs.iconActive.classList.toggle('icon-active')
-               indexVue.$refs.indexActive.classList.toggle('index-active');
+               pageVue.$refs.pageActive.classList.toggle('index-active');
             },
             // 快捷菜单跳转
             jumpMenu(sub){
