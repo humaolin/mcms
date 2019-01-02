@@ -29,6 +29,15 @@
     }
 })(jQuery, window, document);
 
+/**
+ * 获取page窗体对象
+ */
+function topIframe() {
+	return window.top;
+}
+function pageIframe() {
+	return topIframe().pageVue.$refs.pageIframe.contentWindow.msModalVue
+}
 
 
 (function(window) {
@@ -86,3 +95,14 @@
     }
     window.ms.bootstrap = bootstrap;
 })(window);
+
+// alert全局提示框
+(function(window){
+    function alert (type,message){
+        return window.top.pageVue.$refs.alert.alertShow(type,message);
+    }
+    var admin = {
+        alert:alert
+    }
+    window.ms.admin = admin
+})(window)

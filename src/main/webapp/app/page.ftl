@@ -21,7 +21,7 @@
 				<Tabs type="card" closable @on-tab-remove="handleTabRemove" :animated="false" @on-tab-remove='TabClose' :value='currentTab'
 				 @on-click='tabActive'>
 					<Tab-Pane :label="tab.title" v-for="(tab,index) in tabs" :key="index" :name='tab.url'>
-						<iframe :src='tab.url'></iframe>
+						<iframe :src='tab.url' ref='pageIframe'></iframe>
 					</Tab-Pane>
 				</Tabs>
 			</div>

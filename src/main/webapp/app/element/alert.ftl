@@ -34,7 +34,7 @@
         },
         methods: {
             msAlert: function (type) {
-                window.top.pageVue.$refs.alert.alertShow(type, '这是一个' + type + "提示框，2s后自动消失");
+                ms.admin.alert(type, '这是一个' + type + "提示框，2s后自动消失");
             },
         },
     })

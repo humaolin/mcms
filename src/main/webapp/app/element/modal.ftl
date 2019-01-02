@@ -16,10 +16,8 @@
         <hr>
         <div class="ms-layout">
             <div class="ms-layout ms-layout-row ms-admin-nav-btn">
-                <ms-button theme='success' @click="msModal('success')">打开全局模态框</ms-button>
-                <ms-button theme='danger' @click="msModal('error')">全局失败提示</ms-button>
-                <ms-button theme='warning' @click="msModal('warning')">全局警示提示</ms-button>
-                <ms-button theme='info' @click="msModal('info')">全局帮助提示</ms-button>
+                <ms-modal id='test_modal' click='window.top.contentWindow.msModalVue.modalSave' click='msModalVue.modalCancel' title='element/modal.ftl'>您是否需要删除选中的内容</ms-modal>
+                <ms-button theme='success' @click='modal'>打开模态框</ms-button>
             </div>
         </div>
     </div>
@@ -27,15 +25,21 @@
 
 </html>
 <script>
-    new Vue({
+    var msModalVue = new Vue({
         el: '#element',
-        data: {
-
-        },
         methods: {
-            msModal: function (type) {
-                window.top.pageVue.$refs.alert.alertShow(type, '这是一个' + type + "提示框，2s后自动消失");
+            // 打开模态框
+            modal: function () {
+                $('#test_modal').openModal()
             },
+            // 模态框保存
+            modalSave: function () {
+                ms.admin.alert('success', '你点了保存按钮');
+            },
+            // 模态框取消事件
+            modalCancel: function () {
+                ms.admin.alert('success', '你点了取消按钮');
+            }
         },
     })
 </script>

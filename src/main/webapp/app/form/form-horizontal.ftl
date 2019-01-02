@@ -142,7 +142,7 @@
         },
         methods: {
             save:function(){
-                window.top.pageVue.$refs.alert.alertShow('success', '保存成功');
+                ms.admin.alert('success', '保存成功');
             },
             repeat:function(){
                 $('form')[0].reset();

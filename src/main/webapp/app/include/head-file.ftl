@@ -26,8 +26,6 @@
 <!--数据验证-->
 <script src="https://cdn.bootcss.com/validator/10.8.0/validator.min.js"></script>
 
-<!-- 引入打开模态框JS -->
-<script src="js/ms.bootstrap.modal.js"></script>
 <!-- 上传 -->
 <script src="http://cdn.mingsoft.net/plugins/plupload/plupload.full.min.js"></script>
 <!-- 上传控件 -->
@@ -64,5 +62,7 @@
 <script src="http://cdn.mingsoft.net/ms/1.0/ms.http.js"></script>
 <script src="http://cdn.mingsoft.net/ms/1.0/ms.util.js"></script>
 
+<!-- 引入打开模态框JS -->
+<script src="../js/ms.admin.js"></script>
 <!-- 引入组件 -->
 <!--#include virtual="../components/ms.ftl" -->
