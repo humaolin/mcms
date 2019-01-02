@@ -11,7 +11,7 @@
 </head>
 
 <body>
-    <div class="ms-layout ms-layout-row">
+    <div class="ms-layout ms-layout-row" id='app'>
         <!-- 侧边 -->
         <div class="ms-layout-left ms-admin-left">
             左右布局
@@ -61,7 +61,7 @@
 </html>
 <script>
     var msLayoutVue = new Vue({
-        el: ".ms-layout",
+        el: "#app",
         data: {
             url: '../table/table-tree.ftl'//这个应用时替换地址
         },

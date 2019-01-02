@@ -34,6 +34,20 @@
             <ms-button theme="default" type='refresh'>默认按钮</ms-button>
         </div>
         <hr>
+        <p>头部按钮组</p>
+        <div class="ms-layout-top ms-admin-nav-btn">
+            <ms-button type='add' theme='primary'>新增</ms-button>
+            <ms-button type='del' theme='danger'>删除</ms-button>
+            <div class="ms-layout ms-layout-row ms-layout-right-side">
+                <ms-button type='shrink' theme='default'>收缩</ms-button>
+                <ms-button type='refresh' theme='default'>刷新</ms-button>
+                <ms-button type='repeat' theme='default'>重置</ms-button>
+                <ms-button type='back' theme='default'>返回</ms-button>
+                <ms-button type='more' theme='default'>更多</ms-button>
+                <ms-button type='pic' theme='default'>上传图片</ms-button>
+            </div>
+        </div>
+        <hr>
         <p>绑定了事件的按钮</p>
         <div>
             <ms-button theme="primary" type='add' @click='alertShow'>主题按钮</ms-button>
@@ -54,9 +68,9 @@
 
         },
         methods: {
-            alertShow:function(){
+            alertShow: function () {
                 alert('你点了' + event.target.innerText)
-            }
+            },
         },
     })
 </script>
