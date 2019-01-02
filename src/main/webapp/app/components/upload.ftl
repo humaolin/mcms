@@ -1,6 +1,6 @@
 <!-- 上传组件 -->
 <script type="text/x-template" id="ms-upload">
-<div class='ms-upload'>
+    <div class='ms-upload'>
     <div class="ms-upload-btn col-sm-10">
         <div class="ms-files">
             <ul class="ms-file-list">
@@ -49,25 +49,25 @@
     Vue.component('ms-upload', {
         template: '#ms-upload',
         props: {
-            fileUrl:{
-                require:true,
+            fileUrl: {
+                require: true,
             },
-            puRealName:{
-                require:true,
-                default:'admin'
+            puRealName: {
+                require: true,
+                default: 'admin'
             },
-            id:{
-                require:true,
-                default:'fileUpload'
+            id: {
+                require: true,
+                default: 'fileUpload'
             },
-            tips:{
-                require:false,
-                default:"每次最多上传5个文件"
+            tips: {
+                require: false,
+                default: "每次最多上传5个文件"
             }
         },
-        data:function(){
+        data: function () {
             return {
-                fileList:[],
+                fileList: [],
                 base: ms.base,
             }
         },
@@ -145,6 +145,48 @@
             padStart: function (num) {
                 return num < 10 ? "0" + num : num;
             },
+            filesAdded: function (uploader, files) {
+                //开始上传
+                let _file = {
+                    id: "",
+                    name: "",
+                    size: "",
+                    type: "", //文件类型
+                    percent: 0,
+                    peopleName: "", //上传者
+                    uploadTime: "",
+                    path: "",
+                };
+                for (let i = 0; i < files.length; i++) {
+                    _file.id = files[i].id;
+                    _file.name = files[i].name;
+                    _file.size = this.changeFlieSize(files[i].size);
+                    _file.type = this.flieType(files[i].type);
+                    // 用户名
+                    _file.peopleName = this.puRealName;
+                    // (headerVue.people.puRealName) ? headerVue.people.puRealName :
+                    //     headerVue.people.peoplePhone;
+                    this.fileList.push(_file);
+                }
+                uploader.start();
+            },
+            uploadProgress: function (uploader, file) {
+                for (let i = 0; i < this.fileList.length; i++) {
+                    if (file.id === this.fileList[i].id) {
+                        this.fileList[i].percent = file.percent;
+                    }
+                }
+            },
+            fileUploaded: function (uploader, file, responseObject) {
+                for (let i = 0; i < this.fileList.length; i++) {
+                    if (file.id === this.fileList[i].id) {
+                        this.fileList[i].uploadTime = file.lastModifiedDate.getFullYear() + '-' + (Number(
+                                new Date().getMonth()) + 1) + '-' + new Date().getDate() + ' ' + new Date()
+                            .getHours() + ':' + new Date().getMinutes();
+                        this.fileList[i].path = responseObject.response;
+                    }
+                }
+            }
         },
         mounted: function () {
             let that = this;
@@ -154,47 +196,10 @@
                 "max_file_size": "10M",
                 "prevent_duplicates": false,
                 "uploadFloderPath": that.fileUrl,
-                filesAdded: function (uploader, files) {
-                    //开始上传
-                    let _file = {
-                        id: "",
-                        name: "",
-                        size: "",
-                        type: "", //文件类型
-                        percent: 0,
-                        peopleName: "", //上传者
-                        uploadTime: "",
-                        path: "",
-                    };
-                    for (let i = 0; i < files.length; i++) {
-                        _file.id = files[i].id;
-                        _file.name = files[i].name;
-                        _file.size = that.changeFlieSize(files[i].size);
-                        _file.type = that.flieType(files[i].type);
-                        // 用户名
-                        _file.peopleName = that.puRealName;
-                        // (headerVue.people.puRealName) ? headerVue.people.puRealName :
-                        //     headerVue.people.peoplePhone;
-                        that.fileList.push(_file);
-                    }
-                    uploader.start();
-                },
+                filesAdded: that.filesAdded,
                 //文件上传进度
-                uploadProgress: function (uploader, file) {
-                    for (let i = 0; i < that.fileList.length; i++) {
-                        if (file.id === that.fileList[i].id) {
-                            that.fileList[i].percent = file.percent;
-                        }
-                    }
-                },
-                fileUploaded: function (uploader, file, responseObject) {
-                    for (let i = 0; i < that.fileList.length; i++) {
-                        if (file.id === that.fileList[i].id) {
-                            that.fileList[i].uploadTime = file.lastModifiedDate.getFullYear() +'-' +(Number(new Date().getMonth()) +1) + '-' + new Date().getDate() +' ' + new Date().getHours() + ':' + new Date().getMinutes();
-                            that.fileList[i].path = responseObject.response;
-                        }
-                    }
-                }
+                uploadProgress: that.uploadProgress,
+                fileUploaded: that.fileUploaded,
             })
         }
     })
@@ -202,9 +207,10 @@
 <style>
     .ms-upload {
         display: flex;
-        align-items: center;
+        /* align-items: center; */
         padding-bottom: 20px;
         user-select: none;
+        width: 100%;
     }
 
     .ms-upload .ms-upload-btn {

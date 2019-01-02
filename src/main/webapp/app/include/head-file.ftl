@@ -28,8 +28,6 @@
 
 <!-- 上传 -->
 <script src="http://cdn.mingsoft.net/plugins/plupload/plupload.full.min.js"></script>
-<!-- 上传控件 -->
-<script src="js/ms.upload.js"></script>
 <!-- select2 -->
 <link href="https://cdn.bootcss.com/select2/4.0.3/css/select2.min.css" rel="stylesheet" type='text/css'>
 <script src="https://cdn.bootcss.com/select2/4.0.3/js/select2.min.js"></script>
@@ -64,5 +62,7 @@
 
 <!-- 引入打开模态框JS -->
 <script src="../js/ms.admin.js"></script>
+<!-- 上传控件 -->
+<script src="../js/ms.upload.js"></script>
 <!-- 引入组件 -->
 <!--#include virtual="../components/ms.ftl" -->

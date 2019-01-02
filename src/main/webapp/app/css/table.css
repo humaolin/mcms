@@ -115,9 +115,10 @@ textarea {
 }
 .ms-admin-btn-default {
   height: 30px;
+  line-height: 10px;
   box-sizing: border-box;
-  border-color: #ddd;
-  background: #eee;
+  border: 1px solid #ccc !important;
+  background: #fafafa;
   font-size: 14px !important;
   color: #333 !important;
   font-weight: initial !important;
@@ -135,21 +136,27 @@ textarea {
   margin-right: 10px;
 }
 /** --------------------------具体业务类----------------------------**/
-.ms-admin-shrinkage {
+.ms-admin-shrink {
   padding: 12px;
   border-bottom: 1px solid #ddd;
   background: #fff;
+  min-height: 50px;
+  height: auto;
 }
-.ms-admin-shrinkage .ms-admin-row {
+.ms-admin-shrink .ms-admin-row {
   flex: 1;
 }
-.ms-admin-shrinkage .ms-admin-row .form-group {
+.ms-admin-shrink .ms-admin-row .form-group {
   margin: 0;
 }
-.ms-admin-shrinkage .ms-admin-shrinkage-btn {
-  position: absolute;
-  right: 0;
-}
-.ms-admin-shrinkage .ms-admin-shrinkage-btn button {
+.ms-admin-shrink .ms-admin-shrink-btn button {
   margin-right: 10px;
+}
+.ms-enter-active,
+.ms-leave-active {
+  transition: all .4s ease;
+}
+.ms-enter,
+.ms-leave-to {
+  opacity: 0;
 }

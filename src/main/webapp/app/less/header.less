@@ -42,7 +42,6 @@
     // 列表
     >ul {
         padding: 0 30px;
-        flex: 1;
         margin: 0;
         >li {
             display: inline-block;
@@ -56,20 +55,25 @@
     } 
     // 快捷菜单
     .ms-admin-shortcut-menu{
-        .ms-width-height(500px,auto);
+        min-width: 500px;
+        min-height: 200px;
+        height: auto;
         flex-wrap: wrap;
         position: absolute;
         left: 200px;
         top: 0;
         z-index: 9;
-        background: #fff;
-        padding: 20px;
+        background: #ffffff;
         border:1px solid @borderColor;
         box-shadow: 2px 3px 5px 0.1px rgba(0,0,0,.1);
         >li{
             margin: 0;
-            min-width: 100px;
-            text-align: center;
+            // min-width: 100px;
+            // text-align: center;
+            margin-right: 24px;
+            text-align: left;
+            display: -webkit-inline-box;
+            display: inline-block;
             .ms-line-height(50px);
             .ms-font(@defalutSize, @defalutColor, normal);
             &:hover{
@@ -79,18 +83,11 @@
         // 更多图标
         i{
             position: absolute;
-            top: 14px;
-            right: 33px;
+            top: 15px;
+            right: 9px;
             .ms-font(@defalutSize, @defalutColor, normal);
         }
     }
-    // 快捷菜单过渡
-    .ms-admin-shortcut-menu-enter-active, .ms-admin-shortcut-menu-leave-active{
-        transition: all .4s ease;
-    }
-    .ms-admin-shortcut-menu-enter, .ms-admin-shortcut-menu-leave-to {
-        opacity: 0;
-      }
     // 头部右部分
     .ms-admin-header-right {
         justify-content: flex-end;

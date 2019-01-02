@@ -92,7 +92,23 @@ body {
   flex-direction: row;
 }
 .ms-layout-scroll {
-  overflow: auto;
+  overflow: hidden;
+}
+.ms-layout-scroll:hover {
+  overflow-y: scroll;
+  padding-right: 8px !important;
+}
+.ms-layout-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 40px;
+}
+.ms-layout-scroll::-webkit-scrollbar-thumb {
+  background-color: #e1e3e4;
+  min-height: 28px;
+  border-radius: 8px;
+}
+.ms-layout-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #e1e3e4;
 }
 .ms-layout-vertical-center {
   display: flex;
@@ -125,26 +141,59 @@ body {
   font-weight: 400;
   text-align: right;
 }
+.ms-admin-btn-primary,
+.ms-admin-btn-danger,
+.ms-admin-btn-success,
+.ms-admin-btn-warning,
+.ms-admin-btn-info,
+.ms-admin-btn-default {
+  border: none !important;
+  height: 30px;
+  line-height: 10px;
+  box-sizing: border-box;
+  color: #fff !important;
+}
+.ms-admin-btn-primary:hover,
+.ms-admin-btn-danger:hover,
+.ms-admin-btn-success:hover,
+.ms-admin-btn-warning:hover,
+.ms-admin-btn-info:hover,
+.ms-admin-btn-default:hover {
+  color: #fff !important;
+}
 .ms-admin-btn-primary {
   background: #0099ff !important;
   background-color: #0099ff !important;
-  border: none !important;
-  height: 30px;
-  box-sizing: border-box;
-  color: #fff !important;
 }
-.ms-admin-btn-primary:hover {
-  color: #fff !important;
+.ms-admin-btn-success {
+  background: #5cb85c !important;
+  background-color: #5cb85c !important;
+}
+.ms-admin-btn-danger {
+  background: #d9534f !important;
+  background-color: #d9534f !important;
+}
+.ms-admin-btn-warning {
+  background: #f0ad4e !important;
+  background-color: #f0ad4e !important;
+}
+.ms-admin-btn-info {
+  background: #5bc0de !important;
+  background-color: #5bc0de !important;
 }
 .ms-admin-btn-default {
   height: 30px;
+  line-height: 10px;
   box-sizing: border-box;
-  border-color: #ddd;
-  background: #eee;
+  border: 1px solid #ccc !important;
+  background: #fafafa;
   font-size: 14px !important;
   color: #333 !important;
   font-weight: initial !important;
   box-shadow: none !important;
+}
+.ms-admin-btn-default:hover {
+  color: initial !important;
 }
 .ms-admin-nav-btn {
   padding: 0 10px;
@@ -155,23 +204,23 @@ body {
   margin-right: 10px;
 }
 /** --------------------------具体业务类----------------------------**/
-.ms-admin-shrinkage {
+.ms-admin-shrink {
   padding: 12px;
   border-bottom: 1px solid #ddd;
   background: #fff;
+  min-height: 50px;
+  height: auto;
 }
-.ms-admin-shrinkage .ms-admin-row {
-  flex: 1;
-}
-.ms-admin-shrinkage .ms-admin-row .form-group {
-  margin: 0;
-}
-.ms-admin-shrinkage .ms-admin-shrinkage-btn {
-  position: absolute;
-  right: 0;
-}
-.ms-admin-shrinkage .ms-admin-shrinkage-btn button {
+.ms-admin-shrink .ms-admin-shrink-btn button {
   margin-right: 10px;
+}
+.ms-enter-active,
+.ms-leave-active {
+  transition: all .4s ease;
+}
+.ms-enter,
+.ms-leave-to {
+  opacity: 0;
 }
 .ms-admin-header {
   font-size: 14px;
@@ -217,7 +266,6 @@ body {
 }
 .ms-admin-header > ul {
   padding: 0 30px;
-  flex: 1;
   margin: 0;
 }
 .ms-admin-header > ul > li {
@@ -233,22 +281,24 @@ body {
   font-weight: normal;
 }
 .ms-admin-header .ms-admin-shortcut-menu {
-  width: 500px;
+  min-width: 500px;
+  min-height: 200px;
   height: auto;
   flex-wrap: wrap;
   position: absolute;
   left: 200px;
   top: 0;
   z-index: 9;
-  background: #fff;
-  padding: 20px;
+  background: #ffffff;
   border: 1px solid #ddd;
   box-shadow: 2px 3px 5px 0.1px rgba(0, 0, 0, 0.1);
 }
 .ms-admin-header .ms-admin-shortcut-menu > li {
   margin: 0;
-  min-width: 100px;
-  text-align: center;
+  margin-right: 24px;
+  text-align: left;
+  display: -webkit-inline-box;
+  display: inline-block;
   height: 50px;
   line-height: 50px;
   font-size: 14px;
@@ -260,19 +310,11 @@ body {
 }
 .ms-admin-header .ms-admin-shortcut-menu i {
   position: absolute;
-  top: 14px;
-  right: 33px;
+  top: 15px;
+  right: 9px;
   font-size: 14px;
   color: #333;
   font-weight: normal;
-}
-.ms-admin-header .ms-admin-shortcut-menu-enter-active,
-.ms-admin-header .ms-admin-shortcut-menu-leave-active {
-  transition: all .4s ease;
-}
-.ms-admin-header .ms-admin-shortcut-menu-enter,
-.ms-admin-header .ms-admin-shortcut-menu-leave-to {
-  opacity: 0;
 }
 .ms-admin-header .ms-admin-header-right {
   justify-content: flex-end;

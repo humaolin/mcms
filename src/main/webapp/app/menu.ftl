@@ -73,7 +73,10 @@
                         },{
                             title: 'loading数据加载',
                             url: '/element/loading.ftl'
-                        },
+                        },{
+                            title: 'upload文件上传',
+                            url: '/element/upload.ftl'
+                        }
                     ]
                 }, {
                     icon: 'icon-zhongdianzhibiaozidingyi',

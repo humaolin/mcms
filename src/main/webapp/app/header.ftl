@@ -9,16 +9,17 @@
     </div>
     <!-- 菜单列表 -->
     <ul>
-        <li @click='openMenu(index)' v-for='(item,index) of headerList' :key='index' v-text='item'></li>
+        <li @click='openMenu(index)' v-for='(item,index) of headerList' :key='index' v-text='item.title'></li>
         <li><i class="iconfont icon-gengduo2" @click.stop.self='shortcutMenuStatus = !shortcutMenuStatus'></i></li>
     </ul>
     <!-- 快捷菜单 -->
-    <transition name='ms-admin-shortcut-menu'>
+    <transition name='ms'>
         <!-- 避免闪烁 -->
         <template>
             <ul class="ms-layout ms-layout-row ms-admin-shortcut-menu" v-if='shortcutMenuStatus'>
-                <template v-for="(item,index) of shortcutMenuLists">
-                    <li v-for='(sub,index) of item.subMenu' :key='sub.title' v-text='sub.title' @click='jumpMenu(sub)'></li>
+                <template>
+                    <!-- <li v-for='(sub,index) of item.title' :key='sub.title' v-text='sub.title' @click='jumpMenu(sub)'></li> -->
+                    <li v-for="(item,index) of shortcutMenuLists" :key='index' v-text='item.title' @click='jumpMenu(item)'></li>
                 </template>
                 <i class="iconfont icon-gengduo2" @click.stop.self='shortcutMenuStatus = !shortcutMenuStatus'></i>
             </ul>
@@ -42,7 +43,8 @@
             },
             shortcutMenuLists:msMenuVue.menuList,//快捷菜单的数据源
             shortcutMenuStatus:false,//快捷菜单显示的切换
-            headerList:['内容管理','会员管理','自定义管理','权限管理','系统管理'],//头部菜单
+            //headerList:['内容管理','会员管理','自定义管理','权限管理','系统管理'],//头部菜单
+            headerList:msMenuVue.menuList,//头部菜单
             msVersion:'v4.7.0'//版本号
         },
         methods:{

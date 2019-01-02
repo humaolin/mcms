@@ -1,6 +1,6 @@
 <!-- 数据加载loading动画组件 -->
 <script type="text/x-template" id="ms-loading">
-    <div class="ms-loading" v-if='ms_loading_show'>
+    <div class="ms-loading" v-show='ms_loading_show'>
         <span class="loading-icon"></span>
     </div>
 </script>
