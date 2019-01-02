@@ -16,30 +16,37 @@
         <div class="ms-layout">
             <h4>全局提示组件</h4>
             <div class="ms-layout ms-layout-row ms-admin-nav-btn">
-                <ms-button @btn_click="msAlert('success')">全局成功提示</ms-button>
-                <ms-button @btn_click="msAlert('error')">全局失败提示</ms-button>
-                <ms-button @btn_click="msAlert('warning')">全局警示提示</ms-button>
-                <ms-button @btn_click="msAlert('info')">全局帮助提示</ms-button>
+                <ms-button @click="msAlert('success')">全局成功提示</ms-button>
+                <ms-button @click="msAlert('error')">全局失败提示</ms-button>
+                <ms-button @click="msAlert('warning')">全局警示提示</ms-button>
+                <ms-button @click="msAlert('info')">全局帮助提示</ms-button>
             </div>
         </div>
         <div class="ms-layout">
             <h4>全局loading组件</h4>
             <div class="ms-layout ms-layout-row">
                 <ms-loading :ms_loading_show='ms_loading_show'></ms-loading>
-                <ms-button @btn_click="msLoading">触发loading</ms-button>
+                <ms-button @click="msLoading">触发loading</ms-button>
             </div>
         </div>
         <div class="ms-layout">
             <h4>全局button组件</h4>
             <div class="ms-layout ms-layout-row ms-admin-nav-btn">
-                <ms-button type='add' @btn_click='save'>新增</ms-button>
-                <ms-button type='del' @btn_click='del'>删除</ms-button>
-                <ms-button type='shrink' @btn_click='shrink'>收缩</ms-button>
-                <ms-button type='refresh' @btn_click='refresh'>刷新</ms-button>
-                <ms-button type='repeat' @btn_click='repeat'>重置</ms-button>
-                <ms-button type='back' @btn_click='back'>返回</ms-button>
-                <ms-button type='more' @btn_click='more'>更多</ms-button>
-                <ms-button type='pic' @btn_click='pic'>上传图片</ms-button>
+                <ms-button type='add' @click='save'>新增</ms-button>
+                <ms-button type='del' @click='del'>删除</ms-button>
+                <ms-button type='shrink' @click='shrink'>收缩</ms-button>
+                <ms-button type='refresh' @click='refresh'>刷新</ms-button>
+                <ms-button type='repeat' @click='repeat'>重置</ms-button>
+                <ms-button type='back' @click='back'>返回</ms-button>
+                <ms-button type='more' @click='more'>更多</ms-button>
+                <ms-button type='pic' @click='pic'>上传图片</ms-button>
+            </div>
+        </div>
+        <div class="ms-layout">
+            <h4>全局modal组件</h4>
+            <div class="ms-layout ms-layout-row">
+                <ms-modal id='test_modal' click="alert('保存成功')">这是一个全局的模态框modal</ms-modal>
+                <ms-button @click='openModal'>打开模态框</ms-button>
             </div>
         </div>
     </div>
@@ -94,6 +101,10 @@
             // 上传图片
             pic: function () {
 
+            },
+            // 打开模态框
+            openModal:function(){
+                $('#test_modal').modal()
             }
         },
     })

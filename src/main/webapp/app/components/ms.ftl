@@ -9,3 +9,5 @@
 <!--#include virtual="upload.ftl" -->
 <!-- 下拉控件 -->
 <!--#include virtual="dropdown.ftl" -->
+<!-- 全局模态框组件 -->
+<!--#include virtual="modal.ftl" -->

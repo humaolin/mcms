@@ -29,6 +29,7 @@
         bottom: 0;
         margin: auto;
         z-index: 9999 !important;
+        background: #fff;
     }
     @-o-keyframes msLoading {
         from {

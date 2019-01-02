@@ -74,7 +74,7 @@
         },
         methods: {
             clickHandler:function(){
-                this.$emit('btn_click');
+                this.$emit('click');
             }
         }
     })

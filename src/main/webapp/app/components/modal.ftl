@@ -16,7 +16,7 @@
                 </div>
                 <div class="modal-footer" v-if="btn == 'yes'" >
                     <button type="button" class="btn btn-default" data-dismiss="modal" @click="cancle">取消</button>
-                    <button type="button" class="btn btn-primary" @click="save" :onclick="click">{{submitType}}</button>
+                    <button type="button" class="btn btn-primary" @click="save">{{submitType}}</button>
                 </div>
             </div><!-- /.modal-content -->
         </div><!-- /.modal-dialog -->

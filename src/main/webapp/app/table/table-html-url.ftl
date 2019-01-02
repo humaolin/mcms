@@ -11,15 +11,15 @@
 <body>
     <div class="ms-layout">
         <div class="ms-layout-top ms-admin-nav-btn">
-            <ms-button type='add' @btnClick='save'>新增</ms-button>
-            <ms-button type='del' @btnClick='del'>删除</ms-button>
+            <ms-button type='add' @click='save'>新增</ms-button>
+            <ms-button type='del' @click='del'>删除</ms-button>
             <div class="ms-layout ms-layout-row ms-layout-right-side">
-                <ms-button type='shrink' @btnClick='shrink'>收缩</ms-button>
-                <ms-button type='refresh' @btnClick='refresh'>刷新</ms-button>
-                <ms-button type='repeat' @btnClick='repeat'>重置</ms-button>
-                <ms-button type='back' @btnClick='back'>返回</ms-button>
-                <ms-button type='more' @btnClick='more'>更多</ms-button>
-                <ms-button type='pic' @btnClick='pic'>上传图片</ms-button>
+                <ms-button type='shrink' @click='shrink'>收缩</ms-button>
+                <ms-button type='refresh' @click='refresh'>刷新</ms-button>
+                <ms-button type='repeat' @click='repeat'>重置</ms-button>
+                <ms-button type='back' @click='back'>返回</ms-button>
+                <ms-button type='more' @click='more'>更多</ms-button>
+                <ms-button type='pic' @click='pic'>上传图片</ms-button>
             </div>
         </div>
         <!-- 通过data-url属性去异步获取数据 -->
