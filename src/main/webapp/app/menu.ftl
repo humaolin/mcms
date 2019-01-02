@@ -70,6 +70,9 @@
                         },{
                             title: 'modal模态框',
                             url: '/element/modal.ftl'
+                        },{
+                            title: 'loading数据加载',
+                            url: '/element/loading.ftl'
                         },
                     ]
                 }, {
