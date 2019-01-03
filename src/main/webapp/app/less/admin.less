@@ -78,7 +78,7 @@
 
 // 导航按钮
 .ms-admin-nav-btn{
-    padding: 0 10px;
+    padding: 0 15px;
     border-bottom:1px solid @borderColor;
     background: #fff;
     button{
@@ -91,7 +91,7 @@
 
 // 收缩区域
 .ms-admin-shrink{
-    padding: @listMargin;
+    padding: 9px;
     border-bottom: 1px solid @borderColor;
     background: #fff;
     min-height: 50px;
@@ -100,6 +100,23 @@
     .ms-admin-shrink-btn{
         button{
             margin-right: 10px;
+        }
+    }
+    .form-group{
+        margin: 0;
+    }
+    .ms-form-group-margin{
+        >.form-group{
+            margin: 0;
+        }
+        >.ms-layout-row{
+            .form-group{
+                margin: 0 0 15px 0;
+            }
+            // 按钮
+            .form-group:last-child{
+                margin:0;
+            } 
         }
     }
 }

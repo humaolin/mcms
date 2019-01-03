@@ -5,7 +5,7 @@
     <div class="ms-layout ms-layout-row ms-admin-logo">
         <img src="images/logo.png">
         <span class="ms-admin-version"><span v-text='msVersion'></span><img src="images/version.png"></span>
-        <i class="iconfont icon-liebiaoxiangzuo" @click='menuFold' ref='iconActive'></i>
+        <!-- <i class="iconfont icon-liebiaoxiangzuo" @click='menuFold' ref='iconActive'></i> -->
     </div>
     <!-- 菜单列表 -->
     <ul>
@@ -51,7 +51,7 @@
             menuFold:function(){
                msMenuVue.menuFoldActive = !msMenuVue.menuFoldActive;
                this.$refs.iconActive.classList.toggle('icon-active')
-               pageVue.$refs.pageActive.classList.toggle('index-active');
+               pageVue.$refs.pageActive.classList.toggle('page-active');
             },
             // 快捷菜单跳转
             jumpMenu(sub){

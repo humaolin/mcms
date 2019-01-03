@@ -91,6 +91,7 @@
 	}
 
 	.dropdown .dropdown-menu {
+		right:-21px;
 		top: 48px;
 		border-radius: 0 0 4px 4px;
 		padding: 0;

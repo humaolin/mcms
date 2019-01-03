@@ -13,6 +13,8 @@
             </ul>
         </li>
     </ul>
+    <!-- 菜单展开 -->
+    <div class="ms-sidebar-handle" title="展开菜单"  @click='menuFold' ref='iconActive'></div>
 </div>
 <script>
     var msMenuVue = new Vue({
@@ -20,7 +22,7 @@
         data: {
             menuList: [{
                     icon: 'icon-bianji',
-                    title: 'layout布局模板',
+                    title: 'layout布局',
                     subMenu: [{
                         title: '左右布局-default',
                         url: './layout/layout-default.ftl'
@@ -30,7 +32,7 @@
                     }]
                 }, {
                     icon: 'icon-bianji',
-                    title: 'table模板',
+                    title: 'table',
                     subMenu: [{
                             title: 'table-html',
                             url: './table/table-html.ftl'
@@ -48,7 +50,7 @@
                     ]
                 }, {
                     icon: 'icon-bianji',
-                    title: 'form模板',
+                    title: 'form',
                     subMenu: [{
                             title: '表单-horizontal',
                             url: './form/form-horizontal.ftl'

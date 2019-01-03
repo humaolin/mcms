@@ -37,30 +37,19 @@ body {
   font-weight: initial;
   background: #eee !important;
 }
+textarea {
+  resize: none;
+}
 .ms-ellipsis {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   display: block;
 }
-.ms-align-center {
-  display: flex;
-  align-items: center;
-}
-.ms-btn-primary {
-  background: #0099ff !important;
-  background-color: #0099ff !important;
-  border: none !important;
-}
-.ms-container {
-  margin: 12px;
-  background: #fff;
-  padding: 14px;
-}
 .ms-menu-full,
 .ms-menu-fold {
   background: #fafafa;
-  width: 200px;
+  width: 180px;
   height: calc(100% - 50px);
   border-right: 1px solid #ddd;
   position: absolute;
@@ -71,12 +60,15 @@ body {
 .ms-menu-fold > ul {
   margin: 0;
   padding-top: 16px;
+  width: 180px;
+  height: 100%;
 }
 .ms-menu-full > ul > li,
 .ms-menu-fold > ul > li {
   min-height: 40px;
   display: inline-block;
   display: flex;
+  display: -webkit-flex;
   justify-content: center;
   flex-direction: column;
   align-items: center;
@@ -86,6 +78,7 @@ body {
   width: 100%;
   height: 40px;
   display: flex;
+  display: -webkit-flex;
   justify-content: flex-start;
   align-items: center;
   padding: 0 20px;
@@ -150,6 +143,19 @@ body {
 .ms-menu-fold > ul > li .sub-active {
   display: block;
   background: #f2f2f2;
+}
+.ms-menu-full .ms-sidebar-handle,
+.ms-menu-fold .ms-sidebar-handle {
+  background-image: url(../images/menu_handle_expand.png);
+  position: absolute;
+  top: 50%;
+  right: -25px;
+  z-index: 10;
+  width: 24px;
+  height: 56px;
+  margin-top: -53px;
+  cursor: pointer;
+  user-select: none;
 }
 .ms-menu-fold {
   width: 60px;

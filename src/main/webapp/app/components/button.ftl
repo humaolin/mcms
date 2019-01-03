@@ -12,7 +12,7 @@
             type:{
                 require:true,
                 default:''
-            }
+            },
         },
         data:function(){
             return {
@@ -65,16 +65,16 @@
                    
                 }
                 return type[this.type] || false
-            }
+            },
         },
         methods: {
             // 向外触发事件，父组件通过@click进行监听
             clickHandler:function(){
                 this.$emit('click');
-            }
+            },
         },
         mounted:function(){
-            // 获取组件上theme属性的属性值
+            // 获取组件上传递的theme属性的属性值
             for (var key in this.$attrs) {
                 if (this.$attrs.hasOwnProperty(key)) {
                     if(key == 'theme'){
