@@ -280,6 +280,9 @@ body {
   color: #d0eae9;
   font-weight: normal;
 }
+.ms-admin-header > ul > li:hover {
+  color: #fff;
+}
 .ms-admin-header .ms-admin-shortcut-menu {
   min-width: 500px;
   min-height: 200px;
