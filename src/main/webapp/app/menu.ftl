@@ -22,6 +22,16 @@
         data: {
             menuList: [{
                     icon: 'icon-bianji',
+                    title: '哦了吗',
+                    subMenu: [{
+                        title: '列表',
+                        url: './emui/list.ftl'
+                    }, {
+                        title: '表单',
+                        url: './emui/from.ftl'
+                    }]
+                },{
+                    icon: 'icon-bianji',
                     title: 'layout布局',
                     subMenu: [{
                         title: '左右布局-default',

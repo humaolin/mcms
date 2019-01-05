@@ -25,6 +25,7 @@
             </el-aside>
         </el-header>
         <el-container class="ms-container">
+             
             <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="100px" class="demo-ruleForm" size="mini">
                 <el-form-item label="活动名称" prop="name">
                     <el-input v-model="ruleForm.name"></el-input>
@@ -75,7 +76,7 @@
             </el-form>
         </el-container>
     </div>
-    官方文档:http://element-cn.eleme.io/#/zh-CN/component/form
+   
 </body>
 
 </html>
