@@ -21,15 +21,15 @@
 	<!-- 配置数据源 -->
 	<bean name="dataSource" class="com.alibaba.druid.pool.DruidDataSource"
 		init-method="init" destroy-method="close">
-		<property name="driverClassName" value="${jdbc.driver}" />
-		<property name="url" value="${jdbc.url}" />
-		<property name="username" value="${jdbc.username}" />
-		<property name="password" value="${jdbc.password}" />
+		<property name="driverClassName" value="${ms.jdbc.driver}" />
+		<property name="url" value="${ms.jdbc.url}" />
+		<property name="username" value="${ms.jdbc.username}" />
+		<property name="password" value="${ms.jdbc.password}" />
 
 		<!-- 配置初始化大小、最小、最大 -->
-		<property name="initialSize" value="${jdbc.pool.init}" />
-      <property name="minIdle" value="${jdbc.pool.minIdle}" /> 
-      <property name="maxActive" value="${jdbc.pool.maxActive}" />
+		<property name="initialSize" value="${ms.jdbc.pool.init}" />
+      <property name="minIdle" value="${ms.jdbc.pool.minIdle}" /> 
+      <property name="maxActive" value="${ms.jdbc.pool.maxActive}" />
 		<!-- 配置获取连接等待超时的时间 -->
 		<property name="maxWait" value="60000" />
 		
@@ -39,7 +39,7 @@
 		<!-- 配置一个连接在池中最小生存的时间，单位是毫秒 -->
 		<property name="minEvictableIdleTimeMillis" value="300000" />
 		
-		<property name="validationQuery" value="${jdbc.validation.query}" />
+		<property name="validationQuery" value="${ms.jdbc.validation.query}" />
 		<property name="testWhileIdle" value="true" />
 		<property name="testOnBorrow" value="false" />
 		<property name="testOnReturn" value="false" />

@@ -19,7 +19,7 @@ The MIT License (MIT) * Copyright (c) 2016 铭飞科技(mingsoft.net)
  * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package com.mingsoft.cms.action.web;
+package net.mingsoft.cms.action.web;
 
 import java.io.IOException;
 import java.util.List;
@@ -35,14 +35,14 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import com.mingsoft.basic.biz.IColumnBiz;
-import com.mingsoft.basic.entity.ColumnEntity;
-import com.mingsoft.cms.bean.ColumnArticleIdBean;
-import com.mingsoft.cms.biz.IArticleBiz;
-import com.mingsoft.cms.entity.ArticleEntity;
-import com.mingsoft.cms.util.CmsParserUtil;
-import com.mingsoft.mdiy.biz.IPageBiz;
-import com.mingsoft.mdiy.entity.PageEntity;
+import net.mingsoft.basic.biz.IColumnBiz;
+import net.mingsoft.basic.entity.ColumnEntity;
+import net.mingsoft.cms.bean.ColumnArticleIdBean;
+import net.mingsoft.cms.biz.IArticleBiz;
+import net.mingsoft.cms.entity.ArticleEntity;
+import net.mingsoft.cms.util.CmsParserUtil;
+import net.mingsoft.mdiy.biz.IPageBiz;
+import net.mingsoft.mdiy.entity.PageEntity;
 
 import freemarker.core.ParseException;
 import freemarker.template.MalformedTemplateNameException;
@@ -58,7 +58,7 @@ import net.mingsoft.mdiy.util.ParserUtil;
  */
 @Controller("dynamicPageAction")
 @RequestMapping("/mcms")
-public class MCmsAction extends com.mingsoft.mdiy.action.BaseAction {
+public class MCmsAction extends net.mingsoft.mdiy.action.BaseAction {
 
 	/**
 	 * 自定义页面业务层

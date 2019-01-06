@@ -19,16 +19,17 @@ The MIT License (MIT) * Copyright (c) 2016 铭飞科技(mingsoft.net)
  * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package com.mingsoft.cms.dao;
+package net.mingsoft.cms.dao;
 
 import java.util.List;
 import java.util.Map;
 
 import org.apache.ibatis.annotations.Param;
 
-import com.mingsoft.base.dao.IBaseDao;
-import com.mingsoft.cms.bean.ColumnArticleIdBean;
-import com.mingsoft.cms.entity.ArticleEntity;
+import net.mingsoft.cms.bean.ColumnArticleIdBean;
+import net.mingsoft.cms.entity.ArticleEntity;
+
+import net.mingsoft.base.dao.IBaseDao;
 
 
 /**

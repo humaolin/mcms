@@ -19,7 +19,7 @@ The MIT License (MIT) * Copyright (c) 2016 铭飞科技(mingsoft.net)
  * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package com.mingsoft.cms.biz.impl;
+package net.mingsoft.cms.biz.impl;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -28,19 +28,18 @@ import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.mingsoft.base.dao.IBaseDao;
-import com.mingsoft.basic.biz.ICategoryBiz;
-import com.mingsoft.basic.biz.IColumnBiz;
-import com.mingsoft.basic.biz.IModelBiz;
-import com.mingsoft.basic.biz.impl.BasicBizImpl;
-import com.mingsoft.cms.bean.ColumnArticleIdBean;
-import com.mingsoft.cms.biz.IArticleBiz;
-import com.mingsoft.cms.dao.IArticleDao;
-import com.mingsoft.cms.entity.ArticleEntity;
-import com.mingsoft.mdiy.biz.IContentModelBiz;
-import com.mingsoft.mdiy.entity.ContentModelEntity;
+import net.mingsoft.basic.biz.ICategoryBiz;
+import net.mingsoft.basic.biz.IColumnBiz;
+import net.mingsoft.basic.biz.IModelBiz;
+import net.mingsoft.basic.biz.impl.BasicBizImpl;
+import net.mingsoft.cms.bean.ColumnArticleIdBean;
+import net.mingsoft.cms.biz.IArticleBiz;
+import net.mingsoft.cms.dao.IArticleDao;
+import net.mingsoft.cms.entity.ArticleEntity;
+import net.mingsoft.mdiy.biz.IContentModelBiz;
+import net.mingsoft.mdiy.entity.ContentModelEntity;
 
-
+import net.mingsoft.base.dao.IBaseDao;
 import net.mingsoft.basic.util.BasicUtil;
 
 /**

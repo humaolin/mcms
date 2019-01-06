@@ -16,10 +16,10 @@
 			<value>
 				/static/** = anon
 				/html/** = anon
-				${managerPath}/login.do = anon
-				${managerPath}/checkLogin.do = anon
-				${managerPath}/logout = logout
-				${managerPath}/** = user
+				${ms.manager.path}/login.do = anon
+				${ms.manager.path}/checkLogin.do = anon
+				${ms.manager.path}/logout = logout
+				${ms.manager.path}/** = user
 			</value>
 		</constructor-arg>
 	</bean>
@@ -27,8 +27,8 @@
 	<!-- 安全认证过滤器 -->
 	<bean id="shiroFilter" class="org.apache.shiro.spring.web.ShiroFilterFactoryBean">
 		<property name="securityManager" ref="securityManager" />
-		<property name="loginUrl" value="${managerPath}/login.do" />
-		<property name="successUrl" value="${managerPath}/index.do" />
+		<property name="loginUrl" value="${ms.manager.path}/login.do" />
+		<property name="successUrl" value="${ms.manager.path}/index.do" />
 		<property name="filterChainDefinitions">
 			<ref bean="shiroFilterChainDefinitions" />
 		</property>
@@ -40,7 +40,7 @@
 	</bean>
 	
 	<bean id="logoutFilter" class="org.apache.shiro.web.filter.authc.LogoutFilter" >
-		<property name="redirectUrl" value="${managerPath}/login.do"/>
+		<property name="redirectUrl" value="${ms.manager.path}/login.do"/>
 	</bean>
 
 	<!-- 安全管理器配置 -->
@@ -78,10 +78,10 @@
 	<bean id="sessionManager" class="org.apache.shiro.web.session.mgt.DefaultWebSessionManager">
 		<property name="sessionDAO" ref="sessionDAO" />
 		<!-- 会话超时时间，单位：毫秒 -->
-		<property name="globalSessionTimeout" value="${session.timeout}" />
+		<property name="globalSessionTimeout" value="${ms.session.timeout}" />
 
 		<!-- 定时清理失效会话, 清理用户直接关闭浏览器造成的孤立会话 -->
-		<property name="sessionValidationInterval" value="${session.validation.interval}" />
+		<property name="sessionValidationInterval" value="${ms.session.validation.interval}" />
 		<property name="sessionValidationSchedulerEnabled" value="true" />
 		<property name="sessionIdCookie" ref="sessionIdCookie" />
 		<property name="sessionIdCookieEnabled" value="true" />

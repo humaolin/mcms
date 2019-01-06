@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
 <!-- 文章管理持久化层配置文件 -->
-<mapper namespace="com.mingsoft.cms.dao.IArticleDao">
+<mapper namespace="net.mingsoft.cms.dao.IArticleDao">
 	<!-- 表栏目名 开始 -->
 	<sql id="column_list">
 		a.ARTICLE_BASICID,a.ARTICLE_CONTENT,a.ARTICLE_AUTHOR,a.ARTICLE_TYPE,a.ARTICLE_SOURCE,a.ARTICLE_URL,a.ARTICLE_KEYWORD,a.ARTICLE_FREEORDER,a.ARTICLE_WEBID,
@@ -11,7 +11,7 @@
 
 
 	<!-- 获取表字段 开始 -->
-	<resultMap type="com.mingsoft.cms.entity.ArticleEntity" id="resultMap">
+	<resultMap type="net.mingsoft.cms.entity.ArticleEntity" id="resultMap">
 		<id column="ARTICLE_BASICID" property="articleID" />				<!-- 与cms_article表绑定id -->
 		<result column="ARTICLE_CONTENT" property="articleContent" />	<!-- 文章内容 -->
 		<result column="ARTICLE_AUTHOR" property="articleAuthor" />		<!-- 文章作者 -->
@@ -36,7 +36,7 @@
 		<result column="BASIC_DISPLAY" property="basicDisplay" />
 		<!-- 一对一关联栏目 -->
 		<association property="column" column="COLUMN_CATEGORY_ID"
-			javaType="com.mingsoft.basic.entity.ColumnEntity">
+			javaType="net.mingsoft.basic.entity.ColumnEntity">
 			<result property="columnPath" column="column_path" />
 			<result property="categoryTitle" column="category_title" />
 			<result property="categoryId" column="category_id" />
@@ -46,7 +46,7 @@
 	</resultMap>
 	<!-- 获取表字段 结束 -->
 	<!-- 通过视图查询返回结果集 开始 -->
-	<resultMap type="com.mingsoft.cms.bean.ColumnArticleIdBean" id="resultMapBean">
+	<resultMap type="net.mingsoft.cms.bean.ColumnArticleIdBean" id="resultMapBean">
 		<result column="ARTICLE_BASICID" property="articleId" />	
 		<result column="column_path" property="columnPath"/>			
 		<result column="column_url" property="columnUrl" />
@@ -57,7 +57,7 @@
 	</resultMap>
 	<!-- 通过视图查询返回结果集 结束 -->
 	<!-- 通过视图查询返回结果集 开始 -->
-	<resultMap type="com.mingsoft.cms.entity.ArticleEntity" id="viewResultMap">
+	<resultMap type="net.mingsoft.cms.entity.ArticleEntity" id="viewResultMap">
 		<id column="ARTICLE_BASICID" property="articleID" />				<!-- 与cms_article表绑定id -->
 		<result column="ARTICLE_CONTENT" property="articleContent" />	<!-- 文章内容 -->
 		<result column="ARTICLE_AUTHOR" property="articleAuthor" />		<!-- 文章作者 -->
@@ -82,7 +82,7 @@
 		<result column="BASIC_DISPLAY" property="basicDisplay" />
 		<!-- 一对一关联栏目 -->
 		<association property="column"
-			javaType="com.mingsoft.basic.entity.ColumnEntity">
+			javaType="net.mingsoft.basic.entity.ColumnEntity">
 			<result property="columnPath" column="column_path" />
 			<result property="categoryTitle" column="category_title" />
 			<result property="categoryId" column="category_id" />
@@ -109,7 +109,7 @@
 	<!-- 文章基础数据返回数据列表结束 -->
 
 	<!-- 添加文章信息 开始 -->
-	<insert id="saveEntity" parameterType="com.mingsoft.base.entity.BaseEntity">
+	<insert id="saveEntity" parameterType="net.mingsoft.base.entity.BaseEntity">
 		insert into cms_article
 		<!-- 添加表字段 -->
 		<trim prefix="(" suffix=")" suffixOverrides=",">
@@ -146,7 +146,7 @@
 	<!-- 删除文章管理的信息 结束 -->
 
 	<!-- 更新文章管理的信息 开始 -->
-	<update id="updateEntity" parameterType="com.mingsoft.base.entity.BaseEntity">
+	<update id="updateEntity" parameterType="net.mingsoft.base.entity.BaseEntity">
 		update cms_article
 		<set>
 			<if test="articleContent != null">ARTICLE_CONTENT=#{articleContent},</if>

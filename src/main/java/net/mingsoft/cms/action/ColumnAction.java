@@ -1,4 +1,4 @@
-package com.mingsoft.cms.action;
+package net.mingsoft.cms.action;
 
 
 import java.io.File;
@@ -20,15 +20,15 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.alibaba.fastjson.JSONArray;
-import com.mingsoft.basic.action.BaseAction;
-import com.mingsoft.basic.biz.ICategoryBiz;
-import com.mingsoft.basic.biz.IColumnBiz;
-import com.mingsoft.basic.biz.IModelBiz;
-import com.mingsoft.basic.constant.Const;
-import com.mingsoft.basic.constant.ModelCode;
-import com.mingsoft.basic.constant.e.SessionConstEnum;
-import com.mingsoft.basic.entity.ColumnEntity;
-import com.mingsoft.basic.entity.ManagerEntity;
+import net.mingsoft.basic.action.BaseAction;
+import net.mingsoft.basic.biz.ICategoryBiz;
+import net.mingsoft.basic.biz.IColumnBiz;
+import net.mingsoft.basic.biz.IModelBiz;
+import net.mingsoft.basic.constant.Const;
+import net.mingsoft.basic.constant.ModelCode;
+import net.mingsoft.basic.constant.e.SessionConstEnum;
+import net.mingsoft.basic.entity.ColumnEntity;
+import net.mingsoft.basic.entity.ManagerEntity;
 
 import net.mingsoft.basic.bean.EUListBean;
 import net.mingsoft.basic.util.BasicUtil;
@@ -47,7 +47,7 @@ import net.mingsoft.mdiy.util.ParserUtil;
  * 历史修订：<br/>
  */
 @Controller("articleColumnAction")
-@RequestMapping("/${managerPath}/cms/column")
+@RequestMapping("/${ms.manager.path}/cms/column")
 public class ColumnAction extends BaseAction{
 	
 	

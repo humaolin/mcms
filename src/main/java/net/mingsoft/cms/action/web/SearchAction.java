@@ -19,7 +19,7 @@ The MIT License (MIT) * Copyright (c) 2016 铭飞科技(mingsoft.net)
  * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package com.mingsoft.cms.action.web;
+package net.mingsoft.cms.action.web;
 
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
@@ -40,21 +40,21 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 
-import com.mingsoft.base.constant.Const;
-import com.mingsoft.basic.action.BaseAction;
-import com.mingsoft.basic.biz.IColumnBiz;
-import com.mingsoft.basic.entity.ColumnEntity;
-import com.mingsoft.cms.biz.IArticleBiz;
-import com.mingsoft.cms.util.CmsParserUtil;
-import com.mingsoft.mdiy.biz.ISearchBiz;
-import com.mingsoft.mdiy.entity.ContentModelFieldEntity;
-import com.mingsoft.mdiy.entity.SearchEntity;
+import net.mingsoft.basic.action.BaseAction;
+import net.mingsoft.basic.biz.IColumnBiz;
+import net.mingsoft.basic.entity.ColumnEntity;
+import net.mingsoft.cms.biz.IArticleBiz;
+import net.mingsoft.cms.util.CmsParserUtil;
+import net.mingsoft.mdiy.biz.ISearchBiz;
+import net.mingsoft.mdiy.entity.ContentModelFieldEntity;
+import net.mingsoft.mdiy.entity.SearchEntity;
 
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.PageUtil;
 import freemarker.core.ParseException;
 import freemarker.template.MalformedTemplateNameException;
 import freemarker.template.TemplateNotFoundException;
+import net.mingsoft.base.constant.Const;
 import net.mingsoft.basic.util.BasicUtil;
 import net.mingsoft.mdiy.util.ParserUtil;
 
@@ -117,7 +117,7 @@ public class SearchAction extends BaseAction {
 		Map map = BasicUtil.assemblyRequestMap();
 		// 读取请求字段
 		Map<String, String[]> field =  request.getParameterMap(); 
-		Map<String, String> basicField = getMapByProperties(com.mingsoft.mdiy.constant.Const.BASIC_FIELD);
+		Map<String, String> basicField = getMapByProperties(net.mingsoft.mdiy.constant.Const.BASIC_FIELD);
 		// 文章字段集合
 		Map<String, Object> articleFieldName = new HashMap<String, Object>();
 		// 遍历取字段集合

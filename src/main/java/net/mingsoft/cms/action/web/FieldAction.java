@@ -19,7 +19,7 @@ The MIT License (MIT) * Copyright (c) 2016 铭飞科技(mingsoft.net)
  * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package com.mingsoft.cms.action.web;
+package net.mingsoft.cms.action.web;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -31,14 +31,14 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.alibaba.fastjson.JSONObject;
-import com.mingsoft.base.action.BaseAction;
-import com.mingsoft.basic.biz.IColumnBiz;
-import com.mingsoft.mdiy.biz.IContentModelBiz;
-import com.mingsoft.mdiy.biz.IContentModelFieldBiz;
-import com.mingsoft.basic.entity.ColumnEntity;
-import com.mingsoft.mdiy.entity.ContentModelEntity;
-import com.mingsoft.mdiy.entity.ContentModelFieldEntity;
+import net.mingsoft.basic.biz.IColumnBiz;
+import net.mingsoft.mdiy.biz.IContentModelBiz;
+import net.mingsoft.mdiy.biz.IContentModelFieldBiz;
+import net.mingsoft.basic.entity.ColumnEntity;
+import net.mingsoft.mdiy.entity.ContentModelEntity;
+import net.mingsoft.mdiy.entity.ContentModelFieldEntity;
 
+import net.mingsoft.base.action.BaseAction;
 import net.mingsoft.basic.util.BasicUtil;
 
 /**

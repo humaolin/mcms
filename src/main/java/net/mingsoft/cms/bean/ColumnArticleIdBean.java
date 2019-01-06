@@ -19,41 +19,27 @@ The MIT License (MIT) * Copyright (c) 2016 铭飞科技(mingsoft.net)
  * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package com.mingsoft.cms.constant.e;
+package net.mingsoft.cms.bean;
 
-import com.mingsoft.base.constant.e.BaseEnum;
+import net.mingsoft.basic.entity.ColumnEntity;
 
 /**
- * 
- * @ClassName:  ColumnTypeEnum   
- * @Description:TODO(文章栏目分类类型)   
- * @author: 铭飞开发团队
- * @date:   2018年1月31日 下午2:55:18   
- *     
- * @Copyright: 2018 www.mingsoft.net Inc. All rights reserved.
+ * 文章解析生成
+ * @author 铭飞开源团队  
+ * @date 2018年12月13日
  */
-public enum ColumnTypeEnum implements BaseEnum {
+public class ColumnArticleIdBean extends ColumnEntity{
 	/**
-	 * 列表
+	 * 文章编号
 	 */
-	COLUMN_TYPE_LIST(1),
-	/**
-	 * 单页
-	 */
-	COLUMN_TYPE_COVER(2),
-	/**
-	 * 跳转地址
-	 */
-	COLUMN_TYPE_URL(3);
-	ColumnTypeEnum(Object code) {
-		this.code = code;
+	private int articleId;
+
+	public int getArticleId() {
+		return articleId;
 	}
-	
-	private Object code;
-	@Override
-	public int toInt() {
-		// TODO Auto-generated method stub
-		return Integer.valueOf(code+"");
+
+	public void setArticleId(int articleId) {
+		this.articleId = articleId;
 	}
 	
 }

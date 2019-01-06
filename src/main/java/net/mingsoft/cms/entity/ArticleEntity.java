@@ -19,18 +19,18 @@ The MIT License (MIT) * Copyright (c) 2016 铭飞科技(mingsoft.net)
  * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package com.mingsoft.cms.entity;
+package net.mingsoft.cms.entity;
 
 import java.io.File;
 import java.util.Arrays;
 
-import com.mingsoft.base.constant.Const;
-import com.mingsoft.basic.entity.AppEntity;
-import com.mingsoft.basic.entity.BasicEntity;
-import com.mingsoft.basic.entity.ColumnEntity;
+import net.mingsoft.basic.entity.AppEntity;
+import net.mingsoft.basic.entity.BasicEntity;
+import net.mingsoft.basic.entity.ColumnEntity;
 import org.apache.commons.lang3.StringUtils;
 
 import cn.hutool.core.util.ArrayUtil;
+import net.mingsoft.base.constant.Const;
 import net.mingsoft.mdiy.util.ParserUtil;
 
 /**

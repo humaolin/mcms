@@ -19,7 +19,7 @@ The MIT License (MIT) * Copyright (c) 2016 铭飞科技(mingsoft.net)
  * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package com.mingsoft.cms.action;
+package net.mingsoft.cms.action;
 
 import java.io.File;
 import java.io.IOException;
@@ -41,18 +41,18 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.alibaba.fastjson.JSONArray;
-import com.mingsoft.basic.action.BaseAction;
-import com.mingsoft.basic.biz.IColumnBiz;
-import com.mingsoft.basic.biz.IModelBiz;
-import com.mingsoft.basic.entity.AppEntity;
-import com.mingsoft.basic.entity.CategoryEntity;
-import com.mingsoft.basic.entity.ColumnEntity;
-import com.mingsoft.cms.bean.ColumnArticleIdBean;
-import com.mingsoft.cms.biz.IArticleBiz;
-import com.mingsoft.cms.constant.ModelCode;
-import com.mingsoft.cms.util.CmsParserUtil;
-import com.mingsoft.mdiy.biz.IContentModelBiz;
-import com.mingsoft.mdiy.biz.IContentModelFieldBiz;
+import net.mingsoft.basic.action.BaseAction;
+import net.mingsoft.basic.biz.IColumnBiz;
+import net.mingsoft.basic.biz.IModelBiz;
+import net.mingsoft.basic.entity.AppEntity;
+import net.mingsoft.basic.entity.CategoryEntity;
+import net.mingsoft.basic.entity.ColumnEntity;
+import net.mingsoft.cms.bean.ColumnArticleIdBean;
+import net.mingsoft.cms.biz.IArticleBiz;
+import net.mingsoft.cms.constant.ModelCode;
+import net.mingsoft.cms.util.CmsParserUtil;
+import net.mingsoft.mdiy.biz.IContentModelBiz;
+import net.mingsoft.mdiy.biz.IContentModelFieldBiz;
 
 import cn.hutool.core.io.FileUtil;
 import net.mingsoft.basic.util.BasicUtil;
@@ -68,7 +68,7 @@ import net.mingsoft.mdiy.util.ParserUtil;
  * @Copyright: 2018 www.mingsoft.net Inc. All rights reserved.
  */
 @Controller("cmsGenerater")
-@RequestMapping("/${managerPath}/cms/generate")
+@RequestMapping("/${ms.manager.path}/cms/generate")
 @Scope("request")
 public class GeneraterAction extends BaseAction {
 
@@ -90,7 +90,7 @@ public class GeneraterAction extends BaseAction {
 	@Autowired
 	private IModelBiz modelBiz;
 
-	@Value("${managerPath}")
+	@Value("${ms.manager.path}")
 	private String managerPath;
 
 	/**

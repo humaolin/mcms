@@ -19,7 +19,7 @@ The MIT License (MIT) * Copyright (c) 2016 铭飞科技(mingsoft.net)
  * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package com.mingsoft.cms.action.web;
+package net.mingsoft.cms.action.web;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -38,18 +38,18 @@ import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
-import com.mingsoft.base.filter.DateValueFilter;
-import com.mingsoft.basic.action.BaseAction;
-import com.mingsoft.basic.biz.IColumnBiz;
-import com.mingsoft.basic.entity.ColumnEntity;
-import com.mingsoft.cms.biz.IArticleBiz;
-import com.mingsoft.cms.entity.ArticleEntity;
-import com.mingsoft.mdiy.biz.IContentModelBiz;
-import com.mingsoft.mdiy.biz.IContentModelFieldBiz;
-import com.mingsoft.mdiy.entity.ContentModelEntity;
+import net.mingsoft.basic.action.BaseAction;
+import net.mingsoft.basic.biz.IColumnBiz;
+import net.mingsoft.basic.entity.ColumnEntity;
+import net.mingsoft.cms.biz.IArticleBiz;
+import net.mingsoft.cms.entity.ArticleEntity;
+import net.mingsoft.mdiy.biz.IContentModelBiz;
+import net.mingsoft.mdiy.biz.IContentModelFieldBiz;
+import net.mingsoft.mdiy.entity.ContentModelEntity;
 import org.apache.commons.lang3.StringUtils;
 
 import cn.hutool.core.util.ObjectUtil;
+import net.mingsoft.base.filter.DateValueFilter;
 import net.mingsoft.basic.bean.ListBean;
 import net.mingsoft.basic.util.BasicUtil;
 

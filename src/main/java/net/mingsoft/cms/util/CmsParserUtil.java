@@ -1,4 +1,4 @@
-package com.mingsoft.cms.util;
+package net.mingsoft.cms.util;
 
 import java.io.File;
 import java.io.IOException;
@@ -10,12 +10,11 @@ import java.util.Map;
 
 import org.apache.commons.lang3.StringUtils;
 
-import com.mingsoft.base.constant.Const;
-import com.mingsoft.basic.entity.ColumnEntity;
-import com.mingsoft.cms.bean.ColumnArticleIdBean;
-import com.mingsoft.cms.constant.e.ColumnTypeEnum;
-import com.mingsoft.mdiy.biz.IContentModelBiz;
-import com.mingsoft.mdiy.entity.ContentModelEntity;
+import net.mingsoft.basic.entity.ColumnEntity;
+import net.mingsoft.cms.bean.ColumnArticleIdBean;
+import net.mingsoft.cms.constant.e.ColumnTypeEnum;
+import net.mingsoft.mdiy.biz.IContentModelBiz;
+import net.mingsoft.mdiy.entity.ContentModelEntity;
 
 import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.util.ObjectUtil;
@@ -26,6 +25,7 @@ import freemarker.template.MalformedTemplateNameException;
 import freemarker.template.Template;
 import freemarker.template.TemplateException;
 import freemarker.template.TemplateNotFoundException;
+import net.mingsoft.base.constant.Const;
 import net.mingsoft.basic.util.BasicUtil;
 import net.mingsoft.basic.util.SpringUtil;
 import net.mingsoft.mdiy.parser.TagParser;

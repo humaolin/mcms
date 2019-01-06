@@ -19,7 +19,7 @@ The MIT License (MIT) * Copyright (c) 2016 铭飞科技(mingsoft.net)
  * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package com.mingsoft.cms.action;
+package net.mingsoft.cms.action;
 
 import java.io.File;
 import java.sql.Timestamp;
@@ -38,6 +38,7 @@ import javax.servlet.http.HttpServletResponse;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -46,22 +47,22 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.alibaba.fastjson.JSONArray;
-import com.mingsoft.base.entity.BaseEntity;
-import com.mingsoft.base.filter.DateValueFilter;
-import com.mingsoft.base.filter.DoubleValueFilter;
-import com.mingsoft.basic.action.BaseAction;
-import com.mingsoft.basic.biz.IColumnBiz;
-import com.mingsoft.basic.entity.ColumnEntity;
-import com.mingsoft.cms.biz.IArticleBiz;
-import com.mingsoft.cms.constant.ModelCode;
-import com.mingsoft.cms.constant.e.ColumnTypeEnum;
-import com.mingsoft.cms.entity.ArticleEntity;
-import com.mingsoft.cms.util.ArrysUtil;
-import com.mingsoft.mdiy.biz.IContentModelBiz;
-import com.mingsoft.mdiy.biz.IContentModelFieldBiz;
-import com.mingsoft.mdiy.entity.ContentModelEntity;
-import com.mingsoft.mdiy.entity.ContentModelFieldEntity;
+import net.mingsoft.basic.action.BaseAction;
+import net.mingsoft.basic.biz.IColumnBiz;
+import net.mingsoft.basic.entity.ColumnEntity;
+import net.mingsoft.cms.biz.IArticleBiz;
+import net.mingsoft.cms.constant.ModelCode;
+import net.mingsoft.cms.constant.e.ColumnTypeEnum;
+import net.mingsoft.cms.entity.ArticleEntity;
+import net.mingsoft.cms.util.ArrysUtil;
+import net.mingsoft.mdiy.biz.IContentModelBiz;
+import net.mingsoft.mdiy.biz.IContentModelFieldBiz;
+import net.mingsoft.mdiy.entity.ContentModelEntity;
+import net.mingsoft.mdiy.entity.ContentModelFieldEntity;
 
+import net.mingsoft.base.entity.BaseEntity;
+import net.mingsoft.base.filter.DateValueFilter;
+import net.mingsoft.base.filter.DoubleValueFilter;
 import net.mingsoft.basic.bean.EUListBean;
 import net.mingsoft.basic.util.BasicUtil;
 import net.mingsoft.basic.util.FileUtil;
@@ -78,8 +79,15 @@ import net.mingsoft.mdiy.util.ParserUtil;
  * @Copyright: 2018 www.mingsoft.net Inc. All rights reserved.
  */
 @Controller
-@RequestMapping("/${managerPath}/cms/article")
+@RequestMapping("/${ms.manager.path}/cms/article")
 public class ArticleAction extends BaseAction {
+	
+	/**
+	 * 上传路径
+	 */
+	@Value("${ms.upload.path}")
+	private String uploadFloderPath;
+	
 	/**
 	 * 业务层的注入
 	 */
@@ -115,7 +123,7 @@ public class ArticleAction extends BaseAction {
 	 * @return
 	 */
 	public List<Map.Entry<String, String>> articleType() {
-		Map<String, String> map = getMapByProperties(com.mingsoft.cms.constant.Const.ARTICLE_ATTRIBUTE_RESOURCE);
+		Map<String, String> map = getMapByProperties(net.mingsoft.cms.constant.Const.ARTICLE_ATTRIBUTE_RESOURCE);
 		Set<Entry<String, String>> set = map.entrySet();
 		List<Map.Entry<String, String>> articleType = new ArrayList<Map.Entry<String, String>>();
 		for (Iterator<Entry<String, String>> it = set.iterator(); it.hasNext();) {
@@ -205,7 +213,7 @@ public class ArticleAction extends BaseAction {
 	@SuppressWarnings("static-access")
 	@RequestMapping("/add")
 	public String add(ModelMap mode, HttpServletRequest request) {
-		int categoryId = this.getInt(request, "categoryId", 0);
+		int categoryId = BasicUtil.getInt("categoryId", 0);
 		String categoryTitle = request.getParameter("categoryTitle");
 		// 文章属性
 		mode.addAttribute("articleType", DictUtil.list("文章属性"));
@@ -234,8 +242,8 @@ public class ArticleAction extends BaseAction {
 		mode.addAttribute("isEditCategory", isEditCategory); // 新增状态
 		mode.addAttribute("columnType", columnType);
 		mode.addAttribute("categoryId", categoryId);
-		mode.addAttribute("articleImagesUrl", com.mingsoft.basic.constant.Const.UPLOAD_PATH+com.mingsoft.base.constant.Const.SEPARATOR
-				+BasicUtil.getAppId()+com.mingsoft.base.constant.Const.SEPARATOR);
+		mode.addAttribute("articleImagesUrl", uploadFloderPath+net.mingsoft.base.constant.Const.SEPARATOR
+				+BasicUtil.getAppId()+net.mingsoft.base.constant.Const.SEPARATOR);
 		// 添加一个空的article实体
 		ArticleEntity article = new ArticleEntity();
 		mode.addAttribute("article", article);
@@ -507,7 +515,7 @@ public class ArticleAction extends BaseAction {
 		// 如果_categoryId大于0表示是编辑封面栏目，应该先查询分类下面的唯一一篇文章
 		String categoryTitle = request.getParameter("categoryTitle");
 		// 板块id
-		int categoryId = this.getInt(request, "categoryId", 0);
+		int categoryId = BasicUtil.getInt("categoryId", 0);
 		ArticleEntity articleEntity = null;
 		int appId = BasicUtil.getAppId();
 		model.addAttribute("appId", appId);
