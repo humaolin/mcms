@@ -2,27 +2,34 @@
 <html>
 
 <head>
-    <meta charset="utf-8">
     <title>表格</title>
-    <script type="text/javascript" src="https://unpkg.com/vue@2.5.21/dist/vue.js"></script>
-    <!-- 引入样式 -->
-    <link rel="stylesheet" href="https://unpkg.com/element-ui/lib/theme-chalk/index.css">
-    <!-- 引入组件库 -->
-    <script src="https://unpkg.com/element-ui/lib/index.js"></script>
+    <!--#include virtual="head-file.ftl" -->
 </head>
 
 <body>
-    官方文档:http://element-cn.eleme.io/#/zh-CN/component/table
     <div id="app">
-        <el-container>
-        	<el-header>Header</el-header>
-            <el-table ref="multipleTable" :data="tableData3" tooltip-effect="dark" style="width: 100%" @selection-change="handleSelectionChange">
+        <el-header class="ms-header" height="50px">
+            <el-col :span="12">
+                <el-button type="primary" icon="el-icon-edit" size="mini" @click="submitForm('ruleForm')">新增</el-button>
+                <el-button type="danger" icon="el-icon-delete" size="mini" @click="resetForm('ruleForm')">删除</el-button>
+            </el-col>
+            <el-col :span="12" class="ms-tr">
+                <el-button size="mini" icon="el-icon-back" plain>返回</el-button>
+            </el-col>
+        </el-header>
+        <el-main class="ms-container">
+            <el-table ref="multipleTable" :data="tableData3" tooltip-effect="dark" @selection-change="handleSelectionChange">
                 <el-table-column type="selection" width="55"></el-table-column>
                 <el-table-column label="日期" width="120"><template slot-scope="scope">{{ scope.row.date }}</template></el-table-column>
-                <el-table-column prop="name" label="姓名" width="120"></el-table-column>
+                <el-table-column label="姓名" width="120">
+                    <template slot-scope="scope"><a :href="'from.ftl?id='+scope.row.name">{{ scope.row.name }}</a></span>
+                    </template>
+                </el-table-column>
                 <el-table-column prop="address" label="地址" show-overflow-tooltip></el-table-column>
             </el-table>
-        </el-container>
+            <el-pagination background layout="prev, pager, next" :total="total" class="ms-pagination" @current-change="page">
+            </el-pagination>
+        </el-main>
     </div>
 </body>
 
@@ -60,10 +67,26 @@ var bVue = new Vue({
             name: '王小虎',
             address: '上海市普陀区金沙江路 1518 弄'
         }],
-        multipleSelection: []
+        multipleSelection: [],
+        total: 100, //总记录数量
+        pageNo: 1 //当前页码
+
     },
     methods: {
+        //查询列表
+        list: function() {
+            //根据this.pageNo查询列表
+        },
+        //选中行，selection返回每一行选中行的对象
+        handleSelectionChange: function(selection) {
+            alert(JSON.stringify(selection));
+        },
+        //分页，pageNo新的页码
+        page: function(pageNo) {
+            this.pageNO = pageNo;
+            this.list();
 
+        }
     }
 })
 </script>

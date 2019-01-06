@@ -1,31 +1,18 @@
 <!DOCTYPE html>
 <html>
-
 <head>
-    <meta charset="utf-8">
-    <title>表格</title>
-    <script type="text/javascript" src="https://unpkg.com/vue@2.5.21/dist/vue.js"></script>
-    <!-- 引入样式 -->
-    <link rel="stylesheet" href="https://unpkg.com/element-ui/lib/theme-chalk/index.css">
-    <!-- 引入组件库 -->
-    <script src="https://unpkg.com/element-ui/lib/index.js"></script>
-    <link rel="stylesheet" href="./admin.css">
+    <title>表单</title>
+    <!--#include virtual="head-file.ftl" -->
 </head>
-<style type="text/css">
-
-
-</style>
 
 <body>
     <div id="app">
-        <el-header class="ms-header" height="50px">
-            <el-aside class="ms-fr ms-tr">
-                <el-button type="success" icon="el-icon-edit" size="mini" >保存</el-button>
-                <el-button size="mini" icon="el-icon-back" plain >返回</el-button>
-            </el-aside>
+        <el-header class="ms-header ms-tr" height="50px">
+            <el-button type="success" icon="el-icon-edit" size="mini" @click="submitForm('ruleForm')">保存</el-button>
+            <el-button @click="resetForm('ruleForm')" size="mini">重置</el-button>
+            <el-button size="mini" icon="el-icon-back" plain>返回</el-button>
         </el-header>
-        <el-container class="ms-container">
-             
+        <el-main class="ms-container">
             <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="100px" class="demo-ruleForm" size="mini">
                 <el-form-item label="活动名称" prop="name">
                     <el-input v-model="ruleForm.name"></el-input>
@@ -69,14 +56,9 @@
                 <el-form-item label="活动形式" prop="desc">
                     <el-input type="textarea" v-model="ruleForm.desc"></el-input>
                 </el-form-item>
-                <el-form-item>
-                    <el-button type="primary" @click="submitForm('ruleForm')">立即创建</el-button>
-                    <el-button @click="resetForm('ruleForm')">重置</el-button>
-                </el-form-item>
             </el-form>
-        </el-container>
+        </el-main>
     </div>
-   
 </body>
 
 </html>
