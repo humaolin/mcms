@@ -3,7 +3,7 @@
 
 <head>
     <title>表格</title>
-    <!--#include virtual="head-file.ftl" -->
+    <!--#include virtual="include/head-file.ftl" -->
 </head>
 
 <body>
