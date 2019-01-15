@@ -26,11 +26,8 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import java.util.Map.Entry;
-import java.util.Set;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -47,26 +44,26 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.alibaba.fastjson.JSONArray;
-import net.mingsoft.basic.action.BaseAction;
-import net.mingsoft.basic.biz.IColumnBiz;
-import net.mingsoft.basic.entity.ColumnEntity;
-import net.mingsoft.cms.biz.IArticleBiz;
-import net.mingsoft.cms.constant.ModelCode;
-import net.mingsoft.cms.constant.e.ColumnTypeEnum;
-import net.mingsoft.cms.entity.ArticleEntity;
-import net.mingsoft.cms.util.ArrysUtil;
-import net.mingsoft.mdiy.biz.IContentModelBiz;
-import net.mingsoft.mdiy.biz.IContentModelFieldBiz;
-import net.mingsoft.mdiy.entity.ContentModelEntity;
-import net.mingsoft.mdiy.entity.ContentModelFieldEntity;
 
 import net.mingsoft.base.entity.BaseEntity;
 import net.mingsoft.base.filter.DateValueFilter;
 import net.mingsoft.base.filter.DoubleValueFilter;
+import net.mingsoft.basic.action.BaseAction;
 import net.mingsoft.basic.bean.EUListBean;
+import net.mingsoft.basic.biz.IColumnBiz;
+import net.mingsoft.basic.entity.ColumnEntity;
+import net.mingsoft.basic.util.ArrysUtil;
 import net.mingsoft.basic.util.BasicUtil;
 import net.mingsoft.basic.util.FileUtil;
 import net.mingsoft.basic.util.StringUtil;
+import net.mingsoft.cms.biz.IArticleBiz;
+import net.mingsoft.cms.constant.ModelCode;
+import net.mingsoft.cms.constant.e.ColumnTypeEnum;
+import net.mingsoft.cms.entity.ArticleEntity;
+import net.mingsoft.mdiy.biz.IContentModelBiz;
+import net.mingsoft.mdiy.biz.IContentModelFieldBiz;
+import net.mingsoft.mdiy.entity.ContentModelEntity;
+import net.mingsoft.mdiy.entity.ContentModelFieldEntity;
 import net.mingsoft.mdiy.util.DictUtil;
 import net.mingsoft.mdiy.util.ParserUtil;
 
@@ -117,21 +114,6 @@ public class ArticleAction extends BaseAction {
 	 */
 	private static final int checkBox = 11;
 
-	/**
-	 * 获取文章属性
-	 * 
-	 * @return
-	 */
-	public List<Map.Entry<String, String>> articleType() {
-		Map<String, String> map = getMapByProperties(net.mingsoft.cms.constant.Const.ARTICLE_ATTRIBUTE_RESOURCE);
-		Set<Entry<String, String>> set = map.entrySet();
-		List<Map.Entry<String, String>> articleType = new ArrayList<Map.Entry<String, String>>();
-		for (Iterator<Entry<String, String>> it = set.iterator(); it.hasNext();) {
-			Map.Entry<String, String> entry = (Map.Entry<String, String>) it.next();
-			articleType.add(entry);
-		}
-		return articleType;
-	}
 
 	/**
 	 * 加载页面显示所有文章信息
