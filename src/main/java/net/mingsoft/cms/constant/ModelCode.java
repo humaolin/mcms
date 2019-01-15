@@ -19,9 +19,9 @@ The MIT License (MIT) * Copyright (c) 2016 铭飞科技(mingsoft.net)
  * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package com.mingsoft.cms.constant;
+package net.mingsoft.cms.constant;
 
-import com.mingsoft.base.constant.e.BaseEnum;
+import net.mingsoft.base.constant.e.BaseEnum;
 
 public enum ModelCode implements BaseEnum{
 	/**
