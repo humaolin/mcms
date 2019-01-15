@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh">
  <head>
-<#include "${managerViewPath}/include/macro.ftl"/>
-<#include "${managerViewPath}/include/meta.ftl"/>
+<#include "/include/macro.ftl"/>
+<#include "/include/meta.ftl"/>
 </head>
 <body class="over-hide">
 <@ms.content>
@@ -36,7 +36,7 @@ function getZtreeId(event,treeId,treeNode){
 		//判断该单篇栏目是否存在文章
 		$.ajax({ 
 			type: "POST", 
-			url: base+"${baseManager}/cms/article/"+treeNode.categoryId+"/queryColumnArticle.do",
+			url: "${managerPath}/cms/article/"+treeNode.categoryId+"/queryColumnArticle.do",
 			dataType:"json",
 			success: function(msg){
 				if (msg.result) {

@@ -41,8 +41,8 @@
 
 	<!-- freemarker的配置 -->
 	<bean id="freemarkerConfig"
-		class="com.mingsoft.basic.configurer.ShiroTagFreeMarkderConfigurer">
-		<property name="templateLoaderPath" value="/" />
+		class="net.mingsoft.basic.configurer.ShiroTagFreeMarkderConfigurer">
+		<property name="templateLoaderPath" value="${ms.manager.view-path}" />
 		<property name="defaultEncoding" value="utf-8" />
 		<property name="freemarkerSettings">
 			<props>
@@ -51,7 +51,7 @@
 				<prop key="datetime_format">yyyy-MM-dd</prop>
 				<prop key="date_format">yyyy-MM-dd</prop>
 				<prop key="number_format">#.##</prop>
-				<prop key="auto_import">${managerViewPath}/include/macro.ftl as ms</prop>
+				<prop key="auto_import">/include/macro.ftl as ms</prop>
 			</props>
 		</property>
 	</bean>

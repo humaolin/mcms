@@ -106,7 +106,7 @@
 			<@ms.notify msg="不能选择父级栏目" />
 			return false;
 		}
-		location.href = base+"${baseManager}/cms/article/add.do?categoryId=${categoryId?default(0)}&modelId=${Session.model_id_session?default(0)}&categoryTitle=${categoryTitle?default('')}"; 
+		location.href = "${managerPath}/cms/article/add.do?categoryId=${categoryId?default(0)}&modelId=${Session.model_id_session?default(0)}&categoryTitle=${categoryTitle?default('')}"; 
 	});	
 	//点击重置按钮
 	$(".reset").click(function(){
@@ -128,7 +128,7 @@
 		var rows = $("#articleListTable").bootstrapTable("getSelections");
 		if(rows!=""){
 			$.ajax({
-				url:base+"${baseManager}/cms/article/delete.do",
+				url:"${managerPath}/cms/article/delete.do",
 				type:'post',
 				dataType:'json',
 				data:JSON.stringify(rows),

@@ -41,11 +41,11 @@
 	<mvc:interceptors>
 		<mvc:interceptor>
 			<mvc:mapping path="/**" />
-			<bean class="com.mingsoft.basic.interceptor.ActionInterceptor" />
+			<bean class="net.mingsoft.basic.interceptor.ActionInterceptor" />
 		</mvc:interceptor>
 		<mvc:interceptor>
 			<mvc:mapping path="/people/**" />
-			<bean class="com.mingsoft.people.interceptor.ActionInterceptor" />
+			<bean class="net.mingsoft.people.interceptor.ActionInterceptor" />
 		</mvc:interceptor>
 	</mvc:interceptors>
 	
