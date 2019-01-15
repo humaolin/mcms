@@ -188,7 +188,7 @@ $(function(){
 		   			    }else{
 		   			    	var dataId = obj.resultData;
 		   			    	if(dataId!=""){
-		   			    		location.href = base+"${baseManager}/cms/article/"+dataId+"/edit.do";
+		   			    		location.href = "${managerPath}/cms/article/"+dataId+"/edit.do";
 		   			    	}
 		   			    };
 		   			    $("#saveUpdate").button('reset');
