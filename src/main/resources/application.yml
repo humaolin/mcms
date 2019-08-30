@@ -10,9 +10,10 @@ ms:
  manager: 
   path: /ms
   view-path: /WEB-INF/manager
-  
- upload: 
-   path: /upload 
+
+ upload:
+   path: /upload
+   mapping: upload/**
    denied: .exe,.jsp
    allowed: jpg
    max-size: 1
