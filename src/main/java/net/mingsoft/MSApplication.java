@@ -10,9 +10,9 @@ import springfox.documentation.swagger2.annotations.EnableSwagger2;
 
  
 @SpringBootApplication
-@ComponentScan(basePackages = {"net.mingsoft"})
+@ComponentScan(basePackages = {"net.mingsoft","cn.com.dfpv"})
 @MapperScan(basePackages={"**.dao"})
-@ServletComponentScan(basePackages = {"net.mingsoft"})
+@ServletComponentScan(basePackages = {"net.mingsoft","cn.com.dfpv"})
 public class MSApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(MSApplication.class, args);
