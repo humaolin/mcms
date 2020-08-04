@@ -4,7 +4,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
 
-@SpringBootApplication(scanBasePackages={"net.mingsoft"})
+@SpringBootApplication(scanBasePackages={"net.mingsoft","cn.com.dfpv"})
 public class MSServletInitializer extends SpringBootServletInitializer {
 
 	@Override

@@ -46,8 +46,10 @@ public class DruidConfig {
     public JdkRegexpMethodPointcut druidStatPointcut() {
         JdkRegexpMethodPointcut druidStatPointcut = new JdkRegexpMethodPointcut();
         String patterns = "net.mingsoft.*.biz.*";
+        String patterns2 = "cn.com.dfpv.*.biz.*";
         // 可以set多个
         druidStatPointcut.setPatterns(patterns);
+        druidStatPointcut.setPatterns(patterns2);
         return druidStatPointcut;
     }
 

@@ -4,3 +4,5 @@
 /.*
 .project
 head-file.ftl
+*.iml
+*.log

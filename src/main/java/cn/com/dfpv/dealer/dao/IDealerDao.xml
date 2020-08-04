@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.com.dfpv.dealer.dao.IDealerDao">
+
+	<resultMap id="resultMap" type="cn.com.dfpv.dealer.entity.DealerEntity">
+			<id column="id" property="id" /><!--编号 -->
+				<result column="dealer_name" property="dealerName" /><!--经销商名称 -->
+				<result column="dealer_code" property="dealerCode" /><!--经销商编码 -->
+				<result column="car_model" property="carModel" /><!--在售车型 -->
+				<result column="dealer_type" property="dealerType" /><!--经销商类型 -->
+				<result column="dealer_level" property="dealerLevel" /><!--经销商级别 -->
+				<result column="dealer_phone" property="dealerPhone" /><!--联系电话 -->
+				<result column="service_phone" property="servicePhone" /><!--服务热线 -->
+				<result column="province_id" property="provinceId" /><!--省份 -->
+				<result column="city_id" property="cityId" /><!--城市 -->
+				<result column="dealer_address" property="dealerAddress" /><!--地址 -->
+				<result column="dealer_location" property="dealerLocation" /><!--坐标 -->
+				<result column="status" property="status" /><!--状态 -->
+				<result column="create_by" property="createBy" /><!--创建人 -->
+				<result column="create_date" property="createDate" /><!--创建时间 -->
+				<result column="update_by" property="updateBy" /><!--修改人 -->
+				<result column="update_date" property="updateDate" /><!--修改时间 -->
+				<result column="del" property="del" /><!--删除标记 -->
+	</resultMap>
+
+	<!--保存-->
+	<insert id="saveEntity" useGeneratedKeys="true" keyProperty="id"
+			parameterType="cn.com.dfpv.dealer.entity.DealerEntity" >
+		insert into dfpv_dealer
+		<trim prefix="(" suffix=")" suffixOverrides=",">
+				<if test="dealerName != null ">dealer_name,</if>
+				<if test="dealerCode != null ">dealer_code,</if>
+				<if test="carModel != null ">car_model,</if>
+				<if test="dealerType != null ">dealer_type,</if>
+				<if test="dealerLevel != null">dealer_level,</if>
+				<if test="dealerPhone != null ">dealer_phone,</if>
+				<if test="servicePhone != null ">service_phone,</if>
+				<if test="provinceId != null ">province_id,</if>
+				<if test="cityId != null ">city_id,</if>
+				<if test="dealerAddress != null ">dealer_address,</if>
+				<if test="dealerLocation != null ">dealer_location,</if>
+				<if test="status != null">status,</if>
+				<if test="createBy &gt; 0">create_by,</if>
+				<if test="createDate != null">create_date,</if>
+				<if test="updateBy &gt; 0">update_by,</if>
+				<if test="updateDate != null">update_date,</if>
+				<if test="del != null">del,</if>
+		</trim>
+		<trim prefix="values (" suffix=")" suffixOverrides=",">
+				<if test="dealerName != null ">#{dealerName},</if>
+				<if test="dealerCode != null ">#{dealerCode},</if>
+				<if test="carModel != null ">#{carModel},</if>
+				<if test="dealerType != null ">#{dealerType},</if>
+				<if test="dealerLevel != null">#{dealerLevel},</if>
+				<if test="dealerPhone != null ">#{dealerPhone},</if>
+				<if test="servicePhone != null ">#{servicePhone},</if>
+				<if test="provinceId != null ">#{provinceId},</if>
+				<if test="cityId != null ">#{cityId},</if>
+				<if test="dealerAddress != null ">#{dealerAddress},</if>
+				<if test="dealerLocation != null ">#{dealerLocation},</if>
+				<if test="status != null">#{status},</if>
+				<if test="createBy &gt; 0">#{createBy},</if>
+				<if test="createDate != null">#{createDate},</if>
+				<if test="updateBy &gt; 0">#{updateBy},</if>
+				<if test="updateDate != null">#{updateDate},</if>
+				<if test="del != null">#{del},</if>
+		</trim>
+	</insert>
+
+		<!--更新-->
+		<update id="updateEntity" parameterType="cn.com.dfpv.dealer.entity.DealerEntity">
+			update dfpv_dealer
+			<set>
+				<if test="dealerName != null ">dealer_name=#{dealerName},</if>
+				<if test="dealerCode != null ">dealer_code=#{dealerCode},</if>
+				<if test="carModel != null ">car_model=#{carModel},</if>
+				<if test="dealerType != null ">dealer_type=#{dealerType},</if>
+				<if test="dealerLevel != null">dealer_level=#{dealerLevel},</if>
+				<if test="dealerPhone != null ">dealer_phone=#{dealerPhone},</if>
+				<if test="servicePhone != null ">service_phone=#{servicePhone},</if>
+				<if test="provinceId != null ">province_id=#{provinceId},</if>
+				<if test="cityId != null ">city_id=#{cityId},</if>
+				<if test="dealerAddress != null ">dealer_address=#{dealerAddress},</if>
+				<if test="dealerLocation != null ">dealer_location=#{dealerLocation},</if>
+				<if test="status != null">status=#{status},</if>
+				<if test="createBy &gt; 0">create_by=#{createBy},</if>
+				<if test="createDate != null">create_date=#{createDate},</if>
+				<if test="updateBy &gt; 0">update_by=#{updateBy},</if>
+				<if test="updateDate != null">update_date=#{updateDate},</if>
+				<if test="del != null">del=#{del},</if>
+			</set>
+			where id = #{id}
+		</update>
+
+		<!--根据id获取-->
+		<select id="getEntity" resultMap="resultMap" parameterType="int">
+			select * from dfpv_dealer where id=#{id}
+		</select>
+
+		<!--根据实体获取-->
+		<select id="getByEntity" resultMap="resultMap" parameterType="cn.com.dfpv.dealer.entity.DealerEntity">
+			select * from dfpv_dealer
+			<where>
+				<if test="dealerName != null and dealerName != ''">and dealer_name=#{dealerName}</if>
+				<if test="dealerCode != null and dealerCode != ''">and dealer_code=#{dealerCode}</if>
+				<if test="carModel != null and carModel != ''">and car_model=#{carModel}</if>
+				<if test="dealerType != null and dealerType != ''">and dealer_type=#{dealerType}</if>
+				<if test="dealerLevel != null"> and dealer_level=#{dealerLevel} </if>
+				<if test="dealerPhone != null and dealerPhone != ''">and dealer_phone=#{dealerPhone}</if>
+				<if test="servicePhone != null and servicePhone != ''">and service_phone=#{servicePhone}</if>
+				<if test="provinceId != null and provinceId != ''">and province_id=#{provinceId}</if>
+				<if test="cityId != null and cityId != ''">and city_id=#{cityId}</if>
+				<if test="dealerAddress != null and dealerAddress != ''">and dealer_address=#{dealerAddress}</if>
+				<if test="dealerLocation != null and dealerLocation != ''">and dealer_location=#{dealerLocation}</if>
+				<if test="status != null"> and status=#{status} </if>
+				<if test="createBy &gt; 0"> and create_by=#{createBy} </if>
+				<if test="createDate != null"> and create_date=#{createDate} </if>
+				<if test="updateBy &gt; 0"> and update_by=#{updateBy} </if>
+				<if test="updateDate != null"> and update_date=#{updateDate} </if>
+				<if test="del != null"> and del=#{del} </if>
+			</where>
+			limit 0,1
+		</select>
+
+
+		<!--删除-->
+		<delete id="deleteEntity" parameterType="int">
+			delete from dfpv_dealer  where id=#{id}
+		</delete>
+
+		<!--批量删除-->
+		<delete id="delete" >
+			delete from dfpv_dealer
+			<where>
+				id  in <foreach collection="ids" item="item" index="index"
+										 open="(" separator="," close=")">#{item}</foreach>
+			</where>
+		</delete>
+		<!--查询全部-->
+		<select id="queryAll" resultMap="resultMap">
+			select * from dfpv_dealer order by id desc
+		</select>
+	<!--条件查询-->
+	<select id="query" resultMap="resultMap">
+		select * from dfpv_dealer
+		<where>
+			<if test="dealerName != null and dealerName != ''"> and dealer_name=#{dealerName}</if>
+			<if test="dealerCode != null and dealerCode != ''"> and dealer_code=#{dealerCode}</if>
+			<if test="carModel != null and carModel != ''"> and car_model=#{carModel}</if>
+			<if test="dealerType != null and dealerType != ''"> and dealer_type=#{dealerType}</if>
+			<if test="dealerLevel != null"> and dealer_level=#{dealerLevel} </if>
+			<if test="dealerPhone != null and dealerPhone != ''"> and dealer_phone=#{dealerPhone}</if>
+			<if test="servicePhone != null and servicePhone != ''"> and service_phone=#{servicePhone}</if>
+			<if test="provinceId != null and provinceId != ''"> and province_id=#{provinceId}</if>
+			<if test="cityId != null and cityId != ''"> and city_id=#{cityId}</if>
+			<if test="dealerAddress != null and dealerAddress != ''"> and dealer_address=#{dealerAddress}</if>
+			<if test="dealerLocation != null and dealerLocation != ''"> and dealer_location=#{dealerLocation}</if>
+			<if test="status != null"> and status=#{status} </if>
+			<if test="createBy &gt; 0"> and create_by=#{createBy} </if>
+			<if test="createDate != null"> and create_date=#{createDate} </if>
+			<if test="updateBy &gt; 0"> and update_by=#{updateBy} </if>
+			<if test="updateDate != null"> and update_date=#{updateDate} </if>
+			<if test="del != null"> and del=#{del} </if>
+			<include refid="net.mingsoft.base.dao.IBaseDao.sqlWhere"></include>
+		</where>
+		order by id desc
+	</select>
+
+</mapper>
