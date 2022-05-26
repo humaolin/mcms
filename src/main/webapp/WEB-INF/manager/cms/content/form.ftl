@@ -153,6 +153,9 @@
                                             :disabled="false"
                                             controls-position="">
                                     </el-input-number>
+                                    <div class="ms-form-tip">
+                                        需要使用 orderby="sort"
+                                    </div>
                                 </el-form-item>
                             </el-col>
                         </el-row>
