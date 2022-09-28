@@ -12,8 +12,6 @@
     <artifactId>ms-mcms</artifactId>
     <version>5.2.9</version>
     <name>${project.groupId}:${project.artifactId}</name>
-    <!-- 打包war包，注意不启用(resources》resource》excludes的配置并注释掉maven-assembly-plugin 插件配置 -->
-    <!--<packaging>war</packaging>-->
     <properties>
         <java.version>1.8</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
