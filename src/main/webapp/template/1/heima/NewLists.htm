@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <title>{ms:global.name/}</title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="stylesheet" type="text/css" href="{ms:global.host/}/{ms:global.style/}/css/activity.css">
+    <link rel="stylesheet" type="text/css" href="{ms:global.host/}/{ms:global.style/}/css/common.css">
+	<link rel="stylesheet" type="text/css" href="{ms:global.host/}/{ms:global.style/}/css/module.css">
+	<link rel="stylesheet" type="text/css" href="{ms:global.host/}/{ms:global.style/}/css/activity-details.css">
+    <script type="text/javascript" src="{ms:global.host/}/{ms:global.style/}/js/jquery-1.11.2.js"></script>
+    <script type="text/javascript" src="{ms:global.host/}/{ms:global.style/}/js/activity-details.js"></script>
+    <script type="text/javascript" src="{ms:global.host/}/{ms:global.style/}/js/jquery-1.9.1.js"></script>
+</head>
+<body>
+<!--header-->
+<#include "head.htm">
+    <div class="activity-details">
+        <div class="activity-left left-content">
+            <ul class="choose-type">
+                <li class="choice-box">
+                    <ul class="your-choice">
+                        <li class="about-what-first">您已选择：</li>
+                    </ul>
+                </li>
+                <li class="industry-box">
+                    <ul class="industry">
+                        <li class="about-what-third">行业：</li>
+                        <li><a href="javascript:void(0);" class="click-state-box">全部</a></li>
+                        <li><a href="javascript:void(0);">TMT</a></li>
+                        <li><a href="javascript:void(0);">医疗健康行业</a></li>
+                        <li><a href="javascript:void(0);">软件与信息服务</a></li>
+                        <li><a href="javascript:void(0);">文化与创意行业</a></li>
+                        <li><a href="javascript:void(0);">智能硬件行业</a></li>
+                        <li><a href="javascript:void(0);">教育行业</a></li>
+                        <li><a href="javascript:void(0);">电商行业</a></li>
+                        <li><a href="javascript:void(0);">旅游行业</a></li>
+                        <li><a href="javascript:void(0);">新农业</a></li>
+                        <li><a href="javascript:void(0);">互联网金融行业</a></li>
+                        <li><a href="javascript:void(0);">游戏</a></li>
+                        <li><a href="javascript:void(0);">汽车后市场行业</a></li>
+                        <li><a href="javascript:void(0);">企业级服务行业</a></li>
+                        <li><a href="javascript:void(0);">数据服务行业</a></li>                           
+                    </ul>
+                </li>
+                <li class="line"></li>
+                <li class="city-box">
+                    <ul class="city">
+                        <li class="about-what-second">地域：</li>
+                        <li><a href="javascript:void(0);" class="click-state-box">全部</a></li>				
+                        <li><a href="javascript:void(0);">北京</a></li>				 
+                        <li><a href="javascript:void(0);">上海</a></li>
+                        <li><a href="javascript:void(0);">天津</a></li>				
+                        <li><a href="javascript:void(0);">重庆</a></li>				
+                        <li><a href="javascript:void(0);">南京</a></li>				 
+                        <li><a href="javascript:void(0);">义乌</a></li>
+                        <li><a href="javascript:void(0);">杭州</a></li>
+                        <li><a href="javascript:void(0);">苏南</a></li>					 
+                        <li><a href="javascript:void(0);">广州</a></li>					 
+                        <li><a href="javascript:void(0);">深圳</a></li>
+                        <li><a href="javascript:void(0);">福州</a></li>
+                        <li><a href="javascript:void(0);">成都</a></li> 
+                        <li><a href="javascript:void(0);">西安</a></li>
+                        <li><a href="javascript:void(0);">武汉</a></li>
+                        <li><a href="javascript:void(0);">长沙</a></li>
+                        <li><a href="javascript:void(0);">合肥</a></li>
+                        <li><a href="javascript:void(0);">青岛</a></li>
+                        <li><a href="javascript:void(0);">太原</a></li>
+                        <li><a href="javascript:void(0);">其他</a></li>
+                    </ul>
+                </li>   
+                <li class="apply-state-box">
+                    <ul class="apply-state">
+                        <li class="about-what-forth">报名状态：</li>
+                        <li><a href="#" class="click-state-box">全部</a></li>
+                        <li><a href="#">正在报名</a></li>
+                        <li><a href="#">报名结束</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <ul class="activities">
+                <li class="outer-box">
+                    <ul>
+            			{ms:arclist size=5 titlelen=12  ispaging=true}
+            			<li data-id="152131">
+                            <div class="inner-box">
+                                <a href="{ms:global.url/}[field.link/]" class="img">
+                                    <img src={ms:global.host/}[field.litpic/]  width="237" height="171">
+                                </a>
+                                <h4>
+                                    <a href="{ms:global.url/}[field.link/]" title="[field.title/]">[field.title/]</a>
+                                </h4>
+                                <div class="date">[field.date?string("yyyy-mm-dd")/]</div>
+                                <div class="address">
+                                    [field.author/]                                </div>
+                                <a class="founder-member">
+	                                 <img alt="" title="铭飞科技" src="{ms:global.host/}/{ms:global.style/}/images/nohead.jpg">
+	                                  [field.source/]
+                                </a>
+                                <a href="{ms:global.url/}[field.link/]" onclick="activitysign(152131)" id="disabled-apply" class="enter-activitiesy enter">
+                                    报名结束                                
+                                </a>
+                            </div>
+                        </li>
+            			{/ms:arclist}
+                    </ul>
+                </li>
+            </ul>
+            <div class="article-search-tag clearfix center mt-50 mb-20">
+                <ul class="clearfix f14 center ">
+                    <li><a href="{ms:global.url/}/{ms:page.index/}" class="prev disable">首页</a></li>
+                    <li><a href="{ms:global.url/}/{ms:page.pre/}" class="prev disable">上一页</a></li>
+                    <li><a href="{ms:global.url/}/{ms:page.next/}" class="next">下一页</a></li>
+                    <li><a href="{ms:global.url/}/{ms:page.last/}" class="next">最末页</a></li>                 
+                </ul>
+            </div>
+        </div>
+        <div class="right-content">
+            <div class="activity-prime"> 
+                <h2> 
+                     <span>活动</span>回顾 
+                </h2> 
+                <ul> 
+                	{ms:arclist size=3 titlelen=12 typeid=37}
+                    <li>
+                        <a href="{ms:global.url/}[field.link/]" class="img"><img src={ms:global.host/}[field.litpic/] width="237" height="171"></a>   
+                        <h4>
+                            <a href="{ms:global.url/}[field.link/]">[field.title/]</a>
+                        </h4>
+                        <div class="date">[field.date?string("yyyy-mm-dd")/]</div>
+                        <a class="founder-member">
+                          <img src="{ms:global.host/}/{ms:global.style/}/images/nohead.jpg">[field.source/]
+                        </a>
+                        <a href="{ms:global.url/}[field.link/]" class="apply-second">
+                            查看详情
+                        </a>
+                    </li>
+                    {/ms:arclist}
+                 </ul> 
+             </div> 
+        </div>
+    </div>
+<#include "foot.htm"> 
+</body>
+</html>
+<script>
+    $(function(){
+        if($(".activities > .outer-box > ul > li").length == 0){
+            $(".article-search-tag").remove();
+        }
+    })
+</script>

@@ -1,0 +1,63 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+    <head>
+        <meta charset="utf-8">
+        <title>{ms:global.name/}</title>
+        <meta name="keywords" content="{ms:global.keyword/}" />
+        <link rel="stylesheet" type="text/css" href="{ms:global.host/}/{ms:global.style/}/css/common.css" >
+        <link rel="stylesheet" type="text/css" href="{ms:global.host/}/{ms:global.style/}/css/module.css" >
+        <link rel="stylesheet" type="text/css" href="{ms:global.host/}/{ms:global.style/}/css/article.css" >
+        <link rel="stylesheet" type="text/css" href="{ms:global.host/}/{ms:global.style/}/css/new-index.css" >
+        <link rel="stylesheet" type="text/css" href="{ms:global.host/}/{ms:global.style/}/css/popup.css" >          
+        <script type="text/javascript" src="{ms:global.host/}/{ms:global.style/}/js/jquery-1.9.1.js"></script>    
+        <script type="text/javascript" src="{ms:global.host/}/{ms:global.style/}/js/config.js" ></script>
+        <script type="text/javascript" src="{ms:global.host/}/{ms:global.style/}/js/popup.js" ></script>
+    </head>
+<body>
+<!--header-->
+<#include "head.htm"> 
+<!--content-->
+<div class="column w-1200 center mt-20 clearfix pb-60">
+    <!--文章分类-->
+    <div class="article-details-crumb clearfix w-per100 f12">
+        <span><a href={ms:global.host/} >首页</a></span>&gt;
+        <span><a href="" >浏览</a></span>&gt;
+            <span><a href="{ms:field.typelink/}" >{ms:field.typetitle/}</a></span>&gt;
+        <span><a href="{ms:field.link/}">{ms:field.title/}</a></span>
+    </div>
+    <!--文章内容-->
+    <div class="col-l-main f-l w-870">
+        <h1 class="f34 mt-50" style="height:auto">{ms:field.title/}</h1>
+        <!--文章信息-->
+        <div class="clearfix mt-25 pb-15 article-details-info">
+            <div class="article-details-user clearfix mr-15">
+                <span class="f13">作者：{ms:field.author/}</span>
+            </div>
+            <span class="new-article-time"></span>
+            <span class="mr-15">{ms:field.date?string("yyyy-MM-dd")/}</span>
+            <label><span>来源：</span><span class="article-iheima">{ms:field.source/}</span></label>
+        </div>
+        <div class="article-details-tag clearfix mt-15 f13"></div>            
+        <!--文章简介-->
+        <div class="article-details-summary f14 mt-25">
+            <p>{ms:field.descrip/}</p>
+        </div>
+        <!--文章正文-->
+        <div class="article-details-content article-content">
+          {ms:field.content/}
+        </div>
+    </div>
+    <#include "right.htm"> 
+</div>
+<!--文章详情页面公用足部-->
+<#include "foot.htm"> 
+<script type="text/javascript">
+	$(".article-details-tag span").each(function() {
+	   var a = $(this).text();
+	   if(a==""){
+		   $(this).hide();
+	   }	
+	})
+</script>
+</body>
+</html>

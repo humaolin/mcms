@@ -1,0 +1,20 @@
+<div class="col-r-extra f-r w-300">
+    <!--热门文章-->
+	<div class="article-hot clearfix mt-20">
+        <h2 class="f24"><span>热门</span>文章</h2>
+        <ul>
+            <!-- 列表页热门文章 -->
+            {ms:arclist size=5 orderby=hit typeid=26}
+            <li class="clearfix">
+            	<div class="f-l">
+            	    <a href="{ms:global.url/}[field.link/]"  class="f-l" target='_blank'><img src={ms:global.host/}[field.litpic/]  alt="[field.title/]" title="[field.title/]"></a>
+            	</div>
+            	<div class="f-l text_right">
+            		<h3 class="f14"><a href="{ms:global.url/}[field.link/]"  target='_blank'>榜单：[field.title/] </a></h3>
+            		<span class="hot-article-time f-l f13">[field.date?string("yyyy-mm-dd")/]</span>
+            	</div>
+            </li>
+            {/ms:arclist}
+        </ul>
+    </div>	
+</div>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<script id="allmobilize" charset="utf-8" src="http://localhost:8080//template/1/heima/js/allmobilize.min.js" ></script>
+	<meta charset="utf-8">
+	<title>小胖学铭飞MCms(5.2.9)</title>
+	<meta name="keywords" content="小胖学铭飞MCMS" />
+	<meta name="description" content="小胖学铭飞MCMS" />
+	<link rel="stylesheet" type="text/css" href="http://localhost:8080//template/1/heima/css/common.css" >
+	<link rel="stylesheet" type="text/css" href="http://localhost:8080//template/1/heima/css/module.css" >
+	<link rel="stylesheet" type="text/css" href="http://localhost:8080//template/1/heima/css/new-index.css" >
+	<link rel="stylesheet" type="text/css" href="http://localhost:8080//template/1/heima/css/new-register.css" >
+	<script type="text/javascript" src="http://localhost:8080//template/1/heima/js/jquery.js" ></script>
+	<script type="text/javascript" src="http://localhost:8080//template/1/heima/js/jquery.SuperSlide.2.1.1.js" ></script>
+</head>
+<body>
+<!--header-->
+<header class="w-1200 center">
+    <a href=http://localhost:8080/ ><img style="margin-top: 30px;margin-bottom: 17px;" src="http://localhost:8080//template/1/heima/images/logo.png"  alt="铭飞科技" title="铭飞科技"></a>
+    <div class="f-r header-search">
+        <form id="searchDataForm" action="/html/1549/1/search.do" method="post">
+            <input type="search" id="head_wd"  name="basic_title" placeholder="请输入要搜索的文章标题／关键字" value="" />    
+            <input type="submit" value="" >
+        </form>
+    </div>
+    <script>
+    $(function(){
+        $("#searchDataForm").submit(function(){
+        var tt = $("#head_wd").val();
+            if(!(tt.length)){
+                return false;
+            }
+        })
+    });
+    </script>
+</header>
+<!--navigation-->
+<nav class="top-nav mb-30">
+  <div class="w-1200 center">
+  	<ul id="nav_ul">
+      <li>
+          <a href=http://localhost:8080/ >首页</a>
+      </li>
+    	<li>
+    		<a href="http://localhost:8080/html/heima/26/index.html" >浏览</a>
+            <ul>
+                <li><a href="http://localhost:8080/html/heima/27/index.html" >资讯</a></li>
+                <li><a href="http://localhost:8080/html/heima/28/index.html"  >观点</a></li>
+                <li><a href="http://localhost:8080/html/heima/29/index.html"  >项目</a></li>
+                <li><a href="http://localhost:8080/html/heima/26index.html"  >方法论</a></li>
+            </ul>
+    	</li>	
+    	<li>
+    		<a href="http://localhost:8080/html/heima/24/index.html">活动</a>
+    	</li>
+    	<li>
+    		<a href="http://localhost:8080/html/heima/37/index.html"  >杂志</a>
+    	</li>
+      <li>
+          <a href="http://localhost:8080/html/heima/48/index.html">牛投</a>
+      </li>
+      <li>
+          <a href="http://localhost:8080/html/heima/49/index.html">i代言</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+<script>
+    //页面跳转导航栏样式保留
+    $(document).ready(function(){  
+       $("#nav_ul li a").each(function(){  
+            $this = $(this);  
+            if($this[0].href==String(window.location)){  
+                $this.parent("li").addClass();  
+                $this.css("background-color","#555");  
+                $this.css("border-bottom","#db6d4b solid 3px"); 
+                $this.css("height","40px"); 
+            }  
+       });  
+    });
+</script>
+<!--首页幻灯-->
+<div id="demo1" class="picBtnTop center">
+	<div class="hd">
+		<ul>
+		</ul>
+	</div>
+	<div class="bd">
+		<ul>
+		</ul>
+	</div>
+</div>
+<!--content-->
+<div class="column w-1200 center mt-30 clearfix pb-60">
+	<!--最新文章-->
+	<div class="col-l-main f-l list_item">
+		<h2><span>最新</span>文章</h2>
+		<ul class="clearfix">
+			<!--请复制以下部分-->
+		</ul>
+		<!--查看更多-->
+        <div class="new-article-more-a" style='margin-top:30px'>
+        	<a href="http://localhost:8080/html/heima/37/index.html" >查看更多</a>
+    	</div>
+	</div>
+	<!--右侧广告辅栏-->
+	<div class="col-r-extra f-r w-300">
+		<!--最新杂志-->
+		<div class="new-mag clearfix">
+			<img src="http://localhost:8080//template/1/heima/images/gk.png"/>
+		</div>
+		<div style='height:20px;clear:both'></div>
+		<!--热门文章-->
+		<div class="hot-article mt-20 clearfix">
+			<h2 class="f24"><span>热门</span>文章</h2>
+			<ul>
+				<!-- 列表页热门文章 -->
+			</ul>
+		</div>
+		<!--ad-->
+        <div class="col-r-ad">
+        	<div style='height:20px;clear:both'></div>
+    		<div style='height:20px;clear:both'></div>		        	
+        	<div style='height:20px;clear:both'></div>	        	
+        </div>
+		<!--ad-->
+        <div class="col-r-ad">
+        	<div style='clear:both'></div>
+        	<div style='height:20px;clear:both'></div>		        	
+        	<div style='height:20px;clear:both'></div>      	
+        	<div style='height:20px;clear:both'></div>    	
+        	<div style='height:20px;clear:both'></div>
+        </div>
+	</div>
+</div>
+<!--小胖学铭飞MCms(5.2.9)网站底部-->
+<!--footer-->
+<style>
+.friend-links li a{color:#919191;}
+.erweima{position: absolute;right: 224px;top: -49px;display: none;}
+</style>
+<!--底部导航-->
+<nav class="bottom-nav w-per100 f14 clearfix">
+    <ul class="center w-814">
+        <li><a href="javascript:void(0);" >站点地图</a></li>
+        <li><a href="http://localhost:8080/html/heima/19/index.html" >关于我们</a></li>
+        <li><a href="http://localhost:8080/html/heima/19/index.html" >招聘信息</a></li>
+        <li><a href="javascript:void(0);" >意见反馈</a></li>
+        <li><a href="http://localhost:8080/html/heima/25/index.html" >免责声明</a></li>
+        <li><a href="javascript:void(0);"  target='_blank'>《创业家》杂志订阅</a></li>
+    </ul>
+</nav>
+<footer>
+    <div class="w-1200 footer-guild clearfix center">
+        <div class="f-l mt-35 w-800">
+            <h2 class="f20">合作机构</h2>
+            <div class="friend-links mt-20">
+                <ul class="friend-links-txt f14 clearfix">
+                    <li><a href="javascript:void(0);" >腾讯财经</a></li>
+                    <li><a href="javascript:void(0);" >搜狐IT</a></li>
+                    <li><a href="javascript:void(0);" >网易科技</a></li>
+                    <li><a href="javascript:void(0);" >凤凰科技</a></li>
+                    <li><a href="javascript:void(0);" >钛媒体</a></li>
+                    <li><a href="javascript:void(0);" >虎嗅网</a></li>
+                    <li><a href="javascript:void(0);" >一财网</a></li>
+                    <li><a href="javascript:void(0);" >站长之家</a></li>
+                    <li><a href="javascript:void(0);" >科技大赛</a></li>
+                    <li><a href="javascript:void(0);" >品途网</a></li>
+                    <li><a href="javascript:void(0);" >雷锋网</a></li>
+                    <li><a href="javascript:void(0);" >趣火星</a></li>
+                    <li><a href="javascript:void(0);" >智东西</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="f-r w-240 mt-55">
+            <div class="iheima-share center mt-20 cf" style="padding-left:30px;position: relative;">
+                <img class="erweima" src="http://localhost:8080//template/1/heima/images/erweima.png"/>
+                <ul>
+                    <li>
+                        <a href="javascript:void(0);" onclick="show()">
+                            <img src="http://localhost:8080//template/1/heima/images/weixin.png"  alt="关注铭飞科技微信" title="关注铭飞科技微信">
+                        </a>
+                    </li>
+                    <li>
+                        <a href="http://weibo.com/killfen"  target="_blank">
+                            <img src="http://localhost:8080//template/1/heima/images/weibo.png"  alt="铭飞科技新浪微博" title="铭飞科技新浪微博">
+                        </a>
+                    </li>
+                </ul>
+            </div>                 
+        </div>
+    </div>  
+    <div class="w-per100 f14 clearfix center iheima-copy">
+        Copyright&nbsp;©&nbsp;&nbsp;铭飞科技 AllRight&nbsp;Reserved&nbsp;&nbsp;&nbsp;版权所有
+    </div>
+</footer>
+<script>
+    //点击显示,隐藏二维码
+    function show(){
+        $(".erweima").toggle();
+    }
+    $(".mr-20").each(function() {
+        var a = $(this).text();
+        if(a==""){
+           $(this).hide();
+        }
+    })
+</script></body>
+</html>
+<script type="text/javascript" src="http://localhost:8080//template/1/heima/js/index.js" ></script>
+<script type="text/javascript">
+	$("#nav_ul > li:eq(0)").addClass("current");
+</script>

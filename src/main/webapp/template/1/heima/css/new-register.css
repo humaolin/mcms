@@ -1,0 +1,442 @@
+body {
+  /*background: #F8F8F8;*/
+}
+.regist_right .Validform_wrong {
+  color: #ff8062;
+  margin-left: 150px;
+}
+.Validform_right {
+  display: none;
+}
+.my-new-register{
+  display: none;
+}
+.regist_wrap {
+  position: fixed;
+  top: 140px;
+  font-size: 15px;
+  width: 780px;
+  margin: auto;
+  background: #fff;
+  border-radius: 5px;
+  left: 50%;
+  margin-left: -390px;
+  z-index: 1001;
+}
+.regist_wrap .header {
+  text-align: center;
+  margin: 0 auto;
+}
+.regist_wrap .header .title {
+  font-size: 16px;
+  color: #474747;
+  line-height: 50px;
+  height: 50px;
+  text-align: left;
+  padding-left: 20px;
+  background: #e2e2e2;
+  border-top-left-radius: 3px;
+  border-top-right-radius: 3px;
+}
+
+.regist_wrap .header .sub_title {
+  color: #919191;
+  font-size: 16px;
+  line-height: 44px;
+}
+.regist_wrap .header .sub_title a:hover {
+  text-decoration: underline;
+}
+.regist_wrap .header .underline {
+  color: #6a6a6a;
+}
+.regist_wrap .pass_head .sub_title {
+  font-size: 13px;
+  width: 375px;
+  line-height: 20px;
+  margin: 10px auto;
+}
+.regist_wrap .regist_form {
+  width: 780px;
+  padding-top: 40px;
+  padding-bottom: 100px;
+}
+
+.regist_wrap .regist_form .regist_right {
+  position: relative;
+  width: 460px;
+  color: #c6c6c6;
+  font-size: 13px;
+  padding-top: 15px;
+}
+.regist_wrap .regist_form .regist_right .formitem {
+  margin-bottom: 10px;
+ /* height: 36px;
+  line-height: 36px;*/
+}
+.regist_wrap .regist_form .regist_right .formitem label {
+  width: 142px;
+  text-align: right;
+  color: #474747;
+  font-size: 14px;
+  float: left;
+  height: 36px;
+  line-height: 36px;
+}
+.regist_wrap .regist_form .regist_right .formitem input {
+  width: 300px;
+  height: 36px;
+  line-height: 36px;
+  color: #919191;
+  padding-left: 10px;
+  border: 1px solid #cecece;
+  background: #f5f5f5;
+  font-size: 14px;
+  margin-left: 10px;
+}
+.regist_wrap .regist_form .regist_right .formitem input.Validform_error{
+  border-color: #ff8062;
+}
+.regist_wrap .regist_form .regist_right .formitem input:focus {
+  background-color: #f2fafd;
+  border-color: #00a1d7;
+}
+
+.regist_wrap .regist_form .regist_right .formitem .notice {
+  position: relative;
+  color: #3c4452;
+}
+
+.regist_wrap .regist_form .regist_right .formitem .notice label {
+  position: absolute;
+  top: -3px;
+  left: 25px;
+  font-size: 14px;
+  width: 200px;
+}
+.regist_wrap .regist_form .regist_right .notice input {
+  width: 20px;
+  height: 20px;
+  background-color: #fff;
+  color: #123ade;
+}
+
+.regist_wrap .regist_form .regist_right .sign {
+  width: 300px;
+  height: 36px;
+  text-align: center;
+  color: #fff;
+  line-height: 36px;
+  font-size: 16px;
+  box-shadow: none;
+  border-radius: 80px;
+  margin-left: 150px;
+}
+.regist_wrap .regist_form .regist_right .check input {
+  width: 130px;
+  float: left;
+}
+.regist_wrap .regist_form .regist_right .check .checkcode {
+  display: inline-block;
+  width: 120px;
+  height: 42px;
+  margin-left: 10px;
+}
+.regist_wrap .regist_form .regist_right .or {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -15px;
+  z-index: 2;
+  height: 40px;
+  width: 29px;
+  text-align: center;
+  margin: auto;
+  line-height: 40px;
+  color: #c6c6c6;
+  background: #f8f8f8;
+}
+.regist_wrap .regist_form .password {
+  padding: 0;
+  margin: 0 auto;
+  margin-bottom: 250px;
+  border: 0;
+  width: 260px;
+  left: -15px;
+}
+.regist_wrap .regist_form .regist_right .code  input{
+  width: 190px;
+}
+.regist_wrap .regist_form .regist_right .code  button{
+  width: 100px;
+}
+.regist_wrap .regist_form .regist_right #emailform .code  input{
+  width: 100px;
+}
+.regist_wrap .regist_form .regist_right #emailform .code  button{
+  width: 100px;
+  margin-right:10px;
+}
+.regist_wrap .regist_form .regist_right #emailform .change-one{
+  width: 80px;
+  display: inline-block;
+  height: 36px;
+  line-height: 36px;
+  text-decoration: none;
+  color: #000;
+}
+.regist_wrap .regist_form .regist_right .gray-btn {
+  height: 36px;
+  border: none;
+  padding: 0;
+  outline-style: none;
+  border-radius: 50px;
+  line-height: 36px;
+  background: #aaa;
+  color: #fff;
+  font-size: 14px;
+  box-shadow: none;
+  margin-left: 5px;
+}
+.regist_wrap .regist_form .regist_right .notice {
+  position: relative;
+  color: #3c4452;
+  margin-left: 142px;
+  margin-top: 18px;
+}
+
+.regist_wrap .regist_form .regist_right .notice  input {
+  width: 20px;
+  height: 20px;
+  background-color: #fff;
+  color: #123ade;
+  float: left;
+}
+.regist_wrap .regist_form .regist_right .notice  label {
+  width: 200px;
+  background-color: #fff;
+  color: #474747;
+  float: left;
+  margin-top: -10px;
+  text-align: left;
+  margin-left: 5px;
+}
+
+.regist_wrap .regist_form .check input {
+  width: 130px;
+  float: left;
+}
+.regist_wrap .regist_form .check .checkcode {
+  display: inline-block;
+  width: 120px;
+  height: 40px;
+  border: 1px solid #c6c6c6;
+  border-radius: 3px;
+  margin-left: 10px;
+  overflow: hidden;
+}
+.regist_wrap .regist_form .login {
+  height: 290px;
+}
+.regist_wrap .regist_form .password {
+  margin: 0 auto;
+  margin-bottom: 250px;
+}
+
+.regist_wrap .complete1 .regist_right .sign {
+  margin-top: 25px;
+}
+.regist_wrap .complete1 .regist_right .puretxt {
+  color: #919191;
+  font-size: 12px;
+}
+.regist_wrap .complete1 .regist_right .puretxt span {
+  color: #7d879b;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.regist_wrap #reset_form .puretxt a {
+  padding-top: 4px;
+}
+.regist_wrap #reset_form .Validform_checktip {
+  display: block;
+  clear: left;
+}
+.regist_wrap #reset_form .checkcode {
+  border: none;
+  height: 40px;
+}
+
+
+
+
+.my-new-register .or-line{
+    float: left;
+    margin:75px 0 0 30px;
+}
+.my-new-register .login{
+    float: right;
+}
+.my-new-register .use-other-way{
+    margin-left: 150px;
+    height:20px;
+    font-size: 13px;
+    line-height: 13px;
+    color: #919191;
+}
+.my-new-register .use-other-way a{
+    color: #db6d4b;
+    text-decoration: underline;
+}
+.my-new-register ul{
+    position: relative;
+}
+.my-new-register #mobileform .password-warn {
+  top: 220px;
+}
+.my-new-register .password-warn{
+  /*  display: none;*/
+    position: absolute;
+    top: 173px;
+    left: 150px;
+    padding: 10px 5px 0 30px;
+    line-height: 18px;
+    overflow: visible;
+    width: 263px;
+    height: 53px;
+    background: #fff url("warn.png"/*tpa=http://img.iheima.com/templates/iheima/sprint1/img/warn.png*/) 10px 11px no-repeat ;
+    border: 1px solid #ff805d;
+    border-radius: 10px;
+    color: #000;
+    box-shadow: 0 3px 10px rgba(000,000,000,0.2);
+    z-index: 3;
+}
+.my-new-register .triangles{
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+}
+.my-new-register .triangle-border{
+    position: absolute;
+    z-index: 10000;
+    top: -10px;
+    left: 22px;
+    border-bottom: 9px solid #ff805d;
+}
+.my-new-register .triangle-white{
+    position: absolute;
+    z-index: 10001;
+    top: -8px;
+    left: 22px;
+    border-bottom: 9px solid #fff;
+}
+.my-new-register .my-email input{
+    background-color: #fcfcfc;
+}
+.my-new-register .line{
+    margin-left: 6px;
+    width: 1px;
+    background-color: #c6c6c6;
+}
+.my-new-register .top-line{
+    margin-bottom: 5px;
+    height: 60px;
+}
+.my-new-register .bottom-line{
+    margin-top: 5px;
+    height: 47px;
+}
+.my-new-register .agreement input{
+    float: left;
+    margin:1px 0 0 69px;
+}
+.my-new-register form .agreement label{
+    float: right;
+    margin-right: 98px;
+    width: 182px;
+    height: 14px;
+    line-height: 13px;
+}
+.my-new-register .agreement .input-outer{
+    border: none;
+}
+.my-new-register .commit-apply{
+    margin: 0 auto;
+    width: 300px;
+    height: 36px;
+    background: #aaa;
+    line-height: 36px;
+
+    text-align: center;
+    border-radius: 18px;
+}
+.my-new-register .commit-apply button{
+    color: #fffefe;
+}
+.my-new-register .commit-apply-click{
+    background-color: #db6d4b;
+}
+.my-new-register .commit-apply-click a{
+    color: #fff;
+}
+.my-new-register ul.login{
+    font-size: 14px;
+}
+.my-new-register li.have a{
+    color: #db6d4b;
+}
+.my-new-register li.use-social-account{
+    margin-top: 23px;
+}
+.my-new-register li.other-way{
+    padding-left: 24px;
+    margin-top: 16px;
+    width: 161px;
+    height: 40px;
+    background: url("social-accounts.png"/*tpa=http://img.iheima.com/templates/iheima/sprint1/img/social-accounts.png*/) no-repeat;
+    line-height: 40px;
+    text-align: center; 
+}
+.my-new-register li.other-way a{
+    display: block;
+
+    color: #fff; 
+}
+.my-new-register ul.login{
+    margin: 30px 73px 0 0;
+}
+.my-new-register ul.login li.zhalang{
+}
+.my-new-register ul.login li.echang{
+    background-position:0 -56px;
+}
+.my-new-register ul.login li.weixin{
+    background-position:0 -112px;
+}
+.my-new-register form .identify .input-outer {
+    float: left;
+    margin-left: 14px;
+    width: 190px;
+    height: 36px;
+
+}
+.my-new-register .identify .input-outer #identifying-code{
+    width: 188px;
+    height: 34px;
+}
+.my-new-register .get-identify-code{
+    display: block;
+    float: right;
+    width: 100px;
+    height: 36px;
+    background-color: #aaa;
+    color: #fffefe;
+    line-height: 36px;
+    text-align: center;
+    border-radius: 18px;
+}
+.none {
+  display: none;
+}

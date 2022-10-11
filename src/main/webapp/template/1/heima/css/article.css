@@ -1,0 +1,48 @@
+
+.fontsize {
+	display: inline-block;
+	margin-right: 45px;
+
+	float: right;
+}
+
+.fontsize .small,
+.fontsize .big {
+	width: 13px;
+	height: 11px;
+	display: inline-block;
+	cursor: pointer;
+}
+
+.fontsize .small {
+	font-size: 12px;
+	background: transparent url("../images/sprite-ico.png") no-repeat -150px 0;
+}
+
+.fontsize .big {
+	font-size: 18px;
+	background: transparent url("..//images/sprite-ico.png") no-repeat -170px 0;
+}
+
+.fontsize .sactive {
+	background-position: -200px 0;
+}
+
+.fontsize .bactive {
+	background-position: -220px 0;
+}
+
+.fontSizeSmall p{
+	font-size: 16px;
+}
+
+.fontSizeBig p{
+	font-size: 18px;
+}
+
+.article-my-review{
+	display: inline-block;
+	float: right;
+	position: relative;
+	left: -29px;
+}
