@@ -1,0 +1,39 @@
+.body{
+    background: #fff;
+}
+.article-hot .text_right,.hot-article .text_right{
+    width: 170px;
+}
+.hot-article-time {
+    display: inline-block;
+    font-weight: 400;
+    color: #ababab;
+    height: 30px;
+    line-height: 30px;
+    font-size: 13px;
+}
+.hot-article h3 a{
+    line-height: 24px;
+    height: 45px;
+    overflow: hidden;
+}
+.new-img-list a img{
+    border:solid 1px #f1f1f1;
+}
+.font_bold{
+    font-weight: bold;
+}
+.new-txt-list{
+    width: 540px;
+}
+.col-l-main li:hover{
+    background: #f5f5f5;
+}
+.list_item{
+    width:850px;
+    min-height: 500px;
+}
+.col-l-main li {
+  padding: 27px 12px 28px 0px;
+  border-top: dashed 1px #e2e2e2;
+}

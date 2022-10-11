@@ -1,0 +1,64 @@
+<header class="w-1200 center">
+    <a href={ms:global.host/} ><img style="margin-top: 30px;margin-bottom: 17px;" src="{ms:global.host/}/{ms:global.style/}/images/logo.png"  alt="铭飞科技" title="铭飞科技"></a>
+    <div class="f-r header-search">
+        <form id="searchDataForm" action="/html/1549/1/search.do" method="post">
+            <input type="search" id="head_wd"  name="basic_title" placeholder="请输入要搜索的文章标题／关键字" value="" />    
+            <input type="submit" value="" >
+        </form>
+    </div>
+    <script>
+    $(function(){
+        $("#searchDataForm").submit(function(){
+        var tt = $("#head_wd").val();
+            if(!(tt.length)){
+                return false;
+            }
+        })
+    });
+    </script>
+</header>
+<!--navigation-->
+<nav class="top-nav mb-30">
+  <div class="w-1200 center">
+  	<ul id="nav_ul">
+      <li>
+          <a href={ms:global.host/} >首页</a>
+      </li>
+    	<li>
+    		<a href="{ms:global.url/}/26/index.html" >浏览</a>
+            <ul>
+                <li><a href="{ms:global.url/}/27/index.html" >资讯</a></li>
+                <li><a href="{ms:global.url/}/28/index.html"  >观点</a></li>
+                <li><a href="{ms:global.url/}/29/index.html"  >项目</a></li>
+                <li><a href="{ms:global.url/}/26index.html"  >方法论</a></li>
+            </ul>
+    	</li>	
+    	<li>
+    		<a href="{ms:global.url/}/24/index.html">活动</a>
+    	</li>
+    	<li>
+    		<a href="{ms:global.url/}/37/index.html"  >杂志</a>
+    	</li>
+      <li>
+          <a href="{ms:global.url/}/48/index.html">牛投</a>
+      </li>
+      <li>
+          <a href="{ms:global.url/}/49/index.html">i代言</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+<script>
+    //页面跳转导航栏样式保留
+    $(document).ready(function(){  
+       $("#nav_ul li a").each(function(){  
+            $this = $(this);  
+            if($this[0].href==String(window.location)){  
+                $this.parent("li").addClass();  
+                $this.css("background-color","#555");  
+                $this.css("border-bottom","#db6d4b solid 3px"); 
+                $this.css("height","40px"); 
+            }  
+       });  
+    });
+</script>

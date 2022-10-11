@@ -1,0 +1,72 @@
+<!--footer-->
+<style>
+.friend-links li a{color:#919191;}
+.erweima{position: absolute;right: 224px;top: -49px;display: none;}
+</style>
+<!--底部导航-->
+<nav class="bottom-nav w-per100 f14 clearfix">
+    <ul class="center w-814">
+        <li><a href="javascript:void(0);" >站点地图</a></li>
+        <li><a href="{ms:global.url/}/19/index.html" >关于我们</a></li>
+        <li><a href="{ms:global.url/}/19/index.html" >招聘信息</a></li>
+        <li><a href="javascript:void(0);" >意见反馈</a></li>
+        <li><a href="{ms:global.url/}/25/index.html" >免责声明</a></li>
+        <li><a href="javascript:void(0);"  target='_blank'>《创业家》杂志订阅</a></li>
+    </ul>
+</nav>
+<footer>
+    <div class="w-1200 footer-guild clearfix center">
+        <div class="f-l mt-35 w-800">
+            <h2 class="f20">合作机构</h2>
+            <div class="friend-links mt-20">
+                <ul class="friend-links-txt f14 clearfix">
+                    <li><a href="javascript:void(0);" >腾讯财经</a></li>
+                    <li><a href="javascript:void(0);" >搜狐IT</a></li>
+                    <li><a href="javascript:void(0);" >网易科技</a></li>
+                    <li><a href="javascript:void(0);" >凤凰科技</a></li>
+                    <li><a href="javascript:void(0);" >钛媒体</a></li>
+                    <li><a href="javascript:void(0);" >虎嗅网</a></li>
+                    <li><a href="javascript:void(0);" >一财网</a></li>
+                    <li><a href="javascript:void(0);" >站长之家</a></li>
+                    <li><a href="javascript:void(0);" >科技大赛</a></li>
+                    <li><a href="javascript:void(0);" >品途网</a></li>
+                    <li><a href="javascript:void(0);" >雷锋网</a></li>
+                    <li><a href="javascript:void(0);" >趣火星</a></li>
+                    <li><a href="javascript:void(0);" >智东西</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="f-r w-240 mt-55">
+            <div class="iheima-share center mt-20 cf" style="padding-left:30px;position: relative;">
+                <img class="erweima" src="{ms:global.host/}/{ms:global.style/}/images/erweima.png"/>
+                <ul>
+                    <li>
+                        <a href="javascript:void(0);" onclick="show()">
+                            <img src="{ms:global.host/}/{ms:global.style/}/images/weixin.png"  alt="关注铭飞科技微信" title="关注铭飞科技微信">
+                        </a>
+                    </li>
+                    <li>
+                        <a href="http://weibo.com/killfen"  target="_blank">
+                            <img src="{ms:global.host/}/{ms:global.style/}/images/weibo.png"  alt="铭飞科技新浪微博" title="铭飞科技新浪微博">
+                        </a>
+                    </li>
+                </ul>
+            </div>                 
+        </div>
+    </div>  
+    <div class="w-per100 f14 clearfix center iheima-copy">
+        Copyright&nbsp;©&nbsp;&nbsp;铭飞科技 AllRight&nbsp;Reserved&nbsp;&nbsp;&nbsp;版权所有
+    </div>
+</footer>
+<script>
+    //点击显示,隐藏二维码
+    function show(){
+        $(".erweima").toggle();
+    }
+    $(".mr-20").each(function() {
+        var a = $(this).text();
+        if(a==""){
+           $(this).hide();
+        }
+    })
+</script>
