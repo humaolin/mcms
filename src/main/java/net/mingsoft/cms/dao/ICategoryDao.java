@@ -43,5 +43,7 @@ public interface ICategoryDao extends IBaseDao<CategoryEntity> {
      * @return
      */
     public List<CategoryEntity> queryChildren(CategoryEntity category);
+    public List<CategoryEntity> queryAll(CategoryEntity categoryEntity);
+
 
 }

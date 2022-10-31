@@ -58,4 +58,6 @@ public interface ICategoryBiz extends IBaseBiz<CategoryEntity> {
     void delete(String categoryId);
 
     void copyCategory(CategoryEntity entity);
+    List<CategoryEntity> queryAll(CategoryEntity categoryEnti);
+
 }
