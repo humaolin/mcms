@@ -366,5 +366,14 @@ public class CategoryAction extends BaseAction {
 		categoryBiz.copyCategory(category);
 		return ResultData.build().success();
 	}
+	//查询全部
+	@GetMapping("/queryAll")
+	@ResponseBody
+	public ResultData queryAll(@ModelAttribute @ApiIgnore CategoryEntity categoryEntity){
+		List<CategoryEntity> categoryEntities = categoryBiz.queryAll(categoryEntity);
+
+		return  ResultData.build().success(categoryEntities);
+	}
+
 
 }

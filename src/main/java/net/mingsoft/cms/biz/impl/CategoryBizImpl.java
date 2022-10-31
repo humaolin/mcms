@@ -315,4 +315,9 @@ public class CategoryBizImpl extends BaseBizImpl<ICategoryDao, CategoryEntity> i
         }
     }
 
+    @Override
+    public List<CategoryEntity> queryAll(CategoryEntity categoryEntity) {
+        return categoryDao.queryAll(categoryEntity);
+    }
+
 }
