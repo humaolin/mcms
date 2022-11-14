@@ -30,6 +30,7 @@ import org.springframework.boot.web.servlet.ServletComponentScan;
 @MapperScan(basePackages={"**.dao","com.baomidou.**.mapper"})
 @ServletComponentScan(basePackages = {"net.mingsoft"})
 public class MSApplication {
+
 	public static void main(String[] args) {
 		SpringApplication.run(MSApplication.class, args);
 	}
