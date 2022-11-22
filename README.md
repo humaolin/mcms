@@ -30,6 +30,7 @@
 	<a href="https://mingsoft.ke.qq.com/?tuin=383187f3#tab=1&category=-1" target="_blank">腾讯课堂在线视频</a><br/>
 	<a href="https://ke.qq.com/course/3026403"  target="_blank">代码生成器视频教程</a><br/>
 	<a href="https://cloud.189.cn/t/I3maM3uURjmm"  target="_blank">Windows一键运行版本\Linux一键运行版本</a>
+    <a href="#快速体验docker" >Docker体验</a>
 </p>
 
 -------------------------------------------------------------------------------
@@ -93,26 +94,40 @@ git clone https://gitee.com/mingSoft/MCMS.git<br/>
 7、运行MSApplication.java main方法<br/>
 8、首先先访问后台地址：http://localhost:8080/ms/login.do，管理员账号，用户名：msopen 密码：msopen，进入后台点击内容管理->静态化菜单，进行"生成主页"，"生成栏目","生成文章"操作一遍 （注意！！！是后台登录界面，不是会员中心登录界面）
 
+# 快速体验（docker）
+
+```
+docker run -p 3306:3306 -p 8080:8080 --name mcms --privileged=true -e TZ=Asia/Shanghai  \
+--restart=always -e MYSQL_ROOT_PASSWORD=123456 -d mingsoft/mcms \
+--sql-mode="STRICT_TRANS_TABLES,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION" \
+--lower-case-table-names=1 \
+--query-cache-type=1 \
+--query-cache-size=600000 \
+--max-connections=1000
+
+```
+`MYSQL_ROOT_PASSWORD` 数据库密码，如果修改需要修改容器 `/home/mcms/config/` 下配置文件的链接，实际部署可以将 `/home/mcms` 挂载到外部文件夹，方便更新 `mcms` 系统文件
+
 
 # 技术选型
 
 ## 后端框架
 
-| 技术 | 名称 | 官网 |
-| :--- | :--- | :--- |
-| Spring Framework | 容器 | [http://projects.spring.io/spring-framework](http://projects.spring.io/spring-framework/) |
-| Spring Boot | MVC框架 | [https://spring.io/projects/spring-boot](https://spring.io/projects/spring-boot) |
-| Apache Shiro | 安全框架 | [http://shiro.apache.org](http://shiro.apache.org/) |
+| 技术 | 名称           | 官网 |
+| :--- |:-------------| :--- |
+| Spring Framework | 容器           | [http://projects.spring.io/spring-framework](http://projects.spring.io/spring-framework/) |
+| Spring Boot | MVC          | [https://spring.io/projects/spring-boot](https://spring.io/projects/spring-boot) |
+| Apache Shiro | 安全           | [http://shiro.apache.org](http://shiro.apache.org/) |
 | Spring session | 分布式Session管理 | [http://projects.spring.io/spring-session](http://projects.spring.io/spring-session) |
-| MyBatis | ORM框架 | [http://www.mybatis.org](http://www.mybatis.org/mybatis-3/zh/index.html) |
-| MyBatis-Plus | ORM框架 | [https://baomidou.com/](https://baomidou.com/) |
-| Freemarker | 视图框架 | [http://freemarker.foofun.cn](http://freemarker.foofun.cn/) |
-| PageHelper | MyBatis分页插件 | [http://git.oschina.net/free/Mybatis\_PageHelper](http://git.oschina.net/free/Mybatis_PageHelper) |
-| Log4J | 日志组件 | [http://logging.apache.org](http://logging.apache.org) |
-| Maven | 项目构建 | [http://maven.apache.org](http://maven.apache.org/) |
-| Elasticsearch | 分布式搜索引擎 | [https://www.elastic.co](https://www.elastic.co/) |
-| Redis | 分布式缓存数据库 | [https://redis.io](https://redis.io) |
-| hutool | 工具类 | [http://hutool.mydoc.io](http://hutool.mydoc.io) |
+| MyBatis | DAO          | [http://www.mybatis.org](http://www.mybatis.org/mybatis-3/zh/index.html) |
+| MyBatis-Plus | ORM          | [https://baomidou.com/](https://baomidou.com/) |
+| Freemarker | 视图           | [http://freemarker.foofun.cn](http://freemarker.foofun.cn/) |
+| PageHelper | MyBatis分页插件  | [http://git.oschina.net/free/Mybatis\_PageHelper](http://git.oschina.net/free/Mybatis_PageHelper) |
+| Log4J | 日志组件         | [http://logging.apache.org](http://logging.apache.org) |
+| Maven | 项目构建         | [http://maven.apache.org](http://maven.apache.org/) |
+| Elasticsearch | 分布式搜索引擎      | [https://www.elastic.co](https://www.elastic.co/) |
+| Redis | 分布式缓存数据库     | [https://redis.io](https://redis.io) |
+| hutool | 工具类          | [http://hutool.mydoc.io](http://hutool.mydoc.io) |
 
 ## 前端框架
 
