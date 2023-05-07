@@ -31,6 +31,7 @@ import org.springframework.boot.web.servlet.ServletComponentScan;
 @ServletComponentScan(basePackages = {"net.mingsoft"})
 public class MSApplication {
 	public static void main(String[] args) {
+//		PR
 		SpringApplication.run(MSApplication.class, args);
 	}
 }
