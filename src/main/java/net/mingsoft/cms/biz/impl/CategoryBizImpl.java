@@ -146,7 +146,7 @@ public class CategoryBizImpl extends BaseBizImpl<ICategoryDao, CategoryEntity> i
         }
 
     }
-
+aaa
     private void setChildParentId(CategoryEntity categoryEntity, String topId) {
         CategoryEntity category = new CategoryEntity();
         category.setCategoryId(categoryEntity.getId());
