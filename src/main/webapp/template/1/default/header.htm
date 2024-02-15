@@ -3,16 +3,62 @@
     <!-- S top-main -->
     <div class="top-main">
         <div class="logo1">
-            <a href="/"><img src="{@ms:file global.logo/}" alt="CMS,免费CMS,免费开源Java CMS,CMS系统,Java CMS,CMS内容管理系统,企业CMS,HTML网页模板,CMS模板,CMS源码,网站源码,信创系统软件,安可系统,网站建设,模板网站,建站模板,建站工具,建站平台,建站工具"/></a>
+            <a href="/"><img src="{@ms:file global.logo/}" alt=""/></a>
         </div>
-        <div class="top_search"><em></em>
-            <div class="search_con">
-                <form name="formsearch" action="/mcms/search.do" method="post">
-                    <input class="input1" type="text" name="content_title" id="p" placeholder="搜索" value="${search.content_title}">
-                    <input type="submit" class="bnts">
-                </form>
+        <!--        <div class="top_search"><em></em>-->
+        <!--            <div class="search_con">-->
+        <!--                <form name="formsearch" action="/mcms/search.do" method="post">-->
+        <!--                    <input class="input1" type="text" name="content_title" id="p" placeholder="搜索" value="${search.content_title}">-->
+        <!--                    <input type="submit" class="bnts">-->
+        <!--                </form>-->
+        <!--            </div>-->
+        <!--        </div>-->
+        <!--        &lt;!&ndash; 中英文切换区域 &ndash;&gt;-->
+        <!--        <div class="language-switch">-->
+        <!--            <a href="#" class="lang-cn selected">中文</a>-->
+        <!--            <a href="#" class="lang-en">English</a>-->
+        <!--        </div>-->
+        <!--        &lt;!&ndash; 添加搜索框 &ndash;&gt;-->
+        <!--        <div class="search-container">-->
+        <!--            <form name="formsearch" action="/mcms/search.do" method="post" class="flex-row">-->
+        <!--                <input class="input1" type="text" name="content_title" id="p" placeholder="搜索" value="${search.content_title}" />-->
+        <!--                <input type="submit" class="bnts" value="搜索" />-->
+        <!--            </form>-->
+        <!--        </div>-->
+
+        <div class="search-container">
+            <!-- 中英文切换区域 -->
+            <div class="language-switch btn">
+
+                <a href="#" class="lang-cn selected">CN</a>
+                <span class="separator">|</span>
+                <a href="#" class="lang-en">EN</a>
             </div>
+            <!-- 搜索框 -->
+
+            <!-- 搜索框 -->
+            <form name="formsearch" action="/mcms/search.do" method="post" class="flex-row">
+                <div class="search">
+                    <!-- 添加放大镜图标 -->
+                    <i class="fas fa-search"></i>
+                    <input class="input1" type="text" name="content_title" id="p" placeholder="搜索" value="${search.content_title}" />
+                    <input type="submit" class="bnts" value="搜索" />
+                </div>
+            </form>
+
+            <dd class="search" value="搜索">
+                <form name="form1" id="search-form-header" action="/column/search" target="_blank" method="post">
+                    <div class="input">    <input type="hidden" name="curpage" value="1">
+                        <input name="key" type="text" class="inp" value="" onfocus="this.value=''" onblur="if(this.value==''){this.value='';}">
+                    </div>
+                </form>
+
+            </dd>
         </div>
+
+
+
+
         <div class="top-main-content">
             <!-- S nav -->
             <div class="navBar">
@@ -26,56 +72,56 @@
                     {ms:channel type='nav' flag='n' orderby='sort'}
                     <#if field.childsize &gt; 0>
                     <li class="m <#if field.typeid == typeid || (ids?has_content && ids?split(",")?seq_contains(field.typeid.toString()))>on</#if>">
-                        <h3>
-                            <a href="<#if field.type==3>{ms:global.html/}${field.typeurl}<#else>{ms:global.html/}${field.typelink}</#if>">
-                                <span data-title="${field.typetitle}">${field.typetitle}</span>
-                            </a>
-                        </h3>
-                        <div class="sub">
-                            <ul>
-                                {ms:channel}
-                                <li>
-                                    <a href="<#if field.type==3>${field.typeurl}<#else>{ms:global.html/}${field.typelink}</#if>" target="_blank">${field.typetitle}</a>
-                                </li>
-                                {/ms:channel}
-                            </ul>
-                        </div>
-                    </li>
-                    <#else>
-                    <li class="m <#if field.typeid == typeid || (ids?has_content && ids?split(",")?seq_contains(field.typeid.toString()))>on</#if>">
-                        <h3>
-                            <a href="<#if field.type==3>{ms:global.html/}${field.typeurl}<#else>{ms:global.html/}${field.typelink}</#if>">
-                                <span data-title="${field.typetitle}">${field.typetitle}</span>
-                            </a>
-                        </h3>
-                    </li>
-                    </#if>
-                    {/ms:channel}
-                </ul>
-            </div>
-            <script type="text/javascript">
-                jQuery(".nav").slide({
-                    type: "menu",
-                    titCell: ".m",
-                    targetCell: ".sub",
-                    effect: "slideDown",
-                    delayTime: 300,
-                    triggerTime: 100,
-                    returnDefault: true
-            });
-            </script>
-            <!-- E nav-->
-        </div>
+                <h3>
+                    <a href="<#if field.type==3>{ms:global.html/}${field.typeurl}<#else>{ms:global.html/}${field.typelink}</#if>">
+                        <span data-title="${field.typetitle}">${field.typetitle}</span>
+                    </a>
+                </h3>
+                <div class="sub">
+                    <ul>
+                        {ms:channel}
+                        <li>
+                            <a href="<#if field.type==3>${field.typeurl}<#else>{ms:global.html/}${field.typelink}</#if>" target="_blank">${field.typetitle}</a>
+                        </li>
+                        {/ms:channel}
+                    </ul>
+                </div>
+                </li>
+                <#else>
+                <li class="m <#if field.typeid == typeid || (ids?has_content && ids?split(",")?seq_contains(field.typeid.toString()))>on</#if>">
+            <h3>
+                <a href="<#if field.type==3>{ms:global.html/}${field.typeurl}<#else>{ms:global.html/}${field.typelink}</#if>">
+                    <span data-title="${field.typetitle}">${field.typetitle}</span>
+                </a>
+            </h3>
+            </li>
+        </#if>
+        {/ms:channel}
+        </ul>
     </div>
-    <!-- E top-main -->
-    <div class="c_l"></div>
+    <script type="text/javascript">
+        jQuery(".nav").slide({
+            type: "menu",
+            titCell: ".m",
+            targetCell: ".sub",
+            effect: "slideDown",
+            delayTime: 300,
+            triggerTime: 100,
+            returnDefault: true
+        });
+    </script>
+    <!-- E nav-->
+</div>
+</div>
+<!-- E top-main -->
+<div class="c_l"></div>
 </div>
 <!-- S touch-top-wrapper -->
 <div class="touch-top">
     <div class="touch-top-wrapper clearfix">
         <div class="touch-logo" skinobjectzone="HtmlLogo_1514">
             <a class="" href="/">
-                <img src="{@ms:file global.logo/}" alt="CMS,免费CMS,免费开源Java CMS,CMS系统,Java CMS,CMS内容管理系统,企业CMS,HTML网页模板,CMS模板,CMS源码,网站源码,信创系统软件,安可系统,网站建设,模板网站,建站模板,建站工具,建站平台,建站工具"/>
+                <img src="{@ms:file global.logo/}" alt=""/>
             </a>
         </div>
         <!-- S touch-navigation -->
@@ -143,8 +189,8 @@
                         <ul>
                         </ul>
                     </li>
-                    </#if>
-                    {/ms:channel}
+                </#if>
+                {/ms:channel}
                 </ul>
                 <div class="closetitle">
                     <img src="/{ms:global.style/}picture/nav_bg2.png">

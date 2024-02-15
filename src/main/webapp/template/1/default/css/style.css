@@ -119,7 +119,7 @@ em, cite, th {
 	position: fixed; /*overflow:hidden; */
 	height: 100px;
 	z-index: 10;
-	background-color: #090a0c;
+	background-color: #ffffff;
 	box-shadow: 0 1px 10px rgba(0, 0, 0, 0.15);
 }
 .nav-hide .header-v1 {
@@ -229,10 +229,11 @@ em, cite, th {
 }
 .nav h3 a {
 	display: block;
-	color: #c3c3c3;
+	color: #000000;
 	line-height: 100px;
 	font-size: 16px;
-	text-transform: uppercase;
+	font-family: "Microsoft YaHei", sans-serif;
+	font-weight: bold;
 }
 .nav h3 a span {
 	display: block;
@@ -377,6 +378,7 @@ em, cite, th {
 .nav-hide .top_search {
 	height: 80px;
 }
+
 .top_search .input1 {
 	width: 83%;
 	text-indent: 10px;
@@ -657,11 +659,7 @@ em, cite, th {
 	padding-top: 2%;
 	padding-bottom: 2%;
 }
-.f_bg_div {
-	width: 96%;
-	max-width: 1300px;
-	margin: 0 auto;
-}
+
 .f_bg a {
 	color: #8f8f8f;
 	text-decoration: none;
@@ -1132,9 +1130,26 @@ em, cite, th {
 }
 /*尾部*/
 .f_bg .links {
-	padding-right: 2.8%;
-	margin-right: 2.8%;
+	position: absolute;
+	z-index: 10;
+	left: auto;
+	right: 0;
+	top: 0.82rem;
+	bottom: auto;
+	width: 9.3rem;
 }
+}
+	.f_bg .links::before{
+		content: "";
+		display: block;
+		position: absolute;
+		left: -1rem;
+		top: 0;
+		width: 1px;
+		height: 100%;
+		background: rgba(255, 255, 255, 0.2);
+
+	}
 .f_bg .f_div2_r a {
 	font-size: 18px;
 }
@@ -1400,11 +1415,626 @@ body .baidu_ditu {
 .footx a{ display:inline-block; margin-right:10px}
 
 
+.footFollow {
+	font-size: 12px;
+	font-family: Arial, "Noto Serif SC", serif;
+	color: #333;
+	-webkit-text-size-adjust: none;
+	margin: 0;
+	padding: 0;
+	-webkit-box-sizing: border-box;
+	text-align: center;
+	background: url("../images/img371.png") center bottom no-repeat;
+	background-size: 3.71rem;
+}
+.footFollow li .layer {
+	position: absolute;
+	z-index: 30;
+	left: 50%;
+	right: auto;
+	top: 0.6rem;
+	bottom: auto;
+	background: url(../images/img231.png) center no-repeat;
+	background-size: cover;
+	width: 2.31rem;
+	height: 2.47rem;
+	margin-left: -1.16rem;
+	padding: .33rem .17rem 0 .17rem;
+	opacity: 0;
+	visibility: hidden;
+}
 
-/* 合肥秀站网络科技有限公司 */
-/* 精品与原创网站模板提供商，一站式建站 */
-/* 主营业务：织梦模板、pbootcms模板、云优模板、易优模板 */
-/* 麦站网：Www.Xiuzhanwang.Com */
-/* 主机/服务器：Www.xiuzhanyun.Com */
-/* 域名抢注：Www.xiuzhanmi.Com */
-/* QQ：2361928288  835971066 */
+.social-icons {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.social-icons li {
+	display: inline-block;
+	margin-right: 20px; /* 调整间距 */
+	margin-bottom: 20px; /* 保持与下一行一定间距 */
+}
+
+/* 鼠标悬停时显示二维码 */
+.icon-link {
+	position: relative;
+	display: inline-block;
+}
+
+.layer {
+	display: none;
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	transform: translateX(-50%);
+}
+
+.icon-link:hover .layer {
+	display: block;
+}
+
+/* 新增样式用于轮播 */
+.carousel {
+	position: relative;
+	overflow: hidden;
+	width: 1009px; /* 保持和原来一样的宽度 */
+	height: 382px; /* 保持和原来一样的高度 */
+}
+.carousel .slides {
+	display: flex;
+	transition: transform 0.5s ease; /* 添加过渡效果 */
+}
+.carousel .slide {
+	width: 1009px; /* 保持和原来一样的宽度 */
+	flex-shrink: 0;
+}
+
+.title-wrapper {
+	background-color: rgba(0, 255, 0, 0.2); /* 设置绿色背景 */
+	border: 2px solid #00ff00; /* 设置绿色边框 */
+	padding: 10px; /* 设置内边距 */
+}
+
+.page {
+	background-color: rgba(255, 255, 255, 1);
+	position: relative;
+	width: 2124px;
+	height: 247px;
+	overflow: hidden;
+}
+
+.section_1 {
+	width: 1604px;
+	height: 102px;
+	margin: 58px 0 0 294px;
+}
+
+.image_1 {
+	width: 286px;
+	height: 86px;
+	margin-top: 16px;
+}
+
+.text_1 {
+	width: 50px;
+	height: 36px;
+	overflow-wrap: break-word;
+	color: rgba(61, 61, 61, 1);
+	font-size: 25px;
+	font-family: Source Han Sans-Regular;
+	font-weight: normal;
+	text-align: left;
+	white-space: nowrap;
+	line-height: 36px;
+	margin: 40px 0 0 312px;
+}
+
+.text_2 {
+	width: 100px;
+	height: 36px;
+	overflow-wrap: break-word;
+	color: rgba(61, 61, 61, 1);
+	font-size: 25px;
+	font-family: Source Han Sans-Regular;
+	font-weight: normal;
+	text-align: left;
+	white-space: nowrap;
+	line-height: 36px;
+	margin: 40px 0 0 31px;
+}
+
+.text_3 {
+	width: 100px;
+	height: 36px;
+	overflow-wrap: break-word;
+	color: rgba(61, 61, 61, 1);
+	font-size: 25px;
+	font-family: Source Han Sans-Regular;
+	font-weight: normal;
+	text-align: left;
+	white-space: nowrap;
+	line-height: 36px;
+	margin: 42px 0 0 31px;
+}
+
+.text_4 {
+	width: 100px;
+	height: 36px;
+	overflow-wrap: break-word;
+	color: rgba(61, 61, 61, 1);
+	font-size: 25px;
+	font-family: Source Han Sans-Regular;
+	font-weight: normal;
+	text-align: left;
+	white-space: nowrap;
+	line-height: 36px;
+	margin: 40px 0 0 31px;
+}
+
+.text_5 {
+	width: 100px;
+	height: 36px;
+	overflow-wrap: break-word;
+	color: rgba(61, 61, 61, 1);
+	font-size: 25px;
+	font-family: Source Han Sans-Regular;
+	font-weight: normal;
+	text-align: left;
+	white-space: nowrap;
+	line-height: 36px;
+	margin: 41px 0 0 27px;
+}
+
+.text_6 {
+	width: 97px;
+	height: 36px;
+	overflow-wrap: break-word;
+	color: rgba(61, 61, 61, 1);
+	font-size: 25px;
+	font-family: Source Han Sans-Regular;
+	font-weight: normal;
+	text-align: left;
+	white-space: nowrap;
+	line-height: 36px;
+	margin: 42px 0 0 31px;
+}
+
+.box_1 {
+	width: 118px;
+	height: 76px;
+	margin: 1px 0 0 31px;
+}
+
+.block_1 {
+	width: 118px;
+	height: 24px;
+}
+
+.text-wrapper_1 {
+	background-color: rgba(0, 0, 0, 1);
+	height: 24px;
+	width: 54px;
+}
+
+.text_7 {
+	width: 24px;
+	height: 22px;
+	overflow-wrap: break-word;
+	color: rgba(255, 255, 255, 1);
+	font-size: 15px;
+	font-family: Source Han Sans-Regular;
+	font-weight: normal;
+	text-align: left;
+	white-space: nowrap;
+	line-height: 22px;
+	margin: 1px 0 0 17px;
+}
+
+.text-wrapper_2 {
+	background-color: rgba(216, 216, 216, 1);
+	height: 24px;
+	width: 54px;
+}
+
+.text_8 {
+	width: 24px;
+	height: 22px;
+	overflow-wrap: break-word;
+	color: rgba(61, 61, 61, 1);
+	font-size: 15px;
+	font-family: Source Han Sans-Regular;
+	font-weight: normal;
+	text-align: left;
+	white-space: nowrap;
+	line-height: 22px;
+	margin: 1px 0 0 17px;
+}
+
+.text_9 {
+	width: 100px;
+	height: 36px;
+	overflow-wrap: break-word;
+	color: rgba(61, 61, 61, 1);
+	font-size: 25px;
+	font-family: Source Han Sans-Regular;
+	font-weight: normal;
+	text-align: left;
+	white-space: nowrap;
+	line-height: 36px;
+	margin-top: 16px;
+}
+
+.box_2 {
+	width: 150px;
+	height: 77px;
+	margin-left: 9px;
+}
+
+.box_3 {
+	width: 143px;
+	height: 24px;
+	margin-left: 7px;
+}
+
+.thumbnail_1 {
+	width: 16px;
+	height: 16px;
+	margin-top: 5px;
+}
+
+.text-wrapper_3 {
+	background-color: rgba(216, 216, 216, 1);
+	height: 24px;
+	width: 117px;
+}
+
+.text_10 {
+	width: 30px;
+	height: 22px;
+	overflow-wrap: break-word;
+	color: rgba(61, 61, 61, 1);
+	font-size: 15px;
+	font-family: Source Han Sans-Regular;
+	font-weight: normal;
+	text-align: left;
+	white-space: nowrap;
+	line-height: 22px;
+	margin: 1px 0 0 6px;
+}
+
+.text_11 {
+	width: 100px;
+	height: 36px;
+	overflow-wrap: break-word;
+	color: rgba(61, 61, 61, 1);
+	font-size: 25px;
+	font-family: Source Han Sans-Regular;
+	font-weight: normal;
+	text-align: left;
+	white-space: nowrap;
+	line-height: 36px;
+	margin-top: 17px;
+}
+
+/*---------*/
+.top_search {
+	display: flex;
+	justify-content: center;
+}
+
+.search_con {
+	width: 300px; /* 输入框容器的宽度 */
+}
+
+.input-wrapper {
+	display: flex;
+	align-items: center;
+	border: 1px solid #000; /* 黑色边框 */
+	border-radius: 5px;
+	overflow: hidden; /* 防止按钮溢出边框 */
+}
+
+.input1 {
+	flex: 1;
+	border: none;
+	outline: none;
+	padding: 8px;
+	font-size: 14px;
+}
+
+.bnts {
+	border: none;
+	background-color: #000; /* 黑色按钮背景 */
+	color: #fff; /* 白色文字 */
+	padding: 8px 15px;
+	cursor: pointer;
+	font-size: 14px; /* 按钮文字大小 */
+}
+
+.top_search .search_con {
+	display: flex;
+	align-items: center;
+}
+
+.top_search .input1 {
+	border: 1px solid #000; /* 黑色边框 */
+	padding: 5px; /* 调整内边距 */
+}
+
+.top_search .bnts {
+	margin-left: 5px; /* 设置按钮与输入框的间距 */
+	background-color: #000; /* 黑色背景 */
+	color: #fff; /* 白色文字 */
+	border: none;
+	padding: 5px 10px; /* 调整按钮的内边距 */
+	cursor: pointer;
+}
+
+.page {
+	background-color: rgba(255, 255, 255, 1);
+	position: relative;
+	width: 2124px;
+	height: 247px;
+	overflow: hidden;
+}
+
+.section_1 {
+	width: 1604px;
+	height: 102px;
+	margin: 58px 0 0 294px;
+}
+
+.image_1 {
+	width: 286px;
+	height: 86px;
+	margin-top: 16px;
+}
+
+.text_1 {
+	width: 50px;
+	height: 36px;
+	overflow-wrap: break-word;
+	color: rgba(61, 61, 61, 1);
+	font-size: 25px;
+	font-family: Source Han Sans-Regular;
+	font-weight: normal;
+	text-align: left;
+	white-space: nowrap;
+	line-height: 36px;
+	margin: 40px 0 0 312px;
+}
+
+/* 其他文本样式省略... */
+
+/* 添加搜索框样式 */
+.search-container {
+	position: absolute;
+	top: 0;
+	right: 0;
+	padding: 20px;
+}
+
+.input1 {
+	border: 1px solid #000;
+	padding: 5px;
+}
+
+.bnts {
+	background-color: #000;
+	color: #fff;
+	border: none;
+	padding: 5px 10px;
+	cursor: pointer;
+}
+
+/*翻译*/
+.search-container {
+	display: flex;
+	align-items: center; /* 垂直居中 */
+}
+
+.language-switch {
+	margin-right: 20px; /* 添加与搜索框的间距 */
+	display: flex;
+	align-items: center; /* 垂直居中 */
+}
+
+.language-switch a {
+	text-decoration: none;
+	color: #333; /* 文字颜色 */
+}
+
+.separator {
+	margin: 0 10px; /* 添加竖线分割的间距 */
+}
+
+.head dl.btn dd.search {
+	width: .14rem;
+	height: .16rem;
+	background: url(../images/nimg14.png) right center no-repeat;
+	background-size: .14rem;
+	position: relative;
+	border: 0;
+	margin-left: .16rem;
+}
+
+
+/*搜索*/
+
+.search {
+	position: relative;
+	display: inline-block;
+}
+
+.input1 {
+	width: 120px; /* 初始化搜索框宽度 */
+	overflow: hidden;
+	transition: width 0.3s ease; /* 过渡效果 */
+	padding: 0 10px; /* 初始 padding */
+}
+
+.search:hover .input1 {
+	width: 200px; /* 放置时展开的宽度 */
+	padding: 0 10px; /* 放置时 padding */
+	overflow: visible;
+}
+
+/* 隐藏搜索框 */
+.input1:not(:focus) {
+	width: 0; /* 放置前隐藏搜索框 */
+	padding: 0; /* 隐藏时 padding 设置为 0 */
+	overflow: hidden;
+}
+
+/*footer*/
+.f_bg_div {
+	width: 96%;
+	max-width: 1000px;
+	margin: 0 auto;
+}
+.f_bg_div::before{
+	content: "";
+	display: block;
+	position: absolute;
+	left: -1rem;
+	top: 0;
+	width: 1px;
+	height: 100%;
+	background: rgba(255, 255, 255, 0.2);
+
+}
+
+.group_1 {
+	width: 100%; /* 修改宽度为100%以适应页面宽度 */
+	height: auto; /* 使用自适应高度 */
+	background: url(https://lanhu.oss-cn-beijing.aliyuncs.com/MasterDDSSlicePNG7857dd84e4d150e2c2b665e24cbe4184.png) 100% no-repeat;
+	background-size: 100% 100%;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 30px; /* 添加内边距 */
+}
+
+.box_5 {
+	width: auto; /* 使用自适应宽度 */
+	height: auto; /* 使用自适应高度 */
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: flex-start;
+}
+
+.image_1 {
+	width: 100px; /* 调整logo大小 */
+	height: auto; /* 使用自适应高度 */
+}
+
+.paragraph_1 {
+	color: #fff; /* 修改文字颜色 */
+	font-size: 16px; /* 调整文字大小 */
+	margin-top: 20px; /* 调整顶部间距 */
+}
+
+.image_4 {
+	width: 1px; /* 保留原有样式 */
+	height: 403px; /* 保留原有样式 */
+	margin: 0 10px; /* 调整两侧间距 */
+}
+
+.text-wrapper_1,
+.text-wrapper_2,
+.text-wrapper_3 {
+	width: 100px; /* 调整文本容器宽度 */
+	height: auto; /* 使用自适应高度 */
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	align-items: center;
+	color: #333; /* 修改文字颜色 */
+}
+
+.text_1,
+.text_2,
+.text_3,
+.text_4,
+.text_5,
+.text_6 {
+	font-size: 14px; /* 调整文字大小 */
+	margin-top: 10px; /* 调整顶部间距 */
+}
+
+
+.list {
+}
+
+.list::before{
+	ontent: "";
+	display: block;
+	position: absolute;
+	left: -1rem;
+	top: 0;
+	width: 1px;
+	height: 100%;
+	background: rgba(255, 255, 255, 0.2);
+}
+
+/*新闻动态*/
+.wal {
+	position: relative;
+	min-height: 5.85rem;
+	padding: 1.6rem 1.1rem 1.1rem 1.6rem;
+}
+.pageTitle {
+}
+
+.about_01 {
+	width: 100%;
+	overflow: hidden;
+	position: relative;
+}
+.about_01 .wal {
+	min-height: 8.8rem;
+	padding: 1.6rem 0 0 1.6rem;
+	z-index: 11;
+	position: relative;
+}
+.wal {
+	max-width: 14rem;
+	margin: 0 auto;
+}
+.about_01 .pageTitle {
+	top: 1.2rem;
+}
+.pageTitle {
+	position: absolute;
+	left: 0;
+	top: 0;
+	font-size: .48rem;
+	width: 1em;
+	line-height: 1em;
+	text-align: center;
+}
+.phoneShow {
+	display: none;
+}
+.about_01 .content {
+	background: #fff;
+	font-size: .17rem;
+	line-height: .32rem;
+	text-align: justify;
+	max-width: 7.95rem;
+	min-height: 5rem;
+	padding: 0 .75rem .7rem 0;
+}
+
+.pageTitle:before {
+	content: "";
+	display: block;
+	position: absolute;
+	width: 1px;
+	height: 90%;
+	left: .7rem;
+	top: 1em;
+	background: #000;
+}
