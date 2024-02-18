@@ -1,561 +1,512 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE HTML>
 <html>
+
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-    <meta name="renderer" content="webkit">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
-    <meta name="robots" content="index, follow"/>
+    <link rel="stylesheet" type="text/css" href="../default/esg_resource/index.css"/>
+    <link rel="stylesheet" type="text/css" href="../../../html/web/esg_resource/index.css"/>
+    <link rel="stylesheet" type="text/css" href="sites/css/index.css"/>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,user-scalable=no, initial-scale=1">
+    <meta name="format-detection" content="telephone=no"/>
+    <meta name="renderer" content="webkit"/>
     <title>会议活动</title>
     <meta name="keywords" content="会议活动">
-    <meta name="description" content="会议活动">
-    <meta http-equiv="Cache-Control" content="no-transform"/>
-    <meta http-equiv="Cache-Control" content="no-siteapp"/>
-    <meta name="applicable-device" content="pc,mobile"/>
-    <link href="/template/1/default/css/style.css" rel="stylesheet"/>
-    <link href="/template/1/default/css/css.css" rel="stylesheet"/>
-    <script src="/template/1/default/js/jquery-1.8.3.min.js"></script>
-    <script type="text/javascript" src="/template/1/default/js/jquery.superslide.2.1.1.js">//pc导航</script>
-    <script src="/template/1/default/js/anim.js">//动画</script>
-    <script type="text/javascript" src="/template/1/default/js/basic.js"></script>
+    <meta NAME="description"
+          content="会议活动">
+
+    <link href="/template/1/esg/sites/css/font.css" rel="stylesheet" type="text/css"/>
+    <link href="/template/1/esg/sites/css/index.css" rel="stylesheet" type="text/css"/>
+    <link href="/template/1/esg/sites/css/phone.css" rel="stylesheet" type="text/css"/>
+    <link rel="stylesheet" href="/template/1/esg/sites/css/swiper-3.4.2.min.css">
+    <script type="text/javascript" src="/template/1/esg/sites/js/jquery-3.3.1.min.js"></script>
+    <script type="text/javascript" src="/template/1/esg/sites/js/js.js"></script>
+    <script type="text/javascript" src="/template/1/esg/sites/js/swiper-3.4.2.jquery.min.js"></script>
+
+    <!--研究报告css-->
+
 </head>
+
+
 <body>
-<!--头部begin-->
-<div class="header-v1">
-    <!-- S top-main -->
-    <div class="top-main">
-        <div class="logo1">
-            <a href="/"><img src="/upload/1/appLogo/1706892584218.png" alt=""/></a>
+<!--引入nav-->
+
+<div class="headD"></div>
+
+
+
+
+
+
+<div class="head">
+    <div class="wal">
+<!--        <a href="" class="logo"></a>-->
+        <div class="header-v1 top-main logo1">
+            <a href="/"> <img src="/upload/1/appLogo/1706892584218.png" alt="logo" style="
+    position: relative;
+    margin-top: 9px;
+    width: 3.1rem;
+"></a>
         </div>
-        <!--        <div class="top_search"><em></em>-->
-        <!--            <div class="search_con">-->
-        <!--                <form name="formsearch" action="/mcms/search.do" method="post">-->
-        <!--                    <input class="input1" type="text" name="content_title" id="p" placeholder="搜索" value="">-->
-        <!--                    <input type="submit" class="bnts">-->
-        <!--                </form>-->
-        <!--            </div>-->
-        <!--        </div>-->
-        <!--        &lt;!&ndash; 中英文切换区域 &ndash;&gt;-->
-        <!--        <div class="language-switch">-->
-        <!--            <a href="#" class="lang-cn selected">中文</a>-->
-        <!--            <a href="#" class="lang-en">English</a>-->
-        <!--        </div>-->
-        <!--        &lt;!&ndash; 添加搜索框 &ndash;&gt;-->
-        <!--        <div class="search-container">-->
-        <!--            <form name="formsearch" action="/mcms/search.do" method="post" class="flex-row">-->
-        <!--                <input class="input1" type="text" name="content_title" id="p" placeholder="搜索" value="" />-->
-        <!--                <input type="submit" class="bnts" value="搜索" />-->
-        <!--            </form>-->
-        <!--        </div>-->
 
-        <div class="search-container">
-            <!-- 中英文切换区域 -->
-            <div class="language-switch">
-                <a href="#" class="lang-cn selected">中文</a>
-                <span class="separator">|</span>
-                <a href="#" class="lang-en">English</a>
-            </div>
-            <!-- 搜索框 -->
+        <a href="javascript:;" class="navA"></a>
+        <dl class="btn">
+            <dd><a href="/template/1/esg//column/INDEX" class="on">CN</a></dd>
+            <dd><a href="/template/1/esg//column/Home">EN</a></dd>
 
-            <!-- 搜索框 -->
-            <form name="formsearch" action="/mcms/search.do" method="post" class="flex-row">
-                <div class="search">
-                    <!-- 添加放大镜图标 -->
-                    <i class="fas fa-search"></i>
-                    <input class="input1" type="text" name="content_title" id="p" placeholder="搜索" value="" />
-                    <input type="submit" class="bnts" value="搜索" />
-                </div>
-            </form>
 
-            <dd class="search" value="搜索">
-                <form name="form1" id="search-form-header" action="/column/search" target="_blank" method="post">
-                    <div class="input">    <input type="hidden" name="curpage" value="1">
-                        <input name="key" type="text" class="inp" value="" onfocus="this.value=''" onblur="if(this.value==''){this.value='';}">
+
+
+
+            <dd class="search" value="搜索" >
+                <form name="form1" id="search-form-header" action="/mcms/search.do" target="_blank" method="post">
+                    <div class="input">    <input type="hidden" name="curpage" value="1"/>
+                        <input name="key" type="text" class="inp" value="" onFocus="this.value=''" onBlur="if(this.value==''){this.value='';}" value="SEARCH"/>
                     </div>
                 </form>
 
             </dd>
-        </div>
-
-
-
-
-        <div class="top-main-content">
-            <!-- S nav -->
-            <div class="navBar">
-                <ul class="nav clearfix">
-                    <li class="m ">
-                        <h3><a href="/" title="首页"><span data-title="首页">首页</span></a></h3>
-                    </li>
-                    <!--定义变量typeid、ids，通过这两个变量判断是否选中-->
-                    <li class="m ">
-                <h3>
-                    <a href="/html/web/yanjiuchengguo/index.html">
-                        <span data-title="研究成果">研究成果</span>
-                    </a>
-                </h3>
-                <div class="sub">
-                    <ul>
-                        <li>
-                            <a href="/html/web/yanjiuchengguo/liluntixi/index.html" target="_blank">理论体系</a>
-                        </li>
-                        <li>
-                            <a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html" target="_blank">研究报告</a>
-                        </li>
-                        <li>
-                            <a href="/html/web/yanjiuchengguo/chubankanwu/index.html" target="_blank">出版刊物</a>
-                        </li>
-                        <li>
-                            <a href="/html/web/yanjiuchengguo/zhunzezhiding/index.html" target="_blank">准则制定</a>
-                        </li>
-                    </ul>
-                </div>
-                </li>
-                <li class="m ">
-            <h3>
-                <a href="/html/web/zhengcegenzong/index.html">
-                    <span data-title="政策跟踪">政策跟踪</span>
-                </a>
-            </h3>
-            </li>
-                <li class="m on">
-            <h3>
-                <a href="/html/web/huiyihuodong/index.html">
-                    <span data-title="会议活动">会议活动</span>
-                </a>
-            </h3>
-            </li>
-                <li class="m ">
-            <h3>
-                <a href="/html/web/lianxiwomen/index.html">
-                    <span data-title="联系我们">联系我们</span>
-                </a>
-            </h3>
-            </li>
-        </ul>
-    </div>
-    <script type="text/javascript">
-        jQuery(".nav").slide({
-            type: "menu",
-            titCell: ".m",
-            targetCell: ".sub",
-            effect: "slideDown",
-            delayTime: 300,
-            triggerTime: 100,
-            returnDefault: true
-        });
-    </script>
-    <!-- E nav-->
-</div>
-</div>
-<!-- E top-main -->
-<div class="c_l"></div>
-</div>
-<!-- S touch-top-wrapper -->
-<div class="touch-top">
-    <div class="touch-top-wrapper clearfix">
-        <div class="touch-logo" skinobjectzone="HtmlLogo_1514">
-            <a class="" href="/">
-                <img src="/upload/1/appLogo/1706892584218.png" alt=""/>
-            </a>
-        </div>
-        <!-- S touch-navigation -->
-        <div class="touch-navigation">
-            <div class="touch-toggle">
-                <ul>
-                    <li class="touch-toggle-item-last">
-                        <a href="javascript:void(0);" class="drawer-menu" data-drawer="search_div">
-                            <i class="touch-icon-search"><span>搜索</span></i>
-                        </a>
-                    </li>
-                    <li class="touch-toggle-item-last">
-                        <a href="javascript:;" class="drawer-menu" data-drawer="drawer-section-menu">
-                            <i class="touch-icon-menu"></i><span>导航</span>
-                        </a>
-                    </li>
-                </ul>
+            <div class="submit">
+                <a id="searchbtn" href="javascript:;" onclick="$('#search-form-header').submit();" class="btn" title="搜索">搜索</a>
             </div>
-        </div>
-        <!-- E touch-navigation -->
-    </div>
-    <!-- S touch-top -->
-    <div class="touch-toggle-content touch-top-home">
-        <!--手机搜索begin-->
-        <div class="drawer-section search_div">
-            <div class="search_con">
-                <form  name="formsearch" action="/mcms/search.do" method="post" target="_blank" style="height: 42px;">
-                    <input type="text" name="content_title" id="q" class="input1" placeholder="搜索" value=""/>
-                    <input type="submit"  class="bnt1"/>
-                </form>
-            </div>
-        </div>
-        <!--手机搜索end-->
-        <!--手机菜单begin-->
-        <div class="drawer-section drawer-section-menu">
-            <div class="touch-menu" skinobjectzone="menu_2005">
-                <ul>
-                    <li>
-                        <a href="/"><span>首页</span></a>
-                    </li>
-                    <li>
-                        <a href="/html/web/yanjiuchengguo/index.html">
-                            <span>研究成果</span>
-                            <i class="touch-arrow-down"></i>
-                        </a>
-                        <ul>
-                            <li>
-                                <a href="/html/web/yanjiuchengguo/liluntixi/index.html">
-                                    <span>理论体系</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html">
-                                    <span>研究报告</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="/html/web/yanjiuchengguo/chubankanwu/index.html">
-                                    <span>出版刊物</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="/html/web/yanjiuchengguo/zhunzezhiding/index.html">
-                                    <span>准则制定</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-                    <li>
-                        <a href="/html/web/zhengcegenzong/index.html">
-                            <span>政策跟踪</span>
-                        </a>
-                        <ul>
-                        </ul>
-                    </li>
-                    <li>
-                        <a href="/html/web/huiyihuodong/index.html">
-                            <span>会议活动</span>
-                        </a>
-                        <ul>
-                        </ul>
-                    </li>
-                    <li>
-                        <a href="/html/web/lianxiwomen/index.html">
-                            <span>联系我们</span>
-                        </a>
-                        <ul>
-                        </ul>
-                    </li>
-                </ul>
-                <div class="closetitle">
-                    <img src="/template/1/default/picture/nav_bg2.png">
-                </div>
-            </div>
-        </div>
-        <!--手机菜单end-->
-    </div>
-    <!-- E touch-top -->
-</div>
-<div class="touch_bg">&nbsp;</div>
-<!-- E touch-top-wrapper -->
-<div class="blank_h">&nbsp;</div>
-<script src="/template/1/default/js/public.js">//导航</script>
-<!--头部end--><div class="o_big" >
-    <img src="" alt=""/>
-    <h1 >会议活动</h1>
-</div>
-<!--正文begin-->
-<div class="wrap">
-    <div class="product_a anim anim-1">
-    </div>
-</div>
-<div class="news_bg">
-    <div class="wrap">
-        <div class="news_con">
+
+
+        </dl>
+        <div class="nav">
             <ul>
-                <li class="anim anim-1">
-                    <a href="/html/web/huiyihuodong/1753268993716207618.html">
-                        <div class="imgs"><img src="/upload/1/cms/content/1706846858464.png"></div>
-                        <div class="i_about_r">
-                            <h3>北京ESG 研究院</h3>
-                            <label>2024-02-02</label>
-                            <div class="p">        北京ESG 研究院
-...</div>
-                            <span class="news_more">查看更多+</span>
-                        </div>
-                    </a>
+                <li><a href="/html/web/index.html">首页</a></li>
+                <li><a href="/html/web/jigougaikuang/index.html">机构概况</a></li>
+                <li><a href="/html/web/yanjiuchengguo/index.html">研究成果</a></li>
+                <li><a href="/html/web/news/index.html">新闻动态</a></li>
+                <li><a href="/html/web/zhengcegenzong/index.html">政策跟踪</a></li>
+                <li><a href="/html/web/guandian/index.html">ESG观点</a></li>
+                <li><a href="/html/web/huiyihuodong/index.html">会议活动</a></li>
+                <li><a href="/html/web/lianxiwomen/index.html">联系我们</a></li>
+<!--                <li><a href="/column/jl"  >交流</a></li>-->
+<!--                <li><a href="/column/lj"  >链接</a></li>-->
+            </ul>
+        </div>
+    </div>
+</div>
+
+
+
+<!--&lt;!&ndash;头部begin&ndash;&gt;-->
+<!--<div class="header-v1">-->
+<!--    &lt;!&ndash; S top-main &ndash;&gt;-->
+<!--    <div class="top-main">-->
+<!--        <div class="logo1">-->
+<!--            <a href="/"><img src="/upload/1/appLogo/1706892584218.png" alt="CMS,免费CMS,免费开源Java CMS,CMS系统,Java CMS,CMS内容管理系统,企业CMS,HTML网页模板,CMS模板,CMS源码,网站源码,信创系统软件,安可系统,网站建设,模板网站,建站模板,建站工具,建站平台,建站工具"/></a>-->
+<!--        </div>-->
+<!--        <div class="top_search"><em></em>-->
+<!--            <div class="search_con">-->
+<!--                <form name="formsearch" action="/mcms/search.do" method="post">-->
+<!--                    <input class="input1" type="text" name="content_title" id="p" placeholder="搜索" value="">-->
+<!--                    <input type="submit" class="bnts">-->
+<!--                </form>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        <div class="top-main-content">-->
+<!--            &lt;!&ndash; S nav &ndash;&gt;-->
+<!--            <div class="navBar">-->
+<!--                <ul class="nav clearfix">-->
+<!--                    <li class="m ">-->
+<!--                        <h3><a href="/" title="首页"><span data-title="首页">首页</span></a></h3>-->
+<!--                    </li>-->
+<!--                    &lt;!&ndash;定义变量typeid、ids，通过这两个变量判断是否选中&ndash;&gt;-->
+<!--                    -->
+<!--                    -->
+<!--                    -->
+<!--                    -->
+<!--                    <li class="m ">-->
+<!--                        <h3>-->
+<!--                            <a href="/html/web/yanjiuchengguo/index.html">-->
+<!--                                <span data-title="研究成果">研究成果</span>-->
+<!--                            </a>-->
+<!--                        </h3>-->
+<!--                        <div class="sub">-->
+<!--                            <ul>-->
+<!--                                -->
+<!--                                <li>-->
+<!--                                    <a href="/html/web/yanjiuchengguo/liluntixi/index.html" target="_blank">理论体系</a>-->
+<!--                                </li>-->
+<!--                                -->
+<!--                                <li>-->
+<!--                                    <a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html" target="_blank">研究报告</a>-->
+<!--                                </li>-->
+<!--                                -->
+<!--                                <li>-->
+<!--                                    <a href="/html/web/yanjiuchengguo/chubankanwu/index.html" target="_blank">出版刊物</a>-->
+<!--                                </li>-->
+<!--                                -->
+<!--                                <li>-->
+<!--                                    <a href="/html/web/yanjiuchengguo/zhunzezhiding/index.html" target="_blank">准则制定</a>-->
+<!--                                </li>-->
+<!--                                -->
+<!--                            </ul>-->
+<!--                        </div>-->
+<!--                    </li>-->
+<!--                    -->
+<!--                    -->
+<!--                    -->
+<!--                    <li class="m ">-->
+<!--                        <h3>-->
+<!--                            <a href="/html/web/lianxiwomen/index.html">-->
+<!--                                <span data-title="联系我们">联系我们</span>-->
+<!--                            </a>-->
+<!--                        </h3>-->
+<!--                    </li>-->
+<!--                    -->
+<!--                    -->
+<!--                </ul>-->
+<!--            </div>-->
+<!--            <script type="text/javascript">-->
+<!--                jQuery(".nav").slide({-->
+<!--                    type: "menu",-->
+<!--                    titCell: ".m",-->
+<!--                    targetCell: ".sub",-->
+<!--                    effect: "slideDown",-->
+<!--                    delayTime: 300,-->
+<!--                    triggerTime: 100,-->
+<!--                    returnDefault: true-->
+<!--            });-->
+<!--            </script>-->
+<!--            &lt;!&ndash; E nav&ndash;&gt;-->
+<!--        </div>-->
+<!--    </div>-->
+<!--    &lt;!&ndash; E top-main &ndash;&gt;-->
+<!--    <div class="c_l"></div>-->
+<!--</div>-->
+
+
+
+<!--&lt;!&ndash; S touch-top-wrapper &ndash;&gt;-->
+<!--<div class="touch-top">-->
+<!--    <div class="touch-top-wrapper clearfix">-->
+<!--        <div class="touch-logo" skinobjectzone="HtmlLogo_1514">-->
+<!--            <a class="" href="/">-->
+<!--                <img src="/upload/1/appLogo/1706892584218.png" alt="CMS,免费CMS,免费开源Java CMS,CMS系统,Java CMS,CMS内容管理系统,企业CMS,HTML网页模板,CMS模板,CMS源码,网站源码,信创系统软件,安可系统,网站建设,模板网站,建站模板,建站工具,建站平台,建站工具"/>-->
+<!--            </a>-->
+<!--        </div>-->
+<!--        &lt;!&ndash; S touch-navigation &ndash;&gt;-->
+<!--        <div class="touch-navigation">-->
+<!--            <div class="touch-toggle">-->
+<!--                <ul>-->
+<!--                    <li class="touch-toggle-item-last">-->
+<!--                        <a href="javascript:void(0);" class="drawer-menu" data-drawer="search_div">-->
+<!--                            <i class="touch-icon-search"><span>搜索</span></i>-->
+<!--                        </a>-->
+<!--                    </li>-->
+<!--                    <li class="touch-toggle-item-last">-->
+<!--                        <a href="javascript:;" class="drawer-menu" data-drawer="drawer-section-menu">-->
+<!--                            <i class="touch-icon-menu"></i><span>导航</span>-->
+<!--                        </a>-->
+<!--                    </li>-->
+<!--                </ul>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        &lt;!&ndash; E touch-navigation &ndash;&gt;-->
+<!--    </div>-->
+<!--    &lt;!&ndash; S touch-top &ndash;&gt;-->
+<!--    <div class="touch-toggle-content touch-top-home">-->
+<!--        &lt;!&ndash;手机搜索begin&ndash;&gt;-->
+<!--        <div class="drawer-section search_div">-->
+<!--            <div class="search_con">-->
+<!--                <form  name="formsearch" action="/mcms/search.do" method="post" target="_blank" style="height: 42px;">-->
+<!--                    <input type="text" name="content_title" id="q" class="input1" placeholder="搜索" value=""/>-->
+<!--                    <input type="submit"  class="bnt1"/>-->
+<!--                </form>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        &lt;!&ndash;手机搜索end&ndash;&gt;-->
+<!--        &lt;!&ndash;手机菜单begin&ndash;&gt;-->
+<!--        <div class="drawer-section drawer-section-menu">-->
+<!--            <div class="touch-menu" skinobjectzone="menu_2005">-->
+<!--                <ul>-->
+<!--                    <li>-->
+<!--                        <a href="/"><span>首页</span></a>-->
+<!--                    </li>-->
+<!--                    -->
+<!--                    -->
+<!--                    -->
+<!--                    -->
+<!--                    <li>-->
+<!--                        <a href="/html/web/yanjiuchengguo/index.html">-->
+<!--                            <span>研究成果</span>-->
+<!--                            <i class="touch-arrow-down"></i>-->
+<!--                        </a>-->
+<!--                        <ul>-->
+<!--                            -->
+<!--                            <li>-->
+<!--                                <a href="/html/web/yanjiuchengguo/liluntixi/index.html">-->
+<!--                                    <span>理论体系</span>-->
+<!--                                </a>-->
+<!--                            </li>-->
+<!--                            -->
+<!--                            <li>-->
+<!--                                <a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html">-->
+<!--                                    <span>研究报告</span>-->
+<!--                                </a>-->
+<!--                            </li>-->
+<!--                            -->
+<!--                            <li>-->
+<!--                                <a href="/html/web/yanjiuchengguo/chubankanwu/index.html">-->
+<!--                                    <span>出版刊物</span>-->
+<!--                                </a>-->
+<!--                            </li>-->
+<!--                            -->
+<!--                            <li>-->
+<!--                                <a href="/html/web/yanjiuchengguo/zhunzezhiding/index.html">-->
+<!--                                    <span>准则制定</span>-->
+<!--                                </a>-->
+<!--                            </li>-->
+<!--                            -->
+<!--                        </ul>-->
+<!--                    </li>-->
+<!--                    -->
+<!--                    -->
+<!--                    -->
+<!--                    <li>-->
+<!--                        <a href="/html/web/lianxiwomen/index.html">-->
+<!--                            <span>联系我们</span>-->
+<!--                        </a>-->
+<!--                        <ul>-->
+<!--                        </ul>-->
+<!--                    </li>-->
+<!--                    -->
+<!--                    -->
+<!--                </ul>-->
+<!--                <div class="closetitle">-->
+<!--                    <img src="/template/1/esg/picture/nav_bg2.png">-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        &lt;!&ndash;手机菜单end&ndash;&gt;-->
+<!--    </div>-->
+<!--    &lt;!&ndash; E touch-top &ndash;&gt;-->
+<!--</div>-->
+<!--<div class="touch_bg">&nbsp;</div>-->
+<!--&lt;!&ndash; E touch-top-wrapper &ndash;&gt;-->
+<!--<div class="blank_h">&nbsp;</div>-->
+<!--<script src="/template/1/esg/js/public.js">//导航</script>-->
+<!--&lt;!&ndash;头部end&ndash;&gt;-->
+
+
+
+<!--<div class="pageBanner2 pageBanner2-3">-->
+<!--    <div class="wal">-->
+<!--        <div class="title">会议活动</div>-->
+<!--&lt;!&ndash;        <div class="list">&ndash;&gt;-->
+<!--&lt;!&ndash;            <ul>&ndash;&gt;-->
+<!--&lt;!&ndash;                <li><a href="">概况</a></li>&ndash;&gt;-->
+<!--&lt;!&ndash;                <li><a href="">展示</a></li>&ndash;&gt;-->
+<!--&lt;!&ndash;            </ul>&ndash;&gt;-->
+<!--&lt;!&ndash;        </div>&ndash;&gt;-->
+<!--    </div>-->
+<!--</div>-->
+
+<!--<div class="communication_01 page">-->
+<!--    <div class="wal">-->
+<!--        <div class="pageTitle">概况</div>-->
+<!--        <div class="content">-->
+
+
+<!--            　                              　-->
+<!--            <p style="margin-top: 10px; text-indent: 0em; white-space: normal; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">一、 合作教学</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">近年来，清华大学建筑学院通过签署协议，与来自欧洲、亚洲、北美、澳洲的数十所世界著名建筑院校和国际机构建立了长期稳定的战略合作伙伴关系，逐步形成了联合学位、联合设计、学生交流等多种形式的国际合作教学体系。</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">硕士双学位项目：2008年，清华大学建筑学院与日本千叶大学园艺学院签订工学硕士双学位项目协议，计划在5年的协议期内，每年分别派出1名硕士研究生参加硕士双学位项目。</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">硕士联合设计专题：1985年至今，清华—MIT联合设计专题由清华大学建筑学院与麻省理工学院建筑与规划学院合作，每两年举办一次，至今已举办11次；2002年至今，“四国五校”联合设计专题由清华大学建筑学院、拉维莱特建筑学院、米兰工业大学建筑学院、那波利建筑学院、汉阳大学建筑学院等多国建筑院校合作，每年举办一次，至今已举办8次；2004年至今，清华—马拉盖联合设计专题由清华大学建筑学院与巴黎—马拉盖高等建筑学院合作，每年举办一次，至今已举办6次。自2006年以来，清华大学建筑学院还先后与新南威尔士大学、罗马大学、都灵理工大学、贝尔拉格建筑学院等合作举办联合设计专题。此外，清华大学建筑学院积极参加国外建筑院校举办的建筑教学活动，合作伙伴包括哈佛大学、普林斯顿大学、东京大学、宾夕法尼亚大学、加州伯克利大学、墨尔本大学、代尔夫特工业大学、加泰罗尼亚理工大学等大学的建筑学院。</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">本科联合设计专题：自2008年以来，二年级建筑设计课程与美国劳伦斯大学建筑学院合作，每年举办一次，至今已延续3年。2010年，三年级设计课程与美国耶鲁大学建筑学院合作，针对中国传统建筑进行专题教学。2009年，四年级城市设计课程与英国AA建筑学院和威斯敏斯特大学建筑学院合作。2008年，五年级设计专题与英国诺丁汉大学建筑学院合作。</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">学生交流项目：清华大学建筑院校积极推动以学生交换和公派留学生为主要形式的学生交流项目，近五年来先后派出57名在读学生赴海外进行交换学习，同时接收来自多个国家的交换学生90名，合作伙伴包括宾夕法尼亚大学、赫瑞•瓦特大学、慕尼黑工业大学、柏林工业大学、罗马大学、佛罗伦萨大学、代尔夫特工业大学、丹麦皇家艺术学院、加泰罗尼亚理工大学、鲁汶天主教大学、伯尔尼大学、筑波大学、新泻大学、韩国国立传统文化大学、贝尔拉格建筑学院、巴黎马拉盖建筑学院和拉维莱特建筑学院等。</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">此外，清华大学建筑学院结合“建筑师业务实践”课程，与美国LLA建筑事务所和新加坡CPG集团签署合作协议，建立建筑师业务实践海外基地，自2008年以来先后派出本科生17人赴海外实习。&nbsp;</span></p><p style="margin-top: 10px; white-space: normal; text-align: center;"><img src="Picture/1598945434853002391.jpg" title="1598945434853002391.jpg" alt="1.jpg"/></p><p style="margin-top: 10px; text-indent: 0em; white-space: normal; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">二、 学术活动</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">学术报告：近年来，清华大学建筑学院借会议和访问之际，通过特别邀请、学术交流等形式，共举办各类学术报告近300场，平均每年约60场，超过了2000年制定的每周一场学术报告的预期目标。学术报告人大多来自世界各地的知名建筑院校和设计公司，既有学术专家，也有设计大师，涉及建筑、景观、城市规划等众多领域。同时，清华大学建筑学院还大力支持本院教师利用国际会议、合作教学和合作研究的机会，到国外建筑院校和相关机构讲学；近五年来，全院教师累计320人次参加各类国际学术会议并在大会上发言，平均每年讲学65人次。</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">学术会议展览：近年来，清华大学建筑学院积极开拓渠道，主办或承办大规模、高层次的国际会议累计达35 场次，平均每年举办国际学术会议5场次；主办或承办国际学术展览近30场次，平均每年举办约4场次。其中：</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">在清华大学主办或承办的国际会议展览包括：</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">2006年10月，与德国柏林工大合作联合举办“城市可持续发展”国际学术会议，接待中外会议代表约150人；</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">2006年10月，与荷兰代尔夫特工业大学联合举办“现代化与地域性”国际学术会议，接待中外会议代表约250人。</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">2007年6月，与哥伦比亚驻中国大使馆、中国文化部合作，举办哥伦比亚建筑展；</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">2007年9月，与爱尔兰驻中国大使馆合作，举办爱尔兰建筑展；</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">2009年4月，与叙利亚驻中国大使馆合作，举办叙利亚建筑摄影展。</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">2009年10月，承办“中国博士生学术论坛（建筑学）”；</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">2009年11月，与英国剑桥大学联合主办“国际大城市地区发展前景”国际研讨会；</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">2009年12月，主办第三届“世界建筑史教学与研究”国际研讨会。</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">在其他地点主办或承办的国际会议展览包括：</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">2006年9月，在北京会议中心举行的第12届亚洲建筑师大会上举办“清华大学建筑学院教师作品展”；</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">2006年10月，在北京城市规划展览馆，与美国麻省理工学院学院建筑与规划学院合作举办“清华－麻省理工学院城市设计合作教学二十年回顾展”；</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">2008年6月，作为第23届国际建筑师大会展览之一，在都灵理工大学第一建筑学院举办“清华大学建筑学院教学成果、教师作品和吴良镛先生人居环境科学成果展”，并与东南大学和江苏省建设厅联合承办“2008年世界人类聚居学会（WSE）年会”；</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">2008年11月，在南京国际会议中心召开的联合国人居署第四届世界城市论坛上，举办“清华大学建筑学院教学成果、教师作品和吴良镛及先生人居环境科学成果展”；</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">2009年5月，在日本东京大学，与日本建筑学会联合承办“如何继承东亚都市环境文化资源国际研讨会”，来自东亚五国的数十名学者与会；</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">同时，清华大学建筑学院积极组织教师和学生出境参加国际学术会议，五年来，全院师生累计约430人次参加各类国际学术会议，平均每年近90人次。</span></p><p style="margin-top: 10px; white-space: normal; text-align: center;"><img src="Picture/1598945489033017034.jpg" title="1598945489033017034.jpg" alt="2.jpg"/></p><p style="margin-top: 10px; text-indent: 0em; white-space: normal; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">三、 合作研究</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">近年来，清华大学建筑学院根据学科发展的需要，积极开拓渠道，强强联手，与国外知名高校、科研机构及大型公司合作，大力推进实质性的的科研合作，已经完成和正在进行的重要国际合作研究项目包括：</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">清华—东大“近代现代建筑研究”；</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">清华—宾大 TC-Chen 能源中心“校园节能研究”；</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">清华—AutoDesk“马尔康爱心援建——清华大学汶川灾后重建设计方案征集大赛”；</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">清华—剑桥“国际大城市发展研究”；</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">清华—剑桥—MIT低碳能源联盟首发项目“低碳城市研究”；</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">清华—哈佛“室内环境与人体健康研究”。</span></p><p style="margin-top: 10px; text-indent: 0em; white-space: normal; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">四、 合作协议</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">近年来，清华大学建筑学院积极拓展国际合作与交流，通过签署合作协议的方式，在合作教学、学生交流、教师互访、合作研究等方面，与世界各地近三十所著名建筑院校和学术机构建立了长期稳定的合作伙伴关系，合作协议伙伴遍布亚洲、欧洲和美洲的14个国家和地区。</span></p><p style="margin-top: 10px; text-indent: 0em; white-space: normal; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">五、 交流互访</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">近年来，随着国际声誉的不断提高和国际影响的不断扩大，清华大学建筑学院逐渐成为众多国外建筑院校和国际机构关注和合作的对象，除正常的合作教学、合作研究和学术活动之外，每年都有为数众多的政府官员、专家学者、教师学生到访，涉及美国、德国、法国、英国、西班牙、意大利、荷兰、瑞典、丹麦、澳大利亚、加拿大、新西兰、智利、乌拉圭、厄瓜多尔、哥伦比亚、以色列、叙利亚、日本、韩国、菲律宾以及港、澳、台等24国家和地区，。</span></p><p style="margin-top: 10px; white-space: normal; text-indent: 2em; line-height: 1.75em;"><span style="font-family: 宋体, SimSun;">同时，清华大学建筑学院根据自身学科发展的需要，由院领导率团，有计划地访问国外知名建筑院校，包括美国哈佛大学、麻省理工学院、耶鲁大学、哥伦比亚大学、普林斯顿大学，英国伦敦学院大学、AA建筑学院、剑桥大学、爱丁堡大学，意大利都灵理工大学，德国亚琛工业大学，比利时鲁汶大学，荷兰代尔夫特工业大学。</span></p><div><span style="font-family: 宋体, SimSun;"><br/></span></div><p><br/></p>-->
+
+<!--        </div>-->
+
+<!--    </div>-->
+<!--</div>-->
+
+<div class="communication_02 page">
+    <div class="wal">
+        <div class="pageTitle">会议活动</div>
+        <div class="list">
+            <ul id="masonry">
+
+
+                <li>
+                    <div class="img"><a href="/info/zs_jl/2060"><img src="Picture/1606783693847_39.jpg" alt="" /></a></div>
+                    <div class="box">
+                        <div class="time">2020-10-30</div>
+                        <div class="name"><a href="/info/zs_jl/2060">建筑学院积极拓展国际合作与交流，与贝鲁特美利坚大学在线探讨合作事宜</a></div>
+                        <p>10月23日下午，来自清华大学建筑学院的六位教授与贝鲁特美利坚大学工程与建筑学院的四位教授相聚在线上会议室，就未来合作事宜进行了探讨，这是继2019年4月贝鲁特美利坚大学工程与建筑学院院长阿兰·希哈德（Alan Shihadeh）到访清华大学建筑学院后的进一步交流。</p>
+                    </div>
                 </li>
-                <li class="anim anim-1">
-                    <a href="/html/web/huiyihuodong/1753266194030870529.html">
-                        <div class="imgs"><img src="/upload/1/cms/content/1706846195374.png"></div>
-                        <div class="i_about_r">
-                            <h3>北京ESG 研究院</h3>
-                            <label>2024-02-02</label>
-                            <div class="p">        北京ESG 研究院
-...</div>
-                            <span class="news_more">查看更多+</span>
-                        </div>
-                    </a>
+
+                <li>
+                    <div class="img"><a href="/info/zs_jl/1648"><img src="Picture/1574748190810_99.jpg" alt="" /></a></div>
+                    <div class="box">
+                        <div class="time">2019-11-26</div>
+                        <div class="name"><a href="/info/zs_jl/1648">米兰理工大学副校长艾米利奥·法罗迪一行访问清华大学建筑学院</a></div>
+                        <p>2019年10月25日上午，意大利米兰理工大学副校长艾米利奥·法罗迪 (Emilio Faroldi)一行到访清华大学建筑学院。</p>
+                    </div>
+                </li>
+
+                <li>
+                    <div class="img"><a href="/info/zs_jl/1302"><img src="Picture/1574300874985_94.jpg" alt="" /></a></div>
+                    <div class="box">
+                        <div class="time">2019-10-16</div>
+                        <div class="name"><a href="/info/zs_jl/1302">宋晔皓教授应邀在2019国际日光研讨大会做主题报告</a></div>
+                        <p>2019年10月9日，由UIA国际建协和威卢克斯集团联合举办的2019国际日光研讨大会，在法国重要建筑遗产圣殿市场Le Carreau du Temple隆重召开。</p>
+                    </div>
+                </li>
+
+                <li>
+                    <div class="img"><a href="/info/zs_jl/1063"><img src="Picture/1572013631588_06.jpg" alt="" /></a></div>
+                    <div class="box">
+                        <div class="time">2019-09-29</div>
+                        <div class="name"><a href="/info/zs_jl/1063">清华大学郑晓笛副教授出席第十六届国际植物技术会议并作特邀报告</a></div>
+                        <p>2019年9月23日-27日，“第十六届国际植物技术会议（PHYTOTECH 2019）”在湖南长沙成功举办。</p>
+                    </div>
                 </li>
             </ul>
         </div>
-        <div class="yema"><!--分页begin-->
-<div class="pages">
-    <div class="pagination">
-                <a class="page-item" href="/html/web/huiyihuodong/index.html">首页</a>
-        <a class="page-item" href='/html/web/huiyihuodong/index.html'>上一页</a>
-        <a class="page-item">1/1</a>
-        <a class="page-item" href='/html/web/huiyihuodong/index.html'>下一页</a>
-        <a class="page-item" href='/html/web/huiyihuodong/index.html'>末页</a>
     </div>
 </div>
-<!--分页end-->
+<script type="text/javascript" src="sites/js/masonry-docs.min.js"></script>
+<script>
+    $(function () {
+        if($(window).width() <= 750) return false
+        var container = $('#masonry');
+        container.imagesLoaded(function() {
+            container.masonry({
+                itemSelector: 'li',
+                isAnimated: true,
+            })
+        })
+    })
+</script>
+
+<!--底部-->
+<div class="footFollow" style="
+    padding-top: 100px;
+">
+    <div class="">——<em style="
+    font-size: medium;
+">关注我们</em>——
+    </div>
+    <ul>
+        <li style="
+    margin-left: -22px;
+"><a href="javascript:;"><img src="/template/1/esg/Picture/nimg42_1.png" alt=""></a>
+            <div class="layer"><img src="/template/1/esg/Picture/weixin-qr.png" alt=""></div>
+        </li>
+        <li><a href="" style="
+    margin-left: 31px;
+"><img src="/template/1/esg/Picture/nimg42_2.png" alt=""></a>
+            <div class="layer"><img src="/template/1/esg/Picture/weibo-qr.png" alt=""></div>
+        </li>
+    </ul>
 </div>
+<!--底部信息-->
+<!--尾部begin-->
+<div class="foot">
+    <div class="wal">
+        <div class="logo">
+            <div><a href="#" target="_blank" rel="noopener noreferrer">
+                <img src="/static/images/w-logo.png" alt="" style="
+    height: 0.7rem;
+">
+
+            </a></div>
+<!--            <div><a href="/column/INDEX" target="_blank" rel="noopener noreferrer"><img src="/template/1/esg/Picture/img40_2.png" alt=""></a></div>-->
+        </div>
+        <div class="box">
+<!--            <h5>联系我们</h5>-->
+            <div class="content">
+                地址：北京城市副中心·国际财富中心8号楼 <br>
+                邮箱：pa@bjesg.com<br>
+                工作时间：周一至周五：9:00am-17:30pm
+            </div>
+        </div>
+        <div class="list">
+            <ul>
+                <li>
+                    <h5><a href="#">机构概况</a></h5>
+                    <dl>
+                        <dd><a href="#">研究院介绍</a></dd>
+                        <dd><a href="#">院长致辞</a></dd>
+                        <dd><a href="#">现任领导</a></dd>
+                    </dl>
+                </li>
+                <li>
+                    <h5><a href="#">研究成果</a></h5>
+                    <dl>
+                        <dd><a href="#">理论体系</a></dd>
+                        <dd><a href="#">研究报告</a></dd>
+                        <dd><a href="#">出版刊物</a></dd>
+                        <dd><a href="#">准则制定</a></dd>
+                    </dl>
+                </li>
+
+
+                <li>
+                    <h5><a href="#">新闻动态</a></h5>
+                    <dl>
+                        <dd><a href="#">机构动态</a></dd>
+                        <dd><a href="#">业界动态</a></dd>
+
+                    </dl>
+                </li>
+                <li>
+                    <h5><a href="#">政策跟踪</a></h5>
+                    <!--                    <dl>-->
+                    <!--                        <dd><a href="#"> 新闻</a></dd>-->
+                    <!--                        <dd><a href="#">公告</a></dd>-->
+                    <!--                        <dd><a href="#">学术活动</a></dd>-->
+                    <!--                        <dd><a href="#">党团工作</a></dd>-->
+                    <!--                    </dl>-->
+                </li>
+                <li>
+                    <h5><a href="#">ESG观点</a></h5>
+                    <dl>
+                        <dd><a href="#">专家观点</a></dd>
+                        <dd><a href="#">研究观点</a></dd>
+
+                    </dl>
+                </li>
+                <li>
+                    <h5><a href="#">会议活动</a></h5>
+                    <dl>
+<!--                        <dd><a href="/column/kyzy">科研概况</a></dd>-->
+<!--                        <dd><a href="/column/kyzy">科研资源</a></dd>-->
+<!--                        <dd><a href="/column/kydt">科研动态</a></dd>-->
+                    </dl>
+                </li>
+
+            </ul>
+        </div>
+        <div class="msg">2023 版权所有 北京ESG研究院</div>
     </div>
 </div>
-<!--正文end-->
-<!--<div class="f_bg" style="background-image: url('/static/images/bg-foot.png');">-->
-<!--    <div class="logo1" style="margin-left: 300px;"> &lt;!&ndash; 调整logo距离窗口左侧300px &ndash;&gt;-->
-<!--        <a href="/"><img src="/static/images/w-logo.png" alt="" style="width: 150px; height: auto;"/></a> &lt;!&ndash; 调整logo尺寸 &ndash;&gt;-->
-<!--        <div class="footer-info" style="font-size: 14px; margin-left: 20px;"> &lt;!&ndash; 调整文字样式和间距 &ndash;&gt;-->
-<!--            <p>地址：北京市海淀区清华大学建筑学院100084</p>-->
-<!--            <p>邮箱：jzxy@tsinghua.edu.cn</p>-->
-<!--            <p>工作时间：周一至周五 9:00am-17:30pm</p>-->
-<!--        </div>-->
-<!--    </div>-->
+<!--尾部end--> 
 
-<!--    <div class="list">-->
-<!--    <div class="f_bg_div" style="font-size: 14px;"> &lt;!&ndash; 统一文字样式 &ndash;&gt;-->
-<!--        -->
-<!--         &lt;!&ndash; 删除 '联系我们' 部分 &ndash;&gt;-->
-<!--        <div class="links">-->
-<!--            <h2>-->
-<!--                <a href="/html/web/yanjiuchengguo/index.html">研究成果</a>-->
-<!--            </h2>-->
-<!--            <ul>-->
-<!--                -->
-<!--                <li>-->
-<!--                    <a href="/html/web/yanjiuchengguo/liluntixi/index.html">理论体系</a>-->
-<!--                </li>-->
-<!--                -->
-<!--                <li>-->
-<!--                    <a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html">研究报告</a>-->
-<!--                </li>-->
-<!--                -->
-<!--                <li>-->
-<!--                    <a href="/html/web/yanjiuchengguo/chubankanwu/index.html">出版刊物</a>-->
-<!--                </li>-->
-<!--                -->
-<!--                <li>-->
-<!--                    <a href="/html/web/yanjiuchengguo/zhunzezhiding/index.html">准则制定</a>-->
-<!--                </li>-->
-<!--                -->
-<!--            </ul>-->
-<!--        </div>-->
-<!--    -->
-<!--    -->
-<!--         &lt;!&ndash; 删除 '联系我们' 部分 &ndash;&gt;-->
-<!--        <div class="links">-->
-<!--            <h2>-->
-<!--                <a href="/html/web/zhengcegenzong/index.html">政策跟踪</a>-->
-<!--            </h2>-->
-<!--            <ul>-->
-<!--                -->
-<!--            </ul>-->
-<!--        </div>-->
-<!--    -->
-<!--    -->
-<!--         &lt;!&ndash; 删除 '联系我们' 部分 &ndash;&gt;-->
-<!--        <div class="links">-->
-<!--            <h2>-->
-<!--                <a href="/html/web/huiyihuodong/index.html">会议活动</a>-->
-<!--            </h2>-->
-<!--            <ul>-->
-<!--                -->
-<!--            </ul>-->
-<!--        </div>-->
-<!--    -->
-<!--    -->
-<!--        -->
-<!--    -->
-<!--</div>-->
-<!--</div>-->
 
-<!--<div class="f_div2_r">-->
-<!--    <h2>联系我们</h2>-->
-<!--    <a href="tel:488-888-8888">488-888-8888</a> <span>仅限中国 9：00-20：00</span>-->
-<!--    <a href="http://wpa.qq.com/msgrd?v=3&site=某某公司&menu=yes&uin=123456789" class="foot_a" target="_blank">-->
-<!--        <img src="/template/1/default/picture/foot_bg1.png"/>-->
-<!--    </a>-->
-<!--</div>-->
-<!--<div class="f_div2_r2">-->
-<!--    <img src=""/>微信二维码-->
-<!--</div>-->
-<!--</div>-->
-<!--<div class="f_div3">-->
-<!--    <div class="f_bg_div footx"><span class="l">2023 版权所有 北京ESG研究院</span></div>-->
-<!--</div>-->
-<!--<div class="f_bg" style="background-image: url('/static/images/bg-foot.png'); background-size: cover; background-repeat: no-repeat; padding-left: 300px; padding-right: 300px; padding-top: 100px;">-->
-<!--    <div class="logo1" style="clear: both;float: left; position: relative;">-->
-<!--        <div class="vertical-line" style="position: absolute; top: 0; left: -50px; width: 2px; height: 100%; background-color: white;"></div>-->
-<!--        <a href="/"><img src="/static/images/w-logo.png" alt="" style="width: 150px; height: auto;"></a>-->
-<!--        <div class="footer-info" style="font-size: 14px; margin-left: 20px; float: left;">-->
-<!--            <p>地址：北京市海淀区清华大学建筑学院100084</p>-->
-<!--            <p>邮箱：jzxy@tsinghua.edu.cn</p>-->
-<!--            <p>工作时间：周一至周五 9:00am-17:30pm</p>-->
-<!--        </div>-->
-<!--    </div>-->
+<script language="javascript" src="/template/1/esg/js/foot.js"></script><!--尾部end-->
 
-<!--    <div class="list" style="display: flex; flex-wrap: wrap; justify-content: space-between;">-->
-<!--        <div class="f_bg_div" style="font-size: 14px; width: calc(33.33% - 100px); margin-bottom: 100px;">-->
-<!--            -->
-<!--            -->
-<!--            <div class="links">-->
-<!--                <h2>-->
-<!--                    <a href="/html/web/yanjiuchengguo/index.html">研究成果</a>-->
-<!--                </h2>-->
-<!--                <ul>-->
-<!--                    -->
-<!--                    <li>-->
-<!--                        <a href="/html/web/yanjiuchengguo/liluntixi/index.html">理论体系</a>-->
-<!--                    </li>-->
-<!--                    -->
-<!--                    <li>-->
-<!--                        <a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html">研究报告</a>-->
-<!--                    </li>-->
-<!--                    -->
-<!--                    <li>-->
-<!--                        <a href="/html/web/yanjiuchengguo/chubankanwu/index.html">出版刊物</a>-->
-<!--                    </li>-->
-<!--                    -->
-<!--                    <li>-->
-<!--                        <a href="/html/web/yanjiuchengguo/zhunzezhiding/index.html">准则制定</a>-->
-<!--                    </li>-->
-<!--                    -->
-<!--                </ul>-->
-<!--            </div>-->
-<!--        -->
-<!--        -->
-<!--            -->
-<!--            <div class="links">-->
-<!--                <h2>-->
-<!--                    <a href="/html/web/zhengcegenzong/index.html">政策跟踪</a>-->
-<!--                </h2>-->
-<!--                <ul>-->
-<!--                    -->
-<!--                </ul>-->
-<!--            </div>-->
-<!--        -->
-<!--        -->
-<!--            -->
-<!--            <div class="links">-->
-<!--                <h2>-->
-<!--                    <a href="/html/web/huiyihuodong/index.html">会议活动</a>-->
-<!--                </h2>-->
-<!--                <ul>-->
-<!--                    -->
-<!--                </ul>-->
-<!--            </div>-->
-<!--        -->
-<!--        -->
-<!--            -->
-<!--        -->
-<!--    </div>-->
-<!--</div>-->
-<!--</div>-->
-
-<!--<div class="f_div3">-->
-<!--    <div class="f_bg_div footx"><span class="l">2023 版权所有 北京ESG研究院</span></div>-->
-<!--</div>-->
-
-<div class="f_bg" style="background-image: url('/static/images/bg-foot.png'); background-size: cover; background-repeat: no-repeat; padding-left: 300px; padding-right: 300px; padding-top: 100px;">
-    <div class="logo1" style="clear: both;float: left; position: relative;">
-
-        <a href="/"><img src="/static/images/w-logo.png" alt="logo" style="width: 249px; display: flex; height: auto; clear: both; position: relative; margin-bottom: 20px;"></a>
-        <div class="footer-info" style="font-family: 'Microsoft YaHei', sans-serif; font-size: 20px; margin-left: 20px; float: left;">
-            <p>地        址：北京城市副中心·国际财富中心8号楼</p>
-            <p>邮        箱：pa@bjesg.com</p>
-            <p>工作时间：周一至周五：9:00am-17:30pm</p>
-        </div>
-
-        <div class="vertical-line" style="float: right; position: relative; margin-right: 50px;">
-            <div style="width: 1px; height: 100%; background: rgba(255, 255, 255, 0.2); position: absolute; left: 0; top: 0;"></div>
-        </div>
-    </div>
-
-    <!--白色线-->
-    <div class="line" style="width: 2px;height: 501px;background-color: white;float: left;"></div>
-
-    <div class="list" style="display: flex; flex-wrap: wrap; justify-content: space-between;">
-        <div class="f_bg_div" style="font-size: 14px; width: calc(33.33% - 100px); margin-bottom: 100px;">
-            <div class="links" style="padding-left: 10px;"> <!-- 调整间距 -->
-                <h2 style="float: left;"><a href="/html/web/jigougaikuang/index.html">机构概况</a></h2> <!-- 使用浮动 -->
-                <ul style="margin-left: 70px;"> <!-- 调整间距 -->
-                    <li style="margin-left: 20px;"><a href="/html/web/jigougaikuang/yanjiuyuanjieshao/index.html">研究院介绍</a></li>
-                    <li style="margin-left: 20px;"><a href="/html/web/jigougaikuang/yuanzhangzhici/index.html">院长致辞</a></li>
-                    <li style="margin-left: 20px;"><a href="/html/web/jigougaikuang/xianrenlingdao/index.html">现任领导</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="f_bg_div" style="font-size: 14px; width: calc(33.33% - 100px); margin-bottom: 100px;">
-            <div class="links">
-                <h2 style="float: left;"><a href="/html/web/yanjiuchengguo/index.html">研究成果</a></h2>
-                <ul style="margin-left: 70px;"> <!-- 调整间距 -->
-                    <li style="margin-left: 20px;"><a href="/html/web/yanjiuchengguo/liluntixi/index.html">理论体系</a></li>
-                    <li style="margin-left: 20px;"><a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html">研究报告</a></li>
-                    <li style="margin-left: 20px;"><a href="/html/web/yanjiuchengguo/chubankanwu/index.html">出版刊物</a></li>
-                    <li style="margin-left: 20px;"><a href="/html/web/yanjiuchengguo/zhunzezhiding/index.html">准则制定</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="f_bg_div" style="font-size: 14px; width: calc(33.33% - 100px); margin-bottom: 100px;">
-            <div class="links">
-                <h2 style="float: left;"><a href="/html/web/news/index.html">新闻动态</a></h2>
-                <ul style="margin-left: 70px;"> <!-- 调整间距 -->
-                    <li style="margin-left: 20px;"><a href="/html/web/news/gsdt/index.html">机构动态</a></li>
-                    <li style="margin-left: 20px;"><a href="/html/web/news/xingyedongtai/index.html">业界动态</a></li>
-                </ul>
-            </div>
-        </div>
-        <!-- Add more similar div elements for other sections here -->
-        <div class="f_bg_div" style="font-size: 14px; width: calc(33.33% - 100px); margin-bottom: 100px;">
-            <div class="links">
-                <h2 style="float: left;"><a href="/html/web/zhengcegenzong/index.html">政策跟踪</a></h2>
-                <ul></ul>
-            </div>
-        </div>
-        <div class="f_bg_div" style="font-size: 14px; width: calc(33.33% - 100px); margin-bottom: 100px;">
-            <div class="links">
-                <h2 style="float: left;"><a href="/html/web/guandian/index.html">ESG观点</a></h2>
-                <ul style="margin-left: 70px;"> <!-- 调整间距 -->
-                    <li style="margin-left: 20px;"><a href="/html/web/guandian/zhuanjiaguandian/index.html">专家观点</a></li>
-                    <li style="margin-left: 20px;"><a href="/html/web/guandian/yanjiuguandian/index.html">研究观点</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="f_bg_div" style="font-size: 14px; width: calc(33.33% - 100px); margin-bottom: 100px;">
-            <div class="links">
-                <h2 style="float: left;"><a href="/html/web/huiyihuodong/index.html">会议活动</a></h2>
-                <ul style="margin-left: 70px;"> <!-- 调整间距 -->
-                </ul>
-            </div>
-        </div>
-    </div>
-</div>
-<!--<div class="f_div3">-->
-<!--    <div class="f_bg_div footx"><span class="l">2023 版权所有 北京ESG研究院</span></div>-->
-<!--</div>-->
-
-<div class="f_div3">
-    <div class="f_bg_div footx"><span class="l" style="
-    /* float: left; */
-    display: flex;
-    overflow: hidden;
-    float: left;
-    position: absolute;
-    left: 19rem;
-">2023 版权所有 北京ESG研究院</span></div>
-</div>
-
-<script language="javascript" src="/template/1/default/js/foot.js"></script><!--尾部end-->
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

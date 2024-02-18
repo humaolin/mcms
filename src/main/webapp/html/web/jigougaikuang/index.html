@@ -47,6 +47,7 @@
             width: 946px;
             height: 1174px;
         }
+
         .yz_page {
             background-image: url('/template/1/esg//sites/image/yzzc_bk.png');
             background-size: cover;
@@ -62,30 +63,97 @@
             background-position: center;
             background-attachment: fixed;
             width: 100vw;
-            height: 100vh;
+
+        }
+
+        /*.paragraph_1 {*/
+        /*    padding: .5rem .9rem 1rem .9rem;*/
+        /*    !* 保持合适的宽度，防止溢出容器 *!*/
+        /*    width: calc(100% - 50px - 200px);*/
+        /*    !* 高度可以根据内容自动调整 *!*/
+        /*    height: auto;*/
+        /*    !* 自动换行 *!*/
+        /*    overflow-wrap: break-word;*/
+        /*    !* 文本颜色 *!*/
+        /*    color: rgba(61, 61, 61, 1);*/
+        /*    !* 字体大小和字体家族 *!*/
+        /*    font-size: 20px;*/
+        /*    font-family: Source Han Sans-Regular;*/
+        /*    !* 字体粗细 *!*/
+        /*    font-weight: normal;*/
+        /*    !* 文本对齐方式 *!*/
+        /*    text-align: left;*/
+        /*    !* 行高 *!*/
+        /*    line-height: 35px;*/
+        /*    !* 移除上边距，调整下边距和右边距以适应布局 *!*/
+        /*    margin: 0 0 0 50px; !* 这里设置右边距为0，因为间距将由父容器控制 *!*/
+        /*}*/
+
+        /* 默认样式，用于 PC 端 */
+        .image_3 {
+            display: flex;
+            align-items: center;
         }
 
         .paragraph_1 {
-            /* 保持合适的宽度，防止溢出容器 */
-            width: calc(100% - 50px - 200px);
-            /* 高度可以根据内容自动调整 */
-            height: auto;
-            /* 自动换行 */
-            overflow-wrap: break-word;
-            /* 文本颜色 */
-            color: rgba(61, 61, 61, 1);
-            /* 字体大小和字体家族 */
-            font-size: 20px;
-            font-family: Source Han Sans-Regular;
-            /* 字体粗细 */
-            font-weight: normal;
-            /* 文本对齐方式 */
-            text-align: left;
-            /* 行高 */
-            line-height: 35px;
-            /* 移除上边距，调整下边距和右边距以适应布局 */
-            margin: 0 0 0 50px; /* 这里设置右边距为0，因为间距将由父容器控制 */
+            flex: 1; /* 使文字占据剩余空间 */
         }
+
+        .yz_image_1 {
+            margin-right: 20px; /* 图片右侧留出一定间距 */
+        }
+
+        /* 媒体查询，用于手机端 */
+        @media only screen and (max-width: 768px) {
+            .image_3 {
+                display: block; /* 将容器改为块级元素 */
+                text-align: center; /* 文字居中显示 */
+            }
+
+            .paragraph_1 {
+                margin-top: 10px; /* 调整文字与图片之间的间距 */
+            }
+        }
+
+
+        @media only screen and (max-width: 768px) {
+            .yz_image_1 {
+                vertical-align: middle;
+                max-width: 33%;
+                border: 0;
+                position: static;
+                margin: auto;
+                display: block;
+            }
+        }
+
+
+
+        /* 默认样式，竖排显示，并首行缩进4个字符 */
+        .image_3 {
+            display: flex;
+            flex-direction: column;
+            text-indent: 4em; /* 首行缩进4个字符 */
+        }
+
+        /* 在较大的屏幕上覆盖默认样式，水平排列 */
+        @media only screen and (min-width: 768px) {
+            .image_3 {
+                display: flow;
+                flex-direction: row;
+                text-indent: 0;
+                margin-left: 4rem;
+                margin-top: -4rem;
+                font-size: medium;
+            }
+        }
+
+        @media only screen and (max-width: 768px) {
+            .pageBanner2 .title {
+                font-size: 30px !important;
+            }
+        }
+
     </style>
 </head>
 
@@ -106,7 +174,8 @@
         <div class="header-v1 top-main logo1">
             <a href="/"> <img src="/upload/1/appLogo/1706892584218.png" alt="logo" style="
     position: relative;
-    top: 29px;
+    margin-top: 9px;
+    width: 3.1rem;
 "></a>
         </div>
 
@@ -137,12 +206,12 @@
             <ul>
                 <li><a href="/html/web/index.html">首页</a></li>
                 <li><a href="/html/web/jigougaikuang/index.html">机构概况</a></li>
-                <li><a href="/column/dt"   >研究成果</a></li>
-                <li><a href="/column/xs"   >新闻动态</a></li>
-                <li><a href="/column/zs"   >政策跟踪</a></li>
-                <li><a href="/column/jx"   >ESG观点</a></li>
-                <li><a href="/column/ky"  >会议活动</a></li>
-                <li><a href="/column/rw"   >联系我们</a></li>
+                <li><a href="/html/web/yanjiuchengguo/index.html">研究成果</a></li>
+                <li><a href="/html/web/news/index.html">新闻动态</a></li>
+                <li><a href="/html/web/zhengcegenzong/index.html">政策跟踪</a></li>
+                <li><a href="/html/web/guandian/index.html">ESG观点</a></li>
+                <li><a href="/html/web/huiyihuodong/index.html">会议活动</a></li>
+                <li><a href="/html/web/lianxiwomen/index.html">联系我们</a></li>
 <!--                <li><a href="/column/jl"  >交流</a></li>-->
 <!--                <li><a href="/column/lj"  >链接</a></li>-->
             </ul>
@@ -206,26 +275,6 @@
 <!--                                -->
 <!--                            </ul>-->
 <!--                        </div>-->
-<!--                    </li>-->
-<!--                    -->
-<!--                    -->
-<!--                    -->
-<!--                    <li class="m ">-->
-<!--                        <h3>-->
-<!--                            <a href="/html/web/zhengcegenzong/index.html">-->
-<!--                                <span data-title="政策跟踪">政策跟踪</span>-->
-<!--                            </a>-->
-<!--                        </h3>-->
-<!--                    </li>-->
-<!--                    -->
-<!--                    -->
-<!--                    -->
-<!--                    <li class="m ">-->
-<!--                        <h3>-->
-<!--                            <a href="/html/web/huiyihuodong/index.html">-->
-<!--                                <span data-title="会议活动">会议活动</span>-->
-<!--                            </a>-->
-<!--                        </h3>-->
 <!--                    </li>-->
 <!--                    -->
 <!--                    -->
@@ -348,26 +397,6 @@
 <!--                    -->
 <!--                    -->
 <!--                    <li>-->
-<!--                        <a href="/html/web/zhengcegenzong/index.html">-->
-<!--                            <span>政策跟踪</span>-->
-<!--                        </a>-->
-<!--                        <ul>-->
-<!--                        </ul>-->
-<!--                    </li>-->
-<!--                    -->
-<!--                    -->
-<!--                    -->
-<!--                    <li>-->
-<!--                        <a href="/html/web/huiyihuodong/index.html">-->
-<!--                            <span>会议活动</span>-->
-<!--                        </a>-->
-<!--                        <ul>-->
-<!--                        </ul>-->
-<!--                    </li>-->
-<!--                    -->
-<!--                    -->
-<!--                    -->
-<!--                    <li>-->
 <!--                        <a href="/html/web/lianxiwomen/index.html">-->
 <!--                            <span>联系我们</span>-->
 <!--                        </a>-->
@@ -441,146 +470,267 @@
         <div class="wal">
             <div class="pageTitle">院长致辞</div>
 
-            <div class="page flex-col" style="
-    display: flex;
-    align-items: center;
-">
-                <img class="yz_image_1" referrerpolicy="no-referrer" src="https://lanhu.oss-cn-beijing.aliyuncs.com/MasterDDSSlicePNG209a409189aaecdaf469defb1b1845cf.png" style="
-    top: -3rem;
-    position: relative;
-">
-                <div class="image_3 flex-col">
-                    <span class="paragraph_1">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ESC，即“环斑、社会和治理”，是推动我国高质量发展、建设向好型社会的重要抓手，其理念强调企业要注重生态环境保护、履行社会责任和提高治理水平。在全球可持续发展的大<br>背景下，ESG评价体系和信息披露机制将为投资者和金融机构提供参考，提高企业的长期价<br>值创造能力，更是实现&nbsp;“双碳”&nbsp;日标的重婴工具。<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;现如今，世界之变、时代之变、历史之变正以前所未有的方式展开，发展方式的选择成为<br>全球关注的焦点作为可持续发展理念的具象化，各国政府和社会不断加强对企业在环境、社<br>会和治理方&nbsp;面的监管和要求，ESG的内酒不断深化、评价体系逐渐完善。因此，在这机遇和挑<br>战并存的时间坐标上，建立符合我国国情并与国际接轨的ESG体系愈发重要。诚然，国内ESG<br>相关工作起步相对较晚，在实践过程中各主体也必然、已然进入生产方式转型、监管理念转变<br>的阵痛期，但道阳且长，行则将至，志之所向，无坚不入。我国作为全球可持续发展的倡导者、参<br>与者和推动者，在日益完善的政策引1领下，各类ESC实践如星火媒原之势在这片东他大地上<br>开展，成果斐然，为我国达成&nbsp;“3060”&nbsp;目标、赓续中华民族文明之火、实现中华民族永续发展的<br>根本大计提供宝贵的经验。<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;“立志而圣则圣灸，立志而贤则贤交”。北京ESG研究院致力于打造国家级ESG智库，业已在<br>ESG体系构建和数字化应用两方面取得丰硕成果，这些成果将为企业更好地理解和应用ESG<br>理念提供帮助，促进企业的可特续发展，并为ESG相关研究开辟新的方向和思路。其中，这份手<br>册是构建起中国ESG生态的基础，是国内首个全面介绍ESG信息披露标准的指南，也是一项重<br>要的兴试与创新之坐。我们希望这份手册不仅能为国内ESG实践提供引导，更能推动构建具有<br>中国特色的ESG生态体系，助力可持续发展<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;时代滔滔江水永&nbsp;不休，今中流击水，奋楫者先。ESG踩中了时代发展的鼓点，是顺应高质量<br>发展需要的发展理念、投资理念，更是构建中国可持续发展生态体系的重要抓手、实现经济可持<br>续发展的必要手段。北京ESG研究院必将在ESG领域探素更多的机遇与价值，不驰于空想，不<br>骛于虚声，发挥好金融基础设施服务实体企业的本职作用，浮炼好&nbsp;“中国特色”“成木内化”的强<br>力工具。最后，我们由衷希望各界的文持利参与，力为我国ESG事业添破加瓦，共同打造我国高<br>质量发展的强劲引擎。</span>
+            <div class="page flex-col"
+            >
+                <img class="yz_image_1" referrerpolicy="no-referrer"
+                     src="https://lanhu.oss-cn-beijing.aliyuncs.com/MasterDDSSlicePNG209a409189aaecdaf469defb1b1845cf.png">
+                <div class="image-container flex-row"> <!-- 修改这行，添加一个新的容器 -->
+                    <div class="image_3 flex-col">
+                    <span class="paragraph_1">
+    ESC，即“环斑、社会和治理”，是推动我国高质量发展、建设向好型社会的重要抓手，其理念强调企业要注重生态环境保护、履行社会责任和提高治理水平。在全球可持续发展的大背景下，ESG评价体系和信息披露机制将为投资者和金融机构提供参考，提高企业的长期价值创造能力，更是实现 “双碳” 日标的重要工具。
+</span>
+                        <span class="paragraph_1">
+    现如今，世界之变、时代之变、历史之变正以前所未有的方式展开，发展方式的选择成为全球关注的焦点。作为可持续发展理念的具象化，各国政府和社会不断加强对企业在环境、社会和治理方面的监管和要求，ESG的内涵不断深化、评价体系逐渐完善。因此，在这机遇和挑战并存的时间坐标上，建立符合我国国情并与国际接轨的ESG体系愈发重要。诚然，国内ESG相关工作起步相对较晚，在实践过程中各主体也必然、已然进入生产方式转型、监管理念转变的阵痛期，但道阻且长，行则将至，志之所向，无坚不入。我国作为全球可持续发展的倡导者、参与者和推动者，在日益完善的政策引领下，各类ESC实践如星火般在这片土地上开展，成果斐然，为我国达成 “3060” 目标、延续中华民族文明之火、实现中华民族永续发展的根本大计提供宝贵的经验。
+</span>
+                        <span class="paragraph_1">
+    “立志而圣则圣焉，立志而贤则贤焉”。北京ESG研究院致力于打造国家级ESG智库，业已在ESG体系构建和数字化应用两方面取得丰硕成果，这些成果将为企业更好地理解和应用ESG理念提供帮助，促进企业的可持续发展，并为ESG相关研究开辟新的方向和思路。其中，这份手册是构建起中国ESG生态的基础，是国内首个全面介绍ESG信息披露标准的指南，也是一项重要的探索与创新之举。我们希望这份手册不仅能为国内ESG实践提供引导，更能推动构建具有中国特色的ESG生态体系，助力可持续发展。
+</span>
+                        <span class="paragraph_1">
+    时代滔滔江水永不休，今中流击水，奋楫者先。ESG踩中了时代发展的鼓点，是顺应高质量发展需要的发展理念、投资理念，更是构建中国可持续发展生态体系的重要抓手、实现经济可持续发展的必要手段。北京ESG研究院必将在ESG领域探寻更多的机遇与价值，不驰于空想，不骛于虚声，发挥好金融基础设施服务实体企业的本职作用，锤炼好 “中国特色”“成熟内化”的强力工具。最后，我们由衷希望各界的文持利参与，共同努力为我国ESG事业增添砖瓦，共同打造我国高质量发展的强劲引擎。
+</span>
+
+                    </div>
                 </div>
             </div>
 
 
         </div>
-        </div>
+    </div>
 </div>
-        <!--        <div class="img pcShow">-->
+<!--        <div class="img pcShow">-->
 
-        <!--            <img src="/template/1/esg//sites/image/yjy01.png" alt="" style="-->
-        <!--    margin-top: -2rem;">-->
+<!--            <img src="/template/1/esg//sites/image/yjy01.png" alt="" style="-->
+<!--    margin-top: -2rem;">-->
 
-        <!--        </div>-->
-
-
-        <script>
-            $(function () {
-                if ($(window).width() > 800) return;
-                var dom = $('.character').find('.tab');
-                dom.html('<div class="list-wrapper">' + dom.html() + '</div>');
-                dom.find('ul').addClass('swiper-wrapper');
-                dom.find('li').addClass('swiper-slide');
-                var mySwiper = new Swiper(dom.find('.list-wrapper'), {
-                    speed: 1000,
-                    slidesPerView: 'auto'
-                });
-            })
-        </script>
+<!--        </div>-->
 
 
-        <div class="pcShow" style="height: 1.2rem"></div>
-        <div class="wal character">
-            <div class="pageTitle page">现任领导</div>
-            <div class="tab">
-                <ul>
-                    <li class="on">
-                        <div></div>
-                        <h2><em>领导介绍</em></h2></li>
-                    <li>
-                        <div></div>
-                        <h2><em>专家委员会</em></h2></li>
-                    <li>
-                        <div></div>
-                        <h2><em>顾问委员会</em></h2></li>
-                    <!--            <li><div></div><h2><em>其他</em></h2></li>-->
-                </ul>
-            </div>
-
-            <div class="list tabContentDiv">
-
-                <div class="tabContent">
-                    <ul>
-
-                        <li>
-                            <div class="img"><a href="/info/rw_jzx/1322"><img src="Picture/huangbo.png"
-                                                                              alt=""/></a></div>
-                            <div class="name">
-                                <a href="#"><div>黄勃</div>院长</a>
-                            </div>
-                            <div class="info"><a href="">huangbo@163.com</a></div>
-                        </li>
+<script>
+    $(function () {
+        if ($(window).width() > 800) return;
+        var dom = $('.character').find('.tab');
+        dom.html('<div class="list-wrapper">' + dom.html() + '</div>');
+        dom.find('ul').addClass('swiper-wrapper');
+        dom.find('li').addClass('swiper-slide');
+        var mySwiper = new Swiper(dom.find('.list-wrapper'), {
+            speed: 1000,
+            slidesPerView: 'auto'
+        });
+    })
+</script>
 
 
-                        <li>
-                            <div class="img"><a href="/info/rw_jzx/1322"><img src="Picture/lichunshan.png"
-                                                                              alt=""/></a></div>
-                            <div class="name">
-                                <a href="#"><div>李春山</div>常务副院长</a>
-                            </div>
-                            <div class="info"><a href="">lichunshan@163.com</a></div>
-                        </li>
+<div class="pcShow" style="height: 1.2rem"></div>
+<div class="wal character">
+    <div class="pageTitle page">现任领导</div>
+    <div class="tab">
+        <ul>
+            <li class="on">
+                <div></div>
+                <h2><em>领导介绍</em></h2></li>
+            <li>
+                <div></div>
+                <h2><em>专家委员会</em></h2></li>
+            <li>
+                <div></div>
+                <h2><em>顾问委员会</em></h2></li>
+            <!--            <li><div></div><h2><em>其他</em></h2></li>-->
+        </ul>
+    </div>
 
+    <div class="list tabContentDiv">
 
-                        <li>
-                            <div class="img"><a href="/info/rw_jzx/1322"><img src="Picture/huangbo.png"
-                                                                              alt=""/></a></div>
-                            <div class="name">
-                                <a href="#"><div>胡启超</div>秘书长</a>
-                            </div>
-                            <div class="info"><a href="">huqichao@163.com</a></div>
-                        </li>
-
-
-                    </ul>
-                </div>
-            </div>
-        </div>
-        <!--<div class="wal character page">-->
-        <!--    <div class="pageTitle">学生</div>-->
-        <!--    <div class="list tabContentDiv">-->
-        <!--        <div class="tabContent">-->
-        <!--            <ul>-->
-        <!--                 	-->
-        <!--                               -->
-        <!--            </ul>-->
-        <!--        </div>-->
-        <!--    </div>-->
-        <!--</div>-->
-        <!--<div class="wal character page">-->
-        <!--    <div class="pageTitle">校友</div>-->
-        <!--    <div class="list tabContentDiv">-->
-        <!--        <div class="tabContent">-->
-        <!--            <ul>-->
-        <!--                 	-->
-        <!--                               -->
-        <!--            </ul>-->
-        <!--        </div>-->
-        <!--    </div>-->
-        <!--</div>-->
-
-
-        <div class="footFollow">
-            <div class="title">——<em>关注我们</em>——</div>
+        <div class="tabContent">
             <ul>
-                <li><a href="javascript:;"><img src="/template/1/esg/Picture/nimg42_1.png" alt=""/></a>
-                    <div class="layer"><img src="/template/1/esg/Picture/weixin-qr.png" alt=""></div>
+<!--                1758551434806796289-->
+                <li>
+                    <div class="img"><a href="/html/web/jigougaikuang/xianrenlingdao/lingdaojieshao/1758559897846915074.html"><img src="/upload/1/cms/content/1708108325923.png"
+                                                                                   alt="/html/web/jigougaikuang/xianrenlingdao/lingdaojieshao/1758559897846915074.html"/></a></div>
+                    <div class="name">
+                        <a href="/html/web/jigougaikuang/xianrenlingdao/lingdaojieshao/1758559897846915074.html">
+                            <div>黄勃</div>
+                            院长</a>
+                    </div>
+                    <div class="info"><a href="/html/web/jigougaikuang/xianrenlingdao/lingdaojieshao/1758559897846915074.html">huangbo@163.com</a></div>
                 </li>
-                <li><a href=""><img src="/template/1/esg/Picture/nimg42_2.png" alt=""/></a>
-                    <div class="layer"><img src="/template/1/esg/Picture/weibo-qr.png" alt=""></div>
+                <li>
+                    <div class="img"><a href="/html/web/jigougaikuang/xianrenlingdao/lingdaojieshao/1758560697298034689.html"><img src="/upload/1/cms/content/1708108485632.png"
+                                                                                   alt="/html/web/jigougaikuang/xianrenlingdao/lingdaojieshao/1758560697298034689.html"/></a></div>
+                    <div class="name">
+                        <a href="/html/web/jigougaikuang/xianrenlingdao/lingdaojieshao/1758560697298034689.html">
+                            <div>李春山</div>
+                            北京ESG研究院常务副院长</a>
+                    </div>
+                    <div class="info"><a href="/html/web/jigougaikuang/xianrenlingdao/lingdaojieshao/1758560697298034689.html">lichunshan@bjesg.com</a></div>
                 </li>
+                <li>
+                    <div class="img"><a href="/html/web/jigougaikuang/xianrenlingdao/lingdaojieshao/1758560776436162562.html"><img src="/upload/1/cms/content/1708108551059.png"
+                                                                                   alt="/html/web/jigougaikuang/xianrenlingdao/lingdaojieshao/1758560776436162562.html"/></a></div>
+                    <div class="name">
+                        <a href="/html/web/jigougaikuang/xianrenlingdao/lingdaojieshao/1758560776436162562.html">
+                            <div>胡启超</div>
+                            北京ESG研究院秘书长</a>
+                    </div>
+                    <div class="info"><a href="/html/web/jigougaikuang/xianrenlingdao/lingdaojieshao/1758560776436162562.html">huqichao@bjesg.com</a></div>
+                </li>
+
+
+
             </ul>
         </div>
 
+        <div class="tabContent" style="display: none;">
+            <ul>
+                <li>
+                    <div class="img"><a href="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561707450015745.html"><img src="/upload/1/cms/content/1708108757298.png"
+                                                      alt="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561707450015745.html"/></a></div>
+                    <div class="name">
+                        <a href="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561707450015745.html">
+                            <div>於州</div>
+                            华东师范大学教授</a>
+                    </div>
+                    <div class="info"><a href="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561707450015745.html"></a></div>
+                </li>
+                <li>
+                    <div class="img"><a href="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561922668142593.html"><img src="/upload/1/cms/content/1708108801451.png"
+                                                      alt="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561922668142593.html"/></a></div>
+                    <div class="name">
+                        <a href="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561922668142593.html">
+                            <div>夏广涛</div>
+                            中国社会科学院世界经济与政治研究所副研究员</a>
+                    </div>
+                    <div class="info"><a href="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561922668142593.html"></a></div>
+                </li>
+                <li>
+                    <div class="img"><a href="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758560968401068033.html"><img src="/upload/1/cms/content/1708108558162.png"
+                                                      alt="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758560968401068033.html"/></a></div>
+                    <div class="name">
+                        <a href="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758560968401068033.html">
+                            <div>褚勇强</div>
+                            北京ESG研究院首席经济学家、北卡罗来纳大学夏洛特分校教授</a>
+                    </div>
+                    <div class="info"><a href="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758560968401068033.html"></a></div>
+                </li>
+                <li>
+                    <div class="img"><a href="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561533457702913.html"><img src="/upload/1/cms/content/1708108703648.png"
+                                                      alt="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561533457702913.html"/></a></div>
+                    <div class="name">
+                        <a href="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561533457702913.html">
+                            <div>江萍</div>
+                            对外经济贸易大学教授、首届孙冶方金融创新奖获得者</a>
+                    </div>
+                    <div class="info"><a href="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561533457702913.html"></a></div>
+                </li>
+                <li>
+                    <div class="img"><a href="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561164598026241.html"><img src="/upload/1/cms/content/1708108627962.png"
+                                                      alt="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561164598026241.html"/></a></div>
+                    <div class="name">
+                        <a href="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561164598026241.html">
+                            <div>杨阳</div>
+                            北京ESG研究院首席数据科学家、加州大学全球冲突与合作研究所 (IGCC) 计算社会科学研究员</a>
+                    </div>
+                    <div class="info"><a href="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561164598026241.html"></a></div>
+                </li>
+                <li>
+                    <div class="img"><a href="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561287797317633.html"><img src="/upload/1/cms/content/1708108657443.png"
+                                                      alt="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561287797317633.html"/></a></div>
+                    <div class="name">
+                        <a href="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561287797317633.html">
+                            <div>汪昌云</div>
+                            中国人民大学教授、教育部“长江学者”特聘教授、享受国务院政府特殊津贴专家</a>
+                    </div>
+                    <div class="info"><a href="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561287797317633.html"></a></div>
+                </li>
+                <li>
+                    <div class="img"><a href="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561762378620930.html"><img src="/upload/1/cms/content/1708108775771.png"
+                                                      alt="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561762378620930.html"/></a></div>
+                    <div class="name">
+                        <a href="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561762378620930.html">
+                            <div>吴轲</div>
+                            中国人民大学副教授</a>
+                    </div>
+                    <div class="info"><a href="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561762378620930.html"></a></div>
+                </li>
+                <li>
+                    <div class="img"><a href="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561449013780482.html"><img src="/upload/1/cms/content/1708108684643.png"
+                                                      alt="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561449013780482.html"/></a></div>
+                    <div class="name">
+                        <a href="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561449013780482.html">
+                            <div>Helen X.H Bao</div>
+                            剑桥大学教授、中国人民大学、浙江大学客座教授</a>
+                    </div>
+                    <div class="info"><a href="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561449013780482.html">Hxb20@cam.ac.uk</a></div>
+                </li>
+                <li>
+                    <div class="img"><a href="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561989525348354.html"><img src="/upload/1/cms/content/1708108819655.png"
+                                                      alt="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561989525348354.html"/></a></div>
+                    <div class="name">
+                        <a href="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561989525348354.html">
+                            <div>刘俊岐</div>
+                            厦门大学助理教授</a>
+                    </div>
+                    <div class="info"><a href="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561989525348354.html"></a></div>
+                </li>
+                <li>
+                    <div class="img"><a href="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561858449154050.html"><img src="/upload/1/cms/content/1708108787205.png"
+                                                      alt="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561858449154050.html"/></a></div>
+                    <div class="name">
+                        <a href="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561858449154050.html">
+                            <div>雷敬华</div>
+                            中国人民大学副教授</a>
+                    </div>
+                    <div class="info"><a href="/html/web/jigougaikuang/xianrenlingdao/zhuanjiaweiyuanhui/1758561858449154050.html"></a></div>
+                </li>
+
+            </ul>
+        </div>
+
+    </div>
+</div>
+<!--<div class="wal character page">-->
+<!--    <div class="pageTitle">学生</div>-->
+<!--    <div class="list tabContentDiv">-->
+<!--        <div class="tabContent">-->
+<!--            <ul>-->
+<!--                 	-->
+<!--                               -->
+<!--            </ul>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+<!--<div class="wal character page">-->
+<!--    <div class="pageTitle">校友</div>-->
+<!--    <div class="list tabContentDiv">-->
+<!--        <div class="tabContent">-->
+<!--            <ul>-->
+<!--                 	-->
+<!--                               -->
+<!--            </ul>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
 
 
-</body>
-</html>
-<script type="text/javascript" src="/template/1/esg/sites/js/js.js"></script>
-
-
+<!--底部-->
+<div class="footFollow" style="
+    padding-top: 100px;
+">
+    <div class="title">——<em style="
+    font-size: medium;
+">关注我们</em>——</div>
+    <ul>
+        <li style="
+    margin-left: -22px;
+"><a href="javascript:;"><img src="/template/1/esg/Picture/nimg42_1.png" alt=""></a>
+            <div class="layer"><img src="/template/1/esg/Picture/weixin-qr.png" alt=""></div>
+        </li>
+        <li><a href="" style="
+    margin-left: 31px;
+"><img src="/template/1/esg/Picture/nimg42_2.png" alt=""></a>
+            <div class="layer"><img src="/template/1/esg/Picture/weibo-qr.png" alt=""></div>
+        </li>
+    </ul>
+</div>
 <!--底部信息-->
 <!--尾部begin-->
 <div class="foot">
@@ -666,6 +816,9 @@
 
 
 <script language="javascript" src="/template/1/esg/js/foot.js"></script><!--尾部end-->
+
+</body>
+</html>
 
 
 

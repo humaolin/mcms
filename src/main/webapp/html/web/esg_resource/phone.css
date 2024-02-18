@@ -158,7 +158,7 @@ a, .transition, :before, img, .nav {
           width: 90%; }
 
   .foot {
-    background-image: url("../image/footPhone.jpg");
+    background-image: url("/static/images/bg-foot.png");
     text-align: center; }
     .foot:before {
       bottom: 0;
