@@ -20,123 +20,76 @@
     <script type="text/javascript" src="/{ms:global.style/}sites/js/js.js"></script>
     <script type="text/javascript" src="/{ms:global.style/}sites/js/swiper-3.4.2.jquery.min.js"></script>
 </head>
+<style>
+    /* 默认样式 */
 
+
+    /* 在小屏幕上的样式 */
+    @media only screen and (max-width: 600px) {
+        img {
+            /* 修改样式以适应小屏幕 */
+            position: static;
+            margin-top: 1em;
+            width: 100%; /* 宽度铺满屏幕 */
+            margin-left: 0; /* 不设左边距 */
+        }
+    }
+</style>
 <body>
 <!--引入nav-->
 <#include "header.htm" />
 
 
-
-
-<div class="o_big" >
-    <img src="{@ms:file field.typelitpic/}" alt=""/>
-    <h1 >${field.typedescrip}</h1>
-</div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<!--<div class="o_big">-->
+<!--    <img src="{@ms:file field.typelitpic/}" alt=""/>-->
+<!--    <h1>${field.typedescrip}</h1>-->
+<!--</div>-->
 
 
 <div class="characterShow_01">
     <div class="wal">
-         <div class="info"><a href="/html/web/index.html">首页</a>
-             <a href="/html/web/jigougaikuang/index.html"><b>·</b>领导介绍</a>
-             <a href="#"><b>·</b>${field.typetitle}</a>
-             <a href="#"><b>·</b>${field.title}</a>
-         </div>
-        
-        <div class="name">${field.title}</div>
-        <a>${field.shorttitle}</a>
-        <div class="msg">
-<!--            电话：010-62770314 <br />-->
-<!--            传真：010-62784519 <br />-->
-            E-mail：${field.author}
-        </div>
 
-        <div class="img" style="
-    margin-top: -2.5rem;
-    margin-left: -2rem;
-    display: flex;
-    position: relative;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    align-content: center;
-    justify-content: flex-start;
-">
-           <img src="{@ms:file field.litpic/}" alt="#" /></div>
-   
+        <div class="sang">
+        <!--人物信息-->
+        <div class="info">
+
+                <a href="/html/web/index.html">首页</a>
+                <a href="/html/web/jigougaikuang/index.html"><b>·</b>领导介绍</a>
+                <a href="#"><b>·</b>${field.typetitle}</a>
+                <a href="#"><b>·</b>${field.title}</a>
+
+
+
+            <div class="name">${field.title}</div>
+            <a class="zhiwei">${field.shorttitle}</a>
+            <div class="youjian">
+                <!--            电话：010-62770314 <br />-->
+                <!--            传真：010-62784519 <br />-->
+                E-mail：${field.author}
+            </div>
+
+
+        <div class="img touxiang">
+
+            <img src="{@ms:file field.litpic/}" alt="#"/>
+
+        </div>
+        </div></div>
     </div>
 </div>
 <div class="wal characterShow">
-   
+
     <div class="content"><p style="line-height: 24px;margin-top: 2px;margin-bottom: 2px">
 
         ${field.content}
 
-    </p> </div>
+    </p></div>
 </div>
 
 
 
-<!--底部-->
-<div class="footFollow" style="
-    padding-top: 100px;
-">
-    <div class="title">——<em style="
-    font-size: medium;
-">关注我们</em>——</div>
-    <ul>
-        <li style="
-    margin-left: -22px;
-"><a href="javascript:;"><img src="/template/1/esg/Picture/nimg42_1.png" alt=""></a>
-            <div class="layer"><img src="/template/1/esg/Picture/weixin-qr.png" alt=""></div>
-        </li>
-        <li><a href="" style="
-    margin-left: 31px;
-"><img src="/template/1/esg/Picture/nimg42_2.png" alt=""></a>
-            <div class="layer"><img src="/template/1/esg/Picture/weibo-qr.png" alt=""></div>
-        </li>
-    </ul>
-</div>
 <!--底部信息-->
 <#include "footer.htm" />
-
-
 <script language="javascript" src="/{ms:global.style/}js/foot.js"></script><!--尾部end-->
 
 </body>

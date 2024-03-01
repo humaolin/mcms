@@ -24,95 +24,95 @@
 
     <!--研究报告css-->
 
-    <style>
-        .container {
-            display: flex;
-        }
+<!--    <style>-->
+<!--        .container {-->
+<!--            display: flex;-->
+<!--        }-->
 
-        .left {
-            width: 200px;
-            height: 50px;
-        }
+<!--        .left {-->
+<!--            width: 200px;-->
+<!--            height: 50px;-->
+<!--        }-->
 
-        .right {
-            flex: 1;
-            padding: 10px;
-        }
+<!--        .right {-->
+<!--            flex: 1;-->
+<!--            padding: 10px;-->
+<!--        }-->
 
-        .title {
-            font-family: Arial, sans-serif;
-            font-weight: bold;
-            font-size: 30px;
-            line-height: 1.2;
-        }
+<!--        .title {-->
+<!--            font-family: Arial, sans-serif;-->
+<!--            font-weight: bold;-->
+<!--            font-size: 30px;-->
+<!--            line-height: 1.2;-->
+<!--        }-->
 
-        .description {
-            font-size: 10px;
-        }
+<!--        .description {-->
+<!--            font-size: 10px;-->
+<!--        }-->
 
-        .buttons {
-            margin-top: 63px;
-            margin-left: 7rem;
-        }
+<!--        .buttons {-->
+<!--            margin-top: 63px;-->
+<!--            margin-left: 7rem;-->
+<!--        }-->
 
-        .button {
-            display: inline-block;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 5px;
-            font-size: 12px;
-            cursor: pointer;
-        }
+<!--        .button {-->
+<!--            display: inline-block;-->
+<!--            padding: 10px 20px;-->
+<!--            border: none;-->
+<!--            border-radius: 5px;-->
+<!--            font-size: 12px;-->
+<!--            cursor: pointer;-->
+<!--        }-->
 
-        .download {
-            background-color: #1A7F93;
-            color: white;
-        }
+<!--        .download {-->
+<!--            background-color: #1A7F93;-->
+<!--            color: white;-->
+<!--        }-->
 
-        .view {
-            background-color: #ccc;
-            color: white;
-            margin-left: 10px;
-        }
-        .title {
-            writing-mode: vertical-rl; /* 竖排文字 */
-            text-orientation: upright; /* 文字方向向上 */
-            white-space: nowrap; /* 防止文字换行 */
-            font-family: Arial, sans-serif; /* 使用合适的字体 */
-            font-size: 0.55rem !important;
-            width: 1em;
-            line-height: 1em;
-            color: #000;
-        }
+<!--        .view {-->
+<!--            background-color: #ccc;-->
+<!--            color: white;-->
+<!--            margin-left: 10px;-->
+<!--        }-->
+<!--        .title {-->
+<!--            writing-mode: vertical-rl; /* 竖排文字 */-->
+<!--            text-orientation: upright; /* 文字方向向上 */-->
+<!--            white-space: nowrap; /* 防止文字换行 */-->
+<!--            font-family: Arial, sans-serif; /* 使用合适的字体 */-->
+<!--            font-size: 0.55rem !important;-->
+<!--            width: 1em;-->
+<!--            line-height: 1em;-->
+<!--            color: #000;-->
+<!--        }-->
 
-        /* 当手机端浏览时 */
-        @media only screen and (max-width: 768px) {
-            .title {
-                font-size: x-large; /* 手机端字体大小 */
-            }
-        }
+<!--        /* 当手机端浏览时 */-->
+<!--        @media only screen and (max-width: 768px) {-->
+<!--            .title {-->
+<!--                font-size: x-large; /* 手机端字体大小 */-->
+<!--            }-->
+<!--        }-->
 
 
 
-    </style>
+<!--    </style>-->
 </head>
 
 
 <body>
 <!--引入nav-->
 <#include "header.htm" />
-<div class="pageBanner2 pageBanner2-4">
+<div class="pageBanner2 pageBanner2-7">
     <div class="wal">
         <div class="title
 ">ESG观点
         </div>
-        <!--        <div class="list">-->
-        <!--            <ul>-->
-        <!--                <li><a href="#1">机构动态</a></li>-->
-        <!--                <li><a href="#2">业界动态</a></li>-->
+                <div class="list">
+                    <ul>
+                        <li><a href="#1">专家观点</a></li>
+                        <li><a href="#2">研究观点</a></li>
 
-        <!--            </ul>-->
-        <!--        </div>-->
+                    </ul>
+                </div>
     </div>
 </div>
 
@@ -234,14 +234,14 @@
 <!--"><a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html">查看更多内容</a></div>-->
 <!--</div>-->
 
-<!--专家观点-->
+<!--专家观点 1666653706550321155-->
 <div class="wal research_02 page" style="margin-top: 32px">
     <div class="pageTitle">专家观点</div>
 <!--    <div class="title">-->
 <!--        <h2><em>业界动态</em></h2>-->
 <!--    </div>-->
     <div class="list">
-        <ul>
+        <ul>  {ms:arclist typeid="1666653706550321155" size=10 }
             <li>
                 <span style="
     font-size: x-large;
@@ -249,79 +249,29 @@
     float: inline-start;
     margin-top: 0.3rem;
     position: relative;
-">2024-01-11. <em>01-11</em></span>
-                <a href="#" style="
+">${field.date?string("yyyy-MM-dd")}</span>
+                <a href="<#if field.flag == 'wailian'>${field.outlink}<#else>{ms:global.html/}${field.link}</#if>" style="
     font-size: x-large;
-">省部级教学与科研机构</a></li>
-
-            <li>
-                <span style="
-    font-size: x-large;
-    padding-right: 1rem;
-    float: inline-start;
-    margin-top: 0.3rem;
-    position: relative;
-">2024-01-11. <em>01-11</em></span>
-                <a href="#" style="
-    font-size: x-large;
-">省部级教学与科研机构</a></li>
-
-
-            <li>
-                <span style="
-    font-size: x-large;
-    padding-right: 1rem;
-    float: inline-start;
-    margin-top: 0.3rem;
-    position: relative;
-">2024-01-11. <em>01-11</em></span>
-                <a href="#" style="
-    font-size: x-large;
-">省部级教学与科研机构</a></li>
-
-
-            <li>
-                <span style="
-    font-size: x-large;
-    padding-right: 1rem;
-    float: inline-start;
-    margin-top: 0.3rem;
-    position: relative;
-">2024-01-11. <em>01-11</em></span>
-                <a href="#" style="
-    font-size: x-large;
-">省部级教学与科研机构</a></li>
-
-
-            <li>
-                <span style="
-    font-size: x-large;
-    padding-right: 1rem;
-    float: inline-start;
-    margin-top: 0.3rem;
-    position: relative;
-">2024-01-11. <em>01-11</em></span>
-                <a href="#" style="
-    font-size: x-large;
-">省部级教学与科研机构</a></li>
-
-
+">${field.title}</a></li>
+            {/ms:arclist}
         </ul>
     </div>
-    <div class="pageMore" style="
-    padding-top: 10px;
-"><a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html">查看更多内容</a></div>
+
+
+    <div class="pageMore" style="padding-top: 40px;">
+        <button class="pageButton"><a href="/html/web/guandian/zhuanjiaguandian/index.html">查看更多内容</a></button>
+    </div>
 </div>
 
 
-<!--研究观点-->
+<!--研究观点 1666653706550321160 -->
 <div class="wal research_02 page" style="margin-top: 32px">
     <div class="pageTitle">研究观点</div>
     <!--    <div class="title">-->
     <!--        <h2><em>业界动态</em></h2>-->
     <!--    </div>-->
     <div class="list">
-        <ul>
+        <ul>  {ms:arclist typeid="1666653706550321160" size=10 }
             <li>
                 <span style="
     font-size: x-large;
@@ -329,68 +279,18 @@
     float: inline-start;
     margin-top: 0.3rem;
     position: relative;
-">2024-01-11. <em>01-11</em></span>
-                <a href="#" style="
+">${field.date?string("yyyy-MM-dd")}</span>
+                <a href="<#if field.flag == 'wailian'>${field.outlink}<#else>{ms:global.html/}${field.link}</#if>" style="
     font-size: x-large;
-">省部级教学与科研机构</a></li>
-
-            <li>
-                <span style="
-    font-size: x-large;
-    padding-right: 1rem;
-    float: inline-start;
-    margin-top: 0.3rem;
-    position: relative;
-">2024-01-11. <em>01-11</em></span>
-                <a href="#" style="
-    font-size: x-large;
-">省部级教学与科研机构</a></li>
-
-
-            <li>
-                <span style="
-    font-size: x-large;
-    padding-right: 1rem;
-    float: inline-start;
-    margin-top: 0.3rem;
-    position: relative;
-">2024-01-11. <em>01-11</em></span>
-                <a href="#" style="
-    font-size: x-large;
-">省部级教学与科研机构</a></li>
-
-
-            <li>
-                <span style="
-    font-size: x-large;
-    padding-right: 1rem;
-    float: inline-start;
-    margin-top: 0.3rem;
-    position: relative;
-">2024-01-11. <em>01-11</em></span>
-                <a href="#" style="
-    font-size: x-large;
-">省部级教学与科研机构</a></li>
-
-
-            <li>
-                <span style="
-    font-size: x-large;
-    padding-right: 1rem;
-    float: inline-start;
-    margin-top: 0.3rem;
-    position: relative;
-">2024-01-11. <em>01-11</em></span>
-                <a href="#" style="
-    font-size: x-large;
-">省部级教学与科研机构</a></li>
-
-
+">${field.title}</a></li>
+            {/ms:arclist}
         </ul>
     </div>
-    <div class="pageMore" style="
-    padding-top: 10px;
-"><a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html">查看更多内容</a></div>
+
+
+    <div class="pageMore" style="padding-top: 40px;">
+        <button class="pageButton"><a href="/html/web/guandian/yanjiuguandian/index.html">查看更多内容</a></button>
+    </div>
 </div>
 
 
@@ -448,35 +348,17 @@
 <!--</div>-->
 
 
-<!--底部-->
-<div class="footFollow" style="
-    padding-top: 100px;
-">
-    <div class="">——<em style="
-    font-size: medium;
-">关注我们</em>——
-    </div>
-    <ul>
-        <li style="
-    margin-left: -22px;
-"><a href="javascript:;"><img src="/template/1/esg/Picture/nimg42_1.png" alt=""></a>
-            <div class="layer"><img src="/template/1/esg/Picture/weixin-qr.png" alt=""></div>
-        </li>
-        <li><a href="" style="
-    margin-left: 31px;
-"><img src="/template/1/esg/Picture/nimg42_2.png" alt=""></a>
-            <div class="layer"><img src="/template/1/esg/Picture/weibo-qr.png" alt=""></div>
-        </li>
-    </ul>
-</div>
+
 <!--底部信息-->
 <#include "footer.htm" />
-
-
 <script language="javascript" src="/{ms:global.style/}js/foot.js"></script><!--尾部end-->
 
 </body>
 </html>
+
+
+
+
 
 
 

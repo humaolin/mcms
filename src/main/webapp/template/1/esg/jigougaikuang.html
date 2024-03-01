@@ -11,7 +11,6 @@
     <meta name="keywords" content="机构概况">
     <meta NAME="description"
           content="机构概况">
-
     <link href="/{ms:global.style/}sites/css/font.css" rel="stylesheet" type="text/css"/>
     <link href="/{ms:global.style/}sites/css/index.css" rel="stylesheet" type="text/css"/>
     <link href="/{ms:global.style/}sites/css/phone.css" rel="stylesheet" type="text/css"/>
@@ -19,44 +18,13 @@
     <script type="text/javascript" src="/{ms:global.style/}sites/js/jquery-3.3.1.min.js"></script>
     <script type="text/javascript" src="/{ms:global.style/}sites/js/js.js"></script>
     <script type="text/javascript" src="/{ms:global.style/}sites/js/swiper-3.4.2.jquery.min.js"></script>
-
     <style>
-        .yz_page {
-            position: relative;
-            width: 1920px;
-            height: 1440px;
-            overflow: hidden;
+        .character .list .info a {
+            font-size: .12rem;
+            color: #878787;
+            text-decoration: underline;
+            text-decoration: none;
         }
-
-        .yz_image-wrapper_1 {
-            width: 1364px;
-            height: 1174px;
-            margin: 186px 0 0 355px;
-        }
-
-        .yz_image_1 {
-            /* 保持图片的原始比例，只设置宽度 */
-            width: 325px;
-            /* 高度可以自动调整，以保持图片的原始比例 */
-            height: auto;
-            /* 添加右侧外边距以创建与文本区域的间距 */
-            margin: 0 50px 0 0;
-        }
-
-        .yz_image_2 {
-            width: 946px;
-            height: 1174px;
-        }
-
-        .yz_page {
-            background-image: url('/{ms:global.style/}/sites/image/yzzc_bk.png');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            width: 100vw;
-            height: 100vh;
-        }
-
         .yzzc {
             background-image: url('/{ms:global.style/}/sites/image/yzzc_bk.png');
             background-size: cover;
@@ -65,70 +33,14 @@
             width: 100vw;
 
         }
-
-        /*.paragraph_1 {*/
-        /*    padding: .5rem .9rem 1rem .9rem;*/
-        /*    !* 保持合适的宽度，防止溢出容器 *!*/
-        /*    width: calc(100% - 50px - 200px);*/
-        /*    !* 高度可以根据内容自动调整 *!*/
-        /*    height: auto;*/
-        /*    !* 自动换行 *!*/
-        /*    overflow-wrap: break-word;*/
-        /*    !* 文本颜色 *!*/
-        /*    color: rgba(61, 61, 61, 1);*/
-        /*    !* 字体大小和字体家族 *!*/
-        /*    font-size: 20px;*/
-        /*    font-family: Source Han Sans-Regular;*/
-        /*    !* 字体粗细 *!*/
-        /*    font-weight: normal;*/
-        /*    !* 文本对齐方式 *!*/
-        /*    text-align: left;*/
-        /*    !* 行高 *!*/
-        /*    line-height: 35px;*/
-        /*    !* 移除上边距，调整下边距和右边距以适应布局 *!*/
-        /*    margin: 0 0 0 50px; !* 这里设置右边距为0，因为间距将由父容器控制 *!*/
-        /*}*/
-
         /* 默认样式，用于 PC 端 */
         .image_3 {
             display: flex;
             align-items: center;
         }
-
         .paragraph_1 {
             flex: 1; /* 使文字占据剩余空间 */
         }
-
-        .yz_image_1 {
-            margin-right: 20px; /* 图片右侧留出一定间距 */
-        }
-
-        /* 媒体查询，用于手机端 */
-        @media only screen and (max-width: 768px) {
-            .image_3 {
-                display: block; /* 将容器改为块级元素 */
-                text-align: center; /* 文字居中显示 */
-            }
-
-            .paragraph_1 {
-                margin-top: 10px; /* 调整文字与图片之间的间距 */
-            }
-        }
-
-
-        @media only screen and (max-width: 768px) {
-            .yz_image_1 {
-                vertical-align: middle;
-                max-width: 33%;
-                border: 0;
-                position: static;
-                margin: auto;
-                display: block;
-            }
-        }
-
-
-
         /* 默认样式，竖排显示，并首行缩进4个字符 */
         .image_3 {
             display: flex;
@@ -148,25 +60,14 @@
             }
         }
 
-        @media only screen and (max-width: 768px) {
-            .pageBanner2 .title {
-                font-size: 30px !important;
-            }
-        }
-
     </style>
 </head>
-
-
 <body>
 <!--引入nav-->
 <#include "header.htm" />
-
 <div class="pageBanner2 pageBanner2-7">
     <div class="wal">
-        <div class="title" style="
-    font-size: 80px;
-">机构概况
+        <div class="title">机构概况
         </div>
         <div class="list">
             <ul>
@@ -180,70 +81,39 @@
 
 <!--研究院简介-->
 <div class="about_01 page">
+    {ms:data dataid="1760218663860400130" }
     <div class="wal">
-        <div class="pageTitle">研究院简介</div>
-        <div class="img2 phoneShow"><img src="/{ms:global.style/}/sites/image/yjy01.png" alt=""></div>
-        <div class="content">
-
-            　
-            <p style="text-indent: 2em;">北京ESG研究院是以国家发展和改革委员会价成本调查中心为指导单
-                位，北京市通州区人民正府作为主管单位，由清华大学、中国人民大学以及
-                其他各界单位、机构，共同发起设的ESG研究机构。
-                北京ESG研究院以“高举中国特色，兼蓄国际见野，强调成本内化，重视
-                社会贡献”为核心研宗旨，已构建了全国首个基于成本内化指引》和社会贡献
-                度的ESG实践体系，该体系囊括《企业ESG成本内化度企业ESG实践评价体
-                系》《企业ESG社会贡献度量指引》基于该体系，搭建了“ESG社会贡献度可视
-                化台”和“ESG实践智能交互系统”两个《ESG信息披露操作手册》四项主要研
-                究成果ESG数字化应用平台。</p>
-            <p style="text-indent: 2em;"></p>
-            <p><br></p>
-        </div>
+        <div class="pageTitle">${field.typetitle}</div>
+        <span class="content">
+            <p class="yjyjj">${field.content}</p>
+        </span>
     </div>
+
     <div class="img pcShow">
-
-        <img src="/{ms:global.style/}/sites/image/yjy01.png" alt="" style="
+        <img src="{@ms:file field.litpic/}" alt="" style="
     margin-top: -2rem;">
-
     </div>
-
+    {/ms:data}
+</div>
 
     <div class="about_01 page yzzc">
+        {ms:data dataid="1760218647771049985" }
         <div class="wal">
-            <div class="pageTitle">院长致辞</div>
-
-            <div class="page flex-col"
-            >
+            <div class="pageTitle">${field.typetitle}</div>
+            <div class="page flex-col">
                 <img class="yz_image_1" referrerpolicy="no-referrer"
-                     src="https://lanhu.oss-cn-beijing.aliyuncs.com/MasterDDSSlicePNG209a409189aaecdaf469defb1b1845cf.png">
+                     src="{@ms:file field.litpic/}">
                 <div class="image-container flex-row"> <!-- 修改这行，添加一个新的容器 -->
                     <div class="image_3 flex-col">
-                    <span class="paragraph_1">
-    ESC，即“环斑、社会和治理”，是推动我国高质量发展、建设向好型社会的重要抓手，其理念强调企业要注重生态环境保护、履行社会责任和提高治理水平。在全球可持续发展的大背景下，ESG评价体系和信息披露机制将为投资者和金融机构提供参考，提高企业的长期价值创造能力，更是实现 “双碳” 日标的重要工具。
-</span>
-                        <span class="paragraph_1">
-    现如今，世界之变、时代之变、历史之变正以前所未有的方式展开，发展方式的选择成为全球关注的焦点。作为可持续发展理念的具象化，各国政府和社会不断加强对企业在环境、社会和治理方面的监管和要求，ESG的内涵不断深化、评价体系逐渐完善。因此，在这机遇和挑战并存的时间坐标上，建立符合我国国情并与国际接轨的ESG体系愈发重要。诚然，国内ESG相关工作起步相对较晚，在实践过程中各主体也必然、已然进入生产方式转型、监管理念转变的阵痛期，但道阻且长，行则将至，志之所向，无坚不入。我国作为全球可持续发展的倡导者、参与者和推动者，在日益完善的政策引领下，各类ESC实践如星火般在这片土地上开展，成果斐然，为我国达成 “3060” 目标、延续中华民族文明之火、实现中华民族永续发展的根本大计提供宝贵的经验。
-</span>
-                        <span class="paragraph_1">
-    “立志而圣则圣焉，立志而贤则贤焉”。北京ESG研究院致力于打造国家级ESG智库，业已在ESG体系构建和数字化应用两方面取得丰硕成果，这些成果将为企业更好地理解和应用ESG理念提供帮助，促进企业的可持续发展，并为ESG相关研究开辟新的方向和思路。其中，这份手册是构建起中国ESG生态的基础，是国内首个全面介绍ESG信息披露标准的指南，也是一项重要的探索与创新之举。我们希望这份手册不仅能为国内ESG实践提供引导，更能推动构建具有中国特色的ESG生态体系，助力可持续发展。
-</span>
-                        <span class="paragraph_1">
-    时代滔滔江水永不休，今中流击水，奋楫者先。ESG踩中了时代发展的鼓点，是顺应高质量发展需要的发展理念、投资理念，更是构建中国可持续发展生态体系的重要抓手、实现经济可持续发展的必要手段。北京ESG研究院必将在ESG领域探寻更多的机遇与价值，不驰于空想，不骛于虚声，发挥好金融基础设施服务实体企业的本职作用，锤炼好 “中国特色”“成熟内化”的强力工具。最后，我们由衷希望各界的文持利参与，共同努力为我国ESG事业增添砖瓦，共同打造我国高质量发展的强劲引擎。
-</span>
-
+                    <span class="content2">
+                         <p class="yzzc_text">${field.content}</p>
+                    </span>
                     </div>
                 </div>
             </div>
-
-
         </div>
+        {/ms:data}
     </div>
-</div>
-<!--        <div class="img pcShow">-->
-
-<!--            <img src="/{ms:global.style/}/sites/image/yjy01.png" alt="" style="-->
-<!--    margin-top: -2rem;">-->
-
-<!--        </div>-->
 
 
 <script>
@@ -275,6 +145,8 @@
             <li>
                 <div></div>
                 <h2><em>顾问委员会</em></h2></li>
+
+            <!--            <li><div></div><h2><em>其他</em></h2></li>-->
             <!--            <li><div></div><h2><em>其他</em></h2></li>-->
         </ul>
     </div>
@@ -283,20 +155,27 @@
 
         <div class="tabContent">
             <ul>
-<!--                1758551434806796289-->
+                <!--                1758551434806796289-->
                 {ms:arclist size=10 ispaging=true typeid=1758551434806796289 topflag='h,c' orderby='sort'}
                 <li>
-                    <div class="img"><a href="{ms:global.html/}${field.link}"><img src="{@ms:file field.litpic/}"
-                                                                                   alt="{ms:global.html/}${field.link}"/></a></div>
-                    <div class="name">
-                        <a href="{ms:global.html/}${field.link}">
-                            <div>${field.title}</div>
-                            ${field.shorttitle}</a>
+
+                    <div class="info">
+                        <div class="avator_img"><a href="{ms:global.html/}${field.link}"><img src="{@ms:file field.litpic/}"
+                                                                                       alt="{ms:global.html/}${field.link}"/></a>
+                        </div>
+                        <div class="user_info">
+                            <div class="name">
+                                <a href="{ms:global.html/}${field.link}">
+                                    <div>${field.title}</div>
+                                    ${field.shorttitle}</a>
+                            </div>
+                            <!--邮箱 是否增加点击可以发邮件？-->
+                            <a href="{ms:global.html/}${field.link}">${field.author}</a>
+                        </div>
+
                     </div>
-                    <div class="info"><a href="{ms:global.html/}${field.link}">${field.author}</a></div>
                 </li>
                 {/ms:arclist}
-
 
 
             </ul>
@@ -304,76 +183,98 @@
 
         <div class="tabContent" style="display: none;">
             <ul>
-                {ms:arclist size=10 ispaging=true typeid=1758551594471366657 topflag='h,c' orderby='sort'}
+                {ms:arclist size=3 ispaging=true typeid=1758551594471366657 flag='shouxi' orderby='sort'}
                 <li>
-                    <div class="img"><a href="{ms:global.html/}${field.link}"><img src="{@ms:file field.litpic/}"
-                                                      alt="{ms:global.html/}${field.link}"/></a></div>
-                    <div class="name">
-                        <a href="{ms:global.html/}${field.link}">
-                            <div>${field.title}</div>
-                            ${field.shorttitle}</a>
+
+                    <div class="info">
+                        <div class="avator_img"><a href="{ms:global.html/}${field.link}"><img src="{@ms:file field.litpic/}"
+                                                                                       alt="{ms:global.html/}${field.link}"/></a>
+                        </div>
+                        <div class="user_info">
+                            <div class="name">
+                                <a href="{ms:global.html/}${field.link}">
+                                    <div>${field.title}</div>
+                                    ${field.shorttitle}</a>
+                            </div>
+                            <!--邮箱 是否增加点击可以发邮件？-->
+                            <a href="{ms:global.html/}${field.link}">${field.author}</a>
+                        </div>
+
                     </div>
-                    <div class="info"><a href="{ms:global.html/}${field.link}">${field.author}</a></div>
+                </li>
+                {/ms:arclist}
+
+            </ul>
+
+            <hr style="border: none;height: 1px;background-color: #00000021;margin: 14px 0;margin-top: -4em;margin-bottom: 6em;">
+            <ul>
+                {ms:arclist ispaging=true typeid=1758551594471366657 flag='putong' orderby='sort'}
+                <li>
+
+                    <div class="info">
+                        <div class="avator_img"><a href="{ms:global.html/}${field.link}"><img src="{@ms:file field.litpic/}"
+                                                                                       alt="{ms:global.html/}${field.link}"/></a>
+                        </div>
+                        <div class="user_info">
+                            <div class="name">
+                                <a href="{ms:global.html/}${field.link}">
+                                    <div>${field.title}</div>
+                                    ${field.shorttitle}</a>
+                            </div>
+                            <!--邮箱 是否增加点击可以发邮件？-->
+                            <a href="{ms:global.html/}${field.link}">${field.author}</a>
+                        </div>
+
+                    </div>
+                </li>
+                {/ms:arclist}
+
+            </ul>
+
+
+        </div>
+        <div class="tabContent" style="display: none;">
+            <ul>
+                {ms:arclist size=10 ispaging=true typeid=1761456933122433026 topflag='h,c' orderby='sort'}
+                <li>
+
+                    <div class="info">
+                        <div class="avator_img"><a href="{ms:global.html/}${field.link}"><img src="{@ms:file field.litpic/}"
+                                                                                       alt="{ms:global.html/}${field.link}"/></a>
+                        </div>
+                        <div class="user_info">
+                            <div class="name">
+                                <a href="{ms:global.html/}${field.link}">
+                                    <div>${field.title}</div>
+                                    ${field.shorttitle}</a>
+                            </div>
+                            <!--邮箱 是否增加点击可以发邮件？-->
+                            <a href="{ms:global.html/}${field.link}">${field.author}</a>
+                        </div>
+
+                    </div>
                 </li>
                 {/ms:arclist}
 
             </ul>
         </div>
-
     </div>
 </div>
-<!--<div class="wal character page">-->
-<!--    <div class="pageTitle">学生</div>-->
-<!--    <div class="list tabContentDiv">-->
-<!--        <div class="tabContent">-->
-<!--            <ul>-->
-<!--                 	-->
-<!--                               -->
-<!--            </ul>-->
-<!--        </div>-->
-<!--    </div>-->
-<!--</div>-->
-<!--<div class="wal character page">-->
-<!--    <div class="pageTitle">校友</div>-->
-<!--    <div class="list tabContentDiv">-->
-<!--        <div class="tabContent">-->
-<!--            <ul>-->
-<!--                 	-->
-<!--                               -->
-<!--            </ul>-->
-<!--        </div>-->
-<!--    </div>-->
-<!--</div>-->
 
-
-<!--底部-->
-<div class="footFollow" style="
-    padding-top: 100px;
-">
-    <div class="title">——<em style="
-    font-size: medium;
-">关注我们</em>——</div>
-    <ul>
-        <li style="
-    margin-left: -22px;
-"><a href="javascript:;"><img src="/template/1/esg/Picture/nimg42_1.png" alt=""></a>
-            <div class="layer"><img src="/template/1/esg/Picture/weixin-qr.png" alt=""></div>
-        </li>
-        <li><a href="" style="
-    margin-left: 31px;
-"><img src="/template/1/esg/Picture/nimg42_2.png" alt=""></a>
-            <div class="layer"><img src="/template/1/esg/Picture/weibo-qr.png" alt=""></div>
-        </li>
-    </ul>
-</div>
 <!--底部信息-->
 <#include "footer.htm" />
 
-
 <script language="javascript" src="/{ms:global.style/}js/foot.js"></script><!--尾部end-->
-
 </body>
 </html>
+
+
+
+
+
+
+
+
 
 
 

@@ -23,66 +23,87 @@
     <script type="text/javascript" src="/{ms:global.style/}sites/js/swiper-3.4.2.jquery.min.js"></script>
 
     <!--研究报告css-->
-
     <style>
-        .container {
-            display: flex;
-        }
-
-        .left {
-            width: 200px;
-            height: 50px;
-        }
-
-        .right {
-            flex: 1;
-            padding: 10px;
-        }
-
-        .title {
-            font-family: Arial, sans-serif;
-            font-weight: bold;
-            font-size: 30px;
-            line-height: 1.2;
-        }
-
-        .description {
-            font-size: 10px;
-        }
-
         .buttons {
-            margin-top: 63px;
-            margin-left: 7rem;
+            margin-left: 8rem;
+            margin-top: 99px;
         }
-
         .button {
             display: inline-block;
             padding: 10px 20px;
-            border: none;
-            border-radius: 5px;
-            font-size: 12px;
-            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            color: #fff;
+            background-color: #e0e0e0; /* Default background color - light gray */
+            /*border-radius: 5px;*/
+            transition: background-color 0.3s;
         }
 
-        .download {
-            background-color: #1A7F93;
-            color: white;
+        .button:hover {
+            color: #fff;
+            background-color: #06565b; /* Hover background color - dark teal */
         }
 
-        .view {
-            background-color: #ccc;
-            color: white;
-            margin-left: 10px;
-        }
 
     </style>
+    <!--    <style>-->
+    <!--        .container {-->
+    <!--            display: flex;-->
+    <!--        }-->
+
+    <!--        .left {-->
+    <!--            width: 200px;-->
+    <!--            height: 50px;-->
+    <!--        }-->
+
+    <!--        .right {-->
+    <!--            flex: 1;-->
+    <!--            padding: 10px;-->
+    <!--        }-->
+
+    <!--        .title {-->
+    <!--            font-family: Arial, sans-serif;-->
+    <!--            font-weight: bold;-->
+    <!--            font-size: 30px;-->
+    <!--            line-height: 1.2;-->
+    <!--        }-->
+
+    <!--        .description {-->
+    <!--            font-size: 10px;-->
+    <!--        }-->
+
+    <!--        .buttons {-->
+    <!--            margin-top: 63px;-->
+    <!--            margin-left: 7rem;-->
+    <!--        }-->
+
+    <!--        .button {-->
+    <!--            display: inline-block;-->
+    <!--            padding: 3px 23px;-->
+    <!--            border: none;-->
+    <!--            font-size: 17px;-->
+    <!--            cursor: pointer;-->
+    <!--        }-->
+
+    <!--        .download {-->
+    <!--            background-color: #1A7F93;-->
+    <!--            color: white;-->
+    <!--        }-->
+
+    <!--        .view {-->
+    <!--            background-color: #ccc;-->
+    <!--            color: white;-->
+    <!--            margin-left: 10px;-->
+    <!--        }-->
+
+    <!--    </style>-->
 </head>
 
 
 <body>
 <!--引入nav-->
 <#include "header.htm" />
-<div class="pageBanner2 pageBanner2-4">
+<div class="pageBanner2 pageBanner2-7">
     <div class="wal">
         <div class="title">研究成果
         </div>
@@ -99,17 +120,22 @@
 
 
 <!--理论体系 1329316146811314177-->
-<div id="1" class="indexPart8 page">
-    <div class="wal recruit recruit-2">
+<div id="1" class="indexPart8 page" style="position: relative;">
+    {ms:channel typeid=1329316146811314177 type='self'}
+    <div class="background" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url('{@ms:file field.typeico/}'); background-size: cover; background-position: center;"></div>
+    {/ms:channel}
+    <div class="wal">
         <div class="pageTitle">理论体系</div>
         <div class="list">
             <div class="list-wrapper swiper-container-horizontal">
                 <ul class="swiper-wrapper">
                     {ms:arclist typeid="1329316146811314177"}
                     <li class="swiper-slide">
-                        <div class="img"><a
-                                href="<#if field.type==3>{ms:global.html/}${field.typeurl}<#else>{ms:global.html/}${field.typelink}</#if>">
-                            <img src="{@ms:file field.litpic/}" alt=""></a></div>
+                        <div class="liluntixi_img">
+                            <a href="<#if field.type==3>{ms:global.html/}${field.typeurl}<#else>{ms:global.html/}${field.typelink}</#if>">
+                                <img src="{@ms:file field.litpic/}" alt="">
+                            </a>
+                        </div>
                         <div class="box">
                             <div class="name">
                                 <a href="<#if field.type==3>{ms:global.html/}${field.typeurl}<#else>{ms:global.html/}${field.typelink}</#if>"
@@ -125,13 +151,9 @@
             <a href="javascript:;" class="arrow prev"></a>
             <a href="javascript:;" class="arrow next"></a>
         </div>
-        <div class="dots swiper-pagination-clickable swiper-pagination-bullets">
-            <span class="swiper-pagination-bullet swiper-pagination-bullet-active"></span>
-            <span class="swiper-pagination-bullet"></span>
-            <span class="swiper-pagination-bullet"></span>
-        </div>
     </div>
 </div>
+
 <script type="text/javascript">
     $(function () {
         var dom = $('.indexPart8');
@@ -162,7 +184,7 @@
 </script>
 
 <!--研究报告 1666653706550321156-->
-<div id="2" class="wal teaching_01 page">
+<div id="2" class="wal teaching_01 page  recruit-2">
     <div class="pageTitle">研究报告</div>
 </div>
 <div class="wal recruit recruit-2" style="
@@ -180,18 +202,20 @@
             <li>
                 <div class="name">${field.title}</div>
                 <div class="content" style="overflow: hidden; height: 4rem;">
-                    <div class="container">
+                    <div class="yanjiubaogao_box">
                         <div class="left">
-                            <img src="{@ms:file field.litpic/}" alt="Image">
+                            <img src="{@ms:file field.litpic/}" alt="${field.title}" class="yanjiubaogao_img">
                         </div>
                         <div class="right">
-                            <div class="title">${field.title}</div>
-                            <div class="description">${field.descrip}</div>
+                            <div class="biaoti2">${field.title}</div>
+                            <div class="miaoshu2">${field.descrip}</div>
                         </div>
                     </div>
                     <div class="buttons">
                         <a href="#" class="button download">点击下载</a>
-                        <a href="#" class="button view">在线查看</a>
+                        <a class="button view"
+                           href="<#if field.flag == 'wailian'>${field.outlink}<#else>{ms:global.html/}${field.link}</#if>">在线查看</a>
+
                     </div>
                 </div>
 
@@ -201,62 +225,80 @@
     </div>
 
 </div>
-<div class="pageMore" style="
-    padding-top: 10px;
-"><a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html">查看更多内容</a></div>
+<div class="pageMore" style="padding-top: 40px;">
+    <button class="pageButton"><a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html">查看更多内容</a></button>
+</div>
+
+</div>
 </div>
 
 
 <!--出版刊物 1666653706550321157-->
-<div class="news_01 page">
-    <div class="wal recruit recruit-2">
+<div class="news_01 indexPart3">
+
+    {ms:channel typeid=1666653706550321169 type='self'}
+    <div class="background" style="margin-top: 2em;height: 68em;background-image: url({@ms:file field.typelitpic/});background-size: cover;background-position: center;/* background-size: 66%; */"></div>
+    {/ms:channel}
+    <div class="wal">
+
         <div class="pageTitle">出版刊物</div>
         <div class="list swiper-container-horizontal">
             <ul class="swiper-wrapper" style="transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;">
 
 
-            {ms:arclist typeid="1666653706550321157"}
-                <li class="swiper-slide" style="width: 597px;">
-                    <div class="img"><a href="<#if field.type==3>{ms:global.html/}${field.typeurl}<#else>{ms:global.html/}${field.typelink}</#if>"><img src="{@ms:file field.litpic/}" alt=""></a></div>
-                    <div class="name"><a href="<#if field.type==3>{ms:global.html/}${field.typeurl}<#else>{ms:global.html/}${field.typelink}</#if>">${field.title}</a></div>
-                    <div class="description"><a href="<#if field.type==3>{ms:global.html/}${field.typeurl}<#else>{ms:global.html/}${field.typelink}</#if>">${field.descrip}</a></div>
+                {ms:arclist typeid="1666653706550321157"}
+                <li class="swiper-slide chubankanwu_tags" style="width: auto;">
+                    <div class="chubankanwu_img"><a
+                            href="<#if field.type==3>{ms:global.html/}${field.typeurl}<#else>{ms:global.html/}${field.typelink}</#if>"><img
+                            src="{@ms:file field.litpic/}" alt=""></a></div>
+                    <div class="biaoti3"><a
+                            href="<#if field.type==3>{ms:global.html/}${field.typeurl}<#else>{ms:global.html/}${field.typelink}</#if>">${field.title}</a>
+                    </div>
+                    <div class="miaoshu3"><a
+                            href="<#if field.type==3>{ms:global.html/}${field.typeurl}<#else>{ms:global.html/}${field.typelink}</#if>">${field.descrip}</a>
+                    </div>
                 </li>
 
                 {/ms:arclist}
             </ul>
         </div>
-        <div class="arrow">
+        <div class="arrow" style="
+    left: 6rem;
+    position: relative;
+">
             <a href="javascript:;" class="prev"></a>
             <a href="javascript:;" class="next hide"></a>
         </div>
     </div>
 </div>
 <script type="text/javascript">
-    $(function(){
+    $(function () {
         var dom = $('.news_01');
-        if($(window).width() > 800){
+        if ($(window).width() > 800) {
             dom.find('ul').append('<li class="swiper-slide"></li>')
         }
         var mySwiper = new Swiper(dom.find('.list'), {
-            // autoplay: 5000,
-            // autoplayDisableOnInteraction: false,
+            loop: true,
+            autoplay: 5000,
+            autoplayDisableOnInteraction: false,
             paginationClickable: true,
             speed: 600,
+            spaceBetween: 5, // 设置slide之间的间距
             slidesPerView: 3,
-            breakpoints: {
-                800: {
-                    slidesPerView: 1.1
-                }
-            },
-            onSlideChangeStart: function(swiper){
-                if(swiper.isEnd){
+            // breakpoints: {
+            //     800: {
+            //         slidesPerView: 3
+            //     }
+            // },
+            onSlideChangeStart: function (swiper) {
+                if (swiper.isEnd) {
                     dom.find('.next').addClass('hide')
-                }else{
+                } else {
                     dom.find('.next').removeClass('hide')
                 }
-                if(swiper.isBeginning){
+                if (swiper.isBeginning) {
                     dom.find('.prev').addClass('hide')
-                }else{
+                } else {
                     dom.find('.prev').removeClass('hide')
                 }
             }
@@ -290,18 +332,20 @@
             <li>
                 <div class="name">${field.title}</div>
                 <div class="content" style="overflow: hidden; height: 4rem;">
-                    <div class="container">
+                    <div class="yanjiubaogao_box">
                         <div class="left">
-                            <img src="{@ms:file field.litpic/}" alt="Image">
+                            <img src="{@ms:file field.litpic/}" alt="${field.title}" class="yanjiubaogao_img">
                         </div>
                         <div class="right">
-                            <div class="title">${field.title}</div>
-                            <div class="description">${field.descrip}</div>
+                            <div class="biaoti2">${field.title}</div>
+                            <div class="miaoshu2">${field.descrip}</div>
                         </div>
                     </div>
                     <div class="buttons">
                         <a href="#" class="button download">点击下载</a>
-                        <a href="#" class="button view">在线查看</a>
+                        <a class="button view"
+                           href="<#if field.flag == 'wailian'>${field.outlink}<#else>{ms:global.html/}${field.link}</#if>">在线查看</a>
+
                     </div>
                 </div>
 
@@ -311,13 +355,11 @@
     </div>
 
 </div>
-<div class="pageMore" style="
-    padding-top: 10px;
-"><a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html">查看更多内容</a></div>
+
+<!---->
+<div class="pageMore" style="padding-top: 40px;">
+    <button class="pageButton"><a href="/html/web/yanjiuchengguo/zhunzezhiding/index.html">查看更多内容</a></button>
 </div>
-
-
-
 
 
 <script>
@@ -375,40 +417,12 @@
 <div class="h50"></div>
 
 
-
-<!--底部-->
-<div class="footFollow" style="
-    padding-top: 100px;
-">
-    <div class="title">——<em style="
-    font-size: medium;
-">关注我们</em>——</div>
-    <ul>
-        <li style="
-    margin-left: -22px;
-"><a href="javascript:;"><img src="/template/1/esg/Picture/nimg42_1.png" alt=""></a>
-            <div class="layer"><img src="/template/1/esg/Picture/weixin-qr.png" alt=""></div>
-        </li>
-        <li><a href="" style="
-    margin-left: 31px;
-"><img src="/template/1/esg/Picture/nimg42_2.png" alt=""></a>
-            <div class="layer"><img src="/template/1/esg/Picture/weibo-qr.png" alt=""></div>
-        </li>
-    </ul>
-</div>
 <!--底部信息-->
 <#include "footer.htm" />
-
-
 <script language="javascript" src="/{ms:global.style/}js/foot.js"></script><!--尾部end-->
 
 </body>
 </html>
-
-
-
-
-
 
 
 

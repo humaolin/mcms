@@ -22,77 +22,44 @@
     <script type="text/javascript" src="/{ms:global.style/}sites/js/js.js"></script>
     <script type="text/javascript" src="/{ms:global.style/}sites/js/swiper-3.4.2.jquery.min.js"></script>
 
-    <!--研究报告css-->
+<!--    <script src="https://webapi.amap.com/maps?v=2.0&key=672a15995a561c1241c508dbeb690681"></script>-->
+<!--    <link rel="stylesheet" href="https://a.amap.com/jsapi_demos/static/demo-center/css/demo-center.css" />-->
+    <script src="//cache.amap.com/lbs/static/es5.min.js"></script>
+    <script src="//webapi.amap.com/maps?v=2.0&key=672a15995a561c1241c508dbeb690681&&plugin=AMap.Scale,AMap.HawkEye,AMap.ToolBar,AMap.ControlBar"></script>
 
     <style>
-        .container {
-            display: flex;
+        .amap-icon img,
+        .amap-marker-content img {
+            width: 25px;
+            height: 34px;
         }
 
-        .left {
-            width: 200px;
-            height: 50px;
-        }
-
-        .right {
-            flex: 1;
-            padding: 10px;
-        }
-
-        .title {
-            font-family: Arial, sans-serif;
-            font-weight: bold;
-            font-size: 30px;
-            line-height: 1.2;
-        }
-
-        .description {
-            font-size: 10px;
-        }
-
-        .buttons {
-            margin-top: 63px;
-            margin-left: 7rem;
-        }
-
-        .button {
-            display: inline-block;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 5px;
+        .marker {
+            position: absolute;
+            top: -20px;
+            right: -118px;
+            color: #fff;
+            padding: 4px 10px;
+            box-shadow: 1px 1px 1px rgba(10, 10, 10, .2);
+            white-space: nowrap;
             font-size: 12px;
-            cursor: pointer;
+            font-family: "";
+            background-color: #25A5F7;
+            border-radius: 3px;
         }
 
-        .download {
-            background-color: #1A7F93;
-            color: white;
+        .input-card {
+            width: 18rem;
+            z-index: 170;
         }
 
-        .view {
-            background-color: #ccc;
-            color: white;
-            margin-left: 10px;
-        }
-        .title {
-            writing-mode: vertical-rl; /* 竖排文字 */
-            text-orientation: upright; /* 文字方向向上 */
-            white-space: nowrap; /* 防止文字换行 */
-            font-family: Arial, sans-serif; /* 使用合适的字体 */
-            font-size: 0.55rem !important;
-            width: 1em;
-            line-height: 1em;
-            color: #000;
+        .input-card .btn {
+            margin-right: .8rem;
         }
 
-        /* 当手机端浏览时 */
-        @media only screen and (max-width: 768px) {
-            .title {
-                font-size: x-large; /* 手机端字体大小 */
-            }
+        .input-card .btn:last-child {
+            margin-right: 0;
         }
-
-
 
     </style>
 </head>
@@ -101,7 +68,7 @@
 <body>
 <!--引入nav-->
 <#include "header.htm" />
-<div class="pageBanner2 pageBanner2-4">
+<div class="pageBanner2 pageBanner2-7">
     <div class="wal">
         <div class="title
 ">联系我们
@@ -117,200 +84,43 @@
 </div>
 
 
-<!--机构动态 1666653706550321156-->
-
-<!--<div class="pcShow" style="height: 1.2rem"></div>-->
-<!--<div class="wal character">-->
-<!--    <div id="2" class="">-->
-<!--        <div class="pageTitle">机构动态</div>-->
-<!--    </div>-->
-<!--    <div class="tab">-->
-<!--        <ul>-->
-<!--            <li class="on">-->
-<!--                <div></div>-->
-<!--                <h2><em>构建基础设施</em></h2></li>-->
-<!--            <li>-->
-<!--                <div></div>-->
-<!--                <h2><em>深化监管联动</em></h2></li>-->
-<!--            <li>-->
-<!--                <div></div>-->
-<!--                <h2><em>加强金融协同</em></h2></li>-->
-<!--                        <li><div></div><h2><em>赋能产业发展</em></h2></li>-->
-<!--        </ul>-->
-<!--    </div>-->
-
-<!--    <div class="list tabContentDiv">-->
-
-<!--        <div class="tabContent">-->
-
-
-<!--            {ms:arclist typeid="1666653706550321156"}-->
-<!--            <li>-->
-<!--                <div class="name">${field.title}</div>-->
-<!--                <div class="content" style="overflow: hidden; height: 4rem;">-->
-<!--                    <div class="container">-->
-<!--                        <div class="left">-->
-<!--                            <img src="{@ms:file field.litpic/}" alt="Image">-->
-<!--                        </div>-->
-<!--                        <div class="right">-->
-<!--                            <div class="title">${field.title}</div>-->
-<!--                            <div class="description">${field.descrip}</div>-->
-<!--                        </div>-->
-<!--                    </div>-->
-<!--                    <div class="buttons">-->
-<!--                        <a href="#" class="button download">点击下载</a>-->
-<!--                        <a href="#" class="button view">在线查看</a>-->
-<!--                    </div>-->
-<!--                </div>-->
-
-<!--            </li>-->
-<!--            {/ms:arclist}-->
-<!--        </div>-->
-
-<!--        <div class="tabContent" style="display: none;">-->
-<!--            <ul>-->
-<!--                {ms:arclist size=10 ispaging=true typeid=1758551594471366657 topflag='h,c' orderby='sort'}-->
-<!--                <li>-->
-<!--                    <div class="img"><a href="{ms:global.html/}${field.link}"><img src="{@ms:file field.litpic/}"-->
-<!--                                                                                   alt="{ms:global.html/}${field.link}"/></a></div>-->
-<!--                    <div class="name">-->
-<!--                        <a href="{ms:global.html/}${field.link}">-->
-<!--                            <div>${field.title}</div>-->
-<!--                            ${field.shorttitle}</a>-->
-<!--                    </div>-->
-<!--                    <div class="info"><a href="{ms:global.html/}${field.link}">${field.author}</a></div>-->
-<!--                </li>-->
-<!--                {/ms:arclist}-->
-
-<!--            </ul>-->
-<!--        </div>-->
-
-<!--    </div>-->
-<!--</div>-->
-
-
-<!--&lt;!&ndash;研究报告 1666653706550321156&ndash;&gt;-->
-<!--<div id="2" class="wal teaching_01 page">-->
-<!--    <div class="pageTitle">机构动态</div>-->
-<!--</div>-->
-<!--<div class="wal recruit recruit-2" style="-->
-<!--    margin-top: -3.5rem;-->
-<!--">-->
-<!--    <div class="list">-->
-<!--        <ul>-->
-<!--            &lt;!&ndash;                                                <li>&ndash;&gt;-->
-<!--            &lt;!&ndash;                <div class="name">专业设置</div>&ndash;&gt;-->
-<!--            &lt;!&ndash;                <div class="content">&ndash;&gt;-->
-<!--            &lt;!&ndash;            <p><img src="Picture/1572054282898020463.png" title="1572054282898020463.png" alt="image.png"/></p> &ndash;&gt;-->
-<!--            &lt;!&ndash;                </div>&ndash;&gt;-->
-<!--            &lt;!&ndash;            </li>&ndash;&gt;-->
-<!--            {ms:arclist typeid="1666653706550321156"}-->
-<!--            <li>-->
-<!--                <div class="name">${field.title}</div>-->
-<!--                <div class="content" style="overflow: hidden; height: 4rem;">-->
-<!--                    <div class="container">-->
-<!--                        <div class="left">-->
-<!--                            <img src="{@ms:file field.litpic/}" alt="Image">-->
-<!--                        </div>-->
-<!--                        <div class="right">-->
-<!--                            <div class="title">${field.title}</div>-->
-<!--                            <div class="description">${field.descrip}</div>-->
-<!--                        </div>-->
-<!--                    </div>-->
-<!--                    <div class="buttons">-->
-<!--                        <a href="#" class="button download">点击下载</a>-->
-<!--                        <a href="#" class="button view">在线查看</a>-->
-<!--                    </div>-->
-<!--                </div>-->
-
-<!--            </li>-->
-<!--            {/ms:arclist}-->
-<!--        </ul>-->
-<!--    </div>-->
-
-<!--</div>-->
-<!--<div class="pageMore" style="-->
-<!--    padding-top: 10px;-->
-<!--"><a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html">查看更多内容</a></div>-->
-<!--</div>-->
-
-<!--专家观点-->
 <div class="wal research_02 page" style="margin-top: 32px">
     <div class="pageTitle">通知公告</div>
 <!--    <div class="title">-->
-<!--        <h2><em>业界动态</em></h2>-->
+<!--        <h2><em>动态</em></h2>-->
 <!--    </div>-->
-    <div class="list">
-        <ul>
-            <li>
+    <div class="wal research_02 page" style="margin-top: 32px;padding: -0 0 1.6rem;">
+        <!--                <div class="pageTitle">动态</div>-->
+        <!--                <div class="title">-->
+        <!--                    &lt;!&ndash;        <h2><em></em></h2>&ndash;&gt;-->
+        <!--                </div>-->
+        <div class="list">
+            <ul>
+                <!--ispaging=true 分页用-->
+                {ms:arclist typeid="1762559955713998850" size=10 }
+                <li>
                 <span style="
     font-size: x-large;
     padding-right: 1rem;
     float: inline-start;
     margin-top: 0.3rem;
     position: relative;
-">2024-01-11. <em>01-11</em></span>
-                <a href="#" style="
+">${field.date?string("yyyy-MM-dd")}<em></em></span>
+                    <!--                <a href="{ms:global.html/}${field.link}" style="-->
+                    <a href="<#if field.flag == 'wailian'>${field.outlink}<#else>{ms:global.html/}${field.link}</#if>" style="
     font-size: x-large;
-">通知1</a></li>
+">${field.title}</a></li>
+                {/ms:arclist}
+            </ul>
+        </div>
 
-            <li>
-                <span style="
-    font-size: x-large;
-    padding-right: 1rem;
-    float: inline-start;
-    margin-top: 0.3rem;
-    position: relative;
-">2024-01-11. <em>01-11</em></span>
-                <a href="#" style="
-    font-size: x-large;
-">通知1</a></li>
-
-
-            <li>
-                <span style="
-    font-size: x-large;
-    padding-right: 1rem;
-    float: inline-start;
-    margin-top: 0.3rem;
-    position: relative;
-">2024-01-11. <em>01-11</em></span>
-                <a href="#" style="
-    font-size: x-large;
-">通知1</a></li>
-
-
-            <li>
-                <span style="
-    font-size: x-large;
-    padding-right: 1rem;
-    float: inline-start;
-    margin-top: 0.3rem;
-    position: relative;
-">2024-01-11. <em>01-11</em></span>
-                <a href="#" style="
-    font-size: x-large;
-">通知1</a></li>
-
-
-            <li>
-                <span style="
-    font-size: x-large;
-    padding-right: 1rem;
-    float: inline-start;
-    margin-top: 0.3rem;
-    position: relative;
-">2024-01-11. <em>01-11</em></span>
-                <a href="#" style="
-    font-size: x-large;
-">通知1</a></li>
-
-
-        </ul>
+        <div class="pageMore" style="padding-top: 40px;">
+            <button class="pageButton"><a href="/html/web/tongzhi/index.html">查看更多内容</a></button>
+        </div>
+        <!--    <div class="pageMore" style="-->
+        <!--    padding-top: 10px;-->
+        <!--"><a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html">查看更多内容</a></div>-->
     </div>
-    <div class="pageMore" style="
-    padding-top: 10px;
-"><a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html">查看更多内容</a></div>
 </div>
 
 
@@ -319,13 +129,104 @@
     <div class="pageTitle">联系方式</div>
 
 
+    <div id="container"></div>
 
-            <img src="/static/images/ditu.png" />
+    <div class="lianxifangshi">
+        地址：北京城市副中心·国际财富中心8号楼 <br>
+        邮箱：pa@bjesg.com<br>
+        工作时间：9:00am-17:30pm
     </div>
-    <div class="pageMore" style="
-    padding-top: 10px;
-"><a href="#">给我留言</a></div>
-</div>
+
+
+
+    </div>
+<!--    <div class="pageMore" style="-->
+<!--    padding-top: 10px;-->
+<!--"><a href="#">给我留言</a></div>-->
+
+<!--api-->
+<!-- Ensure the AMap library is properly included before this script -->
+
+<script type="text/javascript">
+    var map = new AMap.Map("container", {
+        rotateEnable: true,
+        pitchEnable: true,
+        zoom: 20,
+        pitch: 65,
+        rotation: 45,
+        viewMode: '3D', // Enable 3D view
+        zooms: [2, 20],
+        center: [116.668373, 39.916531]
+    });
+
+    // Define custom icon
+    var customIcon = new AMap.Icon({
+        size: new AMap.Size(25, 34),
+        image: "/static/images/poi-marker-red.png",
+        imageSize: new AMap.Size(135, 40),
+        imageOffset: new AMap.Pixel(-95, -3)
+    });
+
+    // Create marker using the custom icon
+    var customMarker = new AMap.Marker({
+        position: [116.668373, 39.916531],
+        icon: customIcon,
+        offset: new AMap.Pixel(-13, -30)
+    });
+
+    // Set marker content
+    var markerContent = document.createElement("div");
+    var markerImg = document.createElement("img");
+    markerImg.src = "/static/images/poi-marker-red.png";
+    markerImg.setAttribute('width', '25px');
+    markerImg.setAttribute('height', '34px');
+    markerContent.appendChild(markerImg);
+
+    var markerSpan = document.createElement("span");
+    markerSpan.innerHTML = "北京ESG研究院";
+    markerSpan.style.display = 'block'; // Ensure text is displayed below the image
+    markerSpan.style.width = 'max-content'; // Make text take its natural width
+    markerSpan.style.fontSize = 'large'; // Set font size to large
+    markerContent.appendChild(markerSpan);
+
+    customMarker.setContent(markerContent);
+
+    // Add the marker to the map
+    map.add(customMarker);
+
+    // Add ControlBar
+    var controlBar = new AMap.ControlBar({
+        position: {
+            right: '10px',
+            top: '10px'
+        }
+    });
+    map.addControl(controlBar);
+
+    // Add ToolBar
+    var toolBar = new AMap.ToolBar({
+        position: {
+            right: '40px',
+            top: '110px'
+        }
+    });
+    map.addControl(toolBar);
+
+    // Show ToolBar
+    toolBar.show();
+
+    // Toggle ControlBar
+    function toggleControlBar(checkbox) {
+        if (checkbox.checked) {
+            controlBar.show();
+        } else {
+            controlBar.hide();
+        }
+    }
+
+    // Initially show ControlBar
+    toggleControlBar({ checked: true });
+</script>
 
 
 <!--爬楼js-->
@@ -354,63 +255,30 @@
 </script>
 
 
-<!--<div class="pageBox pageBox-2 teaching_03Bg page">-->
-<!--    <div class="wal">-->
-<!--        <div class="teaching_03">-->
-<!--            <div class="pageTitle">教学动态</div>-->
-<!--            <div class="newsList">-->
-<!--                <ul>-->
-
-
-<!--                    <li><span>2024. <em>01-30</em></span><a-->
-<!--                            href="/info/jxdt/2513">2023秋季学期清华-云大本科生总规课程联合教学</a></li>-->
-<!--                    <li><span>2024. <em>01-25</em></span><a-->
-<!--                            href="/info/jxdt/2506">形式·空间·算法：一年级形态构成课程教学实验</a></li>-->
-<!--                    <li><span>2024. <em>01-22</em></span><a-->
-<!--                            href="/info/jxdt/2500">2023秋季学期《旅游游憩规划设计导论》课程总结</a></li>-->
-<!--                    <li><span>2024. <em>01-21</em></span><a-->
-<!--                            href="/info/jxdt/2498">2023级建筑学研究生设计课举行开放式评图</a></li>-->
-<!--                    <li><span>2024. <em>01-04</em></span><a-->
-<!--                            href="/info/jxdt/2485">第十三届清华-加泰罗尼亚理工景观设计工作营在巴塞罗那成功举办</a></li>-->
-<!--                    <li><span>2023. <em>12-26</em></span><a-->
-<!--                            href="/info/jxdt/2461">学院京津冀协同发展与理想人居专业硕士项目海外实践圆满完成</a></li>-->
-<!--                </ul>-->
-<!--            </div>-->
-<!--            <div class="pageMore"><a href="/column/jxdt">查看更多内容</a></div>-->
-<!--        </div>-->
-<!--    </div>-->
-<!--</div>-->
-
-
-<!--底部-->
-<div class="footFollow" style="
-    padding-top: 100px;
-">
-    <div class="">——<em style="
-    font-size: medium;
-">关注我们</em>——
-    </div>
-    <ul>
-        <li style="
-    margin-left: -22px;
-"><a href="javascript:;"><img src="/template/1/esg/Picture/nimg42_1.png" alt=""></a>
-            <div class="layer"><img src="/template/1/esg/Picture/weixin-qr.png" alt=""></div>
-        </li>
-        <li><a href="" style="
-    margin-left: 31px;
-"><img src="/template/1/esg/Picture/nimg42_2.png" alt=""></a>
-            <div class="layer"><img src="/template/1/esg/Picture/weibo-qr.png" alt=""></div>
-        </li>
-    </ul>
-</div>
 <!--底部信息-->
 <#include "footer.htm" />
-
-
 <script language="javascript" src="/{ms:global.style/}js/foot.js"></script><!--尾部end-->
 
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

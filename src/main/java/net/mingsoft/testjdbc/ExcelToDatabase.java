@@ -15,7 +15,8 @@ import org.apache.poi.ss.usermodel.*;
 
 public class ExcelToDatabase {
     public static void main(String[] args) {
-        String excelFilePath = "D:\\MCMS\\src\\main\\java\\net\\mingsoft\\testjdbc\\1u.xlsx";
+//        String excelFilePath = "D:\\MCMS\\src\\main\\java\\net\\mingsoft\\testjdbc\\1u.xlsx";
+         String excelFilePath = "D:\\MCMS\\src\\main\\java\\net\\mingsoft\\testjdbc\\2u.xlsx";
         String jdbcUrl = "jdbc:mysql://localhost:3306/mcms";
         String username = "root";
         String password = "root";
@@ -32,7 +33,7 @@ public class ExcelToDatabase {
                 Row row = sheet.getRow(rowIndex);
                 if (row != null) {
 //                    String category_id = "1759559015687876610"; // 新增的字段category_id，默认值//国家政策
-                    String category_id = "1759559015687876610"; // 新增的字段category_id，默认值//地方政策
+                     String category_id = "1759559066120187905"; // 新增的字段category_id，默认值//地方政策
                     String title = dataFormatter.formatCellValue(row.getCell(1));
                     String datetimeString = dataFormatter.formatCellValue(row.getCell(2));
                     String link = dataFormatter.formatCellValue(row.getCell(3));
@@ -41,22 +42,9 @@ public class ExcelToDatabase {
                     try {
                         date = dateFormat.parse(datetimeString);
                     } catch (ParseException e) {
-                        // 解析失败，使用当前系统时间作为替代值
-                        date = new Date();
-                    }
-
-                    // 获取当前系统时间的年份
-                    int currentYear = Calendar.getInstance().get(Calendar.YEAR);
-
-                    // 获取解析后的日期的年份
-                    Calendar calendar = Calendar.getInstance();
-                    calendar.setTime(date);
-                    int year = calendar.get(Calendar.YEAR);
-
-                    // 如果年份是 "0005"，则替换为当前系统时间的年份
-                    if (year == 5) {
-                        calendar.set(Calendar.YEAR, currentYear);
-                        date = calendar.getTime();
+                        // 解析失败，跳过当前行
+                        System.out.println("Failed to parse date for row " + rowIndex + ": " + e.getMessage());
+                        continue; // Skip this row
                     }
 
                     java.sql.Date sqlDate = new java.sql.Date(date.getTime());

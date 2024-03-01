@@ -47,8 +47,8 @@ import java.util.Date;
 import java.util.List;
 /**
  * 文章管理控制层
- * @author 铭飞开发团队
- * 创建日期：2019-11-28 15:12:32<br/>
+ * 
+ * <br/>
  * 历史修订：<br/>
  */
 @Api(tags={"前端-内容模块接口"})

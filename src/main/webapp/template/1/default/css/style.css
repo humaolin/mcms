@@ -1444,18 +1444,6 @@ body .baidu_ditu {
 	visibility: hidden;
 }
 
-.social-icons {
-	list-style: none;
-	padding: 0;
-	margin: 0;
-}
-
-.social-icons li {
-	display: inline-block;
-	margin-right: 20px; /* 调整间距 */
-	margin-bottom: 20px; /* 保持与下一行一定间距 */
-}
-
 /* 鼠标悬停时显示二维码 */
 .icon-link {
 	position: relative;
@@ -1473,6 +1461,18 @@ body .baidu_ditu {
 .icon-link:hover .layer {
 	display: block;
 }
+.social-icons {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.social-icons li {
+	display: inline-block;
+	margin-right: 20px; /* 调整间距 */
+	margin-bottom: 20px; /* 保持与下一行一定间距 */
+}
+
 
 /* 新增样式用于轮播 */
 .carousel {

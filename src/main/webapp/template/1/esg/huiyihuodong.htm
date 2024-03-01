@@ -21,8 +21,42 @@
     <script type="text/javascript" src="/{ms:global.style/}sites/js/jquery-3.3.1.min.js"></script>
     <script type="text/javascript" src="/{ms:global.style/}sites/js/js.js"></script>
     <script type="text/javascript" src="/{ms:global.style/}sites/js/swiper-3.4.2.jquery.min.js"></script>
+    <script type="text/javascript" src="/{ms:global.style/}js/basic.js"></script>
 
-    <!--研究报告css-->
+    <!--css-->
+    <style>
+        #masonry.two-column {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        #masonry li {
+            width: calc(50% - 10px); /* 计算为两列，减去间距 */
+            margin-bottom: 20px;
+        }
+
+        #masonry .img {
+            display: block;
+            object-fit: cover;
+            aspect-ratio: 16 / 9;
+            border: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        #masonry .img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            aspect-ratio: 16 / 9;
+            vertical-align: middle;
+            max-width: 100%;
+            border: 0;
+        }
+
+    </style>
 
 </head>
 
@@ -32,18 +66,20 @@
 <#include "header.htm" />
 
 
+<div class="pageBanner2 pageBanner2-7">
+    <div class="wal">
+        <div class="title
+">会议活动
+        </div>
+        <div class="list">
+            <ul>
+                <li><a href="#1"></a></li><!--1759559015687876610-->
+                <li><a href="#2"></a></li><!--1759559066120187905-->
 
-<!--<div class="pageBanner2 pageBanner2-3">-->
-<!--    <div class="wal">-->
-<!--        <div class="title">会议活动</div>-->
-<!--&lt;!&ndash;        <div class="list">&ndash;&gt;-->
-<!--&lt;!&ndash;            <ul>&ndash;&gt;-->
-<!--&lt;!&ndash;                <li><a href="">概况</a></li>&ndash;&gt;-->
-<!--&lt;!&ndash;                <li><a href="">展示</a></li>&ndash;&gt;-->
-<!--&lt;!&ndash;            </ul>&ndash;&gt;-->
-<!--&lt;!&ndash;        </div>&ndash;&gt;-->
-<!--    </div>-->
-<!--</div>-->
+            </ul>
+        </div>
+    </div>
+</div>
 
 <!--<div class="communication_01 page">-->
 <!--    <div class="wal">-->
@@ -58,54 +94,72 @@
 
 <!--    </div>-->
 <!--</div>-->
-
+<!--会议活动 1666653706550321165-->
 <div class="communication_02 page">
     <div class="wal">
-        <div class="pageTitle">会议活动</div>
+<!--        <div class="pageTitle">会议活动</div>-->
         <div class="list">
-            <ul id="masonry">
-
-
+            <ul id="masonry" class="two-column">
+                            {ms:arclist typeid="1666653706550321165" size=6 ispaging=true}
                 <li>
-                    <div class="img"><a href="/info/zs_jl/2060"><img src="Picture/1606783693847_39.jpg" alt="" /></a></div>
-                    <div class="box">
-                        <div class="time">2020-10-30</div>
-                        <div class="name"><a href="/info/zs_jl/2060">建筑学院积极拓展国际合作与交流，与贝鲁特美利坚大学在线探讨合作事宜</a></div>
-                        <p>10月23日下午，来自清华大学建筑学院的六位教授与贝鲁特美利坚大学工程与建筑学院的四位教授相聚在线上会议室，就未来合作事宜进行了探讨，这是继2019年4月贝鲁特美利坚大学工程与建筑学院院长阿兰·希哈德（Alan Shihadeh）到访清华大学建筑学院后的进一步交流。</p>
+                    <div class="event-item">
+                        <div class="img"><a href="<#if field.flag == 'wailian'>${field.outlink}<#else>{ms:global.html/}${field.link}</#if>"><img src="{@ms:file field.litpic/}" alt="" /></a></div>
+                        <div class="box">
+                            <div class="time">${field.date?string("yyyy-MM-dd")}</div>
+                            <div class="name"><a href="<#if field.flag == 'wailian'>${field.outlink}<#else>{ms:global.html/}${field.link}</#if>">${field.title}</a></div>
+                            <p>${field.descrip}</p>
+                        </div>
                     </div>
                 </li>
+                {/ms:arclist}
 
-                <li>
-                    <div class="img"><a href="/info/zs_jl/1648"><img src="Picture/1574748190810_99.jpg" alt="" /></a></div>
-                    <div class="box">
-                        <div class="time">2019-11-26</div>
-                        <div class="name"><a href="/info/zs_jl/1648">米兰理工大学副校长艾米利奥·法罗迪一行访问清华大学建筑学院</a></div>
-                        <p>2019年10月25日上午，意大利米兰理工大学副校长艾米利奥·法罗迪 (Emilio Faroldi)一行到访清华大学建筑学院。</p>
-                    </div>
-                </li>
-
-                <li>
-                    <div class="img"><a href="/info/zs_jl/1302"><img src="Picture/1574300874985_94.jpg" alt="" /></a></div>
-                    <div class="box">
-                        <div class="time">2019-10-16</div>
-                        <div class="name"><a href="/info/zs_jl/1302">宋晔皓教授应邀在2019国际日光研讨大会做主题报告</a></div>
-                        <p>2019年10月9日，由UIA国际建协和威卢克斯集团联合举办的2019国际日光研讨大会，在法国重要建筑遗产圣殿市场Le Carreau du Temple隆重召开。</p>
-                    </div>
-                </li>
-
-                <li>
-                    <div class="img"><a href="/info/zs_jl/1063"><img src="Picture/1572013631588_06.jpg" alt="" /></a></div>
-                    <div class="box">
-                        <div class="time">2019-09-29</div>
-                        <div class="name"><a href="/info/zs_jl/1063">清华大学郑晓笛副教授出席第十六届国际植物技术会议并作特邀报告</a></div>
-                        <p>2019年9月23日-27日，“第十六届国际植物技术会议（PHYTOTECH 2019）”在湖南长沙成功举办。</p>
-                    </div>
-                </li>
             </ul>
         </div>
     </div>
+    <div class="pageNum pageNum-2">
+
+        <!--分页begin-->
+        <div class="pages">
+            <div class="pagination">
+                <#if page.rcount&gt;0>
+                <a class="page-item" href="{ms:global.html/}{ms:page.index/}" style="
+    width: auto;">首页</a>
+
+                <a class="page-item" href='{ms:global.html/}{ms:page.pre/}' style="
+    width: auto;">上一页</a>
+                <a class="page-item" style="
+    width: auto;">{ms:page.cur/}/{ms:page.total/}</a>
+                <a class="page-item" href='{ms:global.html/}{ms:page.next/}' style="
+    width: auto;">下一页</a>
+                <a class="page-item" href='{ms:global.html/}{ms:page.last/}' style="
+    width: auto;">末页</a>
+                <#else>
+                本分类下无任何数据！
+            </#if>
+        </div>
+
+    </div>
+
+    <!--<script>-->
+    <!--var re = /^\d+$/;-->
+    <!--function jump(){-->
+    <!--	if(!re.test(document.getElementById('go2').value)){-->
+    <!--		return false;-->
+    <!--	}-->
+    <!--	if(document.getElementById('go2').value<=0 ||document.getElementById('go2').value>35){-->
+    <!--		return false;-->
+    <!--	}-->
+    <!--	window.location.href='/column/xw/'+document.getElementById('go2').value;-->
+    <!--}-->
+
+    <!--</script>-->
+
+
+
 </div>
-<script type="text/javascript" src="sites/js/masonry-docs.min.js"></script>
+</div>
+
+
 <script>
     $(function () {
         if($(window).width() <= 750) return false
@@ -119,35 +173,29 @@
     })
 </script>
 
-<!--底部-->
-<div class="footFollow" style="
-    padding-top: 100px;
-">
-    <div class="">——<em style="
-    font-size: medium;
-">关注我们</em>——
-    </div>
-    <ul>
-        <li style="
-    margin-left: -22px;
-"><a href="javascript:;"><img src="/template/1/esg/Picture/nimg42_1.png" alt=""></a>
-            <div class="layer"><img src="/template/1/esg/Picture/weixin-qr.png" alt=""></div>
-        </li>
-        <li><a href="" style="
-    margin-left: 31px;
-"><img src="/template/1/esg/Picture/nimg42_2.png" alt=""></a>
-            <div class="layer"><img src="/template/1/esg/Picture/weibo-qr.png" alt=""></div>
-        </li>
-    </ul>
-</div>
+
+
+
 <!--底部信息-->
 <#include "footer.htm" />
-
-
 <script language="javascript" src="/{ms:global.style/}js/foot.js"></script><!--尾部end-->
 
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

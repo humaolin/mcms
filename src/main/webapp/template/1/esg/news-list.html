@@ -1,0 +1,160 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta name="renderer" content="webkit">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <meta name="robots" content="index, follow"/>
+    <title>${field.typetitle}</title>
+    <meta name="keywords" content="${field.typekeyword}">
+    <meta name="description" content="${field.typedescrip}">
+
+    <link href="/{ms:global.style/}sites/css/font.css" rel="stylesheet" type="text/css"/>
+    <link href="/{ms:global.style/}sites/css/index.css" rel="stylesheet" type="text/css"/>
+    <link href="/{ms:global.style/}sites/css/phone.css" rel="stylesheet" type="text/css"/>
+    <link rel="stylesheet" href="/{ms:global.style/}sites/css/swiper-3.4.2.min.css">
+    <script type="text/javascript" src="/{ms:global.style/}sites/js/jquery-3.3.1.min.js"></script>
+    <script type="text/javascript" src="/{ms:global.style/}sites/js/js.js"></script>
+    <script type="text/javascript" src="/{ms:global.style/}sites/js/swiper-3.4.2.jquery.min.js"></script>
+
+<!--    <script type="text/javascript" src="/{ms:global.style/}js/jquery.superslide.2.1.1.js">//pc导航</script>-->
+<!--    <script src="/{ms:global.style/}js/anim.js">//动画</script>-->
+    <script type="text/javascript" src="/{ms:global.style/}js/basic.js"></script>
+
+
+    <script>
+        window.onload = function() {
+            var backgroundImageUrl = '{@ms:file field.typelitpic/}';
+            document.querySelector('.pageBanner').style.backgroundImage = 'url(' + backgroundImageUrl + ')';
+        };
+
+
+
+    </script>
+
+    <style>
+
+
+    </style>
+
+</head>
+<body>
+<#include "header.htm" />
+<!--<div class="o_big" >-->
+<!--    <img src="{@ms:file field.typelitpic/}" alt=""/>-->
+<!--    <h1 >${field.typedescrip}</h1>-->
+<!--</div>-->
+<!--正文begin-->
+
+<div class="pageBanner">
+    <div class="title"><div>
+
+        <#if field.typeleaf !=0>
+        {ms:channel type='level'}
+        <#if field.typeid == typeid || (ids?has_content && ids?split(",")?seq_contains(field.typeid.toString()))>
+        <a href='<#if field.type==3>{ms:global.html/}${field.typeurl}<#else>{ms:global.html/}${field.typelink}</#if>' class='csel'>${field.typetitle}</a>
+        <#else>
+        <a href="<#if field.type==3>{ms:global.html/}${field.typeurl}<#else>{ms:global.html/}${field.typelink}</#if>">${field.typetitle}</a>
+    </#if>
+        <b>·</b>
+        {/ms:channel}
+        <#else>
+        {ms:channel type='son'}
+        <#if field.typeid == typeid || (ids?has_content && ids?split(",")?seq_contains(field.typeid.toString()))>
+        <a href='<#if field.type==3>{ms:global.html/}${field.typeurl}<#else>{ms:global.html/}${field.typelink}</#if>' class='csel'>${field.typetitle}</a>
+        <#else>
+
+        <a href="<#if field.type==3>{ms:global.html/}${field.typeurl}<#else>{ms:global.html/}${field.typelink}</#if>">${field.typetitle}</a>
+    </#if>
+    {/ms:channel}
+</#if>
+</div>
+<h2>${field.typetitle}</h2>
+</div>
+<!--        <a href="/column/INDEX">首页</a>-->
+
+<!--        <b>·</b>-->
+<!--        <a href="/column/dt">动态</a>-->
+<!--        <b>·</b>-->
+<!--        <a href="/column/gg">公告</a>-->
+
+</div>
+
+
+
+<div class="wal links">
+    <div class="title page">
+        <h2></h2>
+    </div>
+
+    <div class="list">
+        <ul>
+            {ms:arclist size=10 ispaging=true}
+            <li>
+                <span style="
+                    font-size: x-large;
+                    padding-right: 1rem;
+                    float: inline-start;
+                    margin-top: 0.3rem;
+                    position: relative;
+                ">${field.date?string("yyyy-MM-dd")}<em></em></span>
+                <a href="<#if field.flag == 'wailian'>${field.outlink}<#else>{ms:global.html/}${field.link}</#if>" style="
+                    font-size: x-large;
+                ">${field.title}</a>
+            </li>
+            {/ms:arclist}
+        </ul>
+    </div>
+
+
+
+    <div class="pageNum pageNum-2">
+
+    <!--分页begin-->
+    <div class="pages">
+        <div class="pagination">
+            <#if page.rcount&gt;0>
+            <a class="page-item" href="{ms:global.html/}{ms:page.index/}" style="
+    width: auto;">首页</a>
+
+            <a class="page-item" href='{ms:global.html/}{ms:page.pre/}' style="
+    width: auto;">上一页</a>
+            <a class="page-item" style="
+    width: auto;">{ms:page.cur/}/{ms:page.total/}</a>
+            <a class="page-item" href='{ms:global.html/}{ms:page.next/}' style="
+    width: auto;">下一页</a>
+            <a class="page-item" href='{ms:global.html/}{ms:page.last/}' style="
+    width: auto;">末页</a>
+            <#else>
+            本分类下无任何数据！
+        </#if>
+    </div>
+
+</div>
+
+<!--<script>-->
+<!--var re = /^\d+$/;-->
+<!--function jump(){-->
+<!--	if(!re.test(document.getElementById('go2').value)){-->
+<!--		return false;-->
+<!--	}-->
+<!--	if(document.getElementById('go2').value<=0 ||document.getElementById('go2').value>35){-->
+<!--		return false;-->
+<!--	}-->
+<!--	window.location.href='/column/xw/'+document.getElementById('go2').value;-->
+<!--}-->
+
+<!--</script>-->
+
+
+
+</div>
+
+</div>
+
+<!--底部信息-->
+<#include "footer.htm" />
+<script language="javascript" src="/{ms:global.style/}js/foot.js"></script><!--尾部end-->
+
+</body>
+</html>

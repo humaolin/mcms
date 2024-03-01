@@ -125,10 +125,25 @@ em {
 }
 
 img {
-    vertical-align: middle;
-    max-width: 100%;
-    border: 0;
+    width: 100%;
+    height: auto;
+    /*display: block;*/
+    /*object-fit: cover;*/
+    /*aspect-ratio: 16 / 9;*/
+    /*vertical-align: middle;*/
+    /*max-width: 100%;*/
+    /*border: 0;*/
 }
+
+
+
+/*img {*/
+/*    vertical-align: middle;*/
+/*    max-width: 100%;*/
+/*    border: 0;*/
+
+
+/*}*/
 
 .fl {
     float: left;
@@ -174,11 +189,11 @@ img {
     display: none;
 }
 
-@font-face {
-    font-family: 'Candara';
-    src: url("fonts/Candara.eot");
-    src: url("fonts/Candara.eot") format("embedded-opentype"), url("fonts/Candara.woff2") format("woff2"), url("fonts/Candara.woff") format("woff"), url("fonts/Candara.ttf") format("truetype"), url("fonts/Candara.svg#Candara") format("svg");
-}
+/*@font-face {*/
+/*    font-family: 'Candara';*/
+/*    src: url("fonts/Candara.eot");*/
+/*    src: url("fonts/Candara.eot") format("embedded-opentype"), url("fonts/Candara.woff2") format("woff2"), url("fonts/Candara.woff") format("woff"), url("fonts/Candara.ttf") format("truetype"), url("fonts/Candara.svg#Candara") format("svg");*/
+/*}*/
 
 .tab li {
     cursor: pointer;
@@ -208,7 +223,7 @@ img {
 
 .head a.logo {
     display: block;
-    background: url("../../upload_files/image/logo.png") center no-repeat;
+    background: url("/static/images/head_logo.png") center no-repeat;
     background-size: 100%;
     height: 100%;
     width: 2.76rem;
@@ -342,11 +357,12 @@ img {
 }
 
 .foot {
-    background: url("/static/images/background2.png") center no-repeat;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("/static/images/background-foot.jpg") center no-repeat;
     background-size: cover;
     position: relative;
     color: #fff;
 }
+
 
 .foot:before {
     content: "";
@@ -370,6 +386,7 @@ img {
 
 .foot .logo {
     padding: .8rem 0 .35rem 0;
+    width: max-content;
 }
 
 .foot .logo div {
@@ -377,16 +394,24 @@ img {
 }
 
 .foot .logo img {
-    height: .4rem;
+    height: auto;
+    width: 25em;
+}
+
+a.follow_img {
+    margin-left: -21px;
+    height: 11em;
+    width: 5em;
 }
 
 .foot .box h5 {
+    font-size: x-large;
+    color: aliceblue;
+    display: contents;
     font-weight: 400;
-    font-size: .16rem;
     opacity: .6;
     padding-bottom: .15rem;
 }
-
 .foot .box .content {
     font-size: .12rem;
     line-height: .18rem;
@@ -416,7 +441,7 @@ img {
 
 .foot .list li {
     width: 33.333%;
-    padding-left: 1.4rem;
+    padding-left: 13em;
     position: relative;
     line-height: .24rem;
     padding-bottom: .4rem;
@@ -434,7 +459,10 @@ img {
 }
 
 .foot .list li dd {
-    font-size: .12rem;
+    position: relative;
+    font-size: 0.12rem;
+    left: 2em;
+    top: -4px;
 }
 
 .foot .msg {
@@ -452,7 +480,7 @@ img {
 
 .footFollow {
     text-align: center;
-    background: url("../../upload_files/image/img371.png") center bottom no-repeat;
+    /*background: url("../../upload_files/image/img371.png") center bottom no-repeat;*/
     background-size: 3.71rem;
 }
 
@@ -477,28 +505,30 @@ img {
     width: .42rem;
     margin: 0 auto;
 }
-
 .footFollow li .layer {
     position: absolute;
-    z-index: 30;
+    z-index: -1;
     left: 50%;
     right: auto;
-    top: 0.6rem;
     bottom: auto;
-    background: url("../../upload_files/image/img231.png") center no-repeat;
+    background: url(../../upload_files/image/img231.png) center no-repeat;
     background-size: cover;
     width: 2.31rem;
     height: 2.47rem;
     margin-left: -1.16rem;
-    padding: .33rem .17rem 0 .17rem;
+    padding: 20px 0em 0em 0em;
     opacity: 0;
-    visibility: hidden;
+    border-color: #000;
+    display: none;
 }
+
 
 .footFollow li:hover .layer {
     opacity: 1;
     visibility: visible;
+    display: block;
     top: .75rem;
+    z-index:111;
 }
 
 /*index*/
@@ -506,6 +536,8 @@ img {
     width: 100%;
     overflow: hidden;
     position: relative;
+    z-index:111;
+    display: block;
 }
 
 .indexFlash li {
@@ -529,7 +561,7 @@ img {
 .indexFlash li .layer {
     position: absolute;
     z-index: 10;
-    left: auto;
+    left: 9rem;
     right: 50%;
     top: 3.55rem;
     bottom: auto;
@@ -560,21 +592,14 @@ img {
     max-height: 5.8rem;
 }
 
-.indexFlash li .layer .msg div {
-    display: inline;
-    background: #fff;
-    padding: 0 .1rem;
-}
+/*.indexFlash li .layer .msg div {*/
+/*    display: flow;*/
+/*    background-color: #fff;*/
+/*    padding: 0 .1rem;*/
+/*    text-orientation: upright;*/
+/*}*/
 
-.indexFlash li .layer h2 {
-    background: #015F6A;
-    color: #fff;
-    text-align: center;
-    font-size: .24rem;
-    line-height: .4rem;
-    letter-spacing: 3px;
-    padding: .2rem .1rem;
-}
+
 
 .indexFlash li a {
     display: block;
@@ -658,15 +683,25 @@ img {
 }
 
 .indexNews:before {
+    /*content: "";*/
+    /*display: block;*/
+    /*position: absolute;*/
+    /*left: -4.7rem;*/
+    /*top: -8.32rem;*/
+    /*background: url("/static/images/banner-fit.png") center no-repeat;*/
+    /*background-size: cover;*/
+    /*width: 7.37rem;*/
+    /*height: 10.63rem;*/
     content: "";
     display: block;
     position: absolute;
     left: -4.7rem;
     top: -8.32rem;
-    background: url("/static/images/banner_fit.png") center no-repeat;
-    background-size: cover;
-    width: 7.37rem;
-    height: 10.63rem;
+    border-image-width: auto;
+    background: url(/static/images/banner-fit.png) center no-repeat;
+    background-size: contain;
+    width: 8.37rem;
+    height: 6.63rem;
 }
 
 .indexNews .indexTitle {
@@ -802,10 +837,23 @@ img {
 }
 
 .indexPart2 {
-    background: url("/static/images/huiyi_bg.png") center top no-repeat;
-    background-size: auto 8.1rem;
-    padding-top: .85rem;
+    /*background: url(/static/images/huiyi_bg.png) center top no-repeat;*/
+    background-size: cover;
+    padding-top: 0.85rem;
+    position: relative;
 }
+
+.indexPart2 .background {
+    /*background-image: url(/static/images/huiyi_bg.png); !* 替换成你的背景图片路径 *!*/
+    background-size: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* 将背景图层级设为较低，确保内容在其上方 */
+}
+
 
 .indexPart2 .wal {
     min-height: 8rem;
@@ -836,12 +884,12 @@ img {
 }
 
 .indexPart2 a.arrow.prev {
-    left: -.4rem;
+    left: -8.4em;
     background-image: url("../../upload_files/image/prev95.png");
 }
 
 .indexPart2 a.arrow.next {
-    right: -.95rem;
+    right: -4.95em;
     background-image: url("../../upload_files/image/next95.png");
 }
 
@@ -849,6 +897,7 @@ img {
     width: 100%;
     overflow: hidden;
     position: relative;
+
 }
 
 .indexPart2 .list-wrapper li {
@@ -856,13 +905,16 @@ img {
 }
 
 .indexPart2 .list-wrapper li .img {
-    width: 6.01rem;
     position: relative;
-    z-index: 11;
-    padding: .5rem .3rem .5rem .38rem;
-    /*&:before{@include before(); top: .26rem; right: .3rem; width: 3.47rem; height: .26rem; background: #a41c1c}*/
-}
+    display: block;
+    margin-top: 12em;
+    width: auto; /* 自动调整宽度 */
+    height: auto; /* 自动调整高度 */
+    max-width: 100%; /* 最大宽度为100% */
+    max-height: 100%; /* 最大高度为100% */
+    aspect-ratio: 16 / 9; /* 设置宽高比为16:9 */}
 
+/* 自动调整高度以保持宽高比 */
 .indexPart2 .list-wrapper li .img img {
     box-shadow: 0 0.1rem 0.46rem rgba(0, 0, 0, 0.15);
     -webkit-box-shadow: 0 0.1rem 0.46rem rgba(0, 0, 0, 0.15);
@@ -934,111 +986,26 @@ img {
     background: #333;
 }
 
+/*.indexPart3 {*/
+/*    background: url("/static/images/yanjiuchengguo_bg.png") center top no-repeat;*/
+/*    background-size: 100%;*/
+/*    min-height: 8rem;*/
+/*}*/
 .indexPart3 {
-    background: url("/static/images/bg_bg.png") center top no-repeat;
-    background-size: 100%;
-    min-height: 8rem;
+
+    padding-top: 0.85rem;
+    position: relative;
 }
 
-/*.indexPart3 .indexTitle {*/
-/*    position: relative;*/
-/*    margin: 0 auto;*/
-/*    height: 3.6rem;*/
-/*}*/
+.indexPart3 .background {
 
-/*.indexPart3 .indexTitle:after {*/
-/*    content: "";*/
-/*    display: block;*/
-/*    position: absolute;*/
-/*    width: 1px;*/
-/*    height: 2.25rem;*/
-/*    right: .75rem;*/
-/*    top: .7rem;*/
-/*    background: #000;*/
-/*}*/
-
-/*.indexPart3 .list {*/
-/*    max-width: 12.72rem;*/
-/*    margin: 0 auto;*/
-/*}*/
-
-/*.indexPart3 .list li {*/
-/*    width: 33.333%;*/
-/*    padding: 0 .31rem;*/
-/*}*/
-
-/*.indexPart3 .list .img {*/
-/*    width: 300px;*/
-/*    height: 533px; !* 9:16 aspect ratio (300 * 16 / 9) *!*/
-/*    overflow: hidden;*/
-/*    position: relative;*/
-/*}*/
-
-
-/*.indexPart3 .list .box {*/
-/*    padding: 0 .27rem .55rem .27rem;*/
-/*}*/
-
-/*.indexPart3 .list .box .tag {*/
-/*    position: relative;*/
-/*    padding: .2rem 0 .28rem .24rem;*/
-/*    font-size: .14rem;*/
-/*}*/
-
-/*.indexPart3 .list .box .tag:before {*/
-/*    content: "";*/
-/*    display: block;*/
-/*    position: absolute;*/
-/*    left: 0;*/
-/*    top: -.36rem;*/
-/*    width: 2px;*/
-/*    height: .73rem;*/
-/*    background: #000;*/
-/*}*/
-
-/*.indexPart3 .list .box .name {*/
-/*    font-size: .18rem;*/
-/*    line-height: .26rem;*/
-/*    padding-bottom: .13rem;*/
-/*}*/
-
-/*.indexPart3 .list .box p {*/
-/*    font-size: .12rem;*/
-/*    line-height: .2rem;*/
-/*    color: #7d7d7d;*/
-/*}*/
-
-/*.indexPart3 .list li:hover img {*/
-/*    transform: scale(1.1);*/
-/*    -webkit-transform: scale(1.1);*/
-/*    -moz-transform: scale(1.1);*/
-/*    -o-transform: scale(1.1);*/
-/*}*/
-
-/*.indexPart3 a.arrow {*/
-/*    display: block;*/
-/*    width: .95rem;*/
-/*    height: 1rem;*/
-/*    background: center no-repeat;*/
-/*    background-size: 100%;*/
-/*    position: absolute;*/
-/*    z-index: 10;*/
-/*    left: auto;*/
-/*    right: auto;*/
-/*    top: 50%;*/
-/*    bottom: auto;*/
-/*    margin-top: -.75rem;*/
-/*}*/
-
-/*.indexPart3 a.arrow.prev {*/
-/*    left: -.4rem;*/
-/*    background-image: url("../../upload_files/image/prev95.png");*/
-/*}*/
-
-/*.indexPart3 a.arrow.next {*/
-/*    right: -.95rem;*/
-/*    background-image: url("../../upload_files/image/next95.png");*/
-/*}*/
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* 将背景图层级设为较低，确保内容在其上方 */
+}
 
 .indexPart3 .wal {
     min-height: 8rem;
@@ -1185,13 +1152,26 @@ img {
 }
 
 
+.indexPart4 {
 
+    padding-top: 0.85rem;
+    position: relative;
+}
 
+.indexPart4 .background {
+    background-image: url(/static/images/hezuodanwei_bg.png); /* 替换成你的背景图片路径 */
+    background-size: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* 将背景图层级设为较低，确保内容在其上方 */
+}
 
 /*理论体系样式*/
 .indexPart8 {
-    background: url(/static/images/bg-8.png) center/100% auto no-repeat;
-    background-size: 100% calc(100% * 5 / 3);
+    /*background: url(/static/images/bg-8.png) center / 100% auto no-repeat;*/
     padding-top: 0.85rem;
     margin-top: 1rem;
 }
@@ -1206,6 +1186,7 @@ img {
     width: 100%;
     object-fit: cover; /* 保持图片比例填充 */
 }
+
 .indexPart8 .list {
     max-width: 10.62rem;
     margin: 0 auto;
@@ -1313,7 +1294,9 @@ img {
 
 
 .indexPart8 .dots {
-    padding-bottom: 1.4rem; }
+    padding-bottom: 1.4rem;
+}
+
 .indexPart8 .dots span {
     width: .12rem;
     height: .12rem;
@@ -1321,9 +1304,12 @@ img {
     background: #cecece;
     -moz-border-radius: 50%;
     -webkit-border-radius: 50%;
-    border-radius: 50%; }
+    border-radius: 50%;
+}
+
 .indexPart8 .dots .swiper-pagination-bullet-active {
-    background: #333; }
+    background: #333;
+}
 
 /*出版刊物样式*/
 .indexPart9 {
@@ -1468,7 +1454,6 @@ img {
 }
 
 
-
 .pageNum {
     padding: .6rem 0 1.5rem 0;
     position: relative;
@@ -1580,23 +1565,26 @@ img {
 }
 
 .pageBanner {
-    background: url("../../upload_files/image/nimg1940_1.jpg") center no-repeat;
+    background: url("/static/images/detail_bg.png") center no-repeat;
     background-size: cover;
     min-height: 2.02rem;
     text-align: center;
     position: relative;
 }
-
-.pageBanner:before {
-    content: "";
-    display: block;
-    position: absolute;
-    left: 50%;
-    bottom: -.2rem;
-    width: 1px;
-    height: .43rem;
-    background: #000;
+.page-item {
+    margin-right: 10px; /* 设置横向间距为 10px，你可以根据需要调整 */
 }
+
+/*.pageBanner:before {*/
+/*    content: "";*/
+/*    display: block;*/
+/*    position: absolute;*/
+/*    left: 50%;*/
+/*    bottom: -.2rem;*/
+/*    width: 1px;*/
+/*    height: .43rem;*/
+/*    background: #000;*/
+/*}*/
 
 .pageBanner .title {
     font-size: .14rem;
@@ -1628,32 +1616,38 @@ img {
     top: 0;
     width: 19.2rem;
     height: 100%;
-    background: url("../../upload_files/image/nimg1614.jpg") left center no-repeat;
-    background-size: auto 100%;
+    background: url(/static/images/bankuai_img.png) left center no-repeat;
+    background-size: 100% 100%; /* 背景图自适应拉伸 */
     margin-left: -6.45rem;
 }
 
 .pageBanner2 .wal {
-    height: 3.63rem;
+    height: 5.63rem;
     position: relative;
 }
 
 .pageBanner2 .title {
-    font-size: 4em;
-    width: 1em;
-    line-height: 1em;
+    writing-mode: vertical-rl;
+    position: relative;
+    font-size: 6em;
+    margin-left: 49px;
+    line-height: 4.5px;
     color: #000;
+    text-orientation: upright;
+    white-space: nowrap;
 }
 
 .pageBanner2 .list {
+    margin-left: 1em;
     width: 4rem;
     font-size: .18rem;
     line-height: .48rem;
-    padding-left: .3rem;
+    padding-left: 3em;
     align-items: flex-end;
     -webkit-align-items: flex-end;
     min-height: 2.1rem;
 }
+
 
 .pageBanner2 .list a {
     color: #000;
@@ -1668,7 +1662,8 @@ img {
 }
 
 .pageBanner2-4:before {
-    background-image: url("../../upload_files/image/banner3.jpg");
+    background-image: url("/static/images/lanmu_bg.png");
+    background-size: cover;
 }
 
 .pageBanner2-5:before {
@@ -1679,9 +1674,13 @@ img {
     background-image: url("../../upload_files/image/banner5.jpg");
 }
 
-.pageBanner2-7:before {
-    background-image: url("../../upload_files/image/banner6.jpg");
-}
+/*.pageBanner2-7:before {*/
+/*    background-image: url("/static/images/bankuai_img.png");*/
+/*    left: 106em;*/
+/*    height: 80em;*/
+/*    background-size: cover;*/
+/*    background-position: center;*/
+/*}*/
 
 .pageBanner2-8:before {
     background-image: url("../../upload_files/image/banner7.jpg");
@@ -1761,9 +1760,28 @@ img {
 }
 
 .news_01 .wal {
+    /*position: relative;*/
+    /*min-height: 8.8rem;*/
+    /*padding: 1.7rem 0 0 1.6rem;*/
     position: relative;
-    min-height: 8.8rem;
-    padding: 1.7rem 0 0 1.6rem;
+    min-height: 6.8rem;
+}
+
+news_01.page {
+    position: relative;
+    width: 100%; /* 确保容器宽度是100% */
+}
+
+.news_01.page::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 55%;
+    background-image: url(/static/images/hezuodanwei_bg.png);
+    background-size: cover;
+    background-position: right center;
 }
 
 .news_01 .pageTitle {
@@ -1781,7 +1799,8 @@ img {
 }
 
 .news_01 .list li .img {
-    width: 100%;
+    width: 30em;
+    padding: 1em;
     overflow: hidden;
     position: relative;
 }
@@ -1912,17 +1931,35 @@ img {
     top: -.02rem;
 }
 
-.pageMore a {
-    display: block;
-    width: 2.39rem;
-    height: .59rem;
-    line-height: .59rem;
-    text-align: center;
-    margin: 0 auto;
-    font-size: .17rem;
-    background: #000;
-    color: #fff;
+/*查看更多按钮*/
+.pageMore {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
 }
+
+.pageButton {
+    padding: 8px 16px;
+    background-color: #E6F1F3;
+    border: none;
+    /* border-radius: 4px; */
+    cursor: pointer;
+    font-size: 9px;
+    text-align: center;
+    text-decoration: none;
+    color: #000;
+    transition: background-color 0.3s;
+    width: 13em;
+    height: auto;
+    transform: scale(2);
+}
+
+.pageButton:hover {
+    background-color: #c3e4e7;
+}
+
+
 
 .news_03 {
     position: relative;
@@ -1968,7 +2005,11 @@ img {
     max-width: 7.95rem;
     min-height: 5rem;
     padding: 0 .75rem .7rem 0;
+    display: flow;
 }
+
+
+
 
 .about_01 .img {
     position: absolute;
@@ -2083,13 +2124,15 @@ img {
     top: .7rem;
 }
 
-.about_02 .content {
+.about_01 .content2 {
     position: relative;
     padding: 1.15rem 1.6rem;
     font-size: .17rem;
     line-height: .32rem;
     text-align: justify;
 }
+
+
 
 .about_03 {
     min-height: 5rem;
@@ -2204,8 +2247,8 @@ img {
     /*height: 5.6rem;*/
     /*margin-right: -7rem;*/
 
-    background: url("../../upload_files/image/img1694.jpg") center no-repeat;
-    background-size: cover;
+    /*background: url("../../upload_files/image/img1694.jpg") center no-repeat;*/
+    /*background-size: cover;*/
     width: 15.14rem;
     height: 5.37rem;
     left: 50%;
@@ -2247,7 +2290,7 @@ img {
 .communication_02 .list .box .time {
     position: relative;
     padding: .2rem 0 .2rem .24rem;
-    font-size: .18rem;
+    font-size: 19px;
     font-family: 'Candara';
 }
 
@@ -2269,7 +2312,7 @@ img {
 }
 
 .communication_02 .list .box p {
-    font-size: .12rem;
+    font-size: 19px;
     line-height: .2rem;
     color: #7d7d7d;
 }
@@ -2529,8 +2572,9 @@ img {
 }
 
 .links .list, .research_02 .list {
-    margin-top: .28rem;
+    margin-top: 16.28em;
     border-top: #000 solid 1px;
+    margin-left: 0rem;
 }
 
 .links .list li, .research_02 .list li {
@@ -2975,6 +3019,9 @@ img {
 
 .recruit .list li {
     border-bottom: #dedede solid 1px;
+
+    line-height: 3em;
+    height: -webkit-fill-available;
 }
 
 .recruit .list li .name {
@@ -3043,6 +3090,7 @@ img {
 }
 
 .recruit-2 .list {
+    padding-top: 0em;
     border-top: #000 solid 1px;
 }
 
@@ -3095,7 +3143,7 @@ img {
 
 /*合作单位单图模式*/
 .responsive-image {
-    max-width: 100%;
+    max-width: 66%;
     height: auto;
     display: block;
     margin: 0 auto;
@@ -3106,9 +3154,425 @@ img {
         display: none; /* 在手机浏览时隐藏图片 */
     }
 }
+
 /* 针对电脑屏幕宽度大于 768px 进行样式设置 */
 @media screen and (min-width: 769px) {
     .img-container {
         display: none; /* 在电脑浏览时隐藏 */
     }
 }
+.logo_esg {
+    top: 1em;
+    position: relative;
+    width: 3rem;
+    border-top: 4em;
+    left: 2em;
+    font-family: "iconfont logo";
+    font-size: 37px;
+    font-style: normal;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+
+    height: auto; /* Allow the height to adjust according to the aspect ratio */
+    background-image: url('/upload/1/appLogo/1709111109928.png'); /* Set the image URL */
+    background-size: cover; /* Ensure the image covers the entire container */
+    background-repeat: no-repeat; /* Prevent the image from repeating */
+}
+
+.box_1.flex-col {
+    position: relative;
+    background-color: rgba(26, 127, 146, 0.9);
+    width: 33em;
+    height: 44em;
+    margin-top: -2rem;
+    margin-left: -39.2em;
+    left: 53em;
+    padding-left: 2em;
+    z-index: -1;
+    padding-top: 0rem;
+    top: -2em;
+}
+
+span.text_1 {
+    top: 1em;
+    font-size: 17px;
+    color: aliceblue;
+    padding-left: 24px;
+    position: relative;
+}
+
+span.text_2 {
+    font-size: 15px;
+    margin-top: 19px;
+    color: aliceblue;
+    padding-left: 25px;
+    position: absolute;
+}
+
+span.text_3 {
+    top: 2em;
+    width: 15em;
+    font-size: 22px;
+    color: aliceblue;
+    padding-left: 24px;
+    position: relative;
+    line-height: 1.5;
+    text-indent: 0px;
+    display: block;
+}
+
+
+.box1_page {
+    margin-top: -46em;
+    float: right;
+    margin-left: 39em;
+    position: relative;
+    width: 6rem;
+    max-height: 100%;
+    clear: both;
+    padding-top: 1em;
+}
+
+.text-group_1.flex-col.justify-between {
+    display: block;
+    position: absolute;
+    top: 7em;
+}
+/*领导样式*/
+.user_info {
+    margin-top: 78px;
+    display: grid;
+    margin-left: -11em;
+    padding: 19px;
+}
+/*研究院简介*/
+p.yjyjj {
+    padding-top: 4em;
+    text-indent: 43px;
+    text-autospace: ideograph-numeric;
+    line-height: 1.5em;
+}
+
+.miaoshu {
+    top: -10em;
+    margin-top: 1em;
+    margin-left: 1em;
+    align-content: center;
+    position: relative;
+}
+
+a.arrow.prev {
+    left: 0.5rem;
+    margin-top: 150px;
+    position: absolute;
+    top: 28%;
+    transform: translateY(-50%);
+    z-index: 10;
+}
+
+a.arrow.next.swiper-button-disabled {
+    right: -0.25rem;
+    position: absolute;
+    top: 28%;
+    transform: translateY(-50%);
+    z-index: 10;
+    margin-top: 150px;
+}
+
+/*轮播*/
+.dots.swiper-pagination-clickable.swiper-pagination-bullets {
+    position: relative;
+    margin-left: -1em;
+    display: flex;
+    top: -9em;
+    padding-bottom: 1.4rem;
+}
+
+.indexFlash li .layer h2 {
+    background: #015F6A;
+    color: #fff;
+    text-align: center;
+    font-size: .24rem;
+    line-height: .4rem;
+    letter-spacing: 3px;
+    padding: .2rem .1rem;
+    text-orientation: upright;
+}
+
+.horizontal-text {
+
+    display: flow;
+    background-color: #fff;
+    padding: 0 .1rem;
+    text-orientation: upright;
+    writing-mode: vertical-lr;
+    padding: 17px;
+}
+
+
+/*.horizontal-text {*/
+/*    display: flow;*/
+/*    background-color: #fff;*/
+/*    padding: 0 .1rem;*/
+/*    text-orientation: upright;*/
+/*}*/
+
+.dots.swiper-pagination-clickable.swiper-pagination-bullets {
+    top: 1rem;
+    padding-top: 0.4rem;
+    padding-bottom: 1.4rem;
+}
+
+.swiper-btn {
+    margin-top: -21em;
+    padding-bottom: 100px;
+}
+
+.swiper-btn2 {
+    margin-left: 5rem;
+    margin-top: -2rem;
+    position: absolute;
+}
+
+.swiper-btn3 {
+    margin-top: -21em;
+    padding-bottom: 100px;
+}
+
+.yanjiubaogao_box {
+}
+
+li.chubankanwu_tags {
+    width: 593.667px;
+    margin-right: 5px;
+    idth: 30em;
+    margin-right: -119em;
+    -webkit-flex-shrink: 0;
+    -ms-flex: 0 0 auto;
+    flex-shrink: 0;
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+img.yanjiubaogao_img {
+    height: 10px;
+    position: relative;
+    display: block;
+    width: 20%;
+    height: 100%;
+}
+
+.right {
+    margin-left: 4rem;
+    margin-top: -1rem;
+}
+
+.biaoti2 {
+    font-size: 25px;
+    top: 4em;
+    position: absolute;
+    left: 13em;
+}
+
+.miaoshu2 {
+    font-size: .16rem;
+    line-height: .28rem;
+    color: #666;
+    text-align: justify;
+    background: #fff;
+    font-family: "Microsoft YaHei";
+    margin: 4px .4rem;
+    position: relative;
+    margin-top: -12em;
+    left: -11em;
+}
+
+
+.biaoti3 {
+    display: block;
+    font-size: 1.55em;
+    width: auto;
+    height: 1.6rem;
+    left: 0.5em;
+    position: relative;
+}
+
+
+@media only screen and (max-width: 768px) {
+    .logo_esg .img {
+        width: 3.5em;
+        left: auto;
+        float: none;
+        margin-top: -23px;
+        margin-left: -2.25em;
+        text-align: center;
+    }
+    .miaoshu {
+        top: -5em;
+        margin-top: 1em;
+        margin-left: 1em;
+        align-content: center;
+        position: relative;
+    }
+    .indexPart8 a.arrow.next {
+        top: 7.5rem;
+        right: 0.05rem;
+        background-image: url(../../upload_files/image/next95.png);
+    }
+
+    .indexPart8 a.arrow.prev {
+        left: -0.4rem;
+        top: 4.3rem;
+        background-image: url(../../upload_files/image/prev95.png);
+    }
+    .liluntixi_img {
+        position: relative;
+        z-index: 11;
+        width: 5rem;
+        max-height: 4rem;
+        object-fit: fill;
+        aspect-ratio: 9 / 16;
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin-left: 5em;
+        margin-right: auto;
+    }
+
+    .indexPart8 .list-wrapper li .box {
+        position: absolute;
+        z-index: 10;
+        right: 0px;
+        top: 50%;
+        width: 4rem;
+        min-height: 5.24rem;
+        margin-top: -2.62rem;
+        background: url(/static/images/bg-context.png) center no-repeat;
+        background-size: cover;
+        padding: .7rem .5rem 0 1.5rem;
+        color: #fff;
+        font-family: 'Noto Serif SC';
+        text-transform: uppercase;
+    }
+
+    .biaoti3 {
+        display: flex;
+        font-size: 1.55em;
+        width: auto;
+        height: 1.6rem;
+        left: 0.5em;
+        position: relative;
+        z-index: 111;
+        margin-bottom: -1rem;
+    }
+    .miaoshu3 {
+        font-size: small;
+        display: table-cell;
+    }
+
+    li.swiper-slide.chubankanwu_tags.swiper-slide-active {
+        margin-right: 5px;
+        width: 6rem;
+    }
+    li.swiper-slide.chubankanwu_tags.swiper-slide-next {
+        margin-right: 5px;
+        width: 6rem;
+    }
+
+}
+.chubankanwu_img {
+    height: 4rem;
+}
+
+.miaoshu3 {
+    font-size: larger;
+    margin-top: -7em;
+    padding-bottom: 5em;
+}
+
+.follow_img {
+    margin-left: 1px;
+    height: 42px;
+    width: 3.5em;
+}
+
+
+.yanjiuchengguo_img {
+    margin-left: 1px;
+    height: 33em;
+    width: 24em;
+    display: block;
+    object-fit: cover;
+    aspect-ratio: 9 / 16;
+    max-width: 100%;
+    border: 0;
+}
+
+#container {
+    width: 600px;
+    height:400px;
+}
+
+.lianxifangshi {
+    margin-left: 7rem;
+    margin-top: -1rem;
+    size: auto;
+    font-size: large;
+}
+
+.avator_img {
+    margin-left: -12em;
+    border: 0;
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    aspect-ratio: 9 / 9;
+    vertical-align: middle;
+    max-width: 100%;
+    border: 0;
+    margin-top: 0rem;
+    margin-bottom: -7em;
+}
+
+.liluntixi_img {
+    position: relative;
+    z-index: 11;
+    width: 5rem;
+    max-height: 4rem;
+    object-fit: fill;
+    aspect-ratio: 9 / 16;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin-left: 5em;
+    margin-right: auto;
+}
+
+.left {
+    height: 17.5em;
+}
+
+
+.xinwendongtai_imgs {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    aspect-ratio: 16 / 9;
+    vertical-align: middle;
+    max-width: 100%;
+    border: 0;
+}
+
+.yz_image_1 {
+    width: 325px;
+    margin: 0 50px 0 0;
+    height: 40em;
+    margin-right: 20px;
+}
+
+
+

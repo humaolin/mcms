@@ -32,8 +32,8 @@ import java.util.Date;
 
 /**
 * 文章实体
-* @author 铭飞开发团队
-* 创建日期：2019-11-28 15:12:32<br/>
+* 
+* <br/>
 * 历史修订：<br/>
 */
 public class CategoryBean extends CategoryEntity {

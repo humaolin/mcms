@@ -27,7 +27,7 @@ package net.mingsoft.cms.entity;
 import net.mingsoft.base.entity.BaseEntity;
 /**
 * 文章浏览记录实体
-* @author 铭飞开发团队
+* 
 * 创建日期：2019-12-23 9:24:03<br/>
 * 历史修订：<br/>
 */
