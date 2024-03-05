@@ -2,7 +2,6 @@
 <html>
 
 <head>
-    <link rel="stylesheet" type="text/css" href="sites/css/index.css"/>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,user-scalable=no, initial-scale=1">
     <meta name="format-detection" content="telephone=no"/>
@@ -12,27 +11,251 @@
     <meta NAME="description"
           content="机构概况">
     <link href="/{ms:global.style/}sites/css/font.css" rel="stylesheet" type="text/css"/>
-    <link href="/{ms:global.style/}sites/css/index.css" rel="stylesheet" type="text/css"/>
-    <link href="/{ms:global.style/}sites/css/phone.css" rel="stylesheet" type="text/css"/>
+
+    <!-- 根据设备类型加载不同的样式表 -->
+    <link rel="stylesheet" media="screen" href="/{ms:global.style/}sites/css/index.css" type="text/css">
+    <link rel="stylesheet" media="only screen and (max-width: 800px)" href="/{ms:global.style/}sites/css/phone.css" type="text/css">
+
+
+
+    <!--    <link href="/{ms:global.style/}sites/css/index.css" rel="stylesheet" type="text/css"/>-->
+<!--    <link href="/{ms:global.style/}sites/css/phone.css" rel="stylesheet" type="text/css"/>-->
     <link rel="stylesheet" href="/{ms:global.style/}sites/css/swiper-3.4.2.min.css">
     <script type="text/javascript" src="/{ms:global.style/}sites/js/jquery-3.3.1.min.js"></script>
     <script type="text/javascript" src="/{ms:global.style/}sites/js/js.js"></script>
     <script type="text/javascript" src="/{ms:global.style/}sites/js/swiper-3.4.2.jquery.min.js"></script>
     <style>
-        .character .list .info a {
-            font-size: .12rem;
-            color: #878787;
-            text-decoration: underline;
-            text-decoration: none;
-        }
-        .yzzc {
-            background-image: url('/{ms:global.style/}/sites/image/yzzc_bk.png');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            width: 100vw;
 
+        .character {
+            min-height: 5rem;
+            position: relative;
+            padding-left: 1.6rem;
         }
+
+        .character .tab {
+            border-bottom: #000 solid 1px;
+        }
+
+        .character .tab li {
+            position: relative;
+            height: 1.1rem;
+            font-style: italic;
+            color: #8a8a8a;
+            font-size: .14rem;
+            justify-content: flex-end;
+            -webkit-justify-content: flex-end;
+            margin-right: 1.15rem;
+        }
+
+        .character .tab li h2 {
+            font-weight: 400;
+            font-size: .24rem;
+            padding-bottom: .33rem;
+            position: relative;
+        }
+
+        .character .tab li h2 em {
+            display: inline-block;
+            position: relative;
+            padding-bottom: .02rem;
+        }
+
+        .character .tab li.on {
+            color: #000;
+            font-style: normal;
+        }
+
+        .character .tab li.on h2 {
+            font-size: .3rem;
+        }
+
+        .character .tab li.on h2:before {
+            content: "";
+            display: block;
+            position: absolute;
+            left: 0;
+            bottom: .33rem;
+            width: 100%;
+            height: .08rem;
+            background: #f2f1fb;
+        }
+
+        .character .tab li.on h2:after {
+            content: "";
+            display: block;
+            position: absolute;
+            left: 50%;
+            bottom: -.1rem;
+            width: 1px;
+            height: .3rem;
+            background: #000;
+        }
+
+        .character .list {
+            padding-top: .5rem;
+            padding-bottom: .5rem;
+        }
+
+
+
+
+        .character .list li {
+            width: 25%;
+            min-height: 1.76rem;
+            padding: 0 .3rem .3rem 1.32rem;
+            position: relative;
+        }
+
+        .character .list .img {
+            position: absolute;
+            z-index: 10;
+            left: 0;
+            right: auto;
+            top: 0;
+            bottom: auto;
+            width: 1rem;
+        }
+
+        .character .list .img:before {
+            content: "";
+            display: block;
+            position: absolute;
+            left: .1rem;
+            top: .1rem;
+            /*background: #f2f1fb;*/
+            width: 100%;
+            height: 100%;
+        }
+
+        .character .list .img a {
+            display: block;
+            position: relative;
+        }
+
+        .character .list .name a {
+            display: block;
+            color: #878787;
+            font-size: .14rem;
+            line-height: .28rem;
+            padding: .1rem 0;
+        }
+
+        .character .list .name a div {
+            font-size: .24rem;
+            color: #000;
+        }
+
+
+
+        .characterShow_01 {
+            background: url("../../upload_files/image/charactershow_01.jpg") center no-repeat;
+            background-size: cover;
+        }
+
+        .characterShow_01 .wal {
+            min-height: 3.5rem;
+            position: relative;
+            max-width: 10rem;
+            padding: 1rem 0 0 3.15rem;
+        }
+
+        .characterShow_01 .wal:before {
+            content: "";
+            display: block;
+            position: absolute;
+            right: 0;
+            bottom: -.22rem;
+            height: .44rem;
+            width: 1px;
+            background: #000;
+        }
+
+        .characterShow_01 .img {
+            width: 2.5rem;
+            position: absolute;
+            z-index: 10;
+            left: 0;
+            right: auto;
+            top: 0.9rem;
+            bottom: auto;
+        }
+
+        .characterShow_01 .img img {
+            position: relative;
+        }
+
+        .characterShow_01 .img:before {
+            content: "";
+            display: block;
+            position: absolute;
+            top: -.2rem;
+            right: -.2rem;
+            width: 100%;
+            height: 100%;
+            /*background: #fff;*/
+        }
+
+        .characterShow_01 .info, .characterShow_01 .msg {
+            font-family: "Microsoft YaHei";
+            font-size: .14rem;
+            color: #646464;
+        }
+
+        .characterShow_01 .info a, .characterShow_01 .msg a {
+            color: #646464;
+        }
+
+        .characterShow_01 .info b {
+            padding: 0 .1rem;
+        }
+
+        .characterShow_01 .name {
+            font-size: .5rem;
+            padding-bottom: .2rem;
+            color: #000;
+        }
+
+        .characterShow_01 .msg {
+            line-height: .28rem;
+        }
+
+        .characterShow {
+            padding: 1.3rem 0;
+            max-width: 10rem;
+        }
+
+        .characterShow .title {
+            height: .65rem;
+        }
+
+        .characterShow .title h2 {
+            padding-right: .32rem;
+            font-size: .16rem;
+            font-weight: 400;
+            color: #666;
+            flex-shrink: 0;
+            -webkit-flex-shrink: 0;
+        }
+
+        .characterShow .title:after {
+            content: "";
+            display: block;
+            position: absolute;
+            position: relative;
+            width: 100%;
+            height: 1px;
+            background: #c2c2c2;
+        }
+
+        .characterShow .content {
+            font-size: .18rem;
+            line-height: .32rem;
+            color: #000;
+            padding-bottom: .2rem;
+        }
+
+
+
         /* 默认样式，用于 PC 端 */
         .image_3 {
             display: flex;
@@ -47,9 +270,78 @@
             flex-direction: column;
             text-indent: 4em; /* 首行缩进4个字符 */
         }
+        .about_01 .content {
+            background: #fff;
+            font-size: 19px;
+            line-height: 1.5;
+            text-align: justify;
+            max-width: 7.95rem;
+            min-height: 5rem;
+            padding: 0 .75rem .7rem 0;
+            display: flow;
+            text-indent: 2em;
+            padding-top: 4em;
+        }
+        .about_01 .content2 {
+            position: relative;
+            font-size: 19px;
+            line-height: 1.5;
+            text-align: justify;
+            left: 18.75vw;
+            top: -26em;
+            max-width: 49.6875vw;
+            min-height: 31.25vw;
+            padding: 0.125rem 0.46875rem 0.4375rem 0;
+            display: flex;
+            flex-direction: column;
+        }
 
-        /* 在较大的屏幕上覆盖默认样式，水平排列 */
-        @media only screen and (min-width: 768px) {
+
+        /* 针对中等屏幕尺寸，例如平板电脑 */
+        @media (min-width: 800px) and (max-width: 1500px) {
+
+
+            .about_01 .content {
+                font-size: 12px;
+                left: 15vw;
+                top: -25vw;
+                max-width: 80vw;
+                min-height: 35vw;
+            }
+            .yz_image_1 {
+                width: 200px;
+                margin: 0 50px 0 0;
+                height: 24em;
+                margin-right: 20px;
+            }
+            .about_01 .content2 {
+                left: 10.5em;
+                top: -31.5em;
+                max-width: 9.95rem;
+                min-height: 5rem;
+                font-size: 12px;
+            }
+
+        }
+
+
+
+
+        /* 手机端样式 */
+        @media only screen and (max-width: 800px) {
+
+
+
+
+            .pageTitle {
+                position: relative;
+                font-size: .56rem;
+                width: 100%;
+                padding: .9rem 0 1.2rem 0;
+                left: 0em;
+            }
+
+
             .image_3 {
                 display: flow;
                 flex-direction: row;
@@ -58,6 +350,182 @@
                 margin-top: -4rem;
                 font-size: medium;
             }
+
+            .about_01 .img {
+                position: absolute;
+                top: 4.8rem;
+                z-index: -1;
+                width: 8rem;
+                height: 5rem;
+                left: 0rem;
+                background-size: 1rem;
+            }
+
+            .page.flex-col {
+                position: relative;
+                display: block;
+                min-height: 108%;
+                top: 0rem;
+                left: 1em;
+            }
+
+            .about_01 .content2 {
+                left: 10.5em;
+                top: -31.5em;
+                max-width: 9.95rem;
+                min-height: 5rem;
+                font-size: 12px;
+            }
+
+
+            span.yzzc.content2 {
+                font-size: 19px;
+                line-height: 1.5;
+                text-align: justify;
+                width: 194%;
+                max-width: 21em;
+                margin: 0 auto;
+                font-family: auto;
+                padding: 1px;
+                left: -11em;
+                top: 4rem;
+                display: flow;
+                min-height: 5rem;
+                position: relative;
+            }
+
+
+
+            .characterShow_01 .wal {
+                min-height: 8.46rem;
+                padding: .5rem 0 0 0;
+                text-align: center;
+            }
+
+            .characterShow_01 .wal:before {
+                display: none;
+            }
+
+            .characterShow_01 .img {
+                width: 5rem;
+                left: 50%;
+                top: auto;
+                bottom: -2.8rem;
+                margin-left: -2.5rem;
+            }
+
+            .characterShow_01 .img img {
+                position: relative;
+            }
+
+            .characterShow_01 .img:before {
+                top: -.4rem;
+                right: -.4rem;
+            }
+
+            .characterShow_01 .info, .characterShow_01 .msg {
+                font-size: 18px;
+                padding: 5px;
+                margin-top: 3em;
+                position: relative;
+            }
+
+            .characterShow_01 .name {
+                font-size: .8rem;
+                padding-bottom: .4rem;
+            }
+
+            .characterShow_01 .msg {
+                line-height: .4rem;
+            }
+
+            .characterShow {
+                padding: 3.8rem 0 1.3rem 0;
+            }
+
+            .characterShow .title {
+                height: .8rem;
+            }
+
+            .characterShow .title h2 {
+                padding-right: .5rem;
+                font-size: .24rem;
+            }
+
+            .characterShow .content {
+                font-size: .32rem;
+                line-height: .6rem;
+                padding-bottom: .4rem;
+            }
+
+            .character {
+                padding: 0;
+            }
+
+            .character .tab {
+                height: 1.4rem;
+            }
+
+            .character .tab .list-wrapper {
+                width: 100%;
+                overflow: hidden;
+                position: relative;
+            }
+
+            .character .tab li {
+                font-size: .22rem;
+                height: 1.5rem;
+                width: auto;
+            }
+
+
+
+            .character .tab li.on h2 {
+                font-size: .4rem;
+            }
+
+
+
+            .character .list li {
+                width: 100%;
+                min-height: 3.6rem;
+                padding: 0 0 .3rem 2.6rem;
+            }
+
+            .character .list .img {
+                width: 2rem;
+            }
+
+            .character .list .img:before {
+                left: .2rem;
+                top: .2rem;
+            }
+
+            .character .list .name a {
+                font-size: .28rem;
+                line-height: .56rem;
+                padding: .2rem 0;
+            }
+
+            .character .list .name a div {
+                font-size: .48rem;
+            }
+
+
+            span.yjyjj.content {
+                font-size: 19px;
+                line-height: 1.5;
+                text-align: justify;
+                display: inline-block;
+                float: left;
+                padding: 16px;
+                height: auto;
+                left: 0px;
+                position: relative;
+                overflow: auto;
+                margin-top: 2rem;
+            }
+
         }
 
     </style>
@@ -84,8 +552,8 @@
     {ms:data dataid="1760218663860400130" }
     <div class="wal">
         <div class="pageTitle">${field.typetitle}</div>
-        <span class="content">
-            <p class="yjyjj">${field.content}</p>
+        <span class="yjyjj content">
+            <p>${field.content}</p>
         </span>
     </div>
 
@@ -105,8 +573,8 @@
                      src="{@ms:file field.litpic/}">
                 <div class="image-container flex-row"> <!-- 修改这行，添加一个新的容器 -->
                     <div class="image_3 flex-col">
-                    <span class="content2">
-                         <p class="yzzc_text">${field.content}</p>
+                    <span class="yzzc content2">
+                         <p>${field.content}</p>
                     </span>
                     </div>
                 </div>
@@ -116,22 +584,23 @@
     </div>
 
 
-<script>
-    $(function () {
-        if ($(window).width() > 800) return;
-        var dom = $('.character').find('.tab');
-        dom.html('<div class="list-wrapper">' + dom.html() + '</div>');
-        dom.find('ul').addClass('swiper-wrapper');
-        dom.find('li').addClass('swiper-slide');
-        var mySwiper = new Swiper(dom.find('.list-wrapper'), {
-            speed: 1000,
-            slidesPerView: 'auto'
-        });
-    })
-</script>
+<!--<script>-->
+<!--    $(function () {-->
+<!--        if ($(window).width() > 800) return;-->
+<!--        var dom = $('.character').find('.tab');-->
+<!--        dom.html('<div class="list-wrapper">' + dom.html() + '</div>');-->
+<!--        dom.find('ul').addClass('swiper-wrapper');-->
+<!--        dom.find('li').addClass('swiper-slide');-->
+<!--        var mySwiper = new Swiper(dom.find('.list-wrapper'), {-->
+<!--            speed: 1000,-->
+<!--            slidesPerView: 'auto'-->
+<!--        });-->
+<!--    })-->
+<!--</script>-->
 
 
 <div class="pcShow" style="height: 1.2rem"></div>
+
 <div class="wal character">
     <div class="pageTitle page">现任领导</div>
     <div class="tab">
@@ -167,10 +636,14 @@
                             <div class="name">
                                 <a href="{ms:global.html/}${field.link}">
                                     <div>${field.title}</div>
-                                    ${field.shorttitle}</a>
+                                   </a>
                             </div>
-                            <!--邮箱 是否增加点击可以发邮件？-->
-                            <a href="{ms:global.html/}${field.link}">${field.author}</a>
+                            <div class="zhiwei"><a href="{ms:global.html/}${field.link}">${field.shorttitle}</a></div>
+                            <div class="youxiang">
+                                <!--邮箱 是否增加点击可以发邮件？-->
+                                <a href="{ms:global.html/}${field.link}">${field.author}</a>
+                            </div>
+
                         </div>
 
                     </div>
@@ -263,8 +736,6 @@
 
 <!--底部信息-->
 <#include "footer.htm" />
-
-<script language="javascript" src="/{ms:global.style/}js/foot.js"></script><!--尾部end-->
 </body>
 </html>
 

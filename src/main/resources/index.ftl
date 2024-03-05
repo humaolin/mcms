@@ -7,8 +7,8 @@
     <script src="${base}/static/plugins/ms/2.0/ms-manager.umd.js"></script>
     <script src="${base}/static/plugins/sockjs/1.4.0/sockjs.min.js"></script>
     <script src="${base}/static/plugins/stomp/2.3.3/stomp.min.js"></script>
-    <!-- 此部分是铭飞平台MStroe的客户端（MStore不在铭飞开源产品范围），如果不需要使用MStore可以删除掉 -->
-    <script src="${base}/static/plugins/platform/ms-store.umd.min.js"></script>
+
+<#--  三方库  <script src="${base}/static/plugins/platform/ms-store.umd.min.js"></script>-->
     <style>
         .to-ele {
             font-size: 18px;
@@ -123,7 +123,7 @@
                                  :data-id='item.id' :data-modelId='item.modelId'>
                         <keep-alive>
                             <iframe :src='item.modelUrl.startsWith("http")||item.modelUrl.startsWith("https")||item.isStore?item.modelUrl:ms.manager+"/"+encodeURI(item.modelUrl)+(item.modelUrl.indexOf("?")==-1?"?":"&")'
-                                    :ref="item.id" class="ms-loading"></iframe>
+                                    :ref="item.id"></iframe>
                         </keep-alive>
                     </el-tab-pane>
                 </el-tabs>

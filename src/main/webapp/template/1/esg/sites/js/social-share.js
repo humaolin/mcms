@@ -46,7 +46,7 @@
         wechatQrcodeHelper: '<p>微信里点“发现”，扫一下</p><p>二维码便可将本文分享至朋友圈。</p>',
         wechatQrcodeSize: 100,
 
-        sites: ['weibo', 'qq', 'wechat', 'douban', 'qzone', 'linkedin', 'facebook', 'twitter', 'google'],
+        sites: ['weibo', 'qq', 'wechat','linkedin', 'facebook', 'twitter'],
         mobileSites: [],
         disabled: [],
         initialized: false

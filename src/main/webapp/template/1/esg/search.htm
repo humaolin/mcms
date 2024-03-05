@@ -12,8 +12,10 @@
     <meta http-equiv="Cache-Control" content="no-siteapp"/>
     <meta name="applicable-device" content="pc,mobile"/>
     <link href="/{ms:global.style/}sites/css/font.css" rel="stylesheet" type="text/css"/>
-    <link href="/{ms:global.style/}sites/css/index.css" rel="stylesheet" type="text/css"/>
-    <link href="/{ms:global.style/}sites/css/phone.css" rel="stylesheet" type="text/css"/>
+    <!-- 根据设备类型加载不同的样式表 -->
+    <link rel="stylesheet" media="screen" href="/{ms:global.style/}sites/css/index.css" type="text/css">
+    <link rel="stylesheet" media="only screen and (max-width: 800px)" href="/{ms:global.style/}sites/css/phone.css" type="text/css">
+
     <link rel="stylesheet" href="/{ms:global.style/}sites/css/swiper-3.4.2.min.css">
     <script type="text/javascript" src="/{ms:global.style/}sites/js/jquery-3.3.1.min.js"></script>
     <script type="text/javascript" src="/{ms:global.style/}sites/js/js.js"></script>

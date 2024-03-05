@@ -33,7 +33,7 @@
                                               placeholder="请输入栏目名称">
                                     </el-input>
                                     <div class="ms-form-tip">
-                                        标签：<a href="http://doc.mingsoft.net/mcms/biao-qian/lan-mu-lie-biao-ms-channel.html"
+                                        标签：<a href="http:////mcms/biao-qian/lan-mu-lie-biao-ms-channel.html"
                                               target="_blank">${'$'}{field.typetitle}</a>
                                     </div>
                                 </el-form-item>
@@ -63,7 +63,7 @@
                                               placeholder="请输入栏目副标题">
                                     </el-input>
                                     <div class="ms-form-tip">
-                                        标签：<a href="http://doc.mingsoft.net/mcms/biao-qian/lan-mu-lie-biao-ms-channel.html"
+                                        标签：<a href="http:////mcms/biao-qian/lan-mu-lie-biao-ms-channel.html"
                                               target="_blank">${'$'}{field.typeshorttitle}</a>
                                     </div>
                                 </el-form-item>
@@ -198,7 +198,7 @@
                                             placeholder="请输入自定义链接">
                                     </el-input>
                                     <div class="ms-form-tip">
-                                        标签：<a href="http://doc.mingsoft.net/mcms/biao-qian/lan-mu-lie-biao-ms-channel.html"
+                                        标签：<a href="http:////mcms/biao-qian/lan-mu-lie-biao-ms-channel.html"
                                               target="_blank">${'$'}{field.typeurl}</a>，自定义链接不能包含标签
                                     </div>
                                 </el-form-item>
@@ -265,7 +265,7 @@
                                     placeholder="关键字，有助于搜索">
                             </el-input>
                             <div class="ms-form-tip">
-                                标签：<a href="http://doc.mingsoft.net/mcms/biao-qian/lan-mu-lie-biao-ms-channel.html"
+                                标签：<a href="http:////mcms/biao-qian/lan-mu-lie-biao-ms-channel.html"
                                       target="_blank">${'$'}{field.typekeyword}</a>，
                                 用于SEO优化
                             </div>
@@ -279,7 +279,7 @@
                                     placeholder="栏目描述，有助于搜索">
                             </el-input>
                             <div class="ms-form-tip">
-                                标签：<a href="http://doc.mingsoft.net/mcms/biao-qian/lan-mu-lie-biao-ms-channel.html"
+                                标签：<a href="http:////mcms/biao-qian/lan-mu-lie-biao-ms-channel.html"
                                       target="_blank">${'$'}{field.typedescrip}</a>
                                 用于SEO优化
                             </div>
@@ -302,7 +302,7 @@
                                 <template slot="tip">
                                     <div class="ms-form-tip">
                                         只能上传1张图片
-                                        标签：<a href="http://doc.mingsoft.net/mcms/biao-qian/lan-mu-lie-biao-ms-channel.html"
+                                        标签：<a href="http:////mcms/biao-qian/lan-mu-lie-biao-ms-channel.html"
                                               target="_blank"><#noparse>{@ms:file field.typelitpic/}</#noparse></a><br/>
                                     </div>
                                 </template>
@@ -326,7 +326,7 @@
                                 <template slot="tip">
                                     <div class="ms-form-tip">
                                         只能上传1张图片
-                                        标签：<a href="http://doc.mingsoft.net/mcms/biao-qian/lan-mu-lie-biao-ms-channel.html"
+                                        标签：<a href="http:////mcms/biao-qian/lan-mu-lie-biao-ms-channel.html"
                                               target="_blank"><#noparse>{@ms:file field.typeico/}</#noparse></a><br/>
                                     </div>
                                 </template>

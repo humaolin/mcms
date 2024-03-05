@@ -27,7 +27,7 @@
                                   placeholder="请输入网站标题">
                         </el-input>
                         <div class="ms-form-tip">
-                         标签<a href="http://doc.mingsoft.net/mcms/biao-qian/tong-yongquan-ju-ms-global.html" target="_blank">{ms:global.name/}</a>
+                         标签<a href="http:////mcms/biao-qian/tong-yongquan-ju-ms-global.html" target="_blank">{ms:global.name/}</a>
                         </div>
                     </el-form-item>
                 </el-col>
@@ -45,7 +45,7 @@
                                        :label="item"></el-option>
                         </el-select>
                         <div class="ms-form-tip">
-                         标签<a href="http://doc.mingsoft.net/mcms/biao-qian/tong-yongquan-ju-ms-global.html" target="_blank">{ms:global.style/}</a>，
+                         标签<a href="http:////mcms/biao-qian/tong-yongquan-ju-ms-global.html" target="_blank">{ms:global.style/}</a>，
                             下拉框的内容来自于模板管理中的模板,如果站点下有多套模版，切换模版保存后，需要重新静态化前台才会生效
                         </div>
                     </el-form-item>
@@ -67,7 +67,7 @@
                         </el-input>
                         <div class="ms-form-tip">
                             application.yml中配置ms.diy.html-dir了父目录，这里配置的是站点在父目录中生成的文件夹。开启短链并且没有站群的情况下，不会拼接这层路径<br/>
-                            <a href="http://doc.mingsoft.net/server/huan-jing-pei-zhi/nnginxdai-li-pei-zhi.html#%E5%8A%A8%E9%9D%99%E5%88%86%E7%A6%BB%E9%83%A8%E7%BD%B2%E9%85%8D%E7%BD%AE%EF%BC%88%E9%9D%99%E6%80%81%E9%A1%B5%E9%9D%A2%E6%9C%8D%E5%8A%A1%E5%99%A8%EF%BC%89" target="_blank">动静分离参考</a>，
+                            <a href="http:////server/huan-jing-pei-zhi/nnginxdai-li-pei-zhi.html#%E5%8A%A8%E9%9D%99%E5%88%86%E7%A6%BB%E9%83%A8%E7%BD%B2%E9%85%8D%E7%BD%AE%EF%BC%88%E9%9D%99%E6%80%81%E9%A1%B5%E9%9D%A2%E6%9C%8D%E5%8A%A1%E5%99%A8%EF%BC%89" target="_blank">动静分离参考</a>，
                         </div>
                     </el-form-item>
                 </el-col>
@@ -91,7 +91,7 @@
                     <div slot="tip" class="el-upload__tip">支持jpg,png格式，最多上传1张图片</div>
                 </el-upload>
                 <div class="ms-form-tip">
-                <a href="http://doc.mingsoft.net/mcms/biao-qian/tong-yongquan-ju-ms-global.html" target="_blank">{@ms:file global.logo/}</a>，注意这里的获取图片标签会采用ms.file方式获取
+                <a href="http:////mcms/biao-qian/tong-yongquan-ju-ms-global.html" target="_blank">{@ms:file global.logo/}</a>，注意这里的获取图片标签会采用ms.file方式获取
                 </div>
             </el-form-item>
             <el-form-item label="关键字" prop="appKeyword">
@@ -104,7 +104,7 @@
                         placeholder="请输入关键字">
                 </el-input>
                 <div class="ms-form-tip">
-                 标签<a href="http://doc.mingsoft.net/mcms/biao-qian/tong-yongquan-ju-ms-global.html" target="_blank">{ms:global.keyword/}</a>,
+                 标签<a href="http:////mcms/biao-qian/tong-yongquan-ju-ms-global.html" target="_blank">{ms:global.keyword/}</a>,
                     用于SEO优化
                 </div>
             </el-form-item>
@@ -119,7 +119,7 @@
                         placeholder="请输入描述">
                 </el-input>
                 <div class="ms-form-tip">
-                 标签<a href="http://doc.mingsoft.net/mcms/biao-qian/tong-yongquan-ju-ms-global.html" target="_blank">{ms:global.descrip/}</a>，
+                 标签<a href="http:////mcms/biao-qian/tong-yongquan-ju-ms-global.html" target="_blank">{ms:global.descrip/}</a>，
                     用于SEO优化
                 </div>
             </el-form-item>
@@ -135,7 +135,7 @@
                         placeholder="请输入版权信息">
                 </el-input>
                 <div class="ms-form-tip">
-                 标签<a href="http://doc.mingsoft.net/mcms/biao-qian/tong-yongquan-ju-ms-global.html" target="_blank">{ms:global.copyright/}</a>，
+                 标签<a href="http:////mcms/biao-qian/tong-yongquan-ju-ms-global.html" target="_blank">{ms:global.copyright/}</a>，
                     设置网站底部的版权信息
                 </div>
             </el-form-item>

@@ -84,7 +84,10 @@ div#container {
     }
 
     .pcShow {
-        display: none;
+        /*display: none;*/
+    }
+    zhiwei a{
+        font-size: 15px;
     }
 
     body.navShow {
@@ -92,6 +95,7 @@ div#container {
     }
 
     body.navShow .head .navA {
+
         background-image: url("../../upload_files/image/close25.png");
     }
 
@@ -111,9 +115,8 @@ div#container {
     }
 
     .head .wal {
-        height: 5em;
+        height: 6em;
     }
-
     .head a.logo {
         width: 3.5rem;
         height: 1.16rem;
@@ -121,17 +124,21 @@ div#container {
 
     .head .navA {
         display: block;
-        position: absolute;
+        position: relative;
         z-index: 10;
         margin-top: 0;
-        left: auto;
-        right: -0.4rem;
+        left: 0rem;
+        float: right;
         bottom: auto;
-        width: 1.16rem;
-        height: 5em;
+        width: 6em;
+        height: 6em;
         background: #000 url(../../upload_files/image/nava.png) center no-repeat;
         background-size: .5rem;
     }
+
+
+
+
 
     .head dl.btn {
         opacity: 0;
@@ -239,10 +246,6 @@ div#container {
         color: #fff;
     }
 
-    .foot:before {
-        bottom: 0;
-        height: 1.4rem;
-    }
 
     .foot .wal {
         min-height: 8.92rem;
@@ -256,9 +259,7 @@ div#container {
         padding-bottom: .3rem;
     }
 
-    .foot .logo img {
-        height: 1.8rem;
-    }
+
 
     .foot .box h5 {
         font-size: x-large;
@@ -275,11 +276,7 @@ div#container {
         display: none;
     }
 
-    .foot .msg {
-        bottom: 0;
-        line-height: 1.4rem;
-        font-size: .24rem;
-    }
+
 
     .footFollow {
         background-size: 7.5rem;
@@ -342,6 +339,7 @@ div#container {
         font-size: 1.5em;
         line-height: .4rem;
         letter-spacing: 3px;
+        writing-mode: horizontal-tb;
     }
 
     .indexFlash li .layer .msg {
@@ -561,7 +559,7 @@ div#container {
         width: 1.2rem;
         padding: 1px .3rem;
         position: relative; /* 确保相对定位 */
-        z-index: 9999; /* 设定一个高的 z-index 值，确保位于顶层 */
+        z-index: 1; /* 设定一个高的 z-index 值，确保位于顶层 */
 
     }
 
@@ -608,6 +606,21 @@ div#container {
         line-height: .4rem;
     }
 
+    .indexPart3 .dots {
+        padding: .2rem 0 1.2rem 0;
+    }
+
+    .indexPart3 .dots span {
+        width: .16rem;
+        height: .16rem;
+        background: #787878;
+    }
+
+    .indexPart3 .dots .swiper-pagination-bullet-active {
+        background: #333;
+    }
+
+
     .pageNum {
         width: 6.5rem;
     }
@@ -620,72 +633,6 @@ div#container {
         width: 1.14rem;
     }
 
-    .characterShow_01 {
-
-        background-image: url("/static/images/lanmu_bg.png");
-    }
-
-    .characterShow_01 .wal {
-        min-height: 8.46rem;
-        padding: .5rem 0 0 0;
-        text-align: center;
-    }
-
-    .characterShow_01 .wal:before {
-        display: none;
-    }
-
-    .characterShow_01 .img {
-        width: 5rem;
-        left: 50%;
-        top: auto;
-        bottom: -2.8rem;
-        margin-left: -2.5rem;
-    }
-
-    .characterShow_01 .img img {
-        position: relative;
-    }
-
-    .characterShow_01 .img:before {
-        top: -.4rem;
-        right: -.4rem;
-    }
-
-    .characterShow_01 .info, .characterShow_01 .msg {
-        font-size: 18px;
-        padding: 5px;
-        margin-top: 3em;
-        position: relative;
-    }
-
-    .characterShow_01 .name {
-        font-size: .8rem;
-        padding-bottom: .4rem;
-    }
-
-    .characterShow_01 .msg {
-        line-height: .4rem;
-    }
-
-    .characterShow {
-        padding: 3.8rem 0 1.3rem 0;
-    }
-
-    .characterShow .title {
-        height: .8rem;
-    }
-
-    .characterShow .title h2 {
-        padding-right: .5rem;
-        font-size: .24rem;
-    }
-
-    .characterShow .content {
-        font-size: .32rem;
-        line-height: .6rem;
-        padding-bottom: .4rem;
-    }
 
     .pageBanner {
         min-height: 3rem;
@@ -763,8 +710,7 @@ div#container {
         margin-left: -.64rem;
         height: 1px;
         left: 50%;
-        bottom: .9rem;
-        top: auto;
+        margin-top: 2em;
     }
 
     .news_01 .wal {
@@ -1074,24 +1020,20 @@ div#container {
         font-size: .48rem;
     }
 
-    .recruit .list li .name {
-        line-height: .6rem;
-        padding: .3rem 1.2rem .3rem .1rem;
-        font-size: .36rem;
-    }
+
 
     .recruit .list li .name:before {
-        display: none;
+        /*display: none;*/
         /*right: 0;*/
         /*width: .52rem;*/
         /*height: 1.2rem;*/
     }
 
-    .recruit .list li .content {
-        font-size: .28rem;
-        line-height: .48rem;
-        padding: .5rem;
-    }
+    /*.recruit .list li .content {*/
+    /*    font-size: .28rem;*/
+    /*    line-height: .48rem;*/
+    /*    padding: .5rem;*/
+    /*}*/
 
     .recruit .list li.on .name {
         font-size: .36rem;
@@ -1245,73 +1187,6 @@ div#container {
         padding-top: 1rem;
     }
 
-    .character {
-        padding: 0;
-    }
-
-    .character .tab {
-        height: 1.4rem;
-    }
-
-    .character .tab .list-wrapper {
-        width: 100%;
-        overflow: hidden;
-        position: relative;
-    }
-
-    .character .tab li {
-        font-size: .22rem;
-        height: 1.5rem;
-        width: auto;
-    }
-
-    .character .tab li h2 {
-        display: inline-block;
-        font-size: .36rem;
-        padding-bottom: .4rem;
-    }
-
-    .character .tab li.on h2 {
-        font-size: .4rem;
-    }
-
-    .character .tab li.on h2:before {
-        bottom: .4rem;
-    }
-
-    .character .tab li.on h2:after {
-        height: .4rem;
-    }
-
-    .character .list li {
-        width: 100%;
-        min-height: 3.6rem;
-        padding: 0 0 .3rem 2.6rem;
-    }
-
-    .character .list .img {
-        width: 2rem;
-    }
-
-    .character .list .img:before {
-        left: .2rem;
-        top: .2rem;
-    }
-
-    .character .list .name a {
-        font-size: .28rem;
-        line-height: .56rem;
-        padding: .2rem 0;
-    }
-
-    .character .list .name a div {
-        font-size: .48rem;
-    }
-
-    .character .list .info a {
-        font-size: .24rem;
-    }
-
     .xishuo_01 {
         background: url("../../upload_files/image/img375_3.jpg") center bottom no-repeat;
         background-size: 100%;
@@ -1389,11 +1264,7 @@ div#container {
     }
 }
 
-@media screen and (max-width: 550px) {
-    .wal {
-        margin: 0 .4rem;
-    }
-}
+
 
 /*# sourceMappingURL=phone.css.map */
 a, .transition, :before, .nav {
@@ -1482,14 +1353,6 @@ a, .transition, :before, .nav {
     }
 }
 
-.img.touxiang {
-    display: flex;
-    position: relative;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    margin-top: -6em;
-}
 
 .description {
     display: none;
@@ -1522,3 +1385,158 @@ span.xwdt_wap {
     margin-top: 0.3rem;
     position: relative;
 }
+
+
+
+.lianxifangshi {
+    float: right;
+    left: -4em;
+    position: relative;
+    width: 21em;
+    top: 13em;
+}
+
+.avator_img {
+    margin-left: -8em;
+    position: relative;
+    width: 39%;
+    height: auto;
+    float: none;
+    display: list-item;
+    object-fit: cover;
+    aspect-ratio: 9 / 9;
+    max-width: 100%;
+    border: 0;
+    margin-top: 0rem;
+    margin-bottom: -16em;
+    clear: both;
+}
+
+.yzzc {
+    background-image: url(/template/1/esg//sites/image/yzzc_bk.png);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    width: 99vw;
+    height: 36rem;
+    position: relative;
+}
+.character .tab li.on h2:after {
+    content: "";
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: -13px;
+    width: 1px;
+    height: .3rem;
+    background: #000;
+}
+
+.character .tab li h2 {
+    display: inline-block;
+    font-size: 0.36rem;
+    position: relative;
+    float: left;
+    width: max-content;
+    padding: 0;
+    top: -18px;
+}
+
+
+.user_info {
+    margin-top: 78px;
+    display: grid;
+    margin-left: 3em;
+    padding: 19px;
+}
+
+.foot_info {
+    overflow: overlay;
+    position: absolute;
+    overflow-wrap: break-word;
+    color: #fff;
+    font-family: math;
+    text-align: left;
+    white-space: nowrap;
+    line-height: 30px;
+    font-size: 19px;
+    margin-left: 1em;
+}
+.foot .logo img {
+    height: auto;
+    padding: 0;
+    margin: 0em 5em -1em 4em;
+    position: relative;
+}
+
+.foot:before {
+    bottom: 0;
+    height: 5em;
+}
+.foot .msg {
+    left: 5em;
+    bottom: 0;
+    margin: 0;
+    width: 16em;
+    padding: 0;
+    font-size: 16px;
+    color: #fff;
+    position: relative;
+    height: 3em;
+    line-height: 0.7rem;
+    opacity: 1.34;
+    margin-top: 17em;
+    margin-left: 3em;
+}
+
+.character .list ul {
+    margin-right: 0;
+    margin-bottom: .5rem;
+}
+.character .list .info a {
+    font-size: 15px;
+    color: #878787;
+    text-decoration: auto;
+}
+.yz_image_1 {
+    height: auto;
+    max-width: 50%;
+    border: 0;
+    left: 9em;
+    padding: 11px;
+    position: relative;
+    width: 325px;
+    margin: 0;
+    top: -4em;
+}
+
+.wal.characterShow {
+    margin-top: 4rem;
+}
+.img.touxiang {
+    position: relative;
+    margin-top: -7em;
+    width: 47%;
+    height: 100%;
+    display: inline-block;
+    left: 0%;
+    margin-bottom: 0rem;
+    aspect-ratio: 9 / 9;
+    vertical-align: middle;
+    padding: 22px;
+}
+.user_content {
+    font-size: 19px;
+    line-height: 1.5;
+    position: relative;
+    padding: 23px;
+    margin-top: -3rem;
+}
+/*.indexFlash li .layer .content, .indexFlash li .layer .msg, .indexFlash li .layer h2 {*/
+/*    writing-mode: vertical-rl;*/
+/*    -webkit-writing-mode: vertical-rl;*/
+/*    -moz-writing-mode: vertical-rl;*/
+/*    writing-mode: tb-rl;*/
+/*    -webkit-writing-mode: tb-rl;*/
+/*    -moz-writing-mode: tb-rl;*/
+/*}*/

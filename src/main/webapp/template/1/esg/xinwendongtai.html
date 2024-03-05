@@ -15,16 +15,24 @@
           content="机构概况">
 
     <link href="/{ms:global.style/}sites/css/font.css" rel="stylesheet" type="text/css"/>
-    <link href="/{ms:global.style/}sites/css/index.css" rel="stylesheet" type="text/css"/>
-    <link href="/{ms:global.style/}sites/css/phone.css" rel="stylesheet" type="text/css"/>
+    <!-- 根据设备类型加载不同的样式表 -->
+    <link rel="stylesheet" media="screen" href="/{ms:global.style/}sites/css/index.css" type="text/css">
+    <link rel="stylesheet" media="only screen and (max-width: 800px)" href="/{ms:global.style/}sites/css/phone.css" type="text/css">
+
     <link rel="stylesheet" href="/{ms:global.style/}sites/css/swiper-3.4.2.min.css">
     <script type="text/javascript" src="/{ms:global.style/}sites/js/jquery-3.3.1.min.js"></script>
     <script type="text/javascript" src="/{ms:global.style/}sites/js/js.js"></script>
     <script type="text/javascript" src="/{ms:global.style/}sites/js/swiper-3.4.2.jquery.min.js"></script>
 
-    <!--研究报告css-->
+
 
     <style>
+        div#tabContent1 {
+            margin-top: -1rem;
+        }
+        .context {
+            margin-top: -15em;
+        }
 
         /*.context {*/
         /*    margin-left: -2rem;*/
@@ -85,10 +93,22 @@
             padding-left: 1.6rem;
         }
 
+        .pageMore {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            top: 12em;
+            padding-bottom: 1rem;
+            position: relative;
+            z-index: 11;
+        }
+
         .custom-tab .tab-container {
-            /*border-bottom: #000 solid 1px;*/
-            display: flex; /* 让标签横向排列 */
-            margin-bottom: 10px; /* 添加页签间距 */
+            display: flex;
+            margin-bottom: 8px;
+            left: 11em;
+            position: relative;
+            z-index: 111;
         }
 
         .custom-tab .tab-container li {
@@ -332,12 +352,21 @@
                 position: relative;
                 padding-left: 0;
             }
-
-        }
-        @media only screen and (max-width: 768px) {
             .container {
                 display: flex;
                 flex-direction: column;
+            }
+            .context {
+                left: -5em;
+                top: -2em;
+                position: relative;
+            }
+            .pageMore {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                left: 4.5em;
+                position: relative;
             }
 
         }
@@ -370,9 +399,8 @@
     <div class="pageTitle page">机构动态</div>
     <div class="tab-container">
         <ul style="
-    top: 1rem;
-    display: flex;
-    position: absolute;
+    display: inherit;
+    position: relative;
 ">
             <li class="on" onclick="showTabContent(1)">
 <!--                <div>1758967107118694401</div>-->
@@ -396,12 +424,9 @@
     <div class="context">
 
         <div class="tabContent active" id="tabContent1">
-            <!-- 1 -->
-            <div class="wal research_02 page" style="margin-top: 32px;padding: -0 0 1.6rem;">
-                <!--                <div class="pageTitle">业界动态</div>-->
-                <!--                <div class="title">-->
-                <!--                    &lt;!&ndash;        <h2><em>业界动态1666653706550321159</em></h2>&ndash;&gt;-->
-                <!--                </div>-->
+            <!-------------------------    1     ------------------------>
+            <div class="wal research_02 page" style="margin-top: 32px;padding: -0 0 1.6rem;    margin-bottom: 1rem;">
+
                 <div class="list">
                     <ul>
                         <!--ispaging=true 分页用-->
@@ -422,104 +447,14 @@
                     </ul>
                 </div>
 
-                <div class="pageMore" style="padding-top: 40px;">
+               <div class="pageMore" style="padding-top: 40px;padding-bottom: 1rem;">
                     <button class="pageButton"><a href="/html/web/news/gsdt/goujianjichusheshi/index.html">查看更多内容</a></button>
                 </div>
-                <!--    <div class="pageMore" style="-->
-                <!--    padding-top: 10px;-->
-                <!--"><a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html">查看更多内容</a></div>-->
             </div>
-
-
-
-
-            <!--            <div class="wal recruit " style="-->
-<!--    padding: -0 0 1.6rem;-->
-<!--">-->
-<!--                <div class="list" style="-->
-<!--    border-top: #000 solid 1px;-->
-<!--">-->
-<!--                    <ul>-->
-
-<!--                        &lt;!&ndash; 内容 1758967107118694401&ndash;&gt;-->
-<!--                        {ms:arclist typeid="1758967107118694401" size=10 }-->
-<!--                        <li>-->
-<!--                            <span class="xwdt_wap">${field.date?string("yyyy-MM-dd")}<em></em></span>-->
-<!--                            <a href="<#if field.flag == 'wailian'><#if field.flag == 'wailian'>${field.outlink}<#else>{ms:global.html/}${field.link}</#if><#else>{ms:global.html/}${field.link}</#if>"> <div class="name">${field.title}</div></a>-->
-<!--                            <div class="content" style="overflow: hidden; height: 4rem;">-->
-<!--                                <div class="container">-->
-<!--                                    <div class="left">-->
-<!--                                        <a href="<#if field.flag == 'wailian'><#if field.flag == 'wailian'>${field.outlink}<#else>{ms:global.html/}${field.link}</#if><#else>{ms:global.html/}${field.link}</#if>">-->
-<!--                                            <img src="{@ms:file field.litpic/}" alt="${field.title}">-->
-<!--                                        </a>-->
-<!--                                    </div>-->
-<!--                                    <div class="right">-->
-<!--                                        &lt;!&ndash;                                        <div class="title">${field.title}</div>&ndash;&gt;-->
-<!--                                        <div class="description">${field.descrip}</div>-->
-<!--                                    </div>-->
-<!--                                </div>-->
-
-<!--                                <div class="buttons">-->
-<!--                                    &lt;!&ndash;                                    <a href="#" class="button download">点击下载</a>&ndash;&gt;-->
-<!--                                    <a href="<#if field.flag == 'wailian'><#if field.flag == 'wailian'>${field.outlink}<#else>{ms:global.html/}${field.link}</#if><#else>{ms:global.html/}${field.link}</#if>" class="button view">在线查看</a>-->
-<!--                                </div>-->
-<!--                            </div>-->
-<!--                        </li>-->
-<!--                        {/ms:arclist}-->
-<!--                    </ul>-->
-<!--                </div>-->
-<!--                <div class="pageMore" style="padding-top: 10px;"><a href="/html/web/news/gsdt/goujianjichusheshi/index.html">查看更多内容</a></div>-->
-<!--            </div>-->
         </div>
+        <!-------------------------    2     ------------------------>
         <div class="tabContent" id="tabContent2">
-            <!-- 内容 1758967188500774913-->
-            <!-- 内容 -->
-<!--            <div class="wal recruit " style="-->
-<!--    padding: -0 0 1.6rem;-->
-<!--">-->
-<!--                <div class="list" style="-->
-<!--    border-top: #000 solid 1px;-->
-<!--">-->
-<!--                    <ul>-->
-
-<!--                        &lt;!&ndash; 内容 1758967188500774913&ndash;&gt;-->
-<!--                        {ms:arclist typeid="1758967188500774913" size=10 }-->
-<!--                        <li>-->
-<!--                            <span style="-->
-<!--    font-size: x-large;-->
-<!--    padding-right: 1rem;-->
-<!--    float: inline-start;-->
-<!--    margin-top: 0.3rem;-->
-<!--    position: relative;-->
-<!--">${field.date?string("yyyy-MM-dd")}<em></em></span>-->
-<!--                            <div class="name">${field.title}</div>-->
-<!--                            <div class="content" style="overflow: hidden; height: 4rem;">-->
-<!--                                <div class="container">-->
-<!--                                    <div class="left">-->
-<!--                                        <img src="{@ms:file field.litpic/}" alt="Image">-->
-<!--                                    </div>-->
-<!--                                    <div class="right">-->
-<!--                                        &lt;!&ndash;                                        <div class="title">${field.title}</div>&ndash;&gt;-->
-<!--                                        <div class="description">${field.descrip}</div>-->
-<!--                                    </div>-->
-<!--                                </div>-->
-<!--                                <div class="buttons">-->
-<!--                                    &lt;!&ndash;                                    <a href="#" class="button download">点击下载</a>&ndash;&gt;-->
-<!--                                    <a href="<#if field.flag == 'wailian'><#if field.flag == 'wailian'>${field.outlink}<#else>{ms:global.html/}${field.link}</#if><#else>{ms:global.html/}${field.link}</#if>" class="button view">在线查看</a>-->
-<!--                                </div>-->
-<!--                            </div>-->
-<!--                        </li>-->
-<!--                        {/ms:arclist}-->
-<!--                    </ul>-->
-<!--                </div>-->
-<!--                <div class="pageMore" style="padding-top: 10px;"><a href="/html/web/news/gsdt/shenhuajianguanliandong/index.html">查看更多内容</a></div>-->
-<!--            </div>-->
-
-            <div class="wal research_02 page" style="margin-top: 32px;padding: -0 0 1.6rem;">
-<!--                <div class="pageTitle">业界动态</div>-->
-<!--                <div class="title">-->
-<!--                    &lt;!&ndash;        <h2><em>业界动态1666653706550321159</em></h2>&ndash;&gt;-->
-<!--                </div>-->
+            <div class="wal research_02 page" style="margin-top: 32px;padding: -0 0 1.6rem;    margin-bottom: 1rem;">
                 <div class="list">
                     <ul>
                         <!--ispaging=true 分页用-->
@@ -540,7 +475,7 @@
                     </ul>
                 </div>
 
-                <div class="pageMore" style="padding-top: 40px;">
+               <div class="pageMore" style="padding-top: 40px;padding-bottom: 1rem;">
                     <button class="pageButton"><a href="/html/web/news/gsdt/shenhuajianguanliandong/index.html">查看更多内容</a></button>
                 </div>
                 <!--    <div class="pageMore" style="-->
@@ -552,10 +487,7 @@
 
         <!-------------------------    3     ------------------------>
         <div class="tabContent" id="tabContent3">
-
-
-                <!-- 1 -->
-                <div class="wal research_02 page" style="margin-top: 32px;padding: -0 0 1.6rem;">
+                <div class="wal research_02 page" style="margin-top: 32px;padding: -0 0 1.6rem;margin-bottom: 1rem;">
                     <!--                <div class="pageTitle">业界动态</div>-->
                     <!--                <div class="title">-->
                     <!--                    &lt;!&ndash;        <h2><em>业界动态1666653706550321159</em></h2>&ndash;&gt;-->
@@ -580,66 +512,15 @@
                         </ul>
                     </div>
 
-                    <div class="pageMore" style="padding-top: 40px;">
+                   <div class="pageMore" style="padding-top: 40px;padding-bottom: 1rem;">
                         <button class="pageButton"><a href="/html/web/news/gsdt/jiaqiangjinrongxietong/index.html">查看更多内容</a></button>
                     </div>
-                    <!--    <div class="pageMore" style="-->
-                    <!--    padding-top: 10px;-->
-                    <!--"><a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html">查看更多内容</a></div>-->
                 </div>
-
-
-
-                <!-- 内容 1758967250744246273-->
-            <!-- 内容 -->
-<!--            <div class="wal recruit " style="-->
-<!--    padding: -0 0 1.6rem;-->
-<!--">-->
-<!--                <div class="list" style="-->
-<!--    border-top: #000 solid 1px;-->
-<!--">-->
-<!--                    <ul>-->
-
-<!--                        &lt;!&ndash; 内容 1758967250744246273&ndash;&gt;-->
-<!--                        {ms:arclist typeid="1758967250744246273" size=10 }-->
-<!--                        <li>-->
-<!--                            <span style="-->
-<!--    font-size: x-large;-->
-<!--    padding-right: 1rem;-->
-<!--    float: inline-start;-->
-<!--    margin-top: 0.3rem;-->
-<!--    position: relative;-->
-<!--">${field.date?string("yyyy-MM-dd")}<em></em></span>-->
-<!--                            <div class="name">${field.title}</div>-->
-<!--                            <div class="content" style="overflow: hidden; height: 4rem;">-->
-<!--                                <div class="container">-->
-<!--                                    <div class="left">-->
-<!--                                        <img src="{@ms:file field.litpic/}" alt="Image">-->
-<!--                                    </div>-->
-<!--                                    <div class="right">-->
-<!--&lt;!&ndash;                                        <div class="title">${field.title}</div>&ndash;&gt;-->
-<!--                                        <div class="description">${field.descrip}</div>-->
-<!--                                    </div>-->
-<!--                                </div>-->
-<!--                                <div class="buttons">-->
-<!--                                    &lt;!&ndash;                                    <a href="#" class="button download">点击下载</a>&ndash;&gt;-->
-<!--                                    <a href="<#if field.flag == 'wailian'><#if field.flag == 'wailian'>${field.outlink}<#else>{ms:global.html/}${field.link}</#if><#else>{ms:global.html/}${field.link}</#if>" class="button view">在线查看</a>-->
-<!--                                </div>-->
-<!--                            </div>-->
-<!--                        </li>-->
-<!--                        {/ms:arclist}-->
-<!--                    </ul>-->
-<!--                </div>-->
-<!--                <div class="pageMore" style="padding-top: 10px;"><a href="/html/web/news/gsdt/jiaqiangjinrongxietong/index.html">查看更多内容</a></div>-->
-<!--            </div>-->
-
-
         </div>
 
-        <!-- 4 -->
+        <!-------------------------    4     ------------------------>
         <div class="tabContent" id="tabContent4">
-
-            <div class="wal research_02 page" style="margin-top: 32px;padding: -0 0 1.6rem;">
+            <div class="wal research_02 page" style="margin-top: 32px;padding: -0 0 1.6rem;margin-bottom: 1rem;">
                 <!--                <div class="pageTitle">业界动态</div>-->
                 <!--                <div class="title">-->
                 <!--                    &lt;!&ndash;        <h2><em>业界动态1666653706550321159</em></h2>&ndash;&gt;-->
@@ -663,60 +544,11 @@
                         {/ms:arclist}
                     </ul>
                 </div>
-
-                <div class="pageMore" style="padding-top: 40px;">
+               <div class="pageMore" style="padding-top: 40px;padding-bottom: 1rem;">
                     <button class="pageButton"><a href="/html/web/news/gsdt/funengchanyefazhan/index.html">查看更多内容</a></button>
                 </div>
-                <!--    <div class="pageMore" style="-->
-                <!--    padding-top: 10px;-->
-                <!--"><a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html">查看更多内容</a></div>-->
             </div>
 
-
-
-            <!-- 内容 1758967316850671617-->
-            <!-- 内容 -->
-<!--            <div class="wal recruit " style="-->
-<!--    padding: -0 0 1.6rem;-->
-<!--">-->
-<!--                <div class="list" style="-->
-<!--    border-top: #000 solid 1px;-->
-<!--">-->
-<!--                    <ul>-->
-
-<!--                        &lt;!&ndash; 内容 1758967316850671617&ndash;&gt;-->
-<!--                        {ms:arclist typeid="1758967316850671617" size=10 }-->
-<!--                        <li>-->
-<!--                            <span style="-->
-<!--    font-size: x-large;-->
-<!--    padding-right: 1rem;-->
-<!--    float: inline-start;-->
-<!--    margin-top: 0.3rem;-->
-<!--    position: relative;-->
-<!--">${field.date?string("yyyy-MM-dd")}<em></em></span>-->
-<!--                            <div class="name">${field.title}</div>-->
-<!--                            <div class="content" style="overflow: hidden; height: 4rem;">-->
-<!--                                <div class="container">-->
-<!--                                    <div class="left">-->
-<!--                                        <img src="{@ms:file field.litpic/}" alt="Image">-->
-<!--                                    </div>-->
-<!--                                    <div class="right">-->
-<!--&lt;!&ndash;                                        <div class="title">${field.title}</div>&ndash;&gt;-->
-<!--                                        <div class="description">${field.descrip}</div>-->
-<!--                                    </div>-->
-<!--                                </div>-->
-<!--                                <div class="buttons">-->
-<!--&lt;!&ndash;                                    <a href="#" class="button download">点击下载</a>&ndash;&gt;-->
-<!--                                    <a href="<#if field.flag == 'wailian'><#if field.flag == 'wailian'>${field.outlink}<#else>{ms:global.html/}${field.link}</#if><#else>{ms:global.html/}${field.link}</#if>" class="button view">在线查看</a>-->
-<!--                                </div>-->
-<!--                            </div>-->
-<!--                        </li>-->
-<!--                        {/ms:arclist}-->
-<!--                    </ul>-->
-<!--                </div>-->
-<!--                <div class="pageMore" style="padding-top: 10px;"><a href="/html/web/news/gsdt/funengchanyefazhan/index.html">查看更多内容</a></div>-->
-<!--            </div>-->
-<!--        </div>-->
     </div>
 </div>
 </div>
@@ -789,9 +621,9 @@
         </ul>
     </div>
 
-    <div class="pageMore" style="padding-top: 40px;">
-        <button class="pageButton"><a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html">查看更多内容</a></button>
-    </div>
+        <div class="pageMore" style="padding-top: 40px;left: 1em;position: relative;">
+            <button class="pageButton"><a href="/html/web/news/xingyedongtai/index.html">查看更多内容</a></button>
+        </div>
 <!--    <div class="pageMore" style="-->
 <!--    padding-top: 10px;-->
 <!--"><a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html">查看更多内容</a></div>-->

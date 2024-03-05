@@ -28,7 +28,7 @@
 	<a href="https://www.mingsoft.net" target="_blank">MS平台</a> 
 	<a href="http://a.cms.demo.mingsoft.net/ms/login.do"  target="_blank">后台演示</a> 
     <a href="http://a.cms.demo.mingsoft.net/"  target="_blank">前台演示</a> 
-	<a href="http://doc.mingsoft.net/mcms/"  target="_blank">在线使用手册</a>
+	<a href="http:////mcms/"  target="_blank">在线使用手册</a>
 	<a href="https://mingsoft.ke.qq.com/?tuin=383187f3#tab=1&category=-1" target="_blank">腾讯课堂在线视频</a><br/>
 	<a href="https://ke.qq.com/course/3026403"  target="_blank">代码生成器视频教程</a><br/>
 	<a href="https://cloud.189.cn/t/I3maM3uURjmm"  target="_blank">Windows一键运行版本\Linux一键运行版本</a>
@@ -177,8 +177,8 @@ docker run -p 3306:3306 -p 8080:8080 --name mcms --privileged=true -e TZ=Asia/Sh
 
 
 # 文档
-* 使用手册 http://doc.mingsoft.net/mcms/
-* 插件手册 http://doc.mingsoft.net/plugs/
+* 使用手册 http:////mcms/
+* 插件手册 http:////plugs/
 
 # 关于版本说明 [更多版本查看](https://www.mingsoft.net/banben.html)
 1. 开源版本永久免费发布源代码，开发者、企业可以终身免费使用，每个月团队会收集开源系统的问题并在每月的28号进行更新；

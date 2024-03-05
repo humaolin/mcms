@@ -1,25 +1,31 @@
 ﻿<!DOCTYPE HTML>
 <html>
 <head>
-    <link rel="stylesheet" type="text/css" href="sites/css/index.css"/>
+
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
     <meta name="renderer" content="webkit">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
     <meta name="robots" content="index, follow"/>
     <title>${field.title}</title>
-    <meta name="keywords" content="${field.keyword}">
-    <meta name="description" content="${field.descrip}">
+
     <meta http-equiv="Cache-Control" content="no-transform"/>
     <meta http-equiv="Cache-Control" content="no-siteapp"/>
     <meta name="applicable-device" content="pc,mobile"/>
     <meta name="format-detection" content="telephone=no"/>
     <meta name="renderer" content="webkit"/>
 
+    <meta name="keywords" content="${field.keyword}">
+    <meta name="description" content="${field.descrip}">
     <link href="/{ms:global.style/}sites/css/font.css" rel="stylesheet" type="text/css"/>
-    <link href="/{ms:global.style/}sites/css/index.css" rel="stylesheet" type="text/css"/>
-    <link href="/{ms:global.style/}sites/css/phone.css" rel="stylesheet" type="text/css"/>
+    <!--    <link href="/{ms:global.style/}sites/css/index.css" rel="stylesheet" type="text/css"/>-->
+    <!--    <link href="/{ms:global.style/}sites/css/phone.css" rel="stylesheet" type="text/css"/>-->
+
+    <!-- 根据设备类型加载不同的样式表 -->
+    <link rel="stylesheet" media="screen" href="/{ms:global.style/}sites/css/index.css" type="text/css">
+    <link rel="stylesheet" media="only screen and (max-width: 800px)" href="/{ms:global.style/}sites/css/phone.css" type="text/css">
+
     <link rel="stylesheet" href="/{ms:global.style/}sites/css/swiper-3.4.2.min.css">
-    <link rel="stylesheet" href="/{ms:global.style/}sites/css/share.min.css">
+
 
 
     <script type="text/javascript" src="/{ms:global.style/}sites/js/jquery-3.3.1.min.js"></script>
@@ -27,11 +33,47 @@
     <script type="text/javascript" src="/{ms:global.style/}sites/js/swiper-3.4.2.jquery.min.js"></script>
     <!-- WeChat JS SDK -->
     <script src="https://res.wx.qq.com/open/js/jweixin-1.6.0.js"></script>
-
+    <link rel="stylesheet" href="/{ms:global.style/}sites/css/share.min.css">
     <script src="/{ms:global.style/}sites/js/qrcode.js"></script>
-    <script src="/{ms:global.style/}sites/js/jquery.share.min.js"></script>
+    <script src="/{ms:global.style/}sites/js/social-share.js"></script>
 
+    <script>
+        $(document).ready(function () {
+            // 添加分享到微信朋友圈功能
+            function shareToWeChatMoment() {
+                var title = $('title').text();
+                var imageUrl = $('img').first().attr('src');
+                wx.onMenuShareTimeline({
+                    title: title,
+                    link: window.location.href,
+                    imgUrl: imageUrl,
+                    success: function () {
+                        // 分享成功后的回调函数
+                        alert('分享成功！');
+                    },
+                    cancel: function () {
+                        // 用户取消分享后执行的回调函数
+                        alert('取消分享！');
+                    }
+                });
+            }
 
+            // 微信配置
+            wx.config({
+                debug: false, // 关闭调试模式
+                appId: '', // 需要替换为实际的AppID
+                timestamp: '', // 需要替换为实际的timestamp
+                nonceStr: '', // 需要替换为实际的nonceStr
+                signature: '', // 需要替换为实际的signature
+                jsApiList: ['onMenuShareTimeline'] // 需要使用的JS接口列表
+            });
+
+            // 注册分享到朋友圈的事件
+            wx.ready(function () {
+                shareToWeChatMoment();
+            });
+        });
+    </script>
 
 </head>
 <body>
@@ -47,7 +89,7 @@
     padding-top: 5em;
 "><div>
         <div style="
-    font-size: .14rem;
+    font-size: 19px;
     color: #595959;
     font-family: &quot;Microsoft YaHei&quot;;
     padding-bottom: 2em;
@@ -76,15 +118,16 @@
 </#if>
 </div>
 </div>
-<div class="name" style="
-    font-size: .5rem;
+<div style="
+    font-size: 32px;
     line-height: .6rem;
-">${field.title}</div>
+" class="name">${field.title}</div>
 <!--<div class="time">来源：${field.typetitle}</div>-->
 <div class="time" style="
-    font-family: 'Candara';
-    padding: .35rem 0 .4rem 0;
-    font-size: .14rem;
+    font-family: 'Noto Serif SC';
+    padding-top: 10px;
+    padding-bottom: 21px;
+    font-size: 19px;
 ">${field.date?string("yyyy-MM-dd")}</div>
 </div>
 <!--        <a href="/column/INDEX">首页</a>-->
@@ -93,19 +136,13 @@
 <!--        <a href="/column/dt">动态</a>-->
 <!--        <b>·</b>-->
 <!--        <a href="/column/gg">公告</a>-->
-
-</div>
-
-<script>
-
-    $('#share-2').share({sites: ['qzone', 'qq', 'weibo','wechat']});
-
-</script>
-<li class="row" style="
-    margin-left: 10.5rem;
-">
+<li class="row">
     <div id="share-2" class="share-component social-share"></div>
 </li>
+</div>
+
+
+
 <div class="wal pageShow">
    <p style="margin-top: 0px;margin-bottom: 8px;padding: 0px;outline: 0px;max-width: 100%;clear: both;min-height: 1em;color: rgba(0, 0, 0, 0.9);font-family: system-ui, -apple-system, BlinkMacSystemFont, &#39;Helvetica Neue&#39;, &#39;PingFang SC&#39;, &#39;Hiragino Sans GB&#39;, &#39;Microsoft YaHei UI&#39;, &#39;Microsoft YaHei&#39;, Arial, sans-serif;font-size: 17px;letter-spacing: 0.544px;text-align: justify;text-wrap: wrap;background-color: rgb(255, 255, 255);box-sizing: border-box !important;overflow-wrap: break-word !important">
        ${field.content}
@@ -115,43 +152,75 @@
 
 
 
-<div class="pageNum pageNum-2">
+<!--<div class="pageNum pageNum-2">-->
 
-    <!--分页begin-->
+<!--    &lt;!&ndash;分页begin&ndash;&gt;-->
+<!--    <div class="pages">-->
+<!--        <div class="pagination">-->
+
+<!--&lt;!&ndash;            <strong >上一篇：<a class="page-item" href="<#if pre.link !=''>{ms:global.html/}${pre.link}<#else>javascript:;</#if>" style="&ndash;&gt;-->
+<!--&lt;!&ndash;    width: auto;">${pre.title}</a></strong>&ndash;&gt;-->
+<!--            <strong ><a class="page-item" href="<#if pre.link !=''>{ms:global.html/}${pre.link}<#else>javascript:;</#if>" style="-->
+<!--    width: auto;-->
+<!--    left: 0rem;-->
+<!--    display: flex;-->
+<!--    position: absolute;-->
+<!--    ">上一篇</a></strong>-->
+<!--&lt;!&ndash;            <strong >下一篇：<a class="page-item" href="<#if next.link !=''>{ms:global.html/}${next.link}<#else>javascript:;</#if>" style="&ndash;&gt;-->
+<!--&lt;!&ndash;    width: auto;">${next.title}</a></strong>&ndash;&gt;-->
+<!--            <strong ><a class="page-item" href="<#if next.link !=''>{ms:global.html/}${next.link}<#else>javascript:;</#if>" style="-->
+<!--    width: auto;-->
+<!--    display: flex;-->
+<!--    right: 0;-->
+<!--    position: absolute;-->
+<!--    ">下一篇</a></strong>-->
+
+
+<!--        </div>-->
+
+<!--    </div>-->
+
+<!--    &lt;!&ndash;<script>&ndash;&gt;-->
+<!--    &lt;!&ndash;var re = /^\d+$/;&ndash;&gt;-->
+<!--    &lt;!&ndash;function jump(){&ndash;&gt;-->
+<!--    &lt;!&ndash;	if(!re.test(document.getElementById('go2').value)){&ndash;&gt;-->
+<!--    &lt;!&ndash;		return false;&ndash;&gt;-->
+<!--    &lt;!&ndash;	}&ndash;&gt;-->
+<!--    &lt;!&ndash;	if(document.getElementById('go2').value<=0 ||document.getElementById('go2').value>35){&ndash;&gt;-->
+<!--    &lt;!&ndash;		return false;&ndash;&gt;-->
+<!--    &lt;!&ndash;	}&ndash;&gt;-->
+<!--    &lt;!&ndash;	window.location.href='/column/xw/'+document.getElementById('go2').value;&ndash;&gt;-->
+<!--    &lt;!&ndash;}&ndash;&gt;-->
+
+<!--    &lt;!&ndash;</script>&ndash;&gt;-->
+
+
+
+<!--</div>-->
+
+
+<div class="pageNum pageNum-2">
+    <!-- 分页begin -->
     <div class="pages">
         <div class="pagination">
-
-<!--            <strong >上一篇：<a class="page-item" href="<#if pre.link !=''>{ms:global.html/}${pre.link}<#else>javascript:;</#if>" style="-->
-<!--    width: auto;">${pre.title}</a></strong>-->
-            <strong ><a class="page-item" href="<#if pre.link !=''>{ms:global.html/}${pre.link}<#else>javascript:;</#if>" style="
-    width: auto;">上一篇</a></strong>
-<!--            <strong >下一篇：<a class="page-item" href="<#if next.link !=''>{ms:global.html/}${next.link}<#else>javascript:;</#if>" style="-->
-<!--    width: auto;">${next.title}</a></strong>-->
-            <strong ><a class="page-item" href="<#if next.link !=''>{ms:global.html/}${next.link}<#else>javascript:;</#if>" style="
-    width: auto;">下一篇</a></strong>
-
-
+            <strong>
+                <#if pre.link != ''>
+                <a class="page-item" href="{ms:global.html/}${pre.link}" style="width: auto; left: 0rem; display: flex; position: absolute;">上一篇</a>
+                <#else>
+                <span class="page-item" style="width: auto; left: 0rem; display: flex; position: absolute;">没有上一篇文章</span>
+            </#if>
+            </strong>
+            <strong>
+                <#if next.link != ''>
+                <a class="page-item" href="{ms:global.html/}${next.link}" style="width: auto; display: flex; right: 0; position: absolute;">下一篇</a>
+                <#else>
+                <span class="page-item" style="width: auto; display: flex; right: 0; position: absolute;">没有下一篇文章</span>
+            </#if>
+            </strong>
         </div>
-
     </div>
-
-    <!--<script>-->
-    <!--var re = /^\d+$/;-->
-    <!--function jump(){-->
-    <!--	if(!re.test(document.getElementById('go2').value)){-->
-    <!--		return false;-->
-    <!--	}-->
-    <!--	if(document.getElementById('go2').value<=0 ||document.getElementById('go2').value>35){-->
-    <!--		return false;-->
-    <!--	}-->
-    <!--	window.location.href='/column/xw/'+document.getElementById('go2').value;-->
-    <!--}-->
-
-    <!--</script>-->
-
-
-
 </div>
+
 
 
 <!--底部信息-->

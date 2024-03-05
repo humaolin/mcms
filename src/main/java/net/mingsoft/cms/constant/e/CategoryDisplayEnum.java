@@ -26,9 +26,7 @@ package net.mingsoft.cms.constant.e;
 import net.mingsoft.base.constant.e.BaseEnum;
 
 /**
- * @Author: 铭飞团队
  * @Description: 栏目是否显示枚举类
- * @Date: Create in 2023/03/24 14:18
  */
 public enum CategoryDisplayEnum implements BaseEnum {
 

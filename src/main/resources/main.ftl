@@ -1768,42 +1768,42 @@
 <div id="app" v-cloak>
     <div class="ms-console">
         <div class="ms-console-left">
-            <div class="ms-panel">
-                <div class="ms-panel-title">
-                    <i class="iconfont icon-zidingyimoxing"></i>
-                    <span class="ms-panel-txt">
-                            常用功能
-                    </span>
-                </div>
-                <div class="ms-panel-body">
-                    <div v-if="markList.length==0" class="menu-item-empty">
-                        <el-empty>
-                            <div slot="description">
-                                展开顶部<b style="color: #E6A23C">功能大全</b>，点击菜单右侧<b style="color: #E6A23C">五角星</b>设置为常用功能
-                            </div>
-                        </el-empty>
-                    </div>
-                    <div v-else class="menu-item"
-                         v-for="item in markList" >
-                        <div class="menu-link" @click="window.parent.indexVue.openParentMenuInId(item.id)">
-                            <i :class="['menu-icon','iconfont',item.icon]"></i>
-                            <span class="menu-text">
-                                    {{item.title}}
-                            </span>
-                        </div>
-                    </div>
+<#--            <div class="ms-panel">-->
+<#--                <div class="ms-panel-title">-->
+<#--                    <i class="iconfont icon-zidingyimoxing"></i>-->
+<#--                    <span class="ms-panel-txt">-->
+<#--                            常用功能-->
+<#--                    </span>-->
+<#--                </div>-->
+<#--                <div class="ms-panel-body">-->
+<#--                    <div v-if="markList.length==0" class="menu-item-empty">-->
+<#--                        <el-empty>-->
+<#--                            <div slot="description">-->
+<#--                                展开顶部<b style="color: #E6A23C">功能大全</b>，点击菜单右侧<b style="color: #E6A23C">五角星</b>设置为常用功能-->
+<#--                            </div>-->
+<#--                        </el-empty>-->
+<#--                    </div>-->
+<#--                    <div v-else class="menu-item"-->
+<#--                         v-for="item in markList" >-->
+<#--                        <div class="menu-link" @click="window.parent.indexVue.openParentMenuInId(item.id)">-->
+<#--                            <i :class="['menu-icon','iconfont',item.icon]"></i>-->
+<#--                            <span class="menu-text">-->
+<#--                                    {{item.title}}-->
+<#--                            </span>-->
+<#--                        </div>-->
+<#--                    </div>-->
 
-                </div>
-            </div>
+<#--                </div>-->
+<#--            </div>-->
             <div class="ms-panel">
                 <div class="ms-panel-title">
                     <i class="iconfont icon-logo"></i>
                     <span class="ms-panel-txt">
-                            帮助手册
+                            可选其他服务
                         </span>
                 </div>
                 <div class="ms-panel-body">
-                    <div class="text-link" v-for="item in mainJson.helps">
+                    <div class="text-link" v-for="item in mainJson.zengzhifuwu">
 
                         <a :href="item.link" target="_blank" class="text-links-text">
                             <i class="iconfont icon-wenjian text-links-icon"></i> {{item.text}}
@@ -1813,25 +1813,25 @@
 
 
             </div>
-            <div class="ms-panel">
-                <div class="ms-panel-title">
-                    <i class="iconfont icon-daima"></i>
-                    <span class="ms-panel-txt">
-                            额外增值功能
-                        </span>
-                </div>
-                <div class="ms-panel-body space-around">
-                    <a :href="item.link" target="_blank" class="img-link" v-for="item in mainJson.ms">
-                        <img :title="item.text" :alt="item.text" :src="item.pic"/>
-                        <span class="img-links-text">
-                                {{item.text}}
-                            </span>
-                        <span class="img-links-text-sm">
-                                {{item.desc}}
-                            </span>
-                    </a>
-                </div>
-            </div>
+<#--            <div class="ms-panel">-->
+<#--                <div class="ms-panel-title">-->
+<#--                    <i class="iconfont icon-daima"></i>-->
+<#--                    <span class="ms-panel-txt">-->
+<#--                            额外增值功能-->
+<#--                        </span>-->
+<#--                </div>-->
+<#--                <div class="ms-panel-body space-around">-->
+<#--                    <a :href="item.link" target="_blank" class="img-link" v-for="item in mainJson.ms">-->
+<#--                        <img :title="item.text" :alt="item.text" :src="item.pic"/>-->
+<#--                        <span class="img-links-text">-->
+<#--                                {{item.text}}-->
+<#--                            </span>-->
+<#--                        <span class="img-links-text-sm">-->
+<#--                                {{item.desc}}-->
+<#--                            </span>-->
+<#--                    </a>-->
+<#--                </div>-->
+<#--            </div>-->
 <#--            <div class="ms-panel">-->
 <#--                <div class="ms-panel-title">-->
 <#--                    <i class="iconfont icon-chajian"></i>-->
@@ -1847,34 +1847,46 @@
 <#--            </div>-->
         </div>
         <div class="ms-console-right">
+<#--            <div class="news-list">-->
+<#--                <div class="news-list-title">-->
+<#--                    <img title="" alt="" src="/static/images/icon-voice.png"/>-->
+<#--                    <span>-->
+<#--                            公告-->
+<#--                        </span>-->
+<#--                </div>-->
+<#--                <div class="news-list-body">-->
+<#--                    <ul style="margin: 0">-->
+<#--                       <li  v-for="(item,index) in contentList" :key="index">-->
+<#--                           <a v-if="item.contentOutLink==''" target="_blank" :href="'/'+item.id+'.html'" class="news-list-a" >{{item.contentTitle}}</a>-->
+<#--                           <a v-else target="_blank" :href="item.contentOutLink" class="news-list-a" >{{item.contentTitle}}</a>-->
+<#--                       </li>-->
+<#--                    </ul>-->
+<#--                </div>-->
+<#--            </div>-->
+
             <div class="news-list">
-                <div class="news-list-title">
-                    <img title="" alt="" src="/static/images/icon-voice.png"/>
-                    <span>
-                            公告
-                        </span>
+                <div class="ms-panel">
+
+                    <span>欢迎使用本后台</span>
+
                 </div>
-                <div class="news-list-body">
-                    <ul style="margin: 0">
-                       <li  v-for="(item,index) in contentList" :key="index">
-                           <a v-if="item.contentOutLink==''" target="_blank" :href="'/'+item.id+'.html'" class="news-list-a" >{{item.contentTitle}}</a>
-                           <a v-else target="_blank" :href="item.contentOutLink" class="news-list-a" >{{item.contentTitle}}</a>
-                       </li>
-                    </ul>
-                </div>
+
             </div>
+
             <div class="ms-service">
                 <div class="ms-panel">
                     <div class="ms-panel-title">
                         <i class="iconfont icon-QQ4"></i>
                         <span class="ms-panel-txt">
-                                QQ
+                                QQ/微信
                             </span>
                     </div>
                     <div class="ms-panel-body">
                         <div class="qq-item" v-for="item in mainJson.QQGroups">
                             <img :title="item.text" :alt="item.text" src="/static/images/icon-qq.png"
                                  class="qq-icon"/>
+
+
                             <div class="qq-text">
                                 <span class="qq-text-name">
                                     {{item.text}}

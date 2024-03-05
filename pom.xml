@@ -166,10 +166,10 @@
                     <encoding>${project.build.sourceEncoding}</encoding>
                     <showDeprecation>true</showDeprecation>
                     <showWarnings>true</showWarnings>
-                    <compilerArguments>
-                        <verbose/>
-                        <bootclasspath>${java.home}/lib/rt.jar${path.separator}${java.home}/lib/jce.jar</bootclasspath>
-                    </compilerArguments>
+<!--                    <compilerArguments>-->
+<!--                        <verbose/>-->
+<!--                        <bootclasspath>${java.home}/lib/rt.jar${path.separator}${java.home}/lib/jce.jar</bootclasspath>-->
+<!--                    </compilerArguments>-->
                 </configuration>
                 <dependencies>
                     <dependency>
@@ -181,7 +181,7 @@
             </plugin>
 
             <!-- 结合(resources》resource》excludes的配置使用 -->
-            <!-- 打包出的结构 http://doc.mingsoft.net/server/huan-jing-pei-zhi/jarbu-shu.html#%E7%9B%AE%E5%BD%95%E7%BB%93%E6%9E%84-->
+            <!-- 打包出的结构 http:////server/huan-jing-pei-zhi/jarbu-shu.html#%E7%9B%AE%E5%BD%95%E7%BB%93%E6%9E%84-->
             <!-- 打包war包时，注释掉此插件-->
             <plugin>
                 <artifactId>maven-assembly-plugin</artifactId>

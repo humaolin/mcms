@@ -49,11 +49,11 @@ ms:
     back-up: /upload_back
     multipart:
       #最大上传文件大小 单位：KB
-      max-file-size: 102400
+      max-file-size: 512000
       #文件暂存临时目录
       upload-temp-dir: temp
       #临时文件大小
-      max-in-memory-size: 10240
+      max-in-memory-size: 20204
       #总上传最大大小 单位：KB -1禁用
       max-request-size: -1
 

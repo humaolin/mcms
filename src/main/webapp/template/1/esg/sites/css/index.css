@@ -11,10 +11,7 @@
     text-overflow: ellipsis;
 }
 
-.flex, .head dl.btn, .head dl.btn a, .footFollow ul, .indexFlash .dots, .indexPart2 .dots, .pageNum div, .pageBanner2 .wal, .pageBanner2 .list, .news_01 .arrow, .teaching_01 .title, .teaching_01 .title2, .teaching_01 .list li, .links .title, .research_02 .title, .character .tab ul, .characterShow .title, .recruit .title {
-    display: flex;
-    display: -webkit-flex;
-}
+
 
 .flexColumn, .character .tab li {
     display: flex;
@@ -28,10 +25,7 @@
     -webkit-align-items: center;
 }
 
-.justifyCenter, .footFollow ul, .indexFlash .dots, .indexPart2 .dots, .pageNum div {
-    justify-content: center;
-    -webkit-justify-content: center;
-}
+
 
 .flexAround {
     justify-content: space-around;
@@ -573,6 +567,26 @@ a.follow_img {
     float: right;
 }
 
+
+.indexFlash li .layer h2 {
+    background: #015F6A;
+    color: #fff;
+    text-align: center;
+    font-size: .24rem;
+    line-height: .4rem;
+    letter-spacing: 3px;
+    padding: .2rem .1rem;
+    text-orientation: upright;
+    writing-mode: tb;
+    margin-top: -0.8em;
+}
+
+.characterShow_01 .wal {
+
+    text-align: center;
+}
+
+
 .indexFlash li .layer .content {
     font-size: .16rem;
     line-height: .26rem;
@@ -590,14 +604,18 @@ a.follow_img {
     line-height: .56rem;
     margin: 0 .15rem;
     max-height: 5.8rem;
+    padding: 15px;
 }
 
-/*.indexFlash li .layer .msg div {*/
-/*    display: flow;*/
-/*    background-color: #fff;*/
-/*    padding: 0 .1rem;*/
-/*    text-orientation: upright;*/
-/*}*/
+.indexFlash li .layer .msg div {
+    display: flow;
+    background-color: #fff;
+    padding: 0 .1rem;
+    text-orientation: upright;
+    writing-mode: vertical-lr;
+    padding: 16px;
+    margin-top: -1em;
+}
 
 
 
@@ -642,17 +660,13 @@ a.follow_img {
         margin-right: -7rem;
     }
 }
-
-@media screen and (min-width: 800px) {
-    .indexFlash li .layer .content, .indexFlash li .layer .msg, .indexFlash li .layer h2 {
-        writing-mode: vertical-rl;
-        -webkit-writing-mode: vertical-rl;
-        -moz-writing-mode: vertical-rl;
-        writing-mode: tb-rl;
-        -webkit-writing-mode: tb-rl;
-        -moz-writing-mode: tb-rl;
-    }
+.character .list .info a {
+    font-size: .12rem;
+    color: #878787;
+    text-decoration: auto;
 }
+
+
 
 .indexTitle {
     position: absolute;
@@ -967,6 +981,15 @@ a.follow_img {
     width: 100%;
     height: 100%;
 }
+.flex, .head dl.btn, .head dl.btn a, .footFollow ul, .indexFlash .dots, .indexPart2 .dots,.indexPart3 .dots, .pageNum div, .pageBanner2 .wal, .pageBanner2 .list, .news_01 .arrow, .teaching_01 .title, .teaching_01 .title2, .teaching_01 .list li, .links .title, .research_02 .title, .character .tab ul, .characterShow .title, .recruit .title {
+    display: flex;
+    display: -webkit-flex;
+}
+.justifyCenter, .footFollow ul, .indexFlash .dots, .indexPart2 .dots, .pageNum div {
+    justify-content: center;
+    -webkit-justify-content: center;
+}
+
 
 .indexPart2 .dots {
     padding-bottom: 1.4rem;
@@ -992,7 +1015,7 @@ a.follow_img {
 /*    min-height: 8rem;*/
 /*}*/
 .indexPart3 {
-
+    top: 0rem;
     padding-top: 0.85rem;
     position: relative;
 }
@@ -1053,12 +1076,10 @@ a.follow_img {
 }
 
 .indexPart3 a.arrow.prev {
-    left: -.4rem;
     background-image: url("../../upload_files/image/prev95.png");
 }
 
 .indexPart3 a.arrow.next {
-    right: -.95rem;
     background-image: url("../../upload_files/image/next95.png");
 }
 
@@ -1133,6 +1154,13 @@ a.follow_img {
     height: 100%;
 }
 
+
+.justifyCenter, .footFollow ul, .indexFlash .dots, .indexPart3 .dots, .pageNum div {
+    justify-content: center;
+    -webkit-justify-content: center;
+}
+
+
 .indexPart3 .dots {
     padding-bottom: 1.4rem;
 }
@@ -1172,8 +1200,8 @@ a.follow_img {
 /*理论体系样式*/
 .indexPart8 {
     /*background: url(/static/images/bg-8.png) center / 100% auto no-repeat;*/
-    padding-top: 0.85rem;
-    margin-top: 1rem;
+    padding-top: 19em;
+    margin-top: -4em;
 }
 
 .indexPart8 .wal {
@@ -2126,10 +2154,10 @@ news_01.page {
 
 .about_01 .content2 {
     position: relative;
-    padding: 1.15rem 1.6rem;
-    font-size: .17rem;
-    line-height: .32rem;
     text-align: justify;
+    font-size: .32rem;
+    line-height: .6rem;
+    padding: .7rem 0 2rem 0;
 }
 
 
@@ -2325,6 +2353,8 @@ news_01.page {
 }
 
 .teaching_01 {
+    top: 0rem;
+    margin-top: 0rem;
     position: relative;
     min-height: 5rem;
     padding: .9rem 0 0 1.6rem;
@@ -2572,9 +2602,11 @@ news_01.page {
 }
 
 .links .list, .research_02 .list {
-    margin-top: 16.28em;
+    margin-top: 7.28em;
     border-top: #000 solid 1px;
     margin-left: 0rem;
+    position: relative;
+    top: 1rem;
 }
 
 .links .list li, .research_02 .list li {
@@ -2622,243 +2654,6 @@ news_01.page {
     padding-top: .55rem;
 }
 
-.character {
-    min-height: 5rem;
-    position: relative;
-    padding-left: 1.6rem;
-}
-
-.character .tab {
-    border-bottom: #000 solid 1px;
-}
-
-.character .tab li {
-    position: relative;
-    height: 1.1rem;
-    font-style: italic;
-    color: #8a8a8a;
-    font-size: .14rem;
-    justify-content: flex-end;
-    -webkit-justify-content: flex-end;
-    margin-right: 1.15rem;
-}
-
-.character .tab li h2 {
-    font-weight: 400;
-    font-size: .24rem;
-    padding-bottom: .33rem;
-    position: relative;
-}
-
-.character .tab li h2 em {
-    display: inline-block;
-    position: relative;
-    padding-bottom: .02rem;
-}
-
-.character .tab li.on {
-    color: #000;
-    font-style: normal;
-}
-
-.character .tab li.on h2 {
-    font-size: .3rem;
-}
-
-.character .tab li.on h2:before {
-    content: "";
-    display: block;
-    position: absolute;
-    left: 0;
-    bottom: .33rem;
-    width: 100%;
-    height: .08rem;
-    background: #f2f1fb;
-}
-
-.character .tab li.on h2:after {
-    content: "";
-    display: block;
-    position: absolute;
-    left: 50%;
-    bottom: -.1rem;
-    width: 1px;
-    height: .3rem;
-    background: #000;
-}
-
-.character .list {
-    padding-top: .5rem;
-    padding-bottom: .5rem;
-}
-
-.character .list ul {
-    margin-right: -.3rem;
-    margin-bottom: .5rem;
-}
-
-.character .list ul:last-child {
-    margin-bottom: 0;
-}
-
-.character .list li {
-    width: 25%;
-    min-height: 1.76rem;
-    padding: 0 .3rem .3rem 1.32rem;
-    position: relative;
-}
-
-.character .list .img {
-    position: absolute;
-    z-index: 10;
-    left: 0;
-    right: auto;
-    top: 0;
-    bottom: auto;
-    width: 1rem;
-}
-
-.character .list .img:before {
-    content: "";
-    display: block;
-    position: absolute;
-    left: .1rem;
-    top: .1rem;
-    /*background: #f2f1fb;*/
-    width: 100%;
-    height: 100%;
-}
-
-.character .list .img a {
-    display: block;
-    position: relative;
-}
-
-.character .list .name a {
-    display: block;
-    color: #878787;
-    font-size: .14rem;
-    line-height: .28rem;
-    padding: .1rem 0;
-}
-
-.character .list .name a div {
-    font-size: .24rem;
-    color: #000;
-}
-
-.character .list .info a {
-    font-size: .12rem;
-    color: #878787;
-    text-decoration: underline;
-}
-
-.characterShow_01 {
-    background: url("../../upload_files/image/charactershow_01.jpg") center no-repeat;
-    background-size: cover;
-}
-
-.characterShow_01 .wal {
-    min-height: 3.5rem;
-    position: relative;
-    max-width: 10rem;
-    padding: 1rem 0 0 3.15rem;
-}
-
-.characterShow_01 .wal:before {
-    content: "";
-    display: block;
-    position: absolute;
-    right: 0;
-    bottom: -.22rem;
-    height: .44rem;
-    width: 1px;
-    background: #000;
-}
-
-.characterShow_01 .img {
-    width: 2.5rem;
-    position: absolute;
-    z-index: 10;
-    left: 0;
-    right: auto;
-    top: 0.9rem;
-    bottom: auto;
-}
-
-.characterShow_01 .img img {
-    position: relative;
-}
-
-.characterShow_01 .img:before {
-    content: "";
-    display: block;
-    position: absolute;
-    top: -.2rem;
-    right: -.2rem;
-    width: 100%;
-    height: 100%;
-    /*background: #fff;*/
-}
-
-.characterShow_01 .info, .characterShow_01 .msg {
-    font-family: "Microsoft YaHei";
-    font-size: .14rem;
-    color: #646464;
-}
-
-.characterShow_01 .info a, .characterShow_01 .msg a {
-    color: #646464;
-}
-
-.characterShow_01 .info b {
-    padding: 0 .1rem;
-}
-
-.characterShow_01 .name {
-    font-size: .5rem;
-    padding-bottom: .2rem;
-    color: #000;
-}
-
-.characterShow_01 .msg {
-    line-height: .28rem;
-}
-
-.characterShow {
-    padding: 1.3rem 0;
-    max-width: 10rem;
-}
-
-.characterShow .title {
-    height: .65rem;
-}
-
-.characterShow .title h2 {
-    padding-right: .32rem;
-    font-size: .16rem;
-    font-weight: 400;
-    color: #666;
-    flex-shrink: 0;
-    -webkit-flex-shrink: 0;
-}
-
-.characterShow .title:after {
-    content: "";
-    display: block;
-    position: absolute;
-    position: relative;
-    width: 100%;
-    height: 1px;
-    background: #c2c2c2;
-}
-
-.characterShow .content {
-    font-size: .18rem;
-    line-height: .32rem;
-    color: #000;
-    padding-bottom: .2rem;
-}
 
 .xishuo_01 {
     background: url("../../upload_files/image/img1375.jpg") right bottom no-repeat;
@@ -2961,10 +2756,11 @@ news_01.page {
     font-size: .24rem;
 }
 
+/*文章*/
 .pageShow {
     max-width: 10rem;
-    padding: 1.2rem 0;
-    font-size: .18rem;
+    padding: 0.2rem 0;
+    font-size: 19px;
     line-height: .3rem;
     text-align: justify;
 }
@@ -3052,7 +2848,7 @@ news_01.page {
     top: 100%;
     width: 100%;
     height: 0;
-    background: #f0fbef;
+    background: #E7E7E7;
     opacity: 0;
 }
 
@@ -3071,7 +2867,7 @@ news_01.page {
 
 .recruit .list li.on .name {
     font-size: .22rem;
-    background: #f0fbef;
+    background: #E7E7E7;
     padding: 0 .4rem;
 }
 
@@ -3095,11 +2891,11 @@ news_01.page {
 }
 
 .recruit-2 .list li .name:after {
-    background: #eef1f7;
+    background: #E7E7E7;
 }
 
 .recruit-2 .list li.on .name {
-    background: #eef1f7;
+    background: #E7E7E7;
 }
 
 /*# sourceMappingURL=index.css.map */
@@ -3280,50 +3076,6 @@ a.arrow.next.swiper-button-disabled {
     margin-top: 150px;
 }
 
-/*轮播*/
-.dots.swiper-pagination-clickable.swiper-pagination-bullets {
-    position: relative;
-    margin-left: -1em;
-    display: flex;
-    top: -9em;
-    padding-bottom: 1.4rem;
-}
-
-.indexFlash li .layer h2 {
-    background: #015F6A;
-    color: #fff;
-    text-align: center;
-    font-size: .24rem;
-    line-height: .4rem;
-    letter-spacing: 3px;
-    padding: .2rem .1rem;
-    text-orientation: upright;
-}
-
-.horizontal-text {
-
-    display: flow;
-    background-color: #fff;
-    padding: 0 .1rem;
-    text-orientation: upright;
-    writing-mode: vertical-lr;
-    padding: 17px;
-}
-
-
-/*.horizontal-text {*/
-/*    display: flow;*/
-/*    background-color: #fff;*/
-/*    padding: 0 .1rem;*/
-/*    text-orientation: upright;*/
-/*}*/
-
-.dots.swiper-pagination-clickable.swiper-pagination-bullets {
-    top: 1rem;
-    padding-top: 0.4rem;
-    padding-bottom: 1.4rem;
-}
-
 .swiper-btn {
     margin-top: -21em;
     padding-bottom: 100px;
@@ -3343,18 +3095,7 @@ a.arrow.next.swiper-button-disabled {
 .yanjiubaogao_box {
 }
 
-li.chubankanwu_tags {
-    width: 593.667px;
-    margin-right: 5px;
-    idth: 30em;
-    margin-right: -119em;
-    -webkit-flex-shrink: 0;
-    -ms-flex: 0 0 auto;
-    flex-shrink: 0;
-    width: 100%;
-    height: 100%;
-    position: relative;
-}
+
 
 img.yanjiubaogao_img {
     height: 10px;
@@ -3389,7 +3130,6 @@ img.yanjiubaogao_img {
     left: -11em;
 }
 
-
 .biaoti3 {
     display: block;
     font-size: 1.55em;
@@ -3397,8 +3137,8 @@ img.yanjiubaogao_img {
     height: 1.6rem;
     left: 0.5em;
     position: relative;
+    margin-top: 3em;
 }
-
 
 @media only screen and (max-width: 768px) {
     .logo_esg .img {
@@ -3427,19 +3167,7 @@ img.yanjiubaogao_img {
         top: 4.3rem;
         background-image: url(../../upload_files/image/prev95.png);
     }
-    .liluntixi_img {
-        position: relative;
-        z-index: 11;
-        width: 5rem;
-        max-height: 4rem;
-        object-fit: fill;
-        aspect-ratio: 9 / 16;
-        max-width: 100%;
-        height: auto;
-        display: block;
-        margin-left: 5em;
-        margin-right: auto;
-    }
+
 
     .indexPart8 .list-wrapper li .box {
         position: absolute;
@@ -3482,6 +3210,9 @@ img.yanjiubaogao_img {
     }
 
 }
+
+
+
 .chubankanwu_img {
     height: 4rem;
 }
@@ -3516,10 +3247,12 @@ img.yanjiubaogao_img {
 }
 
 .lianxifangshi {
-    margin-left: 7rem;
-    margin-top: -1rem;
-    size: auto;
-    font-size: large;
+    float: right;
+    left: -9em;
+    position: relative;
+    width: 23em;
+    top: -5em;
+    font-size: 19px;
 }
 
 .avator_img {
@@ -3537,35 +3270,13 @@ img.yanjiubaogao_img {
     margin-bottom: -7em;
 }
 
-.liluntixi_img {
-    position: relative;
-    z-index: 11;
-    width: 5rem;
-    max-height: 4rem;
-    object-fit: fill;
-    aspect-ratio: 9 / 16;
-    max-width: 100%;
-    height: auto;
-    display: block;
-    margin-left: 5em;
-    margin-right: auto;
-}
+
 
 .left {
     height: 17.5em;
 }
 
 
-.xinwendongtai_imgs {
-    width: 100%;
-    height: auto;
-    display: block;
-    object-fit: cover;
-    aspect-ratio: 16 / 9;
-    vertical-align: middle;
-    max-width: 100%;
-    border: 0;
-}
 
 .yz_image_1 {
     width: 325px;
@@ -3576,3 +3287,75 @@ img.yanjiubaogao_img {
 
 
 
+
+.foot_info {
+    overflow: overlay;
+    position: absolute;
+    overflow-wrap: break-word;
+    color: #fff;
+    font-family: math;
+    text-align: left;
+    white-space: nowrap;
+    line-height: 30px;
+    font-size: 19px;
+    left: 0em;
+}
+.lianxiwomen_m_text {
+    margin-top: -1em;
+    top: 1em;
+    position: relative;
+}
+p.lianxiwomen_s_text {
+    position: relative;
+    font-size: 0.12rem;
+    top: -5px;
+    overflow: hidden;
+}
+
+li.swiper-slide.swiper-slide-active {
+    width: 1063px;
+}
+
+.yzzc {
+    background-image: url(/template/1/esg//sites/image/yzzc_bk.png);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    width: 100vw;
+    height: 40vw;
+}
+
+.user_content {
+    font-size: 19px;
+    line-height: 1.5;
+    padding-bottom: .4rem;
+    margin-top: -25em;
+    position: relative;
+    padding-top: 0px;
+}
+
+.img.touxiang {
+    position: relative;
+    margin-top: -7em;
+    width: 19%;
+    height: 12%;
+    display: inline-block;
+    left: 0%;
+    margin-bottom: 0rem;
+    aspect-ratio: 9 / 9;
+    vertical-align: middle;
+    padding: 22px;
+}
+
+.page-item {
+    margin-right: 10px;
+    font-size: .2rem;
+    height: .36rem;
+    line-height: .36rem;
+    width: .36rem;
+    text-align: center;
+    margin: 0 .05rem;
+    -moz-border-radius: 0.06rem;
+    -webkit-border-radius: 0.06rem;
+    border-radius: 0.06rem;
+}

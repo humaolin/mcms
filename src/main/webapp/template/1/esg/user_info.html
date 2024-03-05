@@ -7,14 +7,22 @@
     <meta name="viewport" content="width=device-width,user-scalable=no, initial-scale=1">
     <meta name="format-detection" content="telephone=no"/>
     <meta name="renderer" content="webkit"/>
-    <title>北京ESG研究院官网-人物详情</title>
-    <meta name="keywords" content="人物详情">
+    <title>北京ESG研究院官网-${field.title}个人介绍</title>
+    <meta name="keywords" content="${field.title}个人介绍">
     <meta NAME="description"
-          content="人物详情">
+          content="${field.title}个人介绍">
 
+    <meta name="keywords" content="${field.keyword}">
+    <meta name="description" content="${field.descrip}">
     <link href="/{ms:global.style/}sites/css/font.css" rel="stylesheet" type="text/css"/>
-    <link href="/{ms:global.style/}sites/css/index.css" rel="stylesheet" type="text/css"/>
-    <link href="/{ms:global.style/}sites/css/phone.css" rel="stylesheet" type="text/css"/>
+<!--    <link href="/{ms:global.style/}sites/css/index.css" rel="stylesheet" type="text/css"/>-->
+<!--    <link href="/{ms:global.style/}sites/css/phone.css" rel="stylesheet" type="text/css"/>-->
+
+    <!-- 根据设备类型加载不同的样式表 -->
+    <link rel="stylesheet" media="screen" href="/{ms:global.style/}sites/css/index.css" type="text/css">
+    <link rel="stylesheet" media="only screen and (max-width: 800px)" href="/{ms:global.style/}sites/css/phone.css" type="text/css">
+
+
     <link rel="stylesheet" href="/{ms:global.style/}sites/css/swiper-3.4.2.min.css">
     <script type="text/javascript" src="/{ms:global.style/}sites/js/jquery-3.3.1.min.js"></script>
     <script type="text/javascript" src="/{ms:global.style/}sites/js/js.js"></script>
@@ -23,16 +31,75 @@
 <style>
     /* 默认样式 */
 
+    .name {
+        text-align: center;
+        line-height: 1.5;
+        font-size: 32px;
+    }
+
+    a.zhiwei {
+        text-align: center;
+        line-height: 1.5;
+        font-size: 25px;
+    }
+
+    .youjian {
+        text-align: center;
+        line-height: 1.5;
+        font-size: 20px;
+    }
+
+    .wal.characterShow {
+        margin-top: 5rem;
+    }
+
+    .touxiang {
+        position: relative;
+        margin-top: 0em;
+        display: inline-block;
+        left: 0%;
+        margin-bottom: 0rem;
+        vertical-align: middle;
+        padding: 22px;
+        width: 20%;
+        height: auto;
+    }
+
+    /*-----------------------------------*/
+
+
+    .characterShow_01 {
+         background-image: url(upload_files/image/img423.jpg);
+     }
 
     /* 在小屏幕上的样式 */
-    @media only screen and (max-width: 600px) {
+    @media only screen and (max-width: 800px) {
         img {
-            /* 修改样式以适应小屏幕 */
-            position: static;
+            position: relative;
             margin-top: 1em;
-            width: 100%; /* 宽度铺满屏幕 */
-            margin-left: 0; /* 不设左边距 */
+            width: 100%;
+            height: 100%;
+            margin-left: 0;
         }
+        .touxiang {
+            width: 50%;
+            position: relative;
+            margin-top: 0em;
+            display: inline-block;
+            left: 0%;
+            margin-bottom: 0rem;
+            aspect-ratio: 9 / 9;
+            vertical-align: middle;
+            padding: 22px;
+        }
+        .characterShow_01 {
+            background: url(upload_files/image/charactershow_01.jpg) center no-repeat;
+            background-size: cover;
+        }
+        .touxiang {
+            margin-top: 3rem;
+        }
+
     }
 </style>
 <body>
@@ -41,23 +108,38 @@
 
 
 <!--<div class="o_big">-->
-<!--    <img src="{@ms:file field.typelitpic/}" alt=""/>-->
-<!--    <h1>${field.typedescrip}</h1>-->
+<!--    {ms:channel typeid=1329316146811314177 type='self'}-->
+
+<!--    <div class="background" style="margin-top: 12em;height: 71em;background-image: url({@ms:file field.typeico/});background-size: cover;background-position: center;"></div>-->
+
+<!--    {/ms:channel}-->
+
+<!--&lt;!&ndash;    <img src="{@ms:file field.typelitpic/}" alt=""/>&ndash;&gt;-->
+<!--&lt;!&ndash;    <h1>${field.typedescrip}</h1>&ndash;&gt;-->
+<!--</div>-->
+<!--<div class="pageMore" style="padding-top: 40px;padding-bottom: 1rem;">-->
+<!--    <button class="pageButton" onclick="goBack()">返回上一页</button>-->
 <!--</div>-->
 
+<script>
+    function goBack() {
+        window.history.back();
+    }
+</script>
 
 <div class="characterShow_01">
     <div class="wal">
 
-        <div class="sang">
+        <div class="renwu">
         <!--人物信息-->
         <div class="info">
 
-                <a href="/html/web/index.html">首页</a>
-                <a href="/html/web/jigougaikuang/index.html"><b>·</b>领导介绍</a>
-                <a href="#"><b>·</b>${field.typetitle}</a>
-                <a href="#"><b>·</b>${field.title}</a>
 
+            <div class="touxiang">
+
+                <img src="{@ms:file field.litpic/}" alt="#"/>
+
+            </div>
 
 
             <div class="name">${field.title}</div>
@@ -69,17 +151,12 @@
             </div>
 
 
-        <div class="img touxiang">
-
-            <img src="{@ms:file field.litpic/}" alt="#"/>
-
-        </div>
         </div></div>
     </div>
 </div>
 <div class="wal characterShow">
 
-    <div class="content"><p style="line-height: 24px;margin-top: 2px;margin-bottom: 2px">
+    <div class="user_content"><p style="line-height: 24px;margin-top: 2px;margin-bottom: 2px">
 
         ${field.content}
 

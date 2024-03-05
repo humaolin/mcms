@@ -4,35 +4,56 @@
       "text": "代码生成器",
       "pic": "http://cdn.mingsoft.net/open/code-bg.png",
       "icon": "快速生成业务基础功能",
-      "link": "http://code.mingsoft.net/#/"
+      "link": ""
     },
-
     {
       "text": "数据迁移",
       "pic": "http://cdn.mingsoft.net/open/plugs-qy.png",
       "desc": "",
-      "link": "http://store.mingsoft.net/#/detail?id=321&type=plugin"
-    },
-    {
-      "text": "采集器插件",
-      "pic": "http://cdn.mingsoft.net/open/plugs-cj.jpeg",
-      "desc": "",
-      "link": "http://store.mingsoft.net/#/detail?id=314&type=plugin"
+      "link": ""
     }
+
   ],
   "helps": [
-
     {
       "text": "服务器部署",
       "pic": "",
       "icon": "",
-      "link": "http://doc.mingsoft.net/server/"
+      "link": "http:////server/"
     },
     {
       "text": "常见问题",
       "pic": "",
       "icon": "",
-      "link": "http://doc.mingsoft.net/mcms/chang-jian-wen-ti.html"
+      "link": "http:////mcms/chang-jian-wen-ti.html"
+    }
+  ],
+
+
+  "zengzhifuwu": [
+    {
+      "text": "服务器迁移/数据库备份",
+      "pic": "",
+      "icon": "",
+      "link": ""
+    },
+    {
+      "text": "微信公众号相关",
+      "pic": "",
+      "icon": "",
+      "link": ""
+    },
+    {
+      "text": "微信小程序相关",
+      "pic": "",
+      "icon": "",
+      "link": ""
+    },
+    {
+      "text": "数据看板",
+      "pic": "",
+      "icon": "",
+      "link": ""
     }
   ],
   "versions": [
