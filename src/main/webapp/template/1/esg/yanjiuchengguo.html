@@ -1,11 +1,13 @@
-﻿<!DOCTYPE HTML>
+﻿﻿<!DOCTYPE HTML>
 <html>
 
 <head>
 
+    <link rel="stylesheet" type="text/css" href="../../../static/plugins/iconfont/1.0.0/iconfont.css"/>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
     <meta name="renderer" content="webkit">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
     <meta name="robots" content="index, follow"/>
     <title>${field.title}</title>
     <meta name="keywords" content="${field.keyword}">
@@ -20,7 +22,8 @@
     <link href="/{ms:global.style/}sites/css/font.css" rel="stylesheet" type="text/css"/>
     <!-- 根据设备类型加载不同的样式表 -->
     <link rel="stylesheet" media="screen" href="/{ms:global.style/}sites/css/index.css" type="text/css">
-    <link rel="stylesheet" media="only screen and (max-width: 800px)" href="/{ms:global.style/}sites/css/phone.css" type="text/css">
+    <link rel="stylesheet" media="only screen and (max-width: 800px)" href="/{ms:global.style/}sites/css/phone.css"
+          type="text/css">
 
     <link rel="stylesheet" href="/{ms:global.style/}sites/css/swiper-3.4.2.min.css">
     <script type="text/javascript" src="/{ms:global.style/}sites/js/jquery-3.3.1.min.js"></script>
@@ -29,56 +32,202 @@
 
     <!--研究报告css-->
     <style>
-        .wal.recruit.recruit-3 {
-            width: 11rem;
+      
+.pageTitle2 {
+    position: static;
+    font-size: .48rem;
+    width: 1em;
+    line-height: 1em;
+    text-align: center;
+    margin-top: 0rem;
+    top: -3em;
+    position: relative;
+}
+      
+ .pageTitle2:before {
+    content: "";
+    display: block;
+    position: relative;
+    width: 1px;
+    height: 15%;
+    left: 0.7rem;
+    top: 5em;
+    background: #000;
+}
+      
+      
+      
+      
+.yanjiubaogao_box {
+    height: 3rem;
+}
+
+        .recruit-2 {
+            top: -3rem;
+            padding: .28rem 0 0 1.6rem;
+            position: relative;
+            margin: 0;
+            left: 5rem;
+            right: 0;
         }
+
+
+        .recruit .title {
+            padding: 0;
+            border-bottom: #000 solid 1px;
+            -webkit-justify-content: left;
+        }
+
+        .news_01 .arrow {
+            width: 20%;
+            height: 1.3rem;
+            position: relative;
+            left: 44%;
+            top: -2rem;
+            z-index: 111;
+            left: 6rem;
+            position: relative;
+        }
+
+        .indexPart8 a.arrow.prev {
+            left: -0.4rem;
+            top: 17em;
+            background-image: url(/template/1/esg/upload_files/image/prev95.png);
+        }
+
+        .indexPart8 a.arrow.next {
+            right: -0.95rem;
+            top: 28%;
+            background-image: url(/template/1/esg/upload_files/image/next95.png);
+        }
+
+        img.yanjiubaogao_img {
+            position: absolute;
+            display: inline-block;
+            width: 19%;
+            left: 2em;
+            height: 78%;
+            box-shadow: none;
+            top: 3em;
+        }
+
+        .wal.recruit.recruit-3 {
+            width: 12rem;
+            padding: 0;
+            left: 0.5rem;
+            position: relative;
+        }
+
         .background {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
-            height: 100%;
             background-image: url(/upload/1/cms/category/1709226044904.png);
             background-size: 25rem;
             background-position: center;
+            margin-top: 12em;
+            height: 71em;
+            background-size: cover;
+            background-position: center;
         }
-        .liluntixi_img {
-            position: relative;
-            z-index: 11;
-            width: 5rem;
-            max-height: 4rem;
-            object-fit: fill;
-            aspect-ratio: 9 / 16;
-            max-width: 100%;
-            height: auto;
-            display: block;
-            margin-left: 5em;
-            margin-right: auto;
-        }
-        .buttons {
-            margin-left: 8rem;
-            margin-top: 99px;
-        }
+
+
         .buttons2 {
-            margin-left: 6rem;
-            margin-top: 77px;
+            margin-left: 6.5rem;
+            margin-top: 1.5rem;
         }
+
         .button {
             display: inline-block;
-            padding: 10px 20px;
+            padding: 2px 20px;
             text-align: center;
             text-decoration: none;
             color: #fff;
-            background-color: #e0e0e0; /* Default background color - light gray */
-            /*border-radius: 5px;*/
+            background-color: #1A7F93;
+            /* border-radius: 5px; */
             transition: background-color 0.3s;
         }
 
-        .button:hover {
-            color: #fff;
-            background-color: #06565b; /* Hover background color - dark teal */
+
+        /*------------弹出体01----------------*/
+        .recruit .list li .name {
+            line-height: 0.8rem;
+            position: relative;
+            font-size: .18rem;
+            cursor: pointer;
+            border-bottom: #dedede solid 1px;
         }
 
+        .right {
+            margin-left: 4rem;
+            margin-top: -1.5rem;
+            width: 100%;
+        }
+
+    .miaoshu2 {
+    font-size: .16rem;
+    line-height: .28rem;
+    color: #666;
+    text-align: justify;
+    background: #fff;
+    font-family: "Microsoft YaHei";
+    margin: 0;
+    position: absolute;
+    top: 13em;
+    left: 18em;
+    width: 72%;
+    display: inline-block;
+}
+
+        .biaoti2 {
+            font-size: 0.28rem;
+            top: 5em;
+            position: absolute;
+            left: 10em;
+            display: inline-block;
+        }
+
+ .buttons {
+    position: absolute;
+    margin-left: 6rem;
+    margin-top: 0.5rem;
+    display: block;
+}
+        .button:hover {
+            color: #fff;
+            background-color: #eee; /* Hover background color - dark teal */
+        }
+
+        /*-----------end----------------*/
+
+        /*-----------出版刊物--------------*/
+        .indexPart3 {
+            top: -6rem;
+            padding-top: 0.85rem;
+            position: relative;
+        }
+
+        /*-----------研究报告-------------*/
+        .teaching_01 {
+            top: 0.5rem;
+            margin-top: -5rem;
+            position: relative;
+            min-height: 5rem;
+            padding: .9rem 0 0 1.6rem;
+        }
+
+        /*出版刊物*/
+        div#\33  {
+            margin-top: 0rem;
+            padding-top: 0.85rem;
+            position: relative;
+        }
+
+        /*--------准则制定-------*/
+        div#\34  {
+            margin-top: -8rem;
+        }
 
 
         li.chubankanwu_tags {
@@ -93,57 +242,372 @@
             height: 100%;
             position: relative;
         }
-        .recruit-2 {
-            top: -3rem;
-            padding: .28rem 0 0 1.6rem;
-            position: relative;
+
+
+        .indexPart8 {
+            padding-top: 19em;
+            margin-top: -4em;
+            margin-bottom: -6rem;
+            height: 15rem;
+            z-index: -1;
         }
-        /* 手机端样式 */
+
+
+        .indexPart8 .list-wrapper li .box {
+            position: absolute;
+            z-index: 10;
+            left: auto;
+            right: 0;
+            top: 50%;
+            bottom: auto;
+            width: 5.66rem;
+            min-height: 5.24rem;
+            margin-top: -5.62rem;
+            background: url(/static/images/bg-context.png) center no-repeat;
+            background-size: cover;
+            padding: .7rem .5rem 0 1.5rem;
+            color: #fff;
+            font-family: 'Noto Serif SC';
+            font-size: .14rem;
+            text-transform: uppercase;
+        }
+
+
+        /*----------查看更多-------------*/
+        .pageMore {
+            padding-top: 36px;
+            padding-bottom: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            top: 0rem;
+            left: -79px;
+            margin-top: 0.2rem;
+            margin-bottom: 4rem;
+            right: 0;
+            padding: 0.2rem;
+            max-width: 100%;
+        }
+
+
+        /* --------------------------手机端样式 ------------------------*/
+      
+
+
         @media only screen and (max-width: 800px) {
-            .liluntixi_img {
-                position: relative;
-                z-index: 11;
-                width: 5rem;
-                max-height: 4rem;
-                object-fit: fill;
-                aspect-ratio: 9 / 16;
-                max-width: 100%;
-                height: auto;
+      
+      .pageTitle2 {
+    font-size: .48rem;
+    width: 15em;
+    line-height: 1em;
+    text-align: center;
+    margin-top: 4rem;
+    top: 11em;
+    position: absolute;
+}
+      
+      .pageTitle2:before {
+    content: "";
+    display: block;
+    position: relative;
+    width: 33%;
+    height: 1px;
+    left: 33%;
+    top: 2em;
+    padding: 0;
+    background: #000;
+}
+      
+      
+      
+      .news_01 .pageTitle {
+    top: -13px;
+}
+.chubankanwu_img {
+    top: -1rem;
+    left: 78px;
+    margin-bottom: -2rem;
+    position: absolute;
+    width: 58%;
+    height: 6rem;
+    display: block;
+    object-fit: cover;
+    aspect-ratio: 9 / 16;
+    vertical-align: middle;
+    max-width: 100%;
+    border: 0;
+}
+      
+.indexPart3 .background {
+    position: absolute;
+    top: 53px;
+    left: 0;
+    width: 100%;
+    height: 34%;
+    z-index: -1;
+}
+div#\34 {
+    margin-top: -14rem;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 3rem;
+}
+      .teaching_01 {
+    top: -10.5rem;
+    position: relative;
+    padding: 0;
+}
+      div#\33 {
+    margin-top: 0;
+    padding-top: 0;
+    position: relative;
+    padding: 0;
+    margin: 0;
+    top: 0;
+}
+      
+      .wal.recruit.recruit-3 {
+    width: 12rem;
+    margin-top: -3.5rem;
+    padding: 0;
+    left: 0;
+    padding: 0;
+    position: relative;
+    margin-bottom: 2rem;
+}
+      
+      
+        .recruit .title {
+    padding: 0;
+    border-bottom: #0000 solid 1px;
+    -webkit-justify-content: left;
+}
+      
+      .news_01 .list {
+    width: 7.1rem;
+    height: auto;
+    position: relative;
+    display: block;
+    z-index: -1;
+}
+     
+      .news_01 .list li {
+    padding-right: .52rem;
+    height: min-content;
+}
+      
+      .news_01 .arrow {
+      display:none;
+    width: 20%;
+    height: 1.3rem;
+    position: relative;
+    left: 44%;
+    top: -2rem;
+    z-index: 111;
+    left: 6rem;
+    position: relative;
+}
+      
+      .recruit-3 .list {
+    padding-top: 7em;
+    left: -7em;
+    width: 100%;
+    position: relative;
+}
+      .indexPart8 .list-wrapper li .box p {
+    font-size: .14rem;
+    line-height: .24rem;
+    left: -2em;
+    width: 19em;
+    position: relative;
+}
+      
+      
+      
+      
+   .indexPart8 .list-wrapper li .box .name {
+    font-size: 0.19rem;
+    line-height: 1.5;
+    width: 17em;
+    padding: 7px;
+    left: -25px;
+    position: relative;
+}
+
+            .biaoti2 {
+                font-size: 0.28rem;
+                top: 2em;
+                position: absolute;
+                left: 8em;
+                padding: 9px;
+                width: 4rem;
+                text-wrap: pretty;
                 display: block;
-                margin-left: 1em;
-                margin-right: auto;
+            }
+
+            .miaoshu2 {
+                font-size: .16rem;
+                line-height: .28rem;
+                color: #666;
+                text-align: justify;
+                background: #fff;
+                font-family: "Microsoft YaHei";
+                margin: 0;
+                position: absolute;
+                top: 11em;
+                left: 14em;
+                width: 64%;
+                height: 3rem;
+                display: inline-block;
+            }
+
+.recruit-2 .list {
+    border-top: #fff solid 1px;
+    left: 0em;
+    width: 100%;
+    position: relative;
+    margin: 0;
+    padding: 0;
+    height: 5rem;
+    top: 5rem;
+    margin-bottom: -5rem;
+}
+
+            p.title3 {
+                font-size: 0.28rem;
+                text-wrap: wrap;
+                padding: 0.2rem;
             }
 
 
+      .recruit .list li {
+    border-bottom: #dedede solid 1px;
+    width: 116%;
+    background: white;
+    left: 0;
+    padding: 0;
+    right: 0;
+    max-width: 100%;
+    display: flow;
+    line-height: 3em;
+    overflow: hidden;
+    z-index: 111;
+    height: max-content;
+    position: relative;
+}
+
+            .pageMore {
+                display: grid;
+                justify-content: center;
+                align-items: center;
+                position: relative;
+                top: 1rem;
+                left: 0;
+                margin-top: 0;
+                margin-bottom: 0rem;
+                right: 0;
+                padding: 0;
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .pageMore a {
+                line-height: 0.18rem;
+                font-size: 0.15rem;
+            }
+
+            ul.yanjiubaogao_list {
+                margin-top: -1rem;
+                height: 4em;
+                left: 0;
+                right: 0;
+                position: relative;
+                display: contents;
+                padding: 0;
+                margin: 0;
+            }
+
+            /*轮播点*/
+            .dots.swiper-pagination-clickable.swiper-pagination-bullets {
+                top: 2rem;
+                padding-top: 0.4rem;
+                padding-bottom: 2.4rem;
+                display: flex;
+            }
+
+            .indexPart8 a.arrow.prev {
+                display: none;
+                left: -0.4rem;
+                top: 22em;
+                background-image: url(/template/1/esg/upload_files/image/prev95.png);
+            }
+
+            .indexPart8 a.arrow.next {
+                display: none;
+                right: -0.95rem;
+                top: 28%;
+                background-image: url(/template/1/esg/upload_files/image/next95.png);
+            }
+
+            .wal.teaching_01.page.m_yanjiubaogao {
+                z-index: -1;
+                margin: 0;
+                position: relative;
+                padding: 0;
+                left: 0;
+                right: 0;
+                width: 100%;
+                top: 1rem;
+                margin-top: 2rem;
+                max-width: 100%;
+            }
+.indexPart8 .list-wrapper li .box {
+    position: absolute;
+    z-index: 10;
+    right: 0;
+    top: 45%;
+    left: 18em;
+    bottom: auto;
+    width: 3.66rem;
+    padding-left: 62px;
+    min-height: 3.24rem;
+    margin-left: 1rem;
+    margin-top: -5.62rem;
+    background-color: #1A7F93;
+}
             .background {
+                margin-top: 12em;
+                height: 81em;
+                background-image: url(/upload/1/cms/category/1709226044904.png);
+                background-size: cover;
+                background-position: center;
                 position: absolute;
                 top: 0;
                 left: 0;
                 width: 100%;
-                height: 100%;
-                background-image: url(/static/images/lltx_m_bg.png);
-                background-size: 25rem;
-                background-position: center;
             }
-            .indexPart8 .wal img {
-                height: calc(92%* 5 / 3);
-                object-fit: cover;
-                margin-left: -1em;
-                width: 19em;
-            }
-            .liluntixi_img {
-                position: relative;
-                z-index: 11;
-                width: 5rem;
-                max-height: 4rem;
-                object-fit: fill;
-                aspect-ratio: 9 / 16;
-                max-width: 100%;
-                height: auto;
-                display: block;
-                margin-left: 1em;
-                margin-right: auto;
-            }
+
+     .indexPart8 .wal img {
+    height: calc(66%* 2 / 1);
+    object-fit: cover;
+    margin-left: -1em;
+    width: 18em;
+}
+           .liluntixi_img {
+    position: relative;
+    z-index: 11;
+    width: 5rem;
+    max-height: 4rem;
+    object-fit: fill;
+    aspect-ratio: 9 / 16;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    top: 0rem;
+    margin-left: 3em;
+    margin-right: auto;
+}
 
             .indexPart8 .dots {
                 padding: .2rem 0 1.2rem 0;
@@ -159,71 +623,51 @@
                 background: #333;
             }
 
-            .dots.swiper-pagination-clickable.swiper-pagination-bullets {
-                top: 0px;
-                padding-top: 0.4rem;
-                padding-bottom: 2.4rem;
-            }
 
-            .wal.recruit.recruit-2 {
-                margin-top: -2.5rem;
-            }
+         .wal.recruit.recruit-2 {
+    top: -8rem;
+    display: block;
+    position: relative;
+    padding: 1.7rem 0 0 0;
+    left: 0rem;
+    margin-bottom: 2rem;
+}
+
             .indexPart3 {
                 margin-top: 0em;
             }
-            .miaoshu2 {
-                font-size: 14px;
-                line-height: 1.5;
-                color: #666;
-                text-align: justify;
-                background: #fff;
-                font-family: "Microsoft YaHei";
-                margin: 4px .4rem;
-                position: relative;
-                margin-top: -12em;
-                left: -9em;
-            }
-            .biaoti2 {
-                font-size: 16px;
-                top: 1em;
-                position: absolute;
-                left: 7em;
-                text-wrap: balance;
-                padding: 9px;
-            }
+
             .right {
                 width: 53em;
                 margin-left: 3rem;
                 margin-top: 2rem;
             }
+
             .left {
                 top: 6em;
                 height: 23.5em;
                 width: 72em;
                 position: relative;
                 left: -15px;
-            }
+            } {
+            overflow: hidden;
+            height: min-content;
+            font-size: 5px;
+            line-height: 1.5;
+            height: auto;
+            display: block;
+        }
 
-            .recruit .list li .content {
-                font-size: 5px;
-                line-height: 1.5;
-                overflow: hidden;
-                height: 7rem;
-                display: block;
-            }
             .recruit .list li .name:before {
                 content: "";
                 display: block;
                 position: absolute;
-                top: 0;
                 right: .2rem;
-                width: 26px;
-                height: 100%;
+                width: 0.3rem;
                 background: url(/template/1/esg/upload_files/image/nimg26.png) center no-repeat;
                 background-size: 100%;
+                top: 0;
             }
-
-
 
 
             .indexPart8 a.arrow.prev {
@@ -237,34 +681,31 @@
                 width: 100%;
             }
 
-            .chubankanwu_img {
-                display: inline-block;
-                height: 7rem;
-                top: -3em;
-                left: 3em;
-                position: relative;
-            }
-            .biaoti3 {
-                display: flex;
-                font-size: 19px;
-                width: auto;
-                left: 0.5em;
-                align-items: center;
-                position: relative;
-                padding-bottom: 3em;
-            }
-            .miaoshu3 {
-                font-size: larger;
-                margin-top: 1em;
-                padding-bottom: 5em;
-            }
+   .biaoti3 {
+    display: flow;
+    font-size: 19px;
+    width: auto;
+    left: 0;
+    top: 5rem;
+    align-items: center;
+    position: absolute;
+    padding-bottom: 0em;
+}
 
+.miaoshu3 {
+    font-size: larger;
+    margin-top: 28em;
+    padding-bottom: 5em;
+    display: block;
+    position: absolute;
+}
             .recruit .list li .content {
                 font-size: 5px;
                 line-height: 1.5;
                 height: auto;
                 display: block;
             }
+
             .recruit .list li .name:after {
                 content: "";
                 display: block;
@@ -273,32 +714,27 @@
                 height: 0;
                 opacity: 0;
             }
-            .recruit .list li .name {
-                line-height: .6rem;
-                font-size: 13px;
-                padding-right: 30px;
-                text-wrap: balance;
-            }
+
+          .recruit .list li .name {
+    line-height: .6rem;
+    font-size: 0.28rem;
+    text-wrap: balance;
+    width: 100%;
+    height: 0.8rem;
+}
 
             .button {
-                display: inline-block;
-                padding: 10px 20px;
                 text-align: center;
-                text-decoration: none;
+                width: auto;
+                height: 24px;
                 color: #fff;
+                line-height: 1.5;
+                font-size: 0.19rem;
                 background-color: #1a7f93;
                 transition: background-color 0.3s;
             }
 
-            .recruit .list li .name:before {
-                content: "";
-                display: block;
-                position: absolute;
-                right: .2rem;
-                width: 26px;
-                background: url(/template/1/esg/upload_files/image/nimg26.png) center no-repeat;
-                background-size: 100%;
-            }
+
             .recruit .list li .name:after {
                 content: "";
                 display: block;
@@ -310,11 +746,32 @@
                 background: #E7E7E7;
                 opacity: 0;
             }
+
             .buttons {
-                margin-left: 132px;
-                margin-top: 8px;
+                position: absolute;
+                display: flow;
+                padding: 0;
+                font-size: 5px;
+                line-height: 1.5;
+                top: 24em;
+                float: none;
+                left: 1rem;
+                margin: 0;
             }
 
+            .pageButton {
+                padding: 7px 13px;
+                background-color: #E6F1F3;
+                border: none;
+                cursor: pointer;
+                text-align: center;
+                text-decoration: none;
+                color: #000;
+                transition: background-color 0.3s;
+                width: 1.5rem;
+                height: auto;
+                transform: scale(2);
+            }
 
             .indexPart8 {
                 /* background: url(/static/images/bg-8.png) center / 100% auto no-repeat; */
@@ -322,24 +779,14 @@
                 margin-top: -1rem;
             }
 
-            .teaching_01 {
-                padding: 0;
-                margin-top: 17em;
-            }
-            .teaching_01 .pageTitle {
-                top: -1.8rem;
-            }
 
-            .wal.recruit.recruit-2 {
-                margin-top: -3.5rem;
-            }
-            .recruit-2 .list {
-                padding-top: 7em;
-                /* border-top: #000 solid 1px; */
-                left: -7em;
-                width: 127%;
-                position: relative;
-            }
+            /*.recruit-2 .list {*/
+            /*    padding-top: 7em;*/
+            /*    !* border-top: #000 solid 1px; *!*/
+            /*    left: -7em;*/
+            /*    width: 127%;*/
+            /*    position: relative;*/
+            /*}*/
 
         }
 
@@ -354,7 +801,7 @@
             }
 
             var lines = container.innerText.split('\n');
-            var modifiedText = lines.map(function(line) {
+            var modifiedText = lines.map(function (line) {
                 if (line.trim() === '') {
                     return ' '.repeat(indentSize); // 缩进空行
                 } else {
@@ -390,13 +837,11 @@
     </div>
 </div>
 
-
 <!--理论体系 1329316146811314177-->
 <div id="1" class="indexPart8 page" style="position: relative;">
     {ms:channel typeid=1329316146811314177 type='self'}
-
-    <div class="background" style="margin-top: 12em;height: 71em;background-image: url({@ms:file field.typeico/});background-size: cover;background-position: center;"></div>
-
+    <div class="background"
+         style="background-image: url({@ms:file field.typeico/});background-size: cover;background-position: center;"></div>
     {/ms:channel}
     <div class="wal">
         <div class="pageTitle">理论体系</div>
@@ -422,7 +867,7 @@
                     {/ms:arclist}
                 </ul>
             </div>
-            <div class="swiper-btn">
+            <div class="swiper-btn liluntixi_btn">
                 <div class="dots"></div>
             </div>
             <a href="javascript:;" class="arrow prev"></a>
@@ -461,39 +906,40 @@
 </script>
 
 <!--研究报告 1666653706550321156-->
-<div id="2" class="wal teaching_01 page">
+<div id="2" class="wal teaching_01 page m_yanjiubaogao">
     <div class="pageTitle">研究报告</div>
 </div>
 <div class="wal recruit recruit-2">
     <div class="list">
-        <ul>
-            <!--                                                <li>-->
-            <!--                <div class="name">专业设置</div>-->
-            <!--                <div class="content">-->
-            <!--            <p><img src="Picture/1572054282898020463.png" title="1572054282898020463.png" alt="image.png"/></p> -->
-            <!--                </div>-->
-            <!--            </li>-->
+        <ul class="yanjiubaogao_list">
             {ms:arclist typeid="1666653706550321156" size=10 ispaging=true}
-            <li style="height: 20%">
-                <div class="name">${field.title}</div>
-                <div class="content" style="overflow: hidden; height: 4rem; display: none;">
+            <li class="yjbg_li">
+                <div class="name"><p class="title">${field.title}</p></div>
+                <div class="content" style="display: none;">
                     <div class="yanjiubaogao_box">
                         <div class="left">
-                            <img src="{@ms:file field.litpic/}" alt="${field.title}" class="yanjiubaogao_img">
+                            <a
+                                    href="<#if field.flag == 'wailian'>${field.outlink}<#else>{ms:global.html/}${field.link}</#if>">
+                                <img src="{@ms:file field.litpic/}" alt="${field.title}" class="yanjiubaogao_img"></a>
                         </div>
                         <div class="right">
-                            <div class="biaoti2">${field.title}</div>
-                            <div class="miaoshu2">{@ms:len field.descrip 60 /}</div>
-                        </div>
-                    </div>
-
-                    <div class="buttons" style="">
-                        <a href="#" class="button download" style="
+                            <div class="biaoti2"><a
+                                    href="<#if field.flag == 'wailian'>${field.outlink}<#else>{ms:global.html/}${field.link}</#if>">${field.title}</a>
+                            </div>
+                            <div class="miaoshu2">
+                                <a
+                                        href="<#if field.flag == 'wailian'>${field.outlink}<#else>{ms:global.html/}${field.link}</#if>">{@ms:len
+                                    field.descrip 160 /}</a>
+                                <div class="buttons">
+                                    <a href="#" class="button download" style="
     margin-right: 10px;
 ">点击下载</a>
-                        <a class="button view"
-                           href="<#if field.flag == 'wailian'>${field.outlink}<#else>{ms:global.html/}${field.link}</#if>">在线查看</a>
+                                    <a class="button view"
+                                       href="<#if field.flag == 'wailian'>${field.outlink}<#else>{ms:global.html/}${field.link}</#if>">在线查看</a>
 
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
 
@@ -503,8 +949,9 @@
             {/ms:arclist}
         </ul>
 
-        <div class="pageMore" style="padding-top: 40px;padding-bottom: 1rem;">
-            <button class="pageButton"><a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html">查看更多内容</a></button>
+        <div class="pageMore">
+            <button class="pageButton"><a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html">查看更多内容</a>
+            </button>
         </div>
     </div>
 
@@ -516,12 +963,13 @@
 
 
 <!--出版刊物 1666653706550321157-->
-<div class="news_01 indexPart3">
+<div id="3" class="news_01 indexPart3">
 
     {ms:channel typeid=1666653706550321169 type='self'}
-    <div class="background" style="margin-top: 2em;height: 68em;background-image: url({@ms:file field.typelitpic/});background-size: cover;background-position: center;/* background-size: 66%; */"></div>
+    <div class="background"
+         style="background-image: url({@ms:file field.typelitpic/});background-size: cover;background-position: center;"></div>
     {/ms:channel}
-    <div class="wal">
+    <div class="wal page">
 
         <div class="pageTitle">出版刊物</div>
         <div class="list swiper-container-horizontal">
@@ -537,17 +985,15 @@
                             href="<#if field.type==3>{ms:global.html/}${field.typeurl}<#else>{ms:global.html/}${field.typelink}</#if>">${field.title}</a>
                     </div>
                     <div class="miaoshu3"><a
-                            href="<#if field.type==3>{ms:global.html/}${field.typeurl}<#else>{ms:global.html/}${field.typelink}</#if>">{@ms:len field.descrip 60 /}</a>
+                            href="<#if field.type==3>{ms:global.html/}${field.typeurl}<#else>{ms:global.html/}${field.typelink}</#if>">{@ms:len
+                        field.descrip 60 /}</a>
                     </div>
                 </li>
 
                 {/ms:arclist}
             </ul>
         </div>
-        <div class="arrow" style="
-    left: 6rem;
-    position: relative;
-">
+        <div class="arrow">
             <a href="javascript:;" class="prev"></a>
             <a href="javascript:;" class="next hide"></a>
         </div>
@@ -588,57 +1034,59 @@
 </script>
 
 
-<!--准则制定-->
-<div id="4" class="wal teaching_01 page">
-    <div class="pageTitle">准则制定</div>
-</div>
-<div class="wal recruit recruit-3" style="
-    margin-top: -3.5rem;
-">
+<!--准则制定 1753083716485828609-->
+  <div id="4" class="wal zzzd">
+        <div class="pageTitle2">准则制定</div>
+    </div>
+
+<div class="wal recruit recruit-2 page">
+  
     <div class="list">
-        <ul>
-            <!--                                                <li>-->
-            <!--                <div class="name">专业设置</div>-->
-            <!--                <div class="content">-->
-            <!--            <p><img src="Picture/1572054282898020463.png" title="1572054282898020463.png" alt="image.png"/></p> -->
-            <!--                </div>-->
-            <!--            </li>-->
-            {ms:arclist typeid="1666653706550321156"}
-            <li style="height: 20%">
-                <div class="name">${field.title}</div>
-                <div class="content" style="overflow: hidden; height: 4rem; display: none;">
+        <ul class="yanjiubaogao_list">
+            {ms:arclist typeid="1753083716485828609" size=10 ispaging=true}
+            <li class="yjbg_li">
+                <div class="name"><p class="title">${field.title}</p></div>
+                <div class="content" style="display: none;">
                     <div class="yanjiubaogao_box">
                         <div class="left">
-                            <img src="{@ms:file field.litpic/}" alt="${field.title}" class="yanjiubaogao_img">
+                            <a
+                                    href="<#if field.flag == 'wailian'>${field.outlink}<#else>{ms:global.html/}${field.link}</#if>">
+                                <img src="{@ms:file field.litpic/}" alt="${field.title}" class="yanjiubaogao_img"></a>
                         </div>
                         <div class="right">
-                            <div class="biaoti2">${field.title}</div>
-                            <div class="miaoshu2">{@ms:len field.descrip 60 /}</div>
-                        </div>
-                    </div>
-                    <div class="buttons2" style="">
-                        <a href="#" class="button download" style="
+                            <div class="biaoti2"><a
+                                    href="<#if field.flag == 'wailian'>${field.outlink}<#else>{ms:global.html/}${field.link}</#if>">${field.title}</a>
+                            </div>
+                            <div class="miaoshu2">
+                                <a
+                                        href="<#if field.flag == 'wailian'>${field.outlink}<#else>{ms:global.html/}${field.link}</#if>">{@ms:len
+                                    field.descrip 160 /}</a>
+                                <div class="buttons">
+                                    <a href="#" class="button download" style="
     margin-right: 10px;
 ">点击下载</a>
-                        <a class="button view"
-                           href="<#if field.flag == 'wailian'>${field.outlink}<#else>{ms:global.html/}${field.link}</#if>">在线查看</a>
+                                    <a class="button view"
+                                       href="<#if field.flag == 'wailian'>${field.outlink}<#else>{ms:global.html/}${field.link}</#if>">在线查看</a>
 
+                                </div>
+                            </div>
+                        </div>
                     </div>
+
 
                 </div>
 
             </li>
             {/ms:arclist}
         </ul>
-        <!---->
-        <div class="pageMore" style="padding-top: 40px;padding-bottom: 1rem;">
-            <button class="pageButton"><a href="/html/web/yanjiuchengguo/zhunzezhiding/index.html">查看更多内容</a></button>
+
+        <div class="pageMore">
+            <button class="pageButton"><a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html">查看更多内容</a>
+            </button>
         </div>
     </div>
 
 </div>
-
-
 
 
 <script>
@@ -652,10 +1100,10 @@
 
         function change(i) {
             var _li = li.eq(i);
-            if(_li.hasClass('on')){
+            if (_li.hasClass('on')) {
                 li.removeClass('on');
                 li.find('.content').stop(true, true).slideUp(300)
-            }else{
+            } else {
                 li.removeClass('on');
                 li.find('.content').stop(true, true).slideUp(300);
                 _li.addClass('on');

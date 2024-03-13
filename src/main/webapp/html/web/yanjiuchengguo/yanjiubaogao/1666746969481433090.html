@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE HTML>
 <html>
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
@@ -11,12 +11,26 @@
     <meta http-equiv="Cache-Control" content="no-transform"/>
     <meta http-equiv="Cache-Control" content="no-siteapp"/>
     <meta name="applicable-device" content="pc,mobile"/>
-    <link href="/template/1/esg/css/style.css" rel="stylesheet"/>
-    <link href="/template/1/esg/css/css.css" rel="stylesheet"/>
-    <script src="/template/1/esg/js/jquery-1.8.3.min.js"></script>
-    <script type="text/javascript" src="/template/1/esg/js/jquery.superslide.2.1.1.js">//pc导航</script>
-    <script src="/template/1/esg/js/anim.js">//动画</script>
-    <script type="text/javascript" src="/template/1/esg/js/basic.js"></script>
+    <meta name="format-detection" content="telephone=no"/>
+    <meta name="renderer" content="webkit"/>
+
+    <link href="/template/1/esg/sites/css/font.css" rel="stylesheet" type="text/css"/>
+    <link href="/template/1/esg/sites/css/index.css" rel="stylesheet" type="text/css"/>
+    <link href="/template/1/esg/sites/css/phone.css" rel="stylesheet" type="text/css"/>
+    <link rel="stylesheet" href="/template/1/esg/sites/css/swiper-3.4.2.min.css">
+    <script type="text/javascript" src="/template/1/esg/sites/js/jquery-3.3.1.min.js"></script>
+    <script type="text/javascript" src="/template/1/esg/sites/js/js.js"></script>
+    <script type="text/javascript" src="/template/1/esg/sites/js/swiper-3.4.2.jquery.min.js"></script>
+
+    <script>
+        window.onload = function() {
+            var backgroundImageUrl = '/upload/1/cms/category/1708541698445.png';
+            document.querySelector('.pageBanner').style.backgroundImage = 'url(' + backgroundImageUrl + ')';
+        };
+
+
+
+    </script>
 </head>
 <body>
 
@@ -40,8 +54,8 @@
 
         <a href="javascript:;" class="navA"></a>
         <dl class="btn">
-            <dd><a href="/template/1/esg//column/INDEX" class="on">CN</a></dd>
-            <dd><a href="/template/1/esg//column/Home">EN</a></dd>
+            <dd><a href="/html/web/index.html" class="on">CN</a></dd>
+            <dd><a href="/html/web/kaifazhong.html">EN</a></dd>
 
 
 
@@ -67,10 +81,10 @@
                 <li><a href="/html/web/jigougaikuang/index.html">机构概况</a></li>
                 <li><a href="/html/web/yanjiuchengguo/index.html">研究成果</a></li>
                 <li><a href="/html/web/news/index.html">新闻动态</a></li>
-                <li><a href="/column/zs"   >政策跟踪</a></li>
-                <li><a href="/column/jx"   >ESG观点</a></li>
-                <li><a href="/column/ky"  >会议活动</a></li>
-                <li><a href="/column/rw"   >联系我们</a></li>
+                <li><a href="/html/web/zhengcegenzong/index.html">政策跟踪</a></li>
+                <li><a href="/html/web/guandian/index.html">ESG观点</a></li>
+                <li><a href="/html/web/huiyihuodong/index.html">会议活动</a></li>
+                <li><a href="/html/web/lianxiwomen/index.html">联系我们</a></li>
 <!--                <li><a href="/column/jl"  >交流</a></li>-->
 <!--                <li><a href="/column/lj"  >链接</a></li>-->
             </ul>
@@ -134,16 +148,6 @@
 <!--                                -->
 <!--                            </ul>-->
 <!--                        </div>-->
-<!--                    </li>-->
-<!--                    -->
-<!--                    -->
-<!--                    -->
-<!--                    <li class="m ">-->
-<!--                        <h3>-->
-<!--                            <a href="/html/web/huiyihuodong/index.html">-->
-<!--                                <span data-title="会议活动">会议活动</span>-->
-<!--                            </a>-->
-<!--                        </h3>-->
 <!--                    </li>-->
 <!--                    -->
 <!--                    -->
@@ -266,16 +270,6 @@
 <!--                    -->
 <!--                    -->
 <!--                    <li>-->
-<!--                        <a href="/html/web/huiyihuodong/index.html">-->
-<!--                            <span>会议活动</span>-->
-<!--                        </a>-->
-<!--                        <ul>-->
-<!--                        </ul>-->
-<!--                    </li>-->
-<!--                    -->
-<!--                    -->
-<!--                    -->
-<!--                    <li>-->
 <!--                        <a href="/html/web/lianxiwomen/index.html">-->
 <!--                            <span>联系我们</span>-->
 <!--                        </a>-->
@@ -299,35 +293,117 @@
 <!--<div class="blank_h">&nbsp;</div>-->
 <!--<script src="/template/1/esg/js/public.js">//导航</script>-->
 <!--&lt;!&ndash;头部end&ndash;&gt;-->
-<div class="o_big" >
-    <img src="/upload/1/cms/category/1686219436865.jpg" alt=""/>
-    <h1 >研究报告</h1>
-</div>
+<!--<div class="o_big" >-->
+<!--    <img src="/upload/1/cms/category/1708541698445.png" alt=""/>-->
+<!--    <h1 >研究报告</h1>-->
+<!--</div>-->
+
 <!--正文begin-->
-<div class="wrap">
-    <div class="product_a anim anim-1">
-            <a href="/html/web/yanjiuchengguo/liluntixi/index.html">理论体系</a>
-            <a href='/html/web/yanjiuchengguo/yanjiubaogao/index.html' class='csel'>研究报告</a>
-            <a href="/html/web/yanjiuchengguo/chubankanwu/index.html">出版刊物</a>
-            <a href="/html/web/yanjiuchengguo/zhunzezhiding/index.html">准则制定</a>
-    </div>
+<div class="pageBanner">
+    <div class="wal info" style="
+    padding-top: 5em;
+"><div>
+        <div style="
+    font-size: .14rem;
+    color: #595959;
+    font-family: &quot;Microsoft YaHei&quot;;
+    padding-bottom: 2em;
+">
+
+        <a href='/html/web/index.html' class='csel'>首页</a>
+        <b>·</b>
+        <a href="/html/web/yanjiuchengguo/liluntixi/index.html">理论体系</a>
+
+        <a href='/html/web/yanjiuchengguo/yanjiubaogao/index.html' class='csel'>研究报告</a>
+
+        <a href="/html/web/yanjiuchengguo/chubankanwu/index.html">出版刊物</a>
+
+        <a href="/html/web/yanjiuchengguo/zhunzezhiding/index.html">准则制定</a>
+
 </div>
-<div class="news_bg">
-    <div class="wrap">
-        <div class="about_x anim anim-2">
-            <div class="show_t">测试文3</div>
-            <div class="con_line"></div>
-            <div class="con_id">
-                <div><p>测试文</p></div>
-            </div>
-            <div class="prenext">上一篇：<a href="/html/web/yanjiuchengguo/yanjiubaogao/1666747234498531329.html">测试文2</a>
-            </div>
-            <div class="prenext">下一篇：<a href="/html/web/yanjiuchengguo/yanjiubaogao/1666653709796712448.html">测试文4</a>
-            </div>
+</div>
+<div class="name" style="
+    font-size: .5rem;
+    line-height: .6rem;
+">测试文3</div>
+<!--<div class="time">来源：研究报告</div>-->
+<div class="time" style="
+    font-family: 'Candara';
+    padding: .35rem 0 .4rem 0;
+    font-size: .14rem;
+">2023-06-08</div>
+</div>
+<!--        <a href="/column/INDEX">首页</a>-->
+
+<!--        <b>·</b>-->
+<!--        <a href="/column/dt">动态</a>-->
+<!--        <b>·</b>-->
+<!--        <a href="/column/gg">公告</a>-->
+
+</div>
+
+
+<div class="wal pageShow">
+   <p style="margin-top: 0px;margin-bottom: 8px;padding: 0px;outline: 0px;max-width: 100%;clear: both;min-height: 1em;color: rgba(0, 0, 0, 0.9);font-family: system-ui, -apple-system, BlinkMacSystemFont, &#39;Helvetica Neue&#39;, &#39;PingFang SC&#39;, &#39;Hiragino Sans GB&#39;, &#39;Microsoft YaHei UI&#39;, &#39;Microsoft YaHei&#39;, Arial, sans-serif;font-size: 17px;letter-spacing: 0.544px;text-align: justify;text-wrap: wrap;background-color: rgb(255, 255, 255);box-sizing: border-box !important;overflow-wrap: break-word !important">
+       <p>测试文</p>
+
+    </p>
+</div>
+<div class="pageNum pageNum-2">
+
+    <!--分页begin-->
+    <div class="pages">
+        <div class="pagination">
+
+            <strong >上一篇：<a class="page-item" href="/html/web/yanjiuchengguo/yanjiubaogao/1666746969481433088.html" style="
+    width: auto;">测试文3</a></strong>
+            <strong >下一篇：<a class="page-item" href="/html/web/yanjiuchengguo/yanjiubaogao/1666735506201137152.html" style="
+    width: auto;">安徽信用中国</a></strong>
+
+
         </div>
+
     </div>
+
+    <!--<script>-->
+    <!--var re = /^\d+$/;-->
+    <!--function jump(){-->
+    <!--	if(!re.test(document.getElementById('go2').value)){-->
+    <!--		return false;-->
+    <!--	}-->
+    <!--	if(document.getElementById('go2').value<=0 ||document.getElementById('go2').value>35){-->
+    <!--		return false;-->
+    <!--	}-->
+    <!--	window.location.href='/column/xw/'+document.getElementById('go2').value;-->
+    <!--}-->
+
+    <!--</script>-->
+
+
+
 </div>
-<!--正文end-->
+
+<!--底部-->
+<div class="footFollow" style="
+    padding-top: 100px;
+">
+    <div class="title">——<em style="
+    font-size: medium;
+">关注我们</em>——</div>
+    <ul>
+        <li style="
+    margin-left: -22px;
+"><a href="javascript:;"><img src="/template/1/esg/Picture/nimg42_1.png" alt=""></a>
+            <div class="layer"><img src="/template/1/esg/Picture/weixin-qr.png" alt=""></div>
+        </li>
+        <li><a href="" style="
+    margin-left: 31px;
+"><img src="/template/1/esg/Picture/nimg42_2.png" alt=""></a>
+            <div class="layer"><img src="/template/1/esg/Picture/weibo-qr.png" alt=""></div>
+        </li>
+    </ul>
+</div>
+<!--底部信息-->
 <!--尾部begin-->
 <div class="foot">
     <div class="wal">
@@ -409,6 +485,34 @@
     </div>
 </div>
 <!--尾部end--> 
+
+
 <script language="javascript" src="/template/1/esg/js/foot.js"></script><!--尾部end-->
+
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

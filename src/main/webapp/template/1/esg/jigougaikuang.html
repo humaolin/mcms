@@ -26,6 +26,8 @@
     <script type="text/javascript" src="/{ms:global.style/}sites/js/swiper-3.4.2.jquery.min.js"></script>
     <style>
 
+        /* 默认样式，用于 PC 端 */
+        
         .character {
             min-height: 5rem;
             position: relative;
@@ -256,7 +258,7 @@
 
 
 
-        /* 默认样式，用于 PC 端 */
+
         .image_3 {
             display: flex;
             align-items: center;
@@ -271,56 +273,74 @@
             text-indent: 4em; /* 首行缩进4个字符 */
         }
         .about_01 .content {
+
+
+            text-align: justify;
+
+
+            display: flow;
+            text-indent: 2em;
+
             background: #fff;
-            font-size: 19px;
-            line-height: 1.5;
+            font-size: .17rem;
+            line-height: .32rem;
             text-align: justify;
             max-width: 7.95rem;
             min-height: 5rem;
-            padding: 0 .75rem .7rem 0;
-            display: flow;
-            text-indent: 2em;
-            padding-top: 4em;
+            padding: 49px .75rem .7rem 0;
         }
+
         .about_01 .content2 {
             position: relative;
-            font-size: 19px;
-            line-height: 1.5;
-            text-align: justify;
-            left: 18.75vw;
-            top: -26em;
-            max-width: 49.6875vw;
-            min-height: 31.25vw;
-            padding: 0.125rem 0.46875rem 0.4375rem 0;
+            left: 12.75vw;
+            top: -2em;
             display: flex;
             flex-direction: column;
+            font-size: .17rem;
+            line-height: .32rem;
+            text-align: justify;
+            max-width: 9.95rem;
+            min-height: 5rem;
+            padding: 0 .75rem .7rem 0;
         }
-
-
         /* 针对中等屏幕尺寸，例如平板电脑 */
         @media (min-width: 800px) and (max-width: 1500px) {
 
 
             .about_01 .content {
-                font-size: 12px;
+                font-size: .17rem;
                 left: 15vw;
                 top: -25vw;
-                max-width: 80vw;
+                max-width: 53vw;
                 min-height: 35vw;
             }
+
+            img {
+                width: 78%;
+                height: auto;
+            }
+
             .yz_image_1 {
-                width: 200px;
                 margin: 0 50px 0 0;
                 height: 24em;
                 margin-right: 20px;
+                position: absolute;
+                z-index: 10;
+                /* left: auto; */
+                /* right: 50%; */
+                /* top: 2.8rem; */
+                /* bottom: auto; */
+                width: 2.46rem;
+                margin-right: -12.8rem;
             }
             .about_01 .content2 {
                 left: 10.5em;
-                top: -31.5em;
+                top: -6.5em;
                 max-width: 9.95rem;
                 min-height: 5rem;
-                font-size: 12px;
+                font-size: .17rem;
             }
+
 
         }
 
@@ -342,14 +362,7 @@
             }
 
 
-            .image_3 {
-                display: flow;
-                flex-direction: row;
-                text-indent: 0;
-                margin-left: 4rem;
-                margin-top: -4rem;
-                font-size: medium;
-            }
+
 
             .about_01 .img {
                 position: absolute;
@@ -364,34 +377,8 @@
             .page.flex-col {
                 position: relative;
                 display: block;
-                min-height: 108%;
                 top: 0rem;
-                left: 1em;
-            }
-
-            .about_01 .content2 {
-                left: 10.5em;
-                top: -31.5em;
-                max-width: 9.95rem;
-                min-height: 5rem;
-                font-size: 12px;
-            }
-
-
-            span.yzzc.content2 {
-                font-size: 19px;
-                line-height: 1.5;
-                text-align: justify;
-                width: 194%;
-                max-width: 21em;
-                margin: 0 auto;
-                font-family: auto;
-                padding: 1px;
-                left: -11em;
-                top: 4rem;
-                display: flow;
-                min-height: 5rem;
-                position: relative;
+                left: 0em;
             }
 
 
@@ -513,17 +500,21 @@
 
 
             span.yjyjj.content {
-                font-size: 19px;
-                line-height: 1.5;
-                text-align: justify;
-                display: inline-block;
                 float: left;
-                padding: 16px;
+                padding: 39px;
                 height: auto;
                 left: 0px;
                 position: relative;
                 overflow: auto;
                 margin-top: 2rem;
+                display: flow;
+                text-indent: 2em;
+                background: #fff;
+                font-size: 0.24rem;
+                line-height: 1.5;
+                text-align: justify;
+                max-width: 7.95rem;
+                min-height: 5rem;
             }
 
         }
@@ -548,7 +539,7 @@
 </div>
 
 <!--研究院简介-->
-<div class="about_01 page">
+<div id="1" class="about_01 page">
     {ms:data dataid="1760218663860400130" }
     <div class="wal">
         <div class="pageTitle">${field.typetitle}</div>
@@ -564,7 +555,7 @@
     {/ms:data}
 </div>
 
-    <div class="about_01 page yzzc">
+<div id="2" class="about_01 page yzzc">
         {ms:data dataid="1760218647771049985" }
         <div class="wal">
             <div class="pageTitle">${field.typetitle}</div>
@@ -598,138 +589,139 @@
 <!--    })-->
 <!--</script>-->
 
+<div class="lingdao">
+<!--    <div class="pcShow" style="height: 1.2rem"></div>-->
 
-<div class="pcShow" style="height: 1.2rem"></div>
-
-<div class="wal character">
-    <div class="pageTitle page">现任领导</div>
-    <div class="tab">
-        <ul>
-            <li class="on">
-                <div></div>
-                <h2><em>领导介绍</em></h2></li>
-            <li>
-                <div></div>
-                <h2><em>专家委员会</em></h2></li>
-            <li>
-                <div></div>
-                <h2><em>顾问委员会</em></h2></li>
-
-            <!--            <li><div></div><h2><em>其他</em></h2></li>-->
-            <!--            <li><div></div><h2><em>其他</em></h2></li>-->
-        </ul>
-    </div>
-
-    <div class="list tabContentDiv">
-
-        <div class="tabContent">
+    <div id="3" class="wal character">
+        <div class="pageTitle page">现任领导</div>
+        <div class="tab">
             <ul>
-                <!--                1758551434806796289-->
-                {ms:arclist size=10 ispaging=true typeid=1758551434806796289 topflag='h,c' orderby='sort'}
+                <li class="on">
+                    <div></div>
+                    <h2><em>领导介绍</em></h2></li>
                 <li>
+                    <div></div>
+                    <h2><em>专家委员会</em></h2></li>
+                <li>
+                    <div></div>
+                    <h2><em>顾问委员会</em></h2></li>
 
-                    <div class="info">
-                        <div class="avator_img"><a href="{ms:global.html/}${field.link}"><img src="{@ms:file field.litpic/}"
-                                                                                       alt="{ms:global.html/}${field.link}"/></a>
-                        </div>
-                        <div class="user_info">
-                            <div class="name">
-                                <a href="{ms:global.html/}${field.link}">
-                                    <div>${field.title}</div>
-                                   </a>
+                <!--            <li><div></div><h2><em>其他</em></h2></li>-->
+                <!--            <li><div></div><h2><em>其他</em></h2></li>-->
+            </ul>
+        </div>
+
+        <div class="list tabContentDiv">
+
+            <div class="tabContent">
+                <ul>
+                    <!--                1758551434806796289-->
+                    {ms:arclist size=10 ispaging=true typeid=1758551434806796289 topflag='h,c' orderby='sort'}
+                    <li>
+
+                        <div class="info">
+                            <div class="avator_img"><a href="{ms:global.html/}${field.link}"><img src="{@ms:file field.litpic/}"
+                                                                                                  alt="{ms:global.html/}${field.link}"/></a>
                             </div>
-                            <div class="zhiwei"><a href="{ms:global.html/}${field.link}">${field.shorttitle}</a></div>
-                            <div class="youxiang">
+                            <div class="user_info">
+                                <div class="name">
+                                    <a href="{ms:global.html/}${field.link}">
+                                        <div>${field.title}</div>
+                                    </a>
+                                </div>
+                                <div class="zhiwei"><a href="{ms:global.html/}${field.link}">${field.shorttitle}</a></div>
+                                <div class="youxiang">
+                                    <!--邮箱 是否增加点击可以发邮件？-->
+                                    <a href="{ms:global.html/}${field.link}">${field.author}</a>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </li>
+                    {/ms:arclist}
+
+
+                </ul>
+            </div>
+
+            <div class="tabContent" style="display: none;">
+                <ul>
+                    {ms:arclist size=3 ispaging=true typeid=1758551594471366657 flag='shouxi' orderby='sort'}
+                    <li>
+
+                        <div class="info">
+                            <div class="avator_img"><a href="{ms:global.html/}${field.link}"><img src="{@ms:file field.litpic/}"
+                                                                                                  alt="{ms:global.html/}${field.link}"/></a>
+                            </div>
+                            <div class="user_info">
+                                <div class="name">
+                                    <a href="{ms:global.html/}${field.link}">
+                                        <div>${field.title}</div>
+                                        ${field.shorttitle}</a>
+                                </div>
                                 <!--邮箱 是否增加点击可以发邮件？-->
                                 <a href="{ms:global.html/}${field.link}">${field.author}</a>
                             </div>
 
                         </div>
+                    </li>
+                    {/ms:arclist}
 
-                    </div>
-                </li>
-                {/ms:arclist}
+                </ul>
 
+                <hr style="border: none;height: 1px;background-color: #00000021;margin: 14px 0;margin-top: -4em;margin-bottom: 6em;">
+                <ul>
+                    {ms:arclist ispaging=true typeid=1758551594471366657 flag='putong' orderby='sort'}
+                    <li>
 
-            </ul>
-        </div>
-
-        <div class="tabContent" style="display: none;">
-            <ul>
-                {ms:arclist size=3 ispaging=true typeid=1758551594471366657 flag='shouxi' orderby='sort'}
-                <li>
-
-                    <div class="info">
-                        <div class="avator_img"><a href="{ms:global.html/}${field.link}"><img src="{@ms:file field.litpic/}"
-                                                                                       alt="{ms:global.html/}${field.link}"/></a>
-                        </div>
-                        <div class="user_info">
-                            <div class="name">
-                                <a href="{ms:global.html/}${field.link}">
-                                    <div>${field.title}</div>
-                                    ${field.shorttitle}</a>
+                        <div class="info">
+                            <div class="avator_img"><a href="{ms:global.html/}${field.link}"><img src="{@ms:file field.litpic/}"
+                                                                                                  alt="{ms:global.html/}${field.link}"/></a>
                             </div>
-                            <!--邮箱 是否增加点击可以发邮件？-->
-                            <a href="{ms:global.html/}${field.link}">${field.author}</a>
-                        </div>
-
-                    </div>
-                </li>
-                {/ms:arclist}
-
-            </ul>
-
-            <hr style="border: none;height: 1px;background-color: #00000021;margin: 14px 0;margin-top: -4em;margin-bottom: 6em;">
-            <ul>
-                {ms:arclist ispaging=true typeid=1758551594471366657 flag='putong' orderby='sort'}
-                <li>
-
-                    <div class="info">
-                        <div class="avator_img"><a href="{ms:global.html/}${field.link}"><img src="{@ms:file field.litpic/}"
-                                                                                       alt="{ms:global.html/}${field.link}"/></a>
-                        </div>
-                        <div class="user_info">
-                            <div class="name">
-                                <a href="{ms:global.html/}${field.link}">
-                                    <div>${field.title}</div>
-                                    ${field.shorttitle}</a>
+                            <div class="user_info">
+                                <div class="name">
+                                    <a href="{ms:global.html/}${field.link}">
+                                        <div>${field.title}</div>
+                                        ${field.shorttitle}</a>
+                                </div>
+                                <!--邮箱 是否增加点击可以发邮件？-->
+                                <a href="{ms:global.html/}${field.link}">${field.author}</a>
                             </div>
-                            <!--邮箱 是否增加点击可以发邮件？-->
-                            <a href="{ms:global.html/}${field.link}">${field.author}</a>
+
                         </div>
+                    </li>
+                    {/ms:arclist}
 
-                    </div>
-                </li>
-                {/ms:arclist}
-
-            </ul>
+                </ul>
 
 
-        </div>
-        <div class="tabContent" style="display: none;">
-            <ul>
-                {ms:arclist size=10 ispaging=true typeid=1761456933122433026 topflag='h,c' orderby='sort'}
-                <li>
+            </div>
+            <div class="tabContent" style="display: none;">
+                <ul>
+                    {ms:arclist size=10 ispaging=true typeid=1761456933122433026 topflag='h,c' orderby='sort'}
+                    <li>
 
-                    <div class="info">
-                        <div class="avator_img"><a href="{ms:global.html/}${field.link}"><img src="{@ms:file field.litpic/}"
-                                                                                       alt="{ms:global.html/}${field.link}"/></a>
-                        </div>
-                        <div class="user_info">
-                            <div class="name">
-                                <a href="{ms:global.html/}${field.link}">
-                                    <div>${field.title}</div>
-                                    ${field.shorttitle}</a>
+                        <div class="info">
+                            <div class="avator_img"><a href="{ms:global.html/}${field.link}"><img src="{@ms:file field.litpic/}"
+                                                                                                  alt="{ms:global.html/}${field.link}"/></a>
                             </div>
-                            <!--邮箱 是否增加点击可以发邮件？-->
-                            <a href="{ms:global.html/}${field.link}">${field.author}</a>
+                            <div class="user_info">
+                                <div class="name">
+                                    <a href="{ms:global.html/}${field.link}">
+                                        <div>${field.title}</div>
+                                        ${field.shorttitle}</a>
+                                </div>
+                                <!--邮箱 是否增加点击可以发邮件？-->
+                                <a href="{ms:global.html/}${field.link}">${field.author}</a>
+                            </div>
+
                         </div>
+                    </li>
+                    {/ms:arclist}
 
-                    </div>
-                </li>
-                {/ms:arclist}
-
-            </ul>
+                </ul>
+            </div>
         </div>
     </div>
 </div>

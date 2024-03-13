@@ -1,0 +1,426 @@
+﻿<!DOCTYPE HTML>
+<html>
+<head>
+
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta name="renderer" content="webkit">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <meta name="robots" content="index, follow"/>
+    <title>全球ESG前沿文献研讨会（第三期）</title>
+
+    <meta http-equiv="Cache-Control" content="no-transform"/>
+    <meta http-equiv="Cache-Control" content="no-siteapp"/>
+    <meta name="applicable-device" content="pc,mobile"/>
+    <meta name="format-detection" content="telephone=no"/>
+    <meta name="renderer" content="webkit"/>
+
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link href="/template/1/esg/sites/css/font.css" rel="stylesheet" type="text/css"/>
+    <!--    <link href="/template/1/esg/sites/css/index.css" rel="stylesheet" type="text/css"/>-->
+    <!--    <link href="/template/1/esg/sites/css/phone.css" rel="stylesheet" type="text/css"/>-->
+
+    <!-- 根据设备类型加载不同的样式表 -->
+    <link rel="stylesheet" media="screen" href="/template/1/esg/sites/css/index.css" type="text/css">
+    <link rel="stylesheet" media="only screen and (max-width: 800px)" href="/template/1/esg/sites/css/phone.css" type="text/css">
+
+    <link rel="stylesheet" href="/template/1/esg/sites/css/swiper-3.4.2.min.css">
+
+
+
+    <script type="text/javascript" src="/template/1/esg/sites/js/jquery-3.3.1.min.js"></script>
+    <script type="text/javascript" src="/template/1/esg/sites/js/js.js"></script>
+    <script type="text/javascript" src="/template/1/esg/sites/js/swiper-3.4.2.jquery.min.js"></script>
+    <!-- WeChat JS SDK -->
+    <script src="https://res.wx.qq.com/open/js/jweixin-1.6.0.js"></script>
+    <link rel="stylesheet" href="/template/1/esg/sites/css/share.min.css">
+    <script src="/template/1/esg/sites/js/qrcode.js"></script>
+    <script src="/template/1/esg/sites/js/social-share.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // 添加分享到微信朋友圈功能
+            function shareToWeChatMoment() {
+                var title = $('title').text();
+                var imageUrl = $('img').first().attr('src');
+                wx.onMenuShareTimeline({
+                    title: title,
+                    link: window.location.href,
+                    imgUrl: imageUrl,
+                    success: function () {
+                        // 分享成功后的回调函数
+                        alert('分享成功！');
+                    },
+                    cancel: function () {
+                        // 用户取消分享后执行的回调函数
+                        alert('取消分享！');
+                    }
+                });
+            }
+
+            // 微信配置
+            wx.config({
+                debug: false, // 关闭调试模式
+                appId: '', // 需要替换为实际的AppID
+                timestamp: '', // 需要替换为实际的timestamp
+                nonceStr: '', // 需要替换为实际的nonceStr
+                signature: '', // 需要替换为实际的signature
+                jsApiList: ['onMenuShareTimeline'] // 需要使用的JS接口列表
+            });
+
+            // 注册分享到朋友圈的事件
+            wx.ready(function () {
+                shareToWeChatMoment();
+            });
+        });
+    </script>
+
+</head>
+<body>
+
+
+<div class="headD"></div>
+
+
+
+<div class="head">
+
+<!--    <div class="logo_esg">-->
+<!--        <img src="/upload/1/appLogo/1709111109928.png" alt="logo">-->
+<!--    </div>-->
+<!--    -->
+    <div class="wal">
+   <a href="" class="logo"></a>
+
+
+<!--        <div class="logo_esg"></div>-->
+
+        <a href="javascript:;" class="navA"></a>
+        <dl class="btn">
+            <dd><a href="/html/web/index.html" class="on">CN</a></dd>
+            <dd><a href="/html/web/kaifazhong.html">EN</a></dd>
+
+
+
+<!--            <div class="search_con">-->
+<!--                <form name="formsearch" action="/mcms/search.do" method="post">-->
+<!--                    <input class="input1" type="text" name="content_title" id="p" placeholder="搜索" value="">-->
+<!--                    <input type="submit" class="bnts">-->
+<!--                </form>-->
+<!--            </div>-->
+
+            <dd class="search" value="搜索">
+                <form id="search-form-header" name="formsearch" action="/mcms/search.do" target="_blank" method="post">
+                    <div class="input">
+
+                        <input id="search-input" type="text" type="text" name="content_title" id="p" placeholder="搜索" value="">
+
+
+
+<!--                        <input id="search-input" name="key" type="text" class="inp" />-->
+                    </div>
+                </form>
+            </dd>
+            <div class="submit">
+<!--                <input id="searchbtn" type="submit" class="btn" value="搜索">-->
+                <a id="searchbtn" href="javascript:;" onclick="submitSearchForm()" class="btn" title="搜索">搜索</a>
+            </div>
+
+            <script>
+                function submitSearchForm() {
+                    var searchInputValue = document.getElementById("search-input").value;
+                    document.getElementById("search-form-header").setAttribute("action", "/mcms/search.do?key=" + encodeURIComponent(searchInputValue));
+                    document.getElementById("search-form-header").submit();
+                }
+            </script>
+
+
+
+        </dl>
+        <div class="nav">
+            <ul>
+                <li><a href="/html/web/index.html">首页</a></li>
+                <li><a href="/html/web/jigougaikuang/index.html">机构概况</a></li>
+                <li><a href="/html/web/yanjiuchengguo/index.html">研究成果</a></li>
+                <li><a href="/html/web/news/index.html">新闻动态</a></li>
+                <li><a href="/html/web/zhengcegenzong/index.html">政策跟踪</a></li>
+                <li><a href="/html/web/guandian/index.html">ESG观点</a></li>
+                <li><a href="/html/web/huiyihuodong/index.html">会议活动</a></li>
+                <li><a href="/html/web/lianxiwomen/index.html">联系我们</a></li>
+<!--                <li><a href="/column/jl"  >交流</a></li>-->
+<!--                <li><a href="/column/lj"  >链接</a></li>-->
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!--<div class="o_big" >-->
+<!--    <img src="/upload/1/cms/category/1708549742706.png" alt=""/>-->
+<!--    <h1 ></h1>-->
+<!--</div>-->
+
+<!--正文begin-->
+<div class="pageBanner">
+    <div class="wal info" style="
+    padding-top: 5em;
+"><div>
+        <div style="
+    font-size: 19px;
+    color: #595959;
+    font-family: &quot;Microsoft YaHei&quot;;
+    padding-bottom: 2em;
+">
+
+        <a href='/html/web/index.html' class='csel'>首页</a>
+        <b>·</b>
+        <a href="/html/web/huiyihuodong/luntanhuiyi/index.html">论坛会议</a>
+
+        <a href="/html/web/huiyihuodong/ESGpingshenhui/index.html">ESG评审会</a>
+
+        <a href="/html/web/huiyihuodong/ESGzhuanjiayantaohui/index.html">ESG专家研讨会</a>
+
+        <a href="/html/web/huiyihuodong/zhongguozhuanjiagongzuozuhuiyi/index.html">ISO ESG CC中国专家工作组会议</a>
+
+        <a href="/html/web/huiyihuodong/ketiyantaohui/index.html">课题研讨会</a>
+
+</div>
+</div>
+<div style="
+    font-size: 32px;
+    line-height: .6rem;
+" class="name">全球ESG前沿文献研讨会（第三期）</div>
+<!--<div class="time">来源：ESG专家研讨会</div>-->
+<div class="time" style="
+    font-family: 'Noto Serif SC';
+    padding-top: 10px;
+    padding-bottom: 21px;
+    font-size: 19px;
+">2024-02-23</div>
+</div>
+<!--        <a href="/column/INDEX">首页</a>-->
+
+<!--        <b>·</b>-->
+<!--        <a href="/column/dt">动态</a>-->
+<!--        <b>·</b>-->
+<!--        <a href="/column/gg">公告</a>-->
+<li class="row">
+    <div id="share-2" class="share-component social-share"></div>
+</li>
+</div>
+
+
+
+<div class="wal pageShow">
+   <p style="margin-top: 0px;margin-bottom: 8px;padding: 0px;outline: 0px;max-width: 100%;clear: both;min-height: 1em;color: rgba(0, 0, 0, 0.9);font-family: system-ui, -apple-system, BlinkMacSystemFont, &#39;Helvetica Neue&#39;, &#39;PingFang SC&#39;, &#39;Hiragino Sans GB&#39;, &#39;Microsoft YaHei UI&#39;, &#39;Microsoft YaHei&#39;, Arial, sans-serif;font-size: 17px;letter-spacing: 0.544px;text-align: justify;text-wrap: wrap;background-color: rgb(255, 255, 255);box-sizing: border-box !important;overflow-wrap: break-word !important">
+       <p><img src="/upload/1/editor/1708624029693.png" title="1708624029693.png" alt="全球ESG前沿文献研讨会（第三期）.png"/></p>
+    </p>
+</div>
+
+
+
+
+<!--<div class="pageNum pageNum-2">-->
+
+<!--    &lt;!&ndash;分页begin&ndash;&gt;-->
+<!--    <div class="pages">-->
+<!--        <div class="pagination">-->
+
+<!--&lt;!&ndash;            <strong >上一篇：<a class="page-item" href="/html/web/huiyihuodong/ESGzhuanjiayantaohui/1760722994283995137.html" style="&ndash;&gt;-->
+<!--&lt;!&ndash;    width: auto;">全球ESG前沿文献研讨会（第四期）</a></strong>&ndash;&gt;-->
+<!--            <strong ><a class="page-item" href="/html/web/huiyihuodong/ESGzhuanjiayantaohui/1760722994283995137.html" style="-->
+<!--    width: auto;-->
+<!--    left: 0rem;-->
+<!--    display: flex;-->
+<!--    position: absolute;-->
+<!--    ">上一篇</a></strong>-->
+<!--&lt;!&ndash;            <strong >下一篇：<a class="page-item" href="/html/web/huiyihuodong/ESGzhuanjiayantaohui/1760722802029682690.html" style="&ndash;&gt;-->
+<!--&lt;!&ndash;    width: auto;">全球ESG前沿文献研讨会（第二期）</a></strong>&ndash;&gt;-->
+<!--            <strong ><a class="page-item" href="/html/web/huiyihuodong/ESGzhuanjiayantaohui/1760722802029682690.html" style="-->
+<!--    width: auto;-->
+<!--    display: flex;-->
+<!--    right: 0;-->
+<!--    position: absolute;-->
+<!--    ">下一篇</a></strong>-->
+
+
+<!--        </div>-->
+
+<!--    </div>-->
+
+<!--    &lt;!&ndash;<script>&ndash;&gt;-->
+<!--    &lt;!&ndash;var re = /^\d+$/;&ndash;&gt;-->
+<!--    &lt;!&ndash;function jump(){&ndash;&gt;-->
+<!--    &lt;!&ndash;	if(!re.test(document.getElementById('go2').value)){&ndash;&gt;-->
+<!--    &lt;!&ndash;		return false;&ndash;&gt;-->
+<!--    &lt;!&ndash;	}&ndash;&gt;-->
+<!--    &lt;!&ndash;	if(document.getElementById('go2').value<=0 ||document.getElementById('go2').value>35){&ndash;&gt;-->
+<!--    &lt;!&ndash;		return false;&ndash;&gt;-->
+<!--    &lt;!&ndash;	}&ndash;&gt;-->
+<!--    &lt;!&ndash;	window.location.href='/column/xw/'+document.getElementById('go2').value;&ndash;&gt;-->
+<!--    &lt;!&ndash;}&ndash;&gt;-->
+
+<!--    &lt;!&ndash;</script>&ndash;&gt;-->
+
+
+
+<!--</div>-->
+
+
+<div class="pageNum pageNum-2">
+    <!-- 分页begin -->
+    <div class="pages">
+        <div class="pagination">
+            <strong>
+                <a class="page-item" href="/html/web/huiyihuodong/ESGzhuanjiayantaohui/1760722994283995137.html" style="width: auto; left: 0rem; display: flex; position: absolute;">上一篇</a>
+            </strong>
+            <strong>
+                <a class="page-item" href="/html/web/huiyihuodong/ESGzhuanjiayantaohui/1760722802029682690.html" style="width: auto; display: flex; right: 0; position: absolute;">下一篇</a>
+            </strong>
+        </div>
+    </div>
+</div>
+
+
+
+<!--底部信息-->
+
+
+
+
+<!--底部-->
+<div class="footFollow" style="
+    padding-top: 1rem;
+">
+    <div class="title">——<em style="
+    font-size: medium;
+">关注我们</em>——</div>
+    <ul>
+        <li style="
+    margin-left: -22px;
+"><a><img src="/template/1/esg/Picture/nimg42_1.png" alt="" class="follow_img" ></a>
+            <div class="layer"><img src="/template/1/esg/Picture/weixin-qr.png" alt=""></div>
+        </li>
+        <li>
+            <a style="
+    margin-left: 31px;"
+            ><img src="/template/1/esg/Picture/nimg42_2.png" alt="" class="follow_img" ></a>
+            <div class="layer" style="
+    left: 4.0em;
+"><img src="/template/1/esg/Picture/weibo-qr.png" alt=""></div>
+        </li>
+    </ul>
+</div>
+
+
+<!--尾部begin-->
+<div class="foot">
+    <div class="wal">
+        <div class="logo">
+            <div><a href="#" target="_blank" rel="noopener noreferrer" >
+                <img src="/static/images/foot_logo.png">
+
+            </a></div>
+<!--            <div><a href="/column/INDEX" target="_blank" rel="noopener noreferrer"><img src="/template/1/esg/Picture/img40_2.png" alt=""></a></div>-->
+        </div>
+        <div class="box">
+
+            <div class="foot_info">
+                <a href="/html/web/lianxiwomen/index.html" class="lianxiwomen_link" style="overflow: hidden; display: block;"> <!-- Added anchor tag with href attribute -->
+                    <div class="lianxiwomen_m_text">联系我们</div> <br>
+                    <p class="lianxiwomen_s_text">
+                        地址：北京城市副中心·国际财富中心8号楼 <br>
+                        邮箱：pa@bjesg.com<br>
+                        工作时间：9:00am-17:30pm
+                    </p>
+                </a>
+            </div>
+
+
+        </div>
+        <div class="list">
+            <ul>
+                <li>
+                    <h5><a href="/html/web/jigougaikuang/index.html">机构概况</a></h5>
+                    <dl>
+                        <dd><a href="/html/web/jigougaikuang/index.html#1">研究院简介</a></dd>
+                        <dd><a href="/html/web/jigougaikuang/index.html#2">院长致辞</a></dd>
+                        <dd><a href="/html/web/jigougaikuang/index.html#3">现任领导</a></dd>
+                    </dl>
+                </li>
+                <li>
+                    <h5><a href="/html/web/yanjiuchengguo/index.html">研究成果</a></h5>
+                    <dl>
+                        <dd><a href="/html/web/yanjiuchengguo/index.html#1">理论体系</a></dd>
+                        <dd><a href="/html/web/yanjiuchengguo/index.html#2">研究报告</a></dd>
+                        <dd><a href="/html/web/yanjiuchengguo/index.html#3">出版刊物</a></dd>
+                        <dd><a href="/html/web/yanjiuchengguo/index.html#4">准则制定</a></dd>
+                    </dl>
+                </li>
+
+
+                <li>
+                    <h5><a href="/html/web/news/index.html">新闻动态</a></h5>
+                    <dl>
+                        <dd><a href="/html/web/news/index.html#1">机构动态</a></dd>
+                        <dd><a href="/html/web/news/index.html#2">业界动态</a></dd>
+
+                    </dl>
+                </li>
+                <li>
+                    <h5><a href="/html/web/zhengcegenzong/index.html">政策跟踪</a></h5>
+                                        <dl>
+                                            <dd><a href="/html/web/zhengcegenzong/index.html#1">国家政策</a></dd>
+                                            <dd><a href="/html/web/zhengcegenzong/index.html#2">地方政策</a></dd>
+                                        </dl>
+                </li>
+                <li>
+                    <h5><a href="/html/web/guandian/index.html">ESG观点</a></h5>
+                    <dl>
+                        <dd><a href="/html/web/guandian/index.html#1">专家观点</a></dd>
+                        <dd><a href="/html/web/guandian/index.html#2">研究观点</a></dd>
+
+                    </dl>
+                </li>
+                <li>
+                    <h5><a href="/html/web/huiyihuodong/index.html">会议活动</a></h5>
+                    <dl>
+<!--                        <dd><a href="/column/kyzy">科研概况</a></dd>-->
+<!--                        <dd><a href="/column/kyzy">科研资源</a></dd>-->
+<!--                        <dd><a href="/column/kydt">科研动态</a></dd>-->
+                    </dl>
+                </li>
+
+            </ul>
+        </div>
+        <div class="msg">©2023 版权所有 北京ESG研究院</div>
+    </div>
+</div>
+<!--尾部end--> 
+<script language="javascript" src="/template/1/esg/js/foot.js"></script><!--尾部end-->
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

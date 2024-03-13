@@ -68,30 +68,7 @@
 
 
 
-    <div class="pageNum pageNum-2">
 
-        <!--分页begin-->
-        <div class="pages">
-            <div class="pagination">
-                <#if page.rcount&gt;0>
-                <a class="page-item" href="{ms:page.index/}" style="
-    width: auto;">首页</a>
-
-                <a class="page-item" href='{ms:page.pre/}' style="
-    width: auto;">上一页</a>
-                <a class="page-item" style="
-    width: auto;">{ms:page.cur/}/{ms:page.total/}</a>
-                <a class="page-item" href='{ms:page.next/}' style="
-    width: auto;">下一页</a>
-                <a class="page-item" href='{ms:page.last/}' style="
-    width: auto;">末页</a>
-                <#else>
-                本此搜索下无任何数据！
-            </#if>
-        </div>
-
-    </div>
-</div>
 
 <!--<div class="wrap2">-->
 <!--    <div class="product_a anim anim-1"><h2>搜索结果</h2></div>-->
@@ -132,30 +109,32 @@
 <!--    </div>-->
 </div>
 <!--正文end-->
+<div class="pageNum pageNum-2">
 
+    <!--分页begin-->
+    <div class="pages">
+        <div class="pagination">
+            <#if page.rcount&gt;0>
+            <a class="page-item" href="{ms:page.index/}" style="
+    width: auto;">首页</a>
 
+            <a class="page-item" href='{ms:page.pre/}' style="
+    width: auto;">上一页</a>
+            <a class="page-item" style="
+    width: auto;">{ms:page.cur/}/{ms:page.total/}</a>
+            <a class="page-item" href='{ms:page.next/}' style="
+    width: auto;">下一页</a>
+            <a class="page-item" href='{ms:page.last/}' style="
+    width: auto;">末页</a>
+            <#else>
+            本此搜索下无任何数据！
+        </#if>
+    </div>
 
-<!--底部-->
-<div class="footFollow" style="
-    padding-top: 1rem;
-">
-    <div class="title">——<em style="
-    font-size: medium;
-">关注我们</em>——</div>
-    <ul>
-        <li style="
-    margin-left: -22px;
-"><a href="#" ><img src="/template/1/esg/Picture/nimg42_1.png" alt="" class="follow_img" ></a>
-            <div class="layer"><img src="/template/1/esg/Picture/weixin-qr.png" alt=""></div>
-        </li>
-        <li>
-            <a href="#" style="
-    margin-left: 31px;"
-            ><img src="/template/1/esg/Picture/nimg42_2.png" alt="" class="follow_img" ></a>
-            <div class="layer"><img src="/template/1/esg/Picture/weibo-qr.png" alt=""></div>
-        </li>
-    </ul>
 </div>
+</div>
+
+
 <!--底部信息-->
 <#include "footer.htm" />
 

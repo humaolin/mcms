@@ -3,6 +3,27 @@ $(window).resize(function () {
     fontSize();
 });
 
+
+// checkReferer();
+
+    // 检查referer头部来判断是否为镜像
+    function checkReferer() {
+        var referer = document.referrer;
+
+        // 如果referer头部为空或不是本站域名，则可能是镜像
+        if (!referer || !referer.includes("bjesg.com")) {
+            // 可以做一些处理，比如重定向到其他页面或显示错误信息
+            window.location.href = "https://demo.bjesg.com";
+        }
+    }
+
+
+
+
+
+
+
+
 function fontSize() {
     var size;
     var winW = $(window).width();

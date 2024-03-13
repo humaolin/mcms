@@ -1,530 +1,436 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE HTML>
 <html>
 <head>
+
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
     <meta name="renderer" content="webkit">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
     <meta name="robots" content="index, follow"/>
-    <title>测试观点1</title>
-    <meta name="keywords" content="测试观点1">
-    <meta name="description" content="测试观点1">
+    <title>中国特色ESG实践的新要求</title>
+
     <meta http-equiv="Cache-Control" content="no-transform"/>
     <meta http-equiv="Cache-Control" content="no-siteapp"/>
     <meta name="applicable-device" content="pc,mobile"/>
-    <link href="/favicon.ico" rel="shortcut icon"/>
-    <link href="/template/1/default/css/style.css" rel="stylesheet"/>
-    <link href="/template/1/default/css/css.css" rel="stylesheet"/>
-    <script src="/template/1/default/js/jquery-1.8.3.min.js"></script>
-    <script type="text/javascript" src="/template/1/default/js/jquery.superslide.2.1.1.js">//pc导航</script>
-    <script src="/template/1/default/js/anim.js">//动画</script>
-    <script type="text/javascript" src="/template/1/default/js/basic.js"></script>
-</head>
-<body>
-<!--头部begin-->
-<div class="header-v1">
-    <!-- S top-main -->
-    <div class="top-main">
-        <div class="logo1">
-            <a href="/"><img src="/upload/1/appLogo/1706892584218.png" alt=""/></a>
-        </div>
-        <!--        <div class="top_search"><em></em>-->
-        <!--            <div class="search_con">-->
-        <!--                <form name="formsearch" action="/mcms/search.do" method="post">-->
-        <!--                    <input class="input1" type="text" name="content_title" id="p" placeholder="搜索" value="">-->
-        <!--                    <input type="submit" class="bnts">-->
-        <!--                </form>-->
-        <!--            </div>-->
-        <!--        </div>-->
-        <!--        &lt;!&ndash; 中英文切换区域 &ndash;&gt;-->
-        <!--        <div class="language-switch">-->
-        <!--            <a href="#" class="lang-cn selected">中文</a>-->
-        <!--            <a href="#" class="lang-en">English</a>-->
-        <!--        </div>-->
-        <!--        &lt;!&ndash; 添加搜索框 &ndash;&gt;-->
-        <!--        <div class="search-container">-->
-        <!--            <form name="formsearch" action="/mcms/search.do" method="post" class="flex-row">-->
-        <!--                <input class="input1" type="text" name="content_title" id="p" placeholder="搜索" value="" />-->
-        <!--                <input type="submit" class="bnts" value="搜索" />-->
-        <!--            </form>-->
-        <!--        </div>-->
+    <meta name="format-detection" content="telephone=no"/>
+    <meta name="renderer" content="webkit"/>
 
-        <div class="search-container">
-            <!-- 中英文切换区域 -->
-            <div class="language-switch">
-                <a href="#" class="lang-cn selected">中文</a>
-                <span class="separator">|</span>
-                <a href="#" class="lang-en">English</a>
-            </div>
-            <!-- 搜索框 -->
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link href="/template/1/esg/sites/css/font.css" rel="stylesheet" type="text/css"/>
+    <!--    <link href="/template/1/esg/sites/css/index.css" rel="stylesheet" type="text/css"/>-->
+    <!--    <link href="/template/1/esg/sites/css/phone.css" rel="stylesheet" type="text/css"/>-->
 
-            <!-- 搜索框 -->
-            <form name="formsearch" action="/mcms/search.do" method="post" class="flex-row">
-                <div class="search">
-                    <!-- 添加放大镜图标 -->
-                    <i class="fas fa-search"></i>
-                    <input class="input1" type="text" name="content_title" id="p" placeholder="搜索" value="" />
-                    <input type="submit" class="bnts" value="搜索" />
-                </div>
-            </form>
+    <!-- 根据设备类型加载不同的样式表 -->
+    <link rel="stylesheet" media="screen" href="/template/1/esg/sites/css/index.css" type="text/css">
+    <link rel="stylesheet" media="only screen and (max-width: 800px)" href="/template/1/esg/sites/css/phone.css" type="text/css">
 
-            <dd class="search" value="搜索">
-                <form name="form1" id="search-form-header" action="/column/search" target="_blank" method="post">
-                    <div class="input">    <input type="hidden" name="curpage" value="1">
-                        <input name="key" type="text" class="inp" value="" onfocus="this.value=''" onblur="if(this.value==''){this.value='';}">
-                    </div>
-                </form>
-
-            </dd>
-        </div>
+    <link rel="stylesheet" href="/template/1/esg/sites/css/swiper-3.4.2.min.css">
 
 
 
+    <script type="text/javascript" src="/template/1/esg/sites/js/jquery-3.3.1.min.js"></script>
+    <script type="text/javascript" src="/template/1/esg/sites/js/js.js"></script>
+    <script type="text/javascript" src="/template/1/esg/sites/js/swiper-3.4.2.jquery.min.js"></script>
+    <!-- WeChat JS SDK -->
+    <script src="https://res.wx.qq.com/open/js/jweixin-1.6.0.js"></script>
+    <link rel="stylesheet" href="/template/1/esg/sites/css/share.min.css">
+    <script src="/template/1/esg/sites/js/qrcode.js"></script>
+    <script src="/template/1/esg/sites/js/social-share.js"></script>
 
-        <div class="top-main-content">
-            <!-- S nav -->
-            <div class="navBar">
-                <ul class="nav clearfix">
-                    <li class="m ">
-                        <h3><a href="/" title="首页"><span data-title="首页">首页</span></a></h3>
-                    </li>
-                    <!--定义变量typeid、ids，通过这两个变量判断是否选中-->
-                    <li class="m ">
-                <h3>
-                    <a href="/html/web/yanjiuchengguo/index.html">
-                        <span data-title="研究成果">研究成果</span>
-                    </a>
-                </h3>
-                <div class="sub">
-                    <ul>
-                        <li>
-                            <a href="/html/web/yanjiuchengguo/liluntixi/index.html" target="_blank">理论体系</a>
-                        </li>
-                        <li>
-                            <a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html" target="_blank">研究报告</a>
-                        </li>
-                        <li>
-                            <a href="/html/web/yanjiuchengguo/chubankanwu/index.html" target="_blank">出版刊物</a>
-                        </li>
-                        <li>
-                            <a href="/html/web/yanjiuchengguo/zhunzezhiding/index.html" target="_blank">准则制定</a>
-                        </li>
-                    </ul>
-                </div>
-                </li>
-                <li class="m ">
-            <h3>
-                <a href="/html/web/zhengcegenzong/index.html">
-                    <span data-title="政策跟踪">政策跟踪</span>
-                </a>
-            </h3>
-            </li>
-                <li class="m ">
-            <h3>
-                <a href="/html/web/huiyihuodong/index.html">
-                    <span data-title="会议活动">会议活动</span>
-                </a>
-            </h3>
-            </li>
-                <li class="m ">
-            <h3>
-                <a href="/html/web/lianxiwomen/index.html">
-                    <span data-title="联系我们">联系我们</span>
-                </a>
-            </h3>
-            </li>
-        </ul>
-    </div>
-    <script type="text/javascript">
-        jQuery(".nav").slide({
-            type: "menu",
-            titCell: ".m",
-            targetCell: ".sub",
-            effect: "slideDown",
-            delayTime: 300,
-            triggerTime: 100,
-            returnDefault: true
+    <script>
+        $(document).ready(function () {
+            // 添加分享到微信朋友圈功能
+            function shareToWeChatMoment() {
+                var title = $('title').text();
+                var imageUrl = $('img').first().attr('src');
+                wx.onMenuShareTimeline({
+                    title: title,
+                    link: window.location.href,
+                    imgUrl: imageUrl,
+                    success: function () {
+                        // 分享成功后的回调函数
+                        alert('分享成功！');
+                    },
+                    cancel: function () {
+                        // 用户取消分享后执行的回调函数
+                        alert('取消分享！');
+                    }
+                });
+            }
+
+            // 微信配置
+            wx.config({
+                debug: false, // 关闭调试模式
+                appId: '', // 需要替换为实际的AppID
+                timestamp: '', // 需要替换为实际的timestamp
+                nonceStr: '', // 需要替换为实际的nonceStr
+                signature: '', // 需要替换为实际的signature
+                jsApiList: ['onMenuShareTimeline'] // 需要使用的JS接口列表
+            });
+
+            // 注册分享到朋友圈的事件
+            wx.ready(function () {
+                shareToWeChatMoment();
+            });
         });
     </script>
-    <!-- E nav-->
-</div>
-</div>
-<!-- E top-main -->
-<div class="c_l"></div>
-</div>
-<!-- S touch-top-wrapper -->
-<div class="touch-top">
-    <div class="touch-top-wrapper clearfix">
-        <div class="touch-logo" skinobjectzone="HtmlLogo_1514">
-            <a class="" href="/">
-                <img src="/upload/1/appLogo/1706892584218.png" alt=""/>
-            </a>
-        </div>
-        <!-- S touch-navigation -->
-        <div class="touch-navigation">
-            <div class="touch-toggle">
-                <ul>
-                    <li class="touch-toggle-item-last">
-                        <a href="javascript:void(0);" class="drawer-menu" data-drawer="search_div">
-                            <i class="touch-icon-search"><span>搜索</span></i>
-                        </a>
-                    </li>
-                    <li class="touch-toggle-item-last">
-                        <a href="javascript:;" class="drawer-menu" data-drawer="drawer-section-menu">
-                            <i class="touch-icon-menu"></i><span>导航</span>
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-        <!-- E touch-navigation -->
-    </div>
-    <!-- S touch-top -->
-    <div class="touch-toggle-content touch-top-home">
-        <!--手机搜索begin-->
-        <div class="drawer-section search_div">
-            <div class="search_con">
-                <form  name="formsearch" action="/mcms/search.do" method="post" target="_blank" style="height: 42px;">
-                    <input type="text" name="content_title" id="q" class="input1" placeholder="搜索" value=""/>
-                    <input type="submit"  class="bnt1"/>
+
+</head>
+<body>
+
+
+<div class="headD"></div>
+
+
+
+<div class="head">
+
+<!--    <div class="logo_esg">-->
+<!--        <img src="/upload/1/appLogo/1709111109928.png" alt="logo">-->
+<!--    </div>-->
+<!--    -->
+    <div class="wal">
+   <a href="" class="logo"></a>
+
+
+<!--        <div class="logo_esg"></div>-->
+
+        <a href="javascript:;" class="navA"></a>
+        <dl class="btn">
+            <dd><a href="/html/web/index.html" class="on">CN</a></dd>
+            <dd><a href="/html/web/kaifazhong.html">EN</a></dd>
+
+
+
+<!--            <div class="search_con">-->
+<!--                <form name="formsearch" action="/mcms/search.do" method="post">-->
+<!--                    <input class="input1" type="text" name="content_title" id="p" placeholder="搜索" value="">-->
+<!--                    <input type="submit" class="bnts">-->
+<!--                </form>-->
+<!--            </div>-->
+
+            <dd class="search" value="搜索">
+                <form id="search-form-header" name="formsearch" action="/mcms/search.do" target="_blank" method="post">
+                    <div class="input">
+
+                        <input id="search-input" type="text" type="text" name="content_title" id="p" placeholder="搜索" value="">
+
+
+
+<!--                        <input id="search-input" name="key" type="text" class="inp" />-->
+                    </div>
                 </form>
+            </dd>
+            <div class="submit">
+<!--                <input id="searchbtn" type="submit" class="btn" value="搜索">-->
+                <a id="searchbtn" href="javascript:;" onclick="submitSearchForm()" class="btn" title="搜索">搜索</a>
             </div>
+
+            <script>
+                function submitSearchForm() {
+                    var searchInputValue = document.getElementById("search-input").value;
+                    document.getElementById("search-form-header").setAttribute("action", "/mcms/search.do?key=" + encodeURIComponent(searchInputValue));
+                    document.getElementById("search-form-header").submit();
+                }
+            </script>
+
+
+
+        </dl>
+        <div class="nav">
+            <ul>
+                <li><a href="/html/web/index.html">首页</a></li>
+                <li><a href="/html/web/jigougaikuang/index.html">机构概况</a></li>
+                <li><a href="/html/web/yanjiuchengguo/index.html">研究成果</a></li>
+                <li><a href="/html/web/news/index.html">新闻动态</a></li>
+                <li><a href="/html/web/zhengcegenzong/index.html">政策跟踪</a></li>
+                <li><a href="/html/web/guandian/index.html">ESG观点</a></li>
+                <li><a href="/html/web/huiyihuodong/index.html">会议活动</a></li>
+                <li><a href="/html/web/lianxiwomen/index.html">联系我们</a></li>
+<!--                <li><a href="/column/jl"  >交流</a></li>-->
+<!--                <li><a href="/column/lj"  >链接</a></li>-->
+            </ul>
         </div>
-        <!--手机搜索end-->
-        <!--手机菜单begin-->
-        <div class="drawer-section drawer-section-menu">
-            <div class="touch-menu" skinobjectzone="menu_2005">
-                <ul>
-                    <li>
-                        <a href="/"><span>首页</span></a>
-                    </li>
-                    <li>
-                        <a href="/html/web/yanjiuchengguo/index.html">
-                            <span>研究成果</span>
-                            <i class="touch-arrow-down"></i>
-                        </a>
-                        <ul>
-                            <li>
-                                <a href="/html/web/yanjiuchengguo/liluntixi/index.html">
-                                    <span>理论体系</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html">
-                                    <span>研究报告</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="/html/web/yanjiuchengguo/chubankanwu/index.html">
-                                    <span>出版刊物</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="/html/web/yanjiuchengguo/zhunzezhiding/index.html">
-                                    <span>准则制定</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-                    <li>
-                        <a href="/html/web/zhengcegenzong/index.html">
-                            <span>政策跟踪</span>
-                        </a>
-                        <ul>
-                        </ul>
-                    </li>
-                    <li>
-                        <a href="/html/web/huiyihuodong/index.html">
-                            <span>会议活动</span>
-                        </a>
-                        <ul>
-                        </ul>
-                    </li>
-                    <li>
-                        <a href="/html/web/lianxiwomen/index.html">
-                            <span>联系我们</span>
-                        </a>
-                        <ul>
-                        </ul>
-                    </li>
-                </ul>
-                <div class="closetitle">
-                    <img src="/template/1/default/picture/nav_bg2.png">
-                </div>
-            </div>
-        </div>
-        <!--手机菜单end-->
     </div>
-    <!-- E touch-top -->
 </div>
-<div class="touch_bg">&nbsp;</div>
-<!-- E touch-top-wrapper -->
-<div class="blank_h">&nbsp;</div>
-<script src="/template/1/default/js/public.js">//导航</script>
-<!--头部end--><div class="o_big" >
-    <img src="/upload/1/cms/category/1686219436865.jpg" alt=""/>
-    <h1 >专家观点</h1>
-</div>
+
+<!--<div class="o_big" >-->
+<!--    <img src="/upload/1/cms/category/1708549561045.png" alt=""/>-->
+<!--    <h1 >专家观点</h1>-->
+<!--</div>-->
+
 <!--正文begin-->
-<div class="wrap">
-    <div class="product_a anim anim-1"></div>
+<div class="pageBanner">
+    <div class="wal info" style="
+    padding-top: 5em;
+"><div>
+        <div style="
+    font-size: 19px;
+    color: #595959;
+    font-family: &quot;Microsoft YaHei&quot;;
+    padding-bottom: 2em;
+">
+
+        <a href='/html/web/index.html' class='csel'>首页</a>
+        <b>·</b>
+        <a href="/html/web/guandian/zhuanjiaguandian/index.html">专家观点</a>
+
+        <a href="/html/web/guandian/yanjiuguandian/index.html">研究观点</a>
+
 </div>
-<div class="news_bg">
-    <div class="wrap">
-        <div class="about_x anim anim-2">
-            <div class="show_t">测试观点1</div>
-            <div class="con_line"> 时间：2024-02-08  人气：<script type="text/javascript" src="/cms/content/1755307293671026690/hit.do"></script></div>
-            <div class="con_id">
-                <div><p>测试观点1</p></div>
-            </div>
-            <div class="prenext">上一篇：<a href="javascript:;">没有了</a></div>
-            <div class="prenext">下一篇：<a href="javascript:;">没有了</a></div>
+</div>
+<div style="
+    font-size: 32px;
+    line-height: .6rem;
+" class="name">中国特色ESG实践的新要求</div>
+<!--<div class="time">来源：专家观点</div>-->
+<div class="time" style="
+    font-family: 'Noto Serif SC';
+    padding-top: 10px;
+    padding-bottom: 21px;
+    font-size: 19px;
+">2023-02-08</div>
+</div>
+<!--        <a href="/column/INDEX">首页</a>-->
+
+<!--        <b>·</b>-->
+<!--        <a href="/column/dt">动态</a>-->
+<!--        <b>·</b>-->
+<!--        <a href="/column/gg">公告</a>-->
+<li class="row">
+    <div id="share-2" class="share-component social-share"></div>
+</li>
+</div>
+
+
+
+<div class="wal pageShow">
+   <p style="margin-top: 0px;margin-bottom: 8px;padding: 0px;outline: 0px;max-width: 100%;clear: both;min-height: 1em;color: rgba(0, 0, 0, 0.9);font-family: system-ui, -apple-system, BlinkMacSystemFont, &#39;Helvetica Neue&#39;, &#39;PingFang SC&#39;, &#39;Hiragino Sans GB&#39;, &#39;Microsoft YaHei UI&#39;, &#39;Microsoft YaHei&#39;, Arial, sans-serif;font-size: 17px;letter-spacing: 0.544px;text-align: justify;text-wrap: wrap;background-color: rgb(255, 255, 255);box-sizing: border-box !important;overflow-wrap: break-word !important">
+       <p style="margin-left: 0px; text-indent: 49px; text-align: justify; line-height: 1.5;"><span style="font-family: 仿宋_GB2312; letter-spacing: 2px; font-size: 21px; background: #ffffff;"><span style="font-family: 仿宋_GB2312;">习近平总书记在党的二十大报告中指出，推动绿色发展，要加快发展方式绿色转型，积极稳妥推进碳达峰碳中和。习近平总书记的重要论述，为我国高质量发展与</span>ESG发展理念的实践提供了根本遵循和行动指南。</span><span style="font-family: 仿宋_GB2312; letter-spacing: 2px; font-size: 21px; background: #ffffff;"><br /></span><span style="font-family: 仿宋_GB2312; letter-spacing: 2px; font-size: 21px; background: #ffffff;">&nbsp;&nbsp;&nbsp;</span><span style="font-family: 仿宋_GB2312; letter-spacing: 2px; font-size: 21px; background: #ffffff;">2004年联合国全球契约组织首次提出ESG概念，从此这一概念作为一个整体的责任投资理念进入公众视野。ESG是一种引导企业管理和金融投资向善的重要理念，要求企业综合考虑环境（Environmental）、社会责任（Social）和公司治理（Governance）三个维度来制定投资策略，平衡企业经济效益、社会效益和环境效益，实现股东权益最大化的同时积极承担社会责任。在实践过程中，ESG原则逐渐受到各国政府和监管部门的重视，其内涵不断深化、评价体系逐渐完善，ESG投资产品引起市场的广泛关注和主流资产管理机构的大力推荐。其&ldquo;可持续发展&rdquo;&ldquo;绿色&rdquo;等核心思想与我国&ldquo;绿色可持续&rdquo;的发展理念、&ldquo;五位一体&rdquo;的总体布局不谋而合，可作为践行我国高质量经济发展的重要原则遵循。党的二十大报告提出如下关键内容，与ESG核心理念密切相关，并在ESG发展理念的实践领域责任引领、凝聚共识、明确目标、提出要求（见表1）。</span></p>
+<p style="margin-top: 0px; margin-right: 0px; margin-bottom: 0px; padding: 0px; background: #ffffff; line-height: 1.5;"><img style="display: block; margin-left: auto; margin-right: auto;" title="1708436645374.png" src="/upload/1/editor/1708436645374.png" alt="wen01.png" /><span style="font-family: 仿宋_GB2312; letter-spacing: 2px; font-size: 21px;">&nbsp;</span></p>
+<p style="text-indent: 36px; padding: 0px; background: #ffffff; margin: 0px; text-align: center; line-height: 1.5;"><strong><span style="font-family: 宋体; font-size: 18px;"><span style="font-family: 宋体;">环境（</span><span style="font-family: 宋体;">E）：促进绿色发展</span></span></strong></p>
+<p style="text-indent: 49px; padding: 0px; text-align: justify; background: #ffffff; margin: 0px; line-height: 1.5;"><span style="font-family: 仿宋_GB2312; letter-spacing: 2px; font-size: 21px;"><span style="font-family: 仿宋_GB2312;">在党的二十大报告中，习近平总书记明确指出，</span><span style="font-family: 仿宋_GB2312;">&ldquo;中国式现代化是人与自然和谐共生的现代化，尊重自然、顺应自然、保护自然是全面建设社会主义现代化国家的内在要求。必须牢固树立和践行绿水青山就是金山银山的理念，站在人与自然和谐共生的高度谋划发展。&rdquo;整体而言，党的二十大报告为中国特色ESG理念中的&ldquo;E&rdquo;提出以下发展要求。</span></span><span style="font-family: 仿宋_GB2312; letter-spacing: 2px; font-size: 21px;"><br /></span><span style="font-family: 仿宋_GB2312; letter-spacing: 2px; font-size: 21px;">&nbsp;&nbsp;&nbsp;</span><span style="font-family: 仿宋_GB2312; letter-spacing: 2px; font-size: 21px;"><span style="font-family: 仿宋_GB2312;">一是发展方式绿色转型。</span><span style="font-family: 仿宋_GB2312;">&ldquo;推动经济社会发展绿色化、低碳化是实现高质量发展的关键环节&rdquo;&ldquo;加快推动产业结构、能源结构、交通运输结构等调整优化&rdquo;&ldquo;倡导绿色消费，推动形成绿色低碳的生产方式和生活方式&rdquo;&ldquo;我们要加快发展方式绿色转型，实施全面节约战略，发展绿色低碳产业，倡导绿色消费，推动形成绿色低碳的生产方式和生活方式&rdquo;。在建设过程中，深刻把握自然规律和经济社会可持续发展一般规律，加快形成节约资源和保护环境的产业结构、生产方式、生活方式、空间格局，走出一条生产发展、生活富裕、生态良好的文明发展道路。</span></span><span style="font-family: 仿宋_GB2312; letter-spacing: 2px; font-size: 21px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></p>
+<p style="text-indent: 49px; padding: 0px; text-align: justify; background: #ffffff; margin: 0px; line-height: 1.5;"><span style="font-family: 仿宋_GB2312; letter-spacing: 2px; font-size: 21px;"><span style="font-family: 仿宋_GB2312;">二是深入推进环境污染防治。</span><span style="font-family: 仿宋_GB2312;">&ldquo;统筹水资源、水环境、水生态治理，推动重要江河湖库生态保护治理，基本消除城市黑臭水体&rdquo;&ldquo;加强土壤污染源头防控&rdquo;&ldquo;持续深入打好蓝天、碧水、净土保卫战。加强污染物协同控制，基本消除重污染天气&rdquo;。统筹减污降碳协同增效，不仅是中国经济高质量发展的需要，也是环境治理走向深入，生态环境质量从源头上、根本上改变的需要。</span></span></p>
+<p style="text-indent: 49px; padding: 0px; text-align: justify; background: #ffffff; margin: 0px; line-height: 1.5;"><span style="font-family: 仿宋_GB2312; letter-spacing: 2px; font-size: 21px;"><span style="font-family: 仿宋_GB2312;">三是提升生态系统多样性、稳定性、持续性。</span><span style="font-family: 仿宋_GB2312;">&ldquo;实施生物多样性保护重大工程。科学开展大规模国土绿化行动。深化集体林权制度改革。推行草原森林河流湖泊湿地休养生息，实施好长江十年禁渔，健全耕地休耕轮作制度&rdquo;。经济活动对生物多样性造成的负面影响以及由于生物多样性丧失导致的金融风险已经引起全球中央银行、监管部门和商业性金融机构的高度关注。生物多样性作为一项全球性的资产，为人类文明的发展提供资源基础，维持各类生态系统之间的平衡，对地球生态环境的保护以及可持续发展具有重大意义。</span></span></p>
+<p style="text-indent: 49px; padding: 0px; text-align: justify; background: #ffffff; margin: 0px; line-height: 1.5;"><span style="font-family: 仿宋_GB2312; letter-spacing: 2px; font-size: 21px;"><span style="font-family: 仿宋_GB2312;">四是积极稳妥推进碳达峰碳中和。</span><span style="font-family: 仿宋_GB2312;">&ldquo;积极稳妥推进碳达峰碳中和，立足我国能源资源禀赋，坚持先立后破，有计划分步骤实施碳达峰行动&rdquo;。实现碳达峰碳中和是一场广泛而深刻的经济社会系统性变革。我国是世界第一能源消费大国，也是世界第一能源生产大国，因此必须坚持党的二十大报告中所提到的有计划分步骤实施碳达峰行动。进入新时代10年来，在保障经济社会发展的同时，我国能源结构加快转型，绿色发展的底色更加鲜明，单位GDP能耗10年累计下降了26.4%，我国以能源消费年均3%的增长支撑了国民经济年均6.6%的增长。这些数据充分证明了实现&ldquo;双碳&rdquo;目标并不意味着经济放缓，相反这将鼓励企业尽可能把自身商业行为对环境、社会造成的外部性&ldquo;内部化&rdquo;，进而推动我国经济从粗放高速增长阶段转向高质量发展阶段。&ldquo;双碳&rdquo;目标将带来巨大的绿色低碳投资和消费需求，满足人民群众日益增长的优美生态环境需求、促进人与自然和谐共生的迫切需要。</span></span></p>
+<p style="text-indent: 49px; padding: 0px; text-align: justify; background: #ffffff; margin: 0px; line-height: 1.5;">&nbsp;</p>
+<p style="text-indent: 36px; padding: 0px; background: #ffffff; margin: 0px; line-height: 1.5; text-align: center;"><strong><span style="font-family: 宋体; font-size: 18px;"><span style="font-family: 宋体;">社会（</span><span style="font-family: 宋体;">S）：增进民生福祉</span></span></strong></p>
+<p style="padding: 0px; text-align: justify; background: #ffffff; margin: 0px; line-height: 1.5; text-indent: 2em;"><span style="font-family: 仿宋_GB2312; letter-spacing: 2px; font-size: 21px;"><span style="font-family: 仿宋_GB2312;">党的二十大报告中，习近平总书记在</span><span style="font-family: 仿宋_GB2312;">&ldquo;增进民生福祉，提高人民生活品质&rdquo;章节中明确指出，&ldquo;江山就是人民，人民就是江山&rdquo;&ldquo;必须坚持在发展中保障和改善民生，鼓励共同奋斗创造美好生活，不断实现人民对美好生活的向往&rdquo;。具体而言，党的二十大报告为中国特色ESG理念中的&ldquo;S&rdquo;提出四点发展要求。</span></span></p>
+<p style="padding: 0px; background: #ffffff; margin: 0px; line-height: 1.5; text-align: justify; text-indent: 2em;"><span style="font-family: 仿宋_GB2312; letter-spacing: 2px; font-size: 21px;"><br /></span><span style="font-family: 仿宋_GB2312; letter-spacing: 2px; font-size: 21px;"><span style="font-family: 仿宋_GB2312;">&nbsp; &nbsp; 一是推进乡村振兴。</span><span style="font-family: 仿宋_GB2312;">&ldquo;全面建设社会主义现代化国家，最艰巨最繁重的任务仍然在农村&rdquo;&ldquo;坚持农业农村优先发展，坚持城乡融合发展，畅通城乡要素流动&rdquo;。这呼应了&ldquo;中国式现代化是人口规模巨大的现代化&rdquo;。换句话说，没有全面乡村振兴就无法实现中国式现代化，这折射出乡村振兴事业的政治地位。对于中国ESG的实践，乡村振兴是必答题而非选择题，值得社会各界深刻领会并身体力行。二是完善分配制度。党的二十大报告指出，&ldquo;分配制度是促进共同富裕的基础性制度&rdquo;，应当&ldquo;加大税收、社会保障、转移支付等的调节力度&rdquo;和&ldquo;引导、支持有意愿有能力的企业、社会组织和个人积极参与公益慈善事业&rdquo;。近年来，我国不断深化收入分配制度改革，并取得了显著成效，为改善人民生活水平奠定了坚实基础。党的二十大报告为我国的社会分配制度建设提出了明确要求，我国将要构建初次分配、再分配、三次分配的收入分配制度体系，这不仅需要税收、社会保障等方面制度配合，也需要广大企业主动承担社会责任。三是实施就业优先战略。&ldquo;就业是最基本的民生。强化就业优先政策，健全就业促进机制，促进高质量充分就业&rdquo;&ldquo;消除影响平等就业的不合理限制和就业歧视，使人人都有通过勤奋劳动实现自身发展的机会。健全终身职业技能培训制度，推动解决结构性就业矛盾&rdquo;。促进就业、保护劳动者合法权益是企业社会责任体系的重要一环，也是中国化ESG的关键指标。作为用人单位，企业雇佣员工的同时，也应当着重考虑员工对工作地位、工作待遇和工作环境的需求。四是健全社会保障体系。&ldquo;社会保障体系是人民生活的安全网和社会运行的稳定器&rdquo;&ldquo;健全覆盖全民、统筹城乡、公平统一、安全规范、可持续的多层次社会保障体系&rdquo;。党的二十大报告提出了全方位提升社会保障质量的要求，尤其是对健全社会保险体系、社会救助体系以及残疾人社会保障制度提出了明确要求。其中，社会保障与ESG的社会维度紧密联系。近年来，我国社会保障体系建设进入快车道，已建成世界上规模最大、功能完备的社会保障体系。</span></span></p>
+<p style="padding: 0px; background: #ffffff; margin: 0px; line-height: 1.5; text-align: justify; text-indent: 2em;">&nbsp;</p>
+<p style="text-indent: 36px; padding: 0px; background: #ffffff; margin: 0px; line-height: 1.5; text-align: center;"><strong><span style="font-family: 宋体; font-size: 18px;">&nbsp;</span></strong><strong><span style="font-family: 宋体; font-size: 18px;"><span style="font-family: 宋体;">治理（</span><span style="font-family: 宋体;">G）：红色引领、战略先行</span></span></strong></p>
+<p style="text-indent: 49px; padding: 0px; text-align: justify; background: #ffffff; margin: 0px; line-height: 1.5;"><span style="font-family: 仿宋_GB2312; letter-spacing: 2px; font-size: 21px;"><span style="font-family: 仿宋_GB2312;">在党的二十大报告中，习近平总书记明确指出，</span><span style="font-family: 仿宋_GB2312;">&ldquo;推进国有企业、金融企业在完善公司治理中加强党的领导&rdquo;。加强和完善公司治理制度既要坚持党的领导，也需要深化反腐败斗争，以及加强产业链供应链管理。具体地，党的二十大报告为中国特色ESG理念中的&ldquo;G&rdquo;主要提出三点发展要求。</span></span><span style="font-family: 仿宋_GB2312; letter-spacing: 2px; font-size: 21px;"><br /></span><span style="font-family: 仿宋_GB2312; letter-spacing: 2px; font-size: 21px;">&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="font-family: 仿宋_GB2312; letter-spacing: 2px; font-size: 21px;"><span style="font-family: 仿宋_GB2312;">一是坚持党的领导。</span><span style="font-family: 仿宋_GB2312;">&ldquo;中国式现代化，是中国共产党领导的社会主义现代化&rdquo;。新时代下，无论是践行绿色发展、社会责任、普惠还是公益，都需要坚持党的领导核心，把党建工作纳入企业规章制度，把党风廉政建设融入企业日常经营管理，全面推进基层党组织阵地化建设，充分发挥基层党组织的战斗堡垒作用和党员的先锋模范作用，营造&ldquo;有型有力有效&rdquo;的阵地建设氛围，引导企业保持正确的前进方向，增强内部凝聚力，为不断实现新的发展提供强有力的政治保证。</span></span></p>
+<p style="text-indent: 49px; padding: 0px; text-align: justify; background: #ffffff; margin: 0px; line-height: 1.5;"><span style="font-family: 仿宋_GB2312; letter-spacing: 2px; font-size: 21px;"><span style="font-family: 仿宋_GB2312;">二是推进反腐败斗争。新时代以来我国开展了史无前例的反腐败斗争，取得压倒性胜利并全面巩固。党的十八大以来，全国纪检监察机关共立案</span>464.8万余件，其中，立案审查调查中管干部553人，处分厅局级干部2.5万多人、县处级干部18.2万多人。今后将进一步提高打击行贿的精准性、有效性，既查清行贿问题，还要追缴行贿所获，同时保障企业的合法经营，保障涉案人和相关企业合法权益，实现政治效果、纪法效果和社会效果的有机统一。</span></p>
+<p style="text-indent: 49px; padding: 0px; text-align: justify; background: #ffffff; margin: 0px; line-height: 1.5;"><span style="font-family: 仿宋_GB2312; letter-spacing: 2px; font-size: 21px;"><span style="font-family: 仿宋_GB2312;">三是产业链供应链韧性和安全。</span><span style="font-family: 仿宋_GB2312;">&ldquo;增强维护国家安全能力&hellip;&hellip;确保粮食、能源资源、重要产业链供应链安全&rdquo;。围绕产业链供应链韧性和安全水平，我国正在持续推进五个方面的重点工作：锻长板补短板、稳定工业生产、优化产业布局、深化开放合作、强化风险防范。以中国特色的ESG理念为前提，重视供应链ESG管理，不仅可以规避上下游间ESG风险的传导，而且会激发企业的创新能力，提升市场竞争力。对于重点行业，供应链ESG管理更是保障我国安全稳定发展的重要防线。</span></span><span style="font-family: 仿宋_GB2312; letter-spacing: 2px; font-size: 21px;">&nbsp;&nbsp;</span></p>
+<p style="text-align: justify; line-height: 1.5;">&nbsp;</p>
+    </p>
+</div>
+
+
+
+
+<!--<div class="pageNum pageNum-2">-->
+
+<!--    &lt;!&ndash;分页begin&ndash;&gt;-->
+<!--    <div class="pages">-->
+<!--        <div class="pagination">-->
+
+<!--&lt;!&ndash;            <strong >上一篇：<a class="page-item" href="/html/web/guandian/zhuanjiaguandian/1759936501537927169.html" style="&ndash;&gt;-->
+<!--&lt;!&ndash;    width: auto;">黄勃：中国特色ESG实践路径探析-以北京城市副中心为例</a></strong>&ndash;&gt;-->
+<!--            <strong ><a class="page-item" href="/html/web/guandian/zhuanjiaguandian/1759936501537927169.html" style="-->
+<!--    width: auto;-->
+<!--    left: 0rem;-->
+<!--    display: flex;-->
+<!--    position: absolute;-->
+<!--    ">上一篇</a></strong>-->
+<!--&lt;!&ndash;            <strong >下一篇：<a class="page-item" href="javascript:;" style="&ndash;&gt;-->
+<!--&lt;!&ndash;    width: auto;">没有了</a></strong>&ndash;&gt;-->
+<!--            <strong ><a class="page-item" href="javascript:;" style="-->
+<!--    width: auto;-->
+<!--    display: flex;-->
+<!--    right: 0;-->
+<!--    position: absolute;-->
+<!--    ">下一篇</a></strong>-->
+
+
+<!--        </div>-->
+
+<!--    </div>-->
+
+<!--    &lt;!&ndash;<script>&ndash;&gt;-->
+<!--    &lt;!&ndash;var re = /^\d+$/;&ndash;&gt;-->
+<!--    &lt;!&ndash;function jump(){&ndash;&gt;-->
+<!--    &lt;!&ndash;	if(!re.test(document.getElementById('go2').value)){&ndash;&gt;-->
+<!--    &lt;!&ndash;		return false;&ndash;&gt;-->
+<!--    &lt;!&ndash;	}&ndash;&gt;-->
+<!--    &lt;!&ndash;	if(document.getElementById('go2').value<=0 ||document.getElementById('go2').value>35){&ndash;&gt;-->
+<!--    &lt;!&ndash;		return false;&ndash;&gt;-->
+<!--    &lt;!&ndash;	}&ndash;&gt;-->
+<!--    &lt;!&ndash;	window.location.href='/column/xw/'+document.getElementById('go2').value;&ndash;&gt;-->
+<!--    &lt;!&ndash;}&ndash;&gt;-->
+
+<!--    &lt;!&ndash;</script>&ndash;&gt;-->
+
+
+
+<!--</div>-->
+
+
+<div class="pageNum pageNum-2">
+    <!-- 分页begin -->
+    <div class="pages">
+        <div class="pagination">
+            <strong>
+                <a class="page-item" href="/html/web/guandian/zhuanjiaguandian/1759936501537927169.html" style="width: auto; left: 0rem; display: flex; position: absolute;">上一篇</a>
+            </strong>
+            <strong>
+                <span class="page-item" style="width: auto; display: flex; right: 0; position: absolute;">没有下一篇文章</span>
+            </strong>
         </div>
     </div>
 </div>
-<!--正文end-->
-<!--<div class="f_bg" style="background-image: url('/static/images/bg-foot.png');">-->
-<!--    <div class="logo1" style="margin-left: 300px;"> &lt;!&ndash; 调整logo距离窗口左侧300px &ndash;&gt;-->
-<!--        <a href="/"><img src="/static/images/w-logo.png" alt="" style="width: 150px; height: auto;"/></a> &lt;!&ndash; 调整logo尺寸 &ndash;&gt;-->
-<!--        <div class="footer-info" style="font-size: 14px; margin-left: 20px;"> &lt;!&ndash; 调整文字样式和间距 &ndash;&gt;-->
-<!--            <p>地址：北京市海淀区北京ESG研究院官网100084</p>-->
-<!--            <p>邮箱：jzxy@tsinghua.edu.cn</p>-->
-<!--            <p>工作时间：周一至周五 9:00am-17:30pm</p>-->
-<!--        </div>-->
-<!--    </div>-->
 
-<!--    <div class="list">-->
-<!--    <div class="f_bg_div" style="font-size: 14px;"> &lt;!&ndash; 统一文字样式 &ndash;&gt;-->
-<!--        -->
-<!--         &lt;!&ndash; 删除 '联系我们' 部分 &ndash;&gt;-->
-<!--        <div class="links">-->
-<!--            <h2>-->
-<!--                <a href="/html/web/yanjiuchengguo/index.html">研究成果</a>-->
-<!--            </h2>-->
-<!--            <ul>-->
-<!--                -->
-<!--                <li>-->
-<!--                    <a href="/html/web/yanjiuchengguo/liluntixi/index.html">理论体系</a>-->
-<!--                </li>-->
-<!--                -->
-<!--                <li>-->
-<!--                    <a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html">研究报告</a>-->
-<!--                </li>-->
-<!--                -->
-<!--                <li>-->
-<!--                    <a href="/html/web/yanjiuchengguo/chubankanwu/index.html">出版刊物</a>-->
-<!--                </li>-->
-<!--                -->
-<!--                <li>-->
-<!--                    <a href="/html/web/yanjiuchengguo/zhunzezhiding/index.html">准则制定</a>-->
-<!--                </li>-->
-<!--                -->
-<!--            </ul>-->
-<!--        </div>-->
-<!--    -->
-<!--    -->
-<!--         &lt;!&ndash; 删除 '联系我们' 部分 &ndash;&gt;-->
-<!--        <div class="links">-->
-<!--            <h2>-->
-<!--                <a href="/html/web/zhengcegenzong/index.html">政策跟踪</a>-->
-<!--            </h2>-->
-<!--            <ul>-->
-<!--                -->
-<!--            </ul>-->
-<!--        </div>-->
-<!--    -->
-<!--    -->
-<!--         &lt;!&ndash; 删除 '联系我们' 部分 &ndash;&gt;-->
-<!--        <div class="links">-->
-<!--            <h2>-->
-<!--                <a href="/html/web/huiyihuodong/index.html">会议活动</a>-->
-<!--            </h2>-->
-<!--            <ul>-->
-<!--                -->
-<!--            </ul>-->
-<!--        </div>-->
-<!--    -->
-<!--    -->
-<!--        -->
-<!--    -->
-<!--</div>-->
-<!--</div>-->
 
-<!--<div class="f_div2_r">-->
-<!--    <h2>联系我们</h2>-->
-<!--    <a href="tel:488-888-8888">488-888-8888</a> <span>仅限中国 9：00-20：00</span>-->
-<!--    <a href="http://wpa.qq.com/msgrd?v=3&site=某某公司&menu=yes&uin=123456789" class="foot_a" target="_blank">-->
-<!--        <img src="/template/1/default/picture/foot_bg1.png"/>-->
-<!--    </a>-->
-<!--</div>-->
-<!--<div class="f_div2_r2">-->
-<!--    <img src=""/>微信二维码-->
-<!--</div>-->
-<!--</div>-->
-<!--<div class="f_div3">-->
-<!--    <div class="f_bg_div footx"><span class="l">2023 版权所有 北京ESG研究院</span></div>-->
-<!--</div>-->
-<!--<div class="f_bg" style="background-image: url('/static/images/bg-foot.png'); background-size: cover; background-repeat: no-repeat; padding-left: 300px; padding-right: 300px; padding-top: 100px;">-->
-<!--    <div class="logo1" style="clear: both;float: left; position: relative;">-->
-<!--        <div class="vertical-line" style="position: absolute; top: 0; left: -50px; width: 2px; height: 100%; background-color: white;"></div>-->
-<!--        <a href="/"><img src="/static/images/w-logo.png" alt="" style="width: 150px; height: auto;"></a>-->
-<!--        <div class="footer-info" style="font-size: 14px; margin-left: 20px; float: left;">-->
-<!--            <p>地址：北京市海淀区北京ESG研究院官网100084</p>-->
-<!--            <p>邮箱：jzxy@tsinghua.edu.cn</p>-->
-<!--            <p>工作时间：周一至周五 9:00am-17:30pm</p>-->
-<!--        </div>-->
-<!--    </div>-->
 
-<!--    <div class="list" style="display: flex; flex-wrap: wrap; justify-content: space-between;">-->
-<!--        <div class="f_bg_div" style="font-size: 14px; width: calc(33.33% - 100px); margin-bottom: 100px;">-->
-<!--            -->
-<!--            -->
-<!--            <div class="links">-->
-<!--                <h2>-->
-<!--                    <a href="/html/web/yanjiuchengguo/index.html">研究成果</a>-->
-<!--                </h2>-->
-<!--                <ul>-->
-<!--                    -->
-<!--                    <li>-->
-<!--                        <a href="/html/web/yanjiuchengguo/liluntixi/index.html">理论体系</a>-->
-<!--                    </li>-->
-<!--                    -->
-<!--                    <li>-->
-<!--                        <a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html">研究报告</a>-->
-<!--                    </li>-->
-<!--                    -->
-<!--                    <li>-->
-<!--                        <a href="/html/web/yanjiuchengguo/chubankanwu/index.html">出版刊物</a>-->
-<!--                    </li>-->
-<!--                    -->
-<!--                    <li>-->
-<!--                        <a href="/html/web/yanjiuchengguo/zhunzezhiding/index.html">准则制定</a>-->
-<!--                    </li>-->
-<!--                    -->
-<!--                </ul>-->
-<!--            </div>-->
-<!--        -->
-<!--        -->
-<!--            -->
-<!--            <div class="links">-->
-<!--                <h2>-->
-<!--                    <a href="/html/web/zhengcegenzong/index.html">政策跟踪</a>-->
-<!--                </h2>-->
-<!--                <ul>-->
-<!--                    -->
-<!--                </ul>-->
-<!--            </div>-->
-<!--        -->
-<!--        -->
-<!--            -->
-<!--            <div class="links">-->
-<!--                <h2>-->
-<!--                    <a href="/html/web/huiyihuodong/index.html">会议活动</a>-->
-<!--                </h2>-->
-<!--                <ul>-->
-<!--                    -->
-<!--                </ul>-->
-<!--            </div>-->
-<!--        -->
-<!--        -->
-<!--            -->
-<!--        -->
-<!--    </div>-->
-<!--</div>-->
-<!--</div>-->
+<!--底部信息-->
 
-<!--<div class="f_div3">-->
-<!--    <div class="f_bg_div footx"><span class="l">2023 版权所有 北京ESG研究院</span></div>-->
-<!--</div>-->
 
-<div class="f_bg" style="background-image: url('/static/images/bg-foot.png'); background-size: cover; background-repeat: no-repeat; padding-left: 300px; padding-right: 300px; padding-top: 100px;">
-    <div class="logo1" style="clear: both;float: left; position: relative;">
 
-        <a href="/"><img src="/static/images/w-logo.png" alt="logo" style="width: 249px; display: flex; height: auto; clear: both; position: relative; margin-bottom: 20px;"></a>
-        <div class="footer-info" style="font-family: 'Microsoft YaHei', sans-serif; font-size: 20px; margin-left: 20px; float: left;">
-            <p>地        址：北京城市副中心·国际财富中心8号楼</p>
-            <p>邮        箱：pa@bjesg.com</p>
-            <p>工作时间：周一至周五：9:00am-17:30pm</p>
-        </div>
 
-        <div class="vertical-line" style="float: right; position: relative; margin-right: 50px;">
-            <div style="width: 1px; height: 100%; background: rgba(255, 255, 255, 0.2); position: absolute; left: 0; top: 0;"></div>
-        </div>
-    </div>
-
-    <!--白色线-->
-    <div class="line" style="width: 2px;height: 501px;background-color: white;float: left;"></div>
-
-    <div class="list" style="display: flex; flex-wrap: wrap; justify-content: space-between;">
-        <div class="f_bg_div" style="font-size: 14px; width: calc(33.33% - 100px); margin-bottom: 100px;">
-            <div class="links" style="padding-left: 10px;"> <!-- 调整间距 -->
-                <h2 style="float: left;"><a href="/html/web/jigougaikuang/index.html">机构概况</a></h2> <!-- 使用浮动 -->
-                <ul style="margin-left: 70px;"> <!-- 调整间距 -->
-                    <li style="margin-left: 20px;"><a href="/html/web/jigougaikuang/yanjiuyuanjieshao/index.html">研究院介绍</a></li>
-                    <li style="margin-left: 20px;"><a href="/html/web/jigougaikuang/yuanzhangzhici/index.html">院长致辞</a></li>
-                    <li style="margin-left: 20px;"><a href="/html/web/jigougaikuang/xianrenlingdao/index.html">现任领导</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="f_bg_div" style="font-size: 14px; width: calc(33.33% - 100px); margin-bottom: 100px;">
-            <div class="links">
-                <h2 style="float: left;"><a href="/html/web/yanjiuchengguo/index.html">研究成果</a></h2>
-                <ul style="margin-left: 70px;"> <!-- 调整间距 -->
-                    <li style="margin-left: 20px;"><a href="/html/web/yanjiuchengguo/liluntixi/index.html">理论体系</a></li>
-                    <li style="margin-left: 20px;"><a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html">研究报告</a></li>
-                    <li style="margin-left: 20px;"><a href="/html/web/yanjiuchengguo/chubankanwu/index.html">出版刊物</a></li>
-                    <li style="margin-left: 20px;"><a href="/html/web/yanjiuchengguo/zhunzezhiding/index.html">准则制定</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="f_bg_div" style="font-size: 14px; width: calc(33.33% - 100px); margin-bottom: 100px;">
-            <div class="links">
-                <h2 style="float: left;"><a href="/html/web/news/index.html">新闻动态</a></h2>
-                <ul style="margin-left: 70px;"> <!-- 调整间距 -->
-                    <li style="margin-left: 20px;"><a href="/html/web/news/gsdt/index.html">机构动态</a></li>
-                    <li style="margin-left: 20px;"><a href="/html/web/news/xingyedongtai/index.html">业界动态</a></li>
-                </ul>
-            </div>
-        </div>
-        <!-- Add more similar div elements for other sections here -->
-        <div class="f_bg_div" style="font-size: 14px; width: calc(33.33% - 100px); margin-bottom: 100px;">
-            <div class="links">
-                <h2 style="float: left;"><a href="/html/web/zhengcegenzong/index.html">政策跟踪</a></h2>
-                <ul></ul>
-            </div>
-        </div>
-        <div class="f_bg_div" style="font-size: 14px; width: calc(33.33% - 100px); margin-bottom: 100px;">
-            <div class="links">
-                <h2 style="float: left;"><a href="/html/web/guandian/index.html">ESG观点</a></h2>
-                <ul style="margin-left: 70px;"> <!-- 调整间距 -->
-                    <li style="margin-left: 20px;"><a href="/html/web/guandian/zhuanjiaguandian/index.html">专家观点</a></li>
-                    <li style="margin-left: 20px;"><a href="/html/web/guandian/yanjiuguandian/index.html">研究观点</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="f_bg_div" style="font-size: 14px; width: calc(33.33% - 100px); margin-bottom: 100px;">
-            <div class="links">
-                <h2 style="float: left;"><a href="/html/web/huiyihuodong/index.html">会议活动</a></h2>
-                <ul style="margin-left: 70px;"> <!-- 调整间距 -->
-                </ul>
-            </div>
-        </div>
-    </div>
-</div>
-<!--<div class="f_div3">-->
-<!--    <div class="f_bg_div footx"><span class="l">2023 版权所有 北京ESG研究院</span></div>-->
-<!--</div>-->
-
-<div class="f_div3">
-    <div class="f_bg_div footx"><span class="l" style="
-    /* float: left; */
-    display: flex;
-    overflow: hidden;
-    float: left;
-    position: absolute;
-    left: 19rem;
-">2023 版权所有 北京ESG研究院</span></div>
+<!--底部-->
+<div class="footFollow" style="
+    padding-top: 1rem;
+">
+    <div class="title">——<em style="
+    font-size: medium;
+">关注我们</em>——</div>
+    <ul>
+        <li style="
+    margin-left: -22px;
+"><a><img src="/template/1/esg/Picture/nimg42_1.png" alt="" class="follow_img" ></a>
+            <div class="layer"><img src="/template/1/esg/Picture/weixin-qr.png" alt=""></div>
+        </li>
+        <li>
+            <a style="
+    margin-left: 31px;"
+            ><img src="/template/1/esg/Picture/nimg42_2.png" alt="" class="follow_img" ></a>
+            <div class="layer" style="
+    left: 4.0em;
+"><img src="/template/1/esg/Picture/weibo-qr.png" alt=""></div>
+        </li>
+    </ul>
 </div>
 
-<script language="javascript" src="/template/1/default/js/foot.js"></script><!--尾部end-->
+
+<!--尾部begin-->
+<div class="foot">
+    <div class="wal">
+        <div class="logo">
+            <div><a href="#" target="_blank" rel="noopener noreferrer" >
+                <img src="/static/images/foot_logo.png">
+
+            </a></div>
+<!--            <div><a href="/column/INDEX" target="_blank" rel="noopener noreferrer"><img src="/template/1/esg/Picture/img40_2.png" alt=""></a></div>-->
+        </div>
+        <div class="box">
+
+            <div class="foot_info">
+                <a href="/html/web/lianxiwomen/index.html" class="lianxiwomen_link" style="overflow: hidden; display: block;"> <!-- Added anchor tag with href attribute -->
+                    <div class="lianxiwomen_m_text">联系我们</div> <br>
+                    <p class="lianxiwomen_s_text">
+                        地址：北京城市副中心·国际财富中心8号楼 <br>
+                        邮箱：pa@bjesg.com<br>
+                        工作时间：9:00am-17:30pm
+                    </p>
+                </a>
+            </div>
+
+
+        </div>
+        <div class="list">
+            <ul>
+                <li>
+                    <h5><a href="/html/web/jigougaikuang/index.html">机构概况</a></h5>
+                    <dl>
+                        <dd><a href="/html/web/jigougaikuang/index.html#1">研究院简介</a></dd>
+                        <dd><a href="/html/web/jigougaikuang/index.html#2">院长致辞</a></dd>
+                        <dd><a href="/html/web/jigougaikuang/index.html#3">现任领导</a></dd>
+                    </dl>
+                </li>
+                <li>
+                    <h5><a href="/html/web/yanjiuchengguo/index.html">研究成果</a></h5>
+                    <dl>
+                        <dd><a href="/html/web/yanjiuchengguo/index.html#1">理论体系</a></dd>
+                        <dd><a href="/html/web/yanjiuchengguo/index.html#2">研究报告</a></dd>
+                        <dd><a href="/html/web/yanjiuchengguo/index.html#3">出版刊物</a></dd>
+                        <dd><a href="/html/web/yanjiuchengguo/index.html#4">准则制定</a></dd>
+                    </dl>
+                </li>
+
+
+                <li>
+                    <h5><a href="/html/web/news/index.html">新闻动态</a></h5>
+                    <dl>
+                        <dd><a href="/html/web/news/index.html#1">机构动态</a></dd>
+                        <dd><a href="/html/web/news/index.html#2">业界动态</a></dd>
+
+                    </dl>
+                </li>
+                <li>
+                    <h5><a href="/html/web/zhengcegenzong/index.html">政策跟踪</a></h5>
+                                        <dl>
+                                            <dd><a href="/html/web/zhengcegenzong/index.html#1">国家政策</a></dd>
+                                            <dd><a href="/html/web/zhengcegenzong/index.html#2">地方政策</a></dd>
+                                        </dl>
+                </li>
+                <li>
+                    <h5><a href="/html/web/guandian/index.html">ESG观点</a></h5>
+                    <dl>
+                        <dd><a href="/html/web/guandian/index.html#1">专家观点</a></dd>
+                        <dd><a href="/html/web/guandian/index.html#2">研究观点</a></dd>
+
+                    </dl>
+                </li>
+                <li>
+                    <h5><a href="/html/web/huiyihuodong/index.html">会议活动</a></h5>
+                    <dl>
+<!--                        <dd><a href="/column/kyzy">科研概况</a></dd>-->
+<!--                        <dd><a href="/column/kyzy">科研资源</a></dd>-->
+<!--                        <dd><a href="/column/kydt">科研动态</a></dd>-->
+                    </dl>
+                </li>
+
+            </ul>
+        </div>
+        <div class="msg">©2023 版权所有 北京ESG研究院</div>
+    </div>
+</div>
+<!--尾部end--> 
+<script language="javascript" src="/template/1/esg/js/foot.js"></script><!--尾部end-->
+
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

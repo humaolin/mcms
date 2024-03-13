@@ -7,61 +7,160 @@
     <meta name="viewport" content="width=device-width,user-scalable=no, initial-scale=1">
     <meta name="format-detection" content="telephone=no"/>
     <meta name="renderer" content="webkit"/>
-    <title>北京ESG研究院官网-人物详情</title>
-    <meta name="keywords" content="人物详情">
+    <title>北京ESG研究院官网-於州个人介绍</title>
+    <meta name="keywords" content="於州个人介绍">
     <meta NAME="description"
-          content="人物详情">
+          content="於州个人介绍">
 
+    <meta name="keywords" content="">
+    <meta name="description" content="">
     <link href="/template/1/esg/sites/css/font.css" rel="stylesheet" type="text/css"/>
-    <link href="/template/1/esg/sites/css/index.css" rel="stylesheet" type="text/css"/>
-    <link href="/template/1/esg/sites/css/phone.css" rel="stylesheet" type="text/css"/>
+<!--    <link href="/template/1/esg/sites/css/index.css" rel="stylesheet" type="text/css"/>-->
+<!--    <link href="/template/1/esg/sites/css/phone.css" rel="stylesheet" type="text/css"/>-->
+
+    <!-- 根据设备类型加载不同的样式表 -->
+    <link rel="stylesheet" media="screen" href="/template/1/esg/sites/css/index.css" type="text/css">
+    <link rel="stylesheet" media="only screen and (max-width: 800px)" href="/template/1/esg/sites/css/phone.css" type="text/css">
+
+
     <link rel="stylesheet" href="/template/1/esg/sites/css/swiper-3.4.2.min.css">
     <script type="text/javascript" src="/template/1/esg/sites/js/jquery-3.3.1.min.js"></script>
     <script type="text/javascript" src="/template/1/esg/sites/js/js.js"></script>
     <script type="text/javascript" src="/template/1/esg/sites/js/swiper-3.4.2.jquery.min.js"></script>
 </head>
+<style>
+    /* 默认样式 */
 
+    .name {
+        text-align: center;
+        line-height: 1.5;
+        font-size: 32px;
+    }
+
+    a.zhiwei {
+        text-align: center;
+        line-height: 1.5;
+        font-size: 25px;
+    }
+
+    .youjian {
+        text-align: center;
+        line-height: 1.5;
+        font-size: 20px;
+    }
+
+    .wal.characterShow {
+        margin-top: 5rem;
+    }
+
+    .touxiang {
+        position: relative;
+        margin-top: 0em;
+        display: inline-block;
+        left: 0%;
+        margin-bottom: 0rem;
+        vertical-align: middle;
+        padding: 22px;
+        width: 20%;
+        height: auto;
+    }
+
+    /*-----------------------------------*/
+
+
+    .characterShow_01 {
+         background-image: url(upload_files/image/img423.jpg);
+     }
+
+    /* 在小屏幕上的样式 */
+    @media only screen and (max-width: 800px) {
+        img {
+            position: relative;
+            margin-top: 1em;
+            width: 100%;
+            height: 100%;
+            margin-left: 0;
+        }
+        .touxiang {
+            width: 50%;
+            position: relative;
+            margin-top: 0em;
+            display: inline-block;
+            left: 0%;
+            margin-bottom: 0rem;
+            aspect-ratio: 9 / 9;
+            vertical-align: middle;
+            padding: 22px;
+        }
+        .characterShow_01 {
+            background: url(upload_files/image/charactershow_01.jpg) center no-repeat;
+            background-size: cover;
+        }
+        .touxiang {
+            margin-top: 3rem;
+        }
+
+    }
+</style>
 <body>
 <!--引入nav-->
+
 
 <div class="headD"></div>
 
 
 
-
-
-
 <div class="head">
+
+<!--    <div class="logo_esg">-->
+<!--        <img src="/upload/1/appLogo/1709111109928.png" alt="logo">-->
+<!--    </div>-->
+<!--    -->
     <div class="wal">
-<!--        <a href="" class="logo"></a>-->
-        <div class="header-v1 top-main logo1">
-            <a href="/"> <img src="/upload/1/appLogo/1706892584218.png" alt="logo" style="
-    position: relative;
-    margin-top: 9px;
-    width: 3.1rem;
-"></a>
-        </div>
+   <a href="" class="logo"></a>
+
+
+<!--        <div class="logo_esg"></div>-->
 
         <a href="javascript:;" class="navA"></a>
         <dl class="btn">
-            <dd><a href="/template/1/esg//column/INDEX" class="on">CN</a></dd>
-            <dd><a href="/template/1/esg//column/Home">EN</a></dd>
+            <dd><a href="/html/web/index.html" class="on">CN</a></dd>
+            <dd><a href="/html/web/kaifazhong.html">EN</a></dd>
 
 
 
+<!--            <div class="search_con">-->
+<!--                <form name="formsearch" action="/mcms/search.do" method="post">-->
+<!--                    <input class="input1" type="text" name="content_title" id="p" placeholder="搜索" value="">-->
+<!--                    <input type="submit" class="bnts">-->
+<!--                </form>-->
+<!--            </div>-->
+
+            <dd class="search" value="搜索">
+                <form id="search-form-header" name="formsearch" action="/mcms/search.do" target="_blank" method="post">
+                    <div class="input">
+
+                        <input id="search-input" type="text" type="text" name="content_title" id="p" placeholder="搜索" value="">
 
 
-            <dd class="search" value="搜索" >
-                <form name="form1" id="search-form-header" action="/mcms/search.do" target="_blank" method="post">
-                    <div class="input">    <input type="hidden" name="curpage" value="1"/>
-                        <input name="key" type="text" class="inp" value="" onFocus="this.value=''" onBlur="if(this.value==''){this.value='';}" value="SEARCH"/>
+
+<!--                        <input id="search-input" name="key" type="text" class="inp" />-->
                     </div>
                 </form>
-
             </dd>
             <div class="submit">
-                <a id="searchbtn" href="javascript:;" onclick="$('#search-form-header').submit();" class="btn" title="搜索">搜索</a>
+<!--                <input id="searchbtn" type="submit" class="btn" value="搜索">-->
+                <a id="searchbtn" href="javascript:;" onclick="submitSearchForm()" class="btn" title="搜索">搜索</a>
             </div>
+
+            <script>
+                function submitSearchForm() {
+                    var searchInputValue = document.getElementById("search-input").value;
+                    document.getElementById("search-form-header").setAttribute("action", "/mcms/search.do?key=" + encodeURIComponent(searchInputValue));
+                    document.getElementById("search-form-header").submit();
+                }
+            </script>
+
 
 
         </dl>
@@ -70,11 +169,11 @@
                 <li><a href="/html/web/index.html">首页</a></li>
                 <li><a href="/html/web/jigougaikuang/index.html">机构概况</a></li>
                 <li><a href="/html/web/yanjiuchengguo/index.html">研究成果</a></li>
-                <li><a href="/column/xs"   >新闻动态</a></li>
-                <li><a href="/column/zs"   >政策跟踪</a></li>
-                <li><a href="/column/jx"   >ESG观点</a></li>
-                <li><a href="/column/ky"  >会议活动</a></li>
-                <li><a href="/column/rw"   >联系我们</a></li>
+                <li><a href="/html/web/news/index.html">新闻动态</a></li>
+                <li><a href="/html/web/zhengcegenzong/index.html">政策跟踪</a></li>
+                <li><a href="/html/web/guandian/index.html">ESG观点</a></li>
+                <li><a href="/html/web/huiyihuodong/index.html">会议活动</a></li>
+                <li><a href="/html/web/lianxiwomen/index.html">联系我们</a></li>
 <!--                <li><a href="/column/jl"  >交流</a></li>-->
 <!--                <li><a href="/column/lj"  >链接</a></li>-->
             </ul>
@@ -84,337 +183,72 @@
 
 
 
-<!--&lt;!&ndash;头部begin&ndash;&gt;-->
-<!--<div class="header-v1">-->
-<!--    &lt;!&ndash; S top-main &ndash;&gt;-->
-<!--    <div class="top-main">-->
-<!--        <div class="logo1">-->
-<!--            <a href="/"><img src="/upload/1/appLogo/1706892584218.png" alt="CMS,免费CMS,免费开源Java CMS,CMS系统,Java CMS,CMS内容管理系统,企业CMS,HTML网页模板,CMS模板,CMS源码,网站源码,信创系统软件,安可系统,网站建设,模板网站,建站模板,建站工具,建站平台,建站工具"/></a>-->
-<!--        </div>-->
-<!--        <div class="top_search"><em></em>-->
-<!--            <div class="search_con">-->
-<!--                <form name="formsearch" action="/mcms/search.do" method="post">-->
-<!--                    <input class="input1" type="text" name="content_title" id="p" placeholder="搜索" value="">-->
-<!--                    <input type="submit" class="bnts">-->
-<!--                </form>-->
-<!--            </div>-->
-<!--        </div>-->
-<!--        <div class="top-main-content">-->
-<!--            &lt;!&ndash; S nav &ndash;&gt;-->
-<!--            <div class="navBar">-->
-<!--                <ul class="nav clearfix">-->
-<!--                    <li class="m ">-->
-<!--                        <h3><a href="/" title="首页"><span data-title="首页">首页</span></a></h3>-->
-<!--                    </li>-->
-<!--                    &lt;!&ndash;定义变量typeid、ids，通过这两个变量判断是否选中&ndash;&gt;-->
-<!--                    -->
-<!--                    -->
-<!--                    -->
-<!--                    -->
-<!--                    <li class="m ">-->
-<!--                        <h3>-->
-<!--                            <a href="/html/web/yanjiuchengguo/index.html">-->
-<!--                                <span data-title="研究成果">研究成果</span>-->
-<!--                            </a>-->
-<!--                        </h3>-->
-<!--                        <div class="sub">-->
-<!--                            <ul>-->
-<!--                                -->
-<!--                                <li>-->
-<!--                                    <a href="/html/web/yanjiuchengguo/liluntixi/index.html" target="_blank">理论体系</a>-->
-<!--                                </li>-->
-<!--                                -->
-<!--                                <li>-->
-<!--                                    <a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html" target="_blank">研究报告</a>-->
-<!--                                </li>-->
-<!--                                -->
-<!--                                <li>-->
-<!--                                    <a href="/html/web/yanjiuchengguo/chubankanwu/index.html" target="_blank">出版刊物</a>-->
-<!--                                </li>-->
-<!--                                -->
-<!--                                <li>-->
-<!--                                    <a href="/html/web/yanjiuchengguo/zhunzezhiding/index.html" target="_blank">准则制定</a>-->
-<!--                                </li>-->
-<!--                                -->
-<!--                            </ul>-->
-<!--                        </div>-->
-<!--                    </li>-->
-<!--                    -->
-<!--                    -->
-<!--                    -->
-<!--                    <li class="m ">-->
-<!--                        <h3>-->
-<!--                            <a href="/html/web/zhengcegenzong/index.html">-->
-<!--                                <span data-title="政策跟踪">政策跟踪</span>-->
-<!--                            </a>-->
-<!--                        </h3>-->
-<!--                    </li>-->
-<!--                    -->
-<!--                    -->
-<!--                    -->
-<!--                    <li class="m ">-->
-<!--                        <h3>-->
-<!--                            <a href="/html/web/huiyihuodong/index.html">-->
-<!--                                <span data-title="会议活动">会议活动</span>-->
-<!--                            </a>-->
-<!--                        </h3>-->
-<!--                    </li>-->
-<!--                    -->
-<!--                    -->
-<!--                    -->
-<!--                    <li class="m ">-->
-<!--                        <h3>-->
-<!--                            <a href="/html/web/lianxiwomen/index.html">-->
-<!--                                <span data-title="联系我们">联系我们</span>-->
-<!--                            </a>-->
-<!--                        </h3>-->
-<!--                    </li>-->
-<!--                    -->
-<!--                    -->
-<!--                </ul>-->
-<!--            </div>-->
-<!--            <script type="text/javascript">-->
-<!--                jQuery(".nav").slide({-->
-<!--                    type: "menu",-->
-<!--                    titCell: ".m",-->
-<!--                    targetCell: ".sub",-->
-<!--                    effect: "slideDown",-->
-<!--                    delayTime: 300,-->
-<!--                    triggerTime: 100,-->
-<!--                    returnDefault: true-->
-<!--            });-->
-<!--            </script>-->
-<!--            &lt;!&ndash; E nav&ndash;&gt;-->
-<!--        </div>-->
-<!--    </div>-->
-<!--    &lt;!&ndash; E top-main &ndash;&gt;-->
-<!--    <div class="c_l"></div>-->
+<!--<div class="o_big">-->
+<!--    -->
+
+<!--    <div class="background" style="margin-top: 12em;height: 71em;background-image: url(/upload/1/cms/category/1709226044904.png);background-size: cover;background-position: center;"></div>-->
+
+<!--    -->
+
+<!--&lt;!&ndash;    <img src="" alt=""/>&ndash;&gt;-->
+<!--&lt;!&ndash;    <h1></h1>&ndash;&gt;-->
+<!--</div>-->
+<!--<div class="pageMore" style="padding-top: 40px;padding-bottom: 1rem;">-->
+<!--    <button class="pageButton" onclick="goBack()">返回上一页</button>-->
 <!--</div>-->
 
-
-
-<!--&lt;!&ndash; S touch-top-wrapper &ndash;&gt;-->
-<!--<div class="touch-top">-->
-<!--    <div class="touch-top-wrapper clearfix">-->
-<!--        <div class="touch-logo" skinobjectzone="HtmlLogo_1514">-->
-<!--            <a class="" href="/">-->
-<!--                <img src="/upload/1/appLogo/1706892584218.png" alt="CMS,免费CMS,免费开源Java CMS,CMS系统,Java CMS,CMS内容管理系统,企业CMS,HTML网页模板,CMS模板,CMS源码,网站源码,信创系统软件,安可系统,网站建设,模板网站,建站模板,建站工具,建站平台,建站工具"/>-->
-<!--            </a>-->
-<!--        </div>-->
-<!--        &lt;!&ndash; S touch-navigation &ndash;&gt;-->
-<!--        <div class="touch-navigation">-->
-<!--            <div class="touch-toggle">-->
-<!--                <ul>-->
-<!--                    <li class="touch-toggle-item-last">-->
-<!--                        <a href="javascript:void(0);" class="drawer-menu" data-drawer="search_div">-->
-<!--                            <i class="touch-icon-search"><span>搜索</span></i>-->
-<!--                        </a>-->
-<!--                    </li>-->
-<!--                    <li class="touch-toggle-item-last">-->
-<!--                        <a href="javascript:;" class="drawer-menu" data-drawer="drawer-section-menu">-->
-<!--                            <i class="touch-icon-menu"></i><span>导航</span>-->
-<!--                        </a>-->
-<!--                    </li>-->
-<!--                </ul>-->
-<!--            </div>-->
-<!--        </div>-->
-<!--        &lt;!&ndash; E touch-navigation &ndash;&gt;-->
-<!--    </div>-->
-<!--    &lt;!&ndash; S touch-top &ndash;&gt;-->
-<!--    <div class="touch-toggle-content touch-top-home">-->
-<!--        &lt;!&ndash;手机搜索begin&ndash;&gt;-->
-<!--        <div class="drawer-section search_div">-->
-<!--            <div class="search_con">-->
-<!--                <form  name="formsearch" action="/mcms/search.do" method="post" target="_blank" style="height: 42px;">-->
-<!--                    <input type="text" name="content_title" id="q" class="input1" placeholder="搜索" value=""/>-->
-<!--                    <input type="submit"  class="bnt1"/>-->
-<!--                </form>-->
-<!--            </div>-->
-<!--        </div>-->
-<!--        &lt;!&ndash;手机搜索end&ndash;&gt;-->
-<!--        &lt;!&ndash;手机菜单begin&ndash;&gt;-->
-<!--        <div class="drawer-section drawer-section-menu">-->
-<!--            <div class="touch-menu" skinobjectzone="menu_2005">-->
-<!--                <ul>-->
-<!--                    <li>-->
-<!--                        <a href="/"><span>首页</span></a>-->
-<!--                    </li>-->
-<!--                    -->
-<!--                    -->
-<!--                    -->
-<!--                    -->
-<!--                    <li>-->
-<!--                        <a href="/html/web/yanjiuchengguo/index.html">-->
-<!--                            <span>研究成果</span>-->
-<!--                            <i class="touch-arrow-down"></i>-->
-<!--                        </a>-->
-<!--                        <ul>-->
-<!--                            -->
-<!--                            <li>-->
-<!--                                <a href="/html/web/yanjiuchengguo/liluntixi/index.html">-->
-<!--                                    <span>理论体系</span>-->
-<!--                                </a>-->
-<!--                            </li>-->
-<!--                            -->
-<!--                            <li>-->
-<!--                                <a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html">-->
-<!--                                    <span>研究报告</span>-->
-<!--                                </a>-->
-<!--                            </li>-->
-<!--                            -->
-<!--                            <li>-->
-<!--                                <a href="/html/web/yanjiuchengguo/chubankanwu/index.html">-->
-<!--                                    <span>出版刊物</span>-->
-<!--                                </a>-->
-<!--                            </li>-->
-<!--                            -->
-<!--                            <li>-->
-<!--                                <a href="/html/web/yanjiuchengguo/zhunzezhiding/index.html">-->
-<!--                                    <span>准则制定</span>-->
-<!--                                </a>-->
-<!--                            </li>-->
-<!--                            -->
-<!--                        </ul>-->
-<!--                    </li>-->
-<!--                    -->
-<!--                    -->
-<!--                    -->
-<!--                    <li>-->
-<!--                        <a href="/html/web/zhengcegenzong/index.html">-->
-<!--                            <span>政策跟踪</span>-->
-<!--                        </a>-->
-<!--                        <ul>-->
-<!--                        </ul>-->
-<!--                    </li>-->
-<!--                    -->
-<!--                    -->
-<!--                    -->
-<!--                    <li>-->
-<!--                        <a href="/html/web/huiyihuodong/index.html">-->
-<!--                            <span>会议活动</span>-->
-<!--                        </a>-->
-<!--                        <ul>-->
-<!--                        </ul>-->
-<!--                    </li>-->
-<!--                    -->
-<!--                    -->
-<!--                    -->
-<!--                    <li>-->
-<!--                        <a href="/html/web/lianxiwomen/index.html">-->
-<!--                            <span>联系我们</span>-->
-<!--                        </a>-->
-<!--                        <ul>-->
-<!--                        </ul>-->
-<!--                    </li>-->
-<!--                    -->
-<!--                    -->
-<!--                </ul>-->
-<!--                <div class="closetitle">-->
-<!--                    <img src="/template/1/esg/picture/nav_bg2.png">-->
-<!--                </div>-->
-<!--            </div>-->
-<!--        </div>-->
-<!--        &lt;!&ndash;手机菜单end&ndash;&gt;-->
-<!--    </div>-->
-<!--    &lt;!&ndash; E touch-top &ndash;&gt;-->
-<!--</div>-->
-<!--<div class="touch_bg">&nbsp;</div>-->
-<!--&lt;!&ndash; E touch-top-wrapper &ndash;&gt;-->
-<!--<div class="blank_h">&nbsp;</div>-->
-<!--<script src="/template/1/esg/js/public.js">//导航</script>-->
-<!--&lt;!&ndash;头部end&ndash;&gt;-->
-
-
-
-
-<div class="o_big" >
-    <img src="" alt=""/>
-    <h1 ></h1>
-</div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<script>
+    function goBack() {
+        window.history.back();
+    }
+</script>
 
 <div class="characterShow_01">
     <div class="wal">
-         <div class="info"><a href="/html/web/index.html">首页</a>
-             <a href="/html/web/jigougaikuang/index.html"><b>·</b>领导介绍</a>
-             <a href="#"><b>·</b>专家委员会</a>
-             <a href="#"><b>·</b>於州</a>
-         </div>
-        
-        <div class="name">於州</div>
-        <a>华东师范大学教授</a>
-        <div class="msg">
-<!--            电话：010-62770314 <br />-->
-<!--            传真：010-62784519 <br />-->
-            E-mail：
-        </div>
 
-        <div class="img" style="
-    margin-top: -2.5rem;
-    margin-left: -2rem;
-    display: flex;
-    position: relative;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    align-content: center;
-    justify-content: flex-start;
-">
-           <img src="/upload/1/cms/content/1708108757298.png" alt="#" /></div>
-   
+        <div class="renwu">
+        <!--人物信息-->
+        <div class="info">
+
+
+            <div class="touxiang">
+
+                <img src="/upload/1/cms/content/1709522619734.png" alt="#"/>
+
+            </div>
+
+
+            <div class="name">於州</div>
+            <a class="zhiwei">华东师范大学教授</a>
+            <div class="youjian">
+                <!--            电话：010-62770314 <br />-->
+                <!--            传真：010-62784519 <br />-->
+                E-mail：
+            </div>
+
+
+        </div></div>
     </div>
 </div>
 <div class="wal characterShow">
-   
-    <div class="content"><p style="line-height: 24px;margin-top: 2px;margin-bottom: 2px">
+
+    <div class="user_content"><p style="line-height: 24px;margin-top: 2px;margin-bottom: 2px">
 
         <p style="text-indent:43px"><span style="font-family: 仿宋_GB2312;font-size: 21px">於州教授长期致力于高维数据统计分析及统计机器学习领域研究。现任经济与管理学部副主任、统计学院副院长、中国现场统计研究会副秘书长、</span><span style="font-family: 仿宋_GB2312;font-size: 21px">中国概率统计学会理事、</span><span style="font-family: 仿宋_GB2312;font-size: 21px">全国工业统计教学研究会常务理事。主持、参与多项国家级</span><span style="font-family: 仿宋_GB2312;font-size: 21px">课题</span><span style="font-family: 仿宋_GB2312;font-size: 21px"><span style="font-family:仿宋_GB2312">，在《</span><span style="font-family:仿宋_GB2312">Annals of Statistics》《Biometrika》等国内外顶级期刊发表多篇文章，曾荣获全国统计科研成果奖、上海市自然科学奖等多项奖项。</span></span></p><p><br/></p>
 
-    </p> </div>
+    </p></div>
 </div>
+
+
+
+<!--底部信息-->
+
 
 
 
 <!--底部-->
 <div class="footFollow" style="
-    padding-top: 100px;
+    padding-top: 1rem;
 ">
     <div class="title">——<em style="
     font-size: medium;
@@ -422,85 +256,92 @@
     <ul>
         <li style="
     margin-left: -22px;
-"><a href="javascript:;"><img src="/template/1/esg/Picture/nimg42_1.png" alt=""></a>
+"><a><img src="/template/1/esg/Picture/nimg42_1.png" alt="" class="follow_img" ></a>
             <div class="layer"><img src="/template/1/esg/Picture/weixin-qr.png" alt=""></div>
         </li>
-        <li><a href="" style="
-    margin-left: 31px;
-"><img src="/template/1/esg/Picture/nimg42_2.png" alt=""></a>
-            <div class="layer"><img src="/template/1/esg/Picture/weibo-qr.png" alt=""></div>
+        <li>
+            <a style="
+    margin-left: 31px;"
+            ><img src="/template/1/esg/Picture/nimg42_2.png" alt="" class="follow_img" ></a>
+            <div class="layer" style="
+    left: 4.0em;
+"><img src="/template/1/esg/Picture/weibo-qr.png" alt=""></div>
         </li>
     </ul>
 </div>
-<!--底部信息-->
+
+
 <!--尾部begin-->
 <div class="foot">
     <div class="wal">
         <div class="logo">
-            <div><a href="#" target="_blank" rel="noopener noreferrer">
-                <img src="/static/images/w-logo.png" alt="" style="
-    height: 0.7rem;
-">
+            <div><a href="#" target="_blank" rel="noopener noreferrer" >
+                <img src="/static/images/foot_logo.png">
 
             </a></div>
 <!--            <div><a href="/column/INDEX" target="_blank" rel="noopener noreferrer"><img src="/template/1/esg/Picture/img40_2.png" alt=""></a></div>-->
         </div>
         <div class="box">
-<!--            <h5>联系我们</h5>-->
-            <div class="content">
-                地址：北京城市副中心·国际财富中心8号楼 <br>
-                邮箱：pa@bjesg.com<br>
-                工作时间：周一至周五：9:00am-17:30pm
+
+            <div class="foot_info">
+                <a href="/html/web/lianxiwomen/index.html" class="lianxiwomen_link" style="overflow: hidden; display: block;"> <!-- Added anchor tag with href attribute -->
+                    <div class="lianxiwomen_m_text">联系我们</div> <br>
+                    <p class="lianxiwomen_s_text">
+                        地址：北京城市副中心·国际财富中心8号楼 <br>
+                        邮箱：pa@bjesg.com<br>
+                        工作时间：9:00am-17:30pm
+                    </p>
+                </a>
             </div>
+
+
         </div>
         <div class="list">
             <ul>
                 <li>
-                    <h5><a href="#">机构概况</a></h5>
+                    <h5><a href="/html/web/jigougaikuang/index.html">机构概况</a></h5>
                     <dl>
-                        <dd><a href="#">研究院介绍</a></dd>
-                        <dd><a href="#">院长致辞</a></dd>
-                        <dd><a href="#">现任领导</a></dd>
+                        <dd><a href="/html/web/jigougaikuang/index.html#1">研究院简介</a></dd>
+                        <dd><a href="/html/web/jigougaikuang/index.html#2">院长致辞</a></dd>
+                        <dd><a href="/html/web/jigougaikuang/index.html#3">现任领导</a></dd>
                     </dl>
                 </li>
                 <li>
-                    <h5><a href="#">研究成果</a></h5>
+                    <h5><a href="/html/web/yanjiuchengguo/index.html">研究成果</a></h5>
                     <dl>
-                        <dd><a href="#">理论体系</a></dd>
-                        <dd><a href="#">研究报告</a></dd>
-                        <dd><a href="#">出版刊物</a></dd>
-                        <dd><a href="#">准则制定</a></dd>
+                        <dd><a href="/html/web/yanjiuchengguo/index.html#1">理论体系</a></dd>
+                        <dd><a href="/html/web/yanjiuchengguo/index.html#2">研究报告</a></dd>
+                        <dd><a href="/html/web/yanjiuchengguo/index.html#3">出版刊物</a></dd>
+                        <dd><a href="/html/web/yanjiuchengguo/index.html#4">准则制定</a></dd>
                     </dl>
                 </li>
 
 
                 <li>
-                    <h5><a href="#">新闻动态</a></h5>
+                    <h5><a href="/html/web/news/index.html">新闻动态</a></h5>
                     <dl>
-                        <dd><a href="#">机构动态</a></dd>
-                        <dd><a href="#">业界动态</a></dd>
+                        <dd><a href="/html/web/news/index.html#1">机构动态</a></dd>
+                        <dd><a href="/html/web/news/index.html#2">业界动态</a></dd>
 
                     </dl>
                 </li>
                 <li>
-                    <h5><a href="#">政策跟踪</a></h5>
-                    <!--                    <dl>-->
-                    <!--                        <dd><a href="#"> 新闻</a></dd>-->
-                    <!--                        <dd><a href="#">公告</a></dd>-->
-                    <!--                        <dd><a href="#">学术活动</a></dd>-->
-                    <!--                        <dd><a href="#">党团工作</a></dd>-->
-                    <!--                    </dl>-->
+                    <h5><a href="/html/web/zhengcegenzong/index.html">政策跟踪</a></h5>
+                                        <dl>
+                                            <dd><a href="/html/web/zhengcegenzong/index.html#1">国家政策</a></dd>
+                                            <dd><a href="/html/web/zhengcegenzong/index.html#2">地方政策</a></dd>
+                                        </dl>
                 </li>
                 <li>
-                    <h5><a href="#">ESG观点</a></h5>
+                    <h5><a href="/html/web/guandian/index.html">ESG观点</a></h5>
                     <dl>
-                        <dd><a href="#">专家观点</a></dd>
-                        <dd><a href="#">研究观点</a></dd>
+                        <dd><a href="/html/web/guandian/index.html#1">专家观点</a></dd>
+                        <dd><a href="/html/web/guandian/index.html#2">研究观点</a></dd>
 
                     </dl>
                 </li>
                 <li>
-                    <h5><a href="#">会议活动</a></h5>
+                    <h5><a href="/html/web/huiyihuodong/index.html">会议活动</a></h5>
                     <dl>
 <!--                        <dd><a href="/column/kyzy">科研概况</a></dd>-->
 <!--                        <dd><a href="/column/kyzy">科研资源</a></dd>-->
@@ -510,12 +351,10 @@
 
             </ul>
         </div>
-        <div class="msg">2023 版权所有 北京ESG研究院</div>
+        <div class="msg">©2023 版权所有 北京ESG研究院</div>
     </div>
 </div>
 <!--尾部end--> 
-
-
 <script language="javascript" src="/template/1/esg/js/foot.js"></script><!--尾部end-->
 
 </body>

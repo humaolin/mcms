@@ -2,33 +2,70 @@
 <html>
 
 <head>
-    <link rel="stylesheet" type="text/css" href="sites/css/index.css"/>
+
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,user-scalable=no, initial-scale=1">
     <meta name="format-detection" content="telephone=no"/>
-    <meta name="renderer" content="webkit"/>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <meta name="robots" content="index, follow"/>
     <title>北京ESG研究院官网</title>
-    <meta name="keywords" content="北京ESG研究院官网,建筑学院,世界一流,建筑学,中国特色，城市规划，建筑系">
-    <meta NAME="description"
-          content="清华大学是中国著名高等学府，是中国高层次人才培养和科学技术研究的重要基地。清华大学的前身是清华学堂，成立于1911年。截至2017年，清华大学设有20个学院、58个系，已成为一所具有理学、工学、文学、艺术学、历史学、哲学、经济学、管理学、法学、教育学和医学等学科门类的综合性、研究型、开放式大学。截至2017年8月31号，清华大学在学学生总数为47762人，其中本科生15619人、硕士生19062人、博士生13081人。">
+    <meta name="keywords" content="北京ESG研究院官网">
+    <meta name="description" content="北京ESG研究院官网">
 
+    <!-- Open Graph 数据，用于社交媒体分享 -->
+    <meta property="og:title" content="网页标题">
+    <meta property="og:description" content="网页描述">
+    <meta property="og:image" content="分享时的缩略图链接">
+    <meta property="og:url" content="网页链接">
+    <meta property="og:type" content="website">
     <link href="/template/1/esg/sites/css/font.css" rel="stylesheet" type="text/css"/>
-    <link href="/template/1/esg/sites/css/index.css" rel="stylesheet" type="text/css"/>
-    <link href="/template/1/esg/sites/css/phone.css" rel="stylesheet" type="text/css"/>
+
+    <!-- 根据设备类型加载不同的样式表 -->
+    <link rel="stylesheet" media="screen" href="/template/1/esg/sites/css/index.css" type="text/css">
+    <link rel="stylesheet" media="only screen and (max-width: 800px)" href="/template/1/esg/sites/css/phone.css" type="text/css">
+
+
+
+
     <link rel="stylesheet" href="/template/1/esg/sites/css/swiper-3.4.2.min.css">
+
+
+
+
     <script type="text/javascript" src="/template/1/esg/sites/js/jquery-3.3.1.min.js"></script>
     <script type="text/javascript" src="/template/1/esg/sites/js/js.js"></script>
     <script type="text/javascript" src="/template/1/esg/sites/js/swiper-3.4.2.jquery.min.js"></script>
 
     <style>
-        .box1_page {
-            padding-top: 53px;
-            margin-top: -1rem;
-            float: right;
+
+
+        .indexPart4 {
+            padding-top: 0.85rem;
             position: relative;
-            width: 4rem;
-            height: 591px;
-            overflow: hidden;
+            top: -2rem;
+        }
+
+        img {
+            height: 10px;
+            position: relative;
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 0;
+            -webkit-border-radius: 0;
+            -moz-border-radius: 0;
+            -ms-border-radius: 0;
+            -o-border-radius: 0;
+            -o-object-fit: cover;
+            object-fit: cover;
+        }
+        .indexPart2 .dots {
+            position: relative; /* Ensure the parent container has a position value other than static */
+        }
+
+        .indexPart2 .dots + .wal {
+            margin-top: 1.4rem; /* Add margin to create space between dots and .wal */
         }
 
         .box_1 {
@@ -37,52 +74,251 @@
             height: 578px;
         }
 
-        .text_1 {
-            width: 48px;
-            height: 35px;
-            overflow-wrap: break-word;
-            color: rgba(252, 240, 240, 1);
-            font-size: 24px;
-            font-family: Source Han Sans-Regular;
-            font-weight: normal;
-            text-align: left;
-            white-space: nowrap;
-            line-height: 35px;
-            margin: 46px 0 0 101px;
+
+
+        .sub-title {
+            font-size: 17px;
+            padding: 1em;
+            position: relative; /* 让伪元素相对于其父元素定位 */
         }
 
-        .text-group_1 {
-            width: 72px;
-            height: 107px;
-            margin: 20px 0 370px 101px;
+        .sub-title::before {
+            content: "";
+            position: absolute;
+            top: -17px;
+            left: 0;
+            width: 1px;
+            height: 100%;
+            background-color: black;
+        }
+        .swiper-btn2 {
+            margin-left: 38em;
+            margin-top: -25em;
+            position: absolute;
         }
 
-        .text_2 {
-            width: 48px;
-            height: 35px;
-            overflow-wrap: break-word;
-            color: rgba(252, 240, 240, 1);
-            font-size: 24px;
-            font-family: Source Han Sans-Regular;
-            font-weight: normal;
-            text-align: left;
-            white-space: nowrap;
-            line-height: 35px;
+
+        /*轮播*/
+        .dots.swiper-pagination-clickable.swiper-pagination-bullets {
+            position: relative;
+            margin-left: -1em;
+            display: flex;
+            top: -9em;
+            padding-bottom: 1.4rem;
         }
 
-        .text_3 {
-            width: 72px;
-            height: 52px;
-            overflow-wrap: break-word;
-            color: rgba(252, 240, 240, 1);
-            font-size: 36px;
-            font-family: Source Han Sans-Regular;
-            font-weight: normal;
-            text-align: left;
-            white-space: nowrap;
-            line-height: 52px;
-            margin-top: 20px;
+
+
+        .horizontal-text {
+
+            display: flow;
+            background-color: #fff;
+            padding: 0 .1rem;
+            text-orientation: upright;
+            writing-mode: vertical-lr;
+            padding: 17px;
         }
+
+
+        /*.horizontal-text {*/
+        /*    display: flow;*/
+        /*    background-color: #fff;*/
+        /*    padding: 0 .1rem;*/
+        /*    text-orientation: upright;*/
+        /*}*/
+
+        .dots.swiper-pagination-clickable.swiper-pagination-bullets {
+            top: 1rem;
+            padding-top: 0.4rem;
+            padding-bottom: 1.4rem;
+        }
+        .xinwendongtai_imgs_container {
+            width: 100%;
+            height: 0;
+            padding-top: 56.25%; /* 16:9 宽高比 */
+            position: relative;
+        }
+
+        .xinwendongtai_imgs {
+            position: relative;
+            top: -19px;
+            left: 0;
+            width: 102%;
+            background-repeat: no-repeat;
+            display: block;
+            object-fit: cover;
+            aspect-ratio: 16 / 9;
+            vertical-align: middle;
+            max-width: 100%;
+            border: 0;
+        }
+
+
+        /* 手机端样式 */
+        @media only screen and (max-width: 800px) {
+            .indexPart4 {
+                margin-top: 9em;
+                margin-bottom: -1rem;
+                padding-top: 0.85rem;
+                position: relative;
+            }
+
+            .swiper-btn1 {
+                margin-left: 15em;
+                margin-top: 3em;
+                position: absolute;
+            }
+            .indexNews .list {
+                width: 100%;
+                overflow: hidden;
+                position: relative;
+                height: fit-content;
+                margin-bottom: -1rem;
+            }
+
+            .swiper-btn {
+                display: flex;
+                position: absolute;
+                left: 0%;
+                width: 100%;
+                height: 2rem;
+                bottom: 0;
+                top: 30em;
+                padding: 0;
+                margin: 0;
+            }
+
+
+
+            .indexPart2 .list {
+                padding: 0;
+                left: 0;
+                height: 5rem;
+                top: -2.3rem;
+                max-width: 10.62rem;
+                margin: 0 auto;
+                position: relative;
+            }
+
+
+            .indexPart3 .dots {
+                padding: .2rem 0 1.2rem 0;
+            }
+
+            .indexPart3 .dots span {
+                width: .16rem;
+                height: .16rem;
+                background: #787878;
+            }
+
+            .indexPart3 .dots .swiper-pagination-bullet-active {
+                background: #333;
+            }
+
+
+            .indexPart2 {
+                /* background: url(../../upload_files/image/img566.jpg) center top no-repeat; */
+                background-size: cover;
+                margin-top: 6em;
+            }
+
+
+            h2 {
+                background-color: #ffffff;
+                color: #015F6A;
+            }
+
+            .msg {
+                background-color: transparent; /* 去掉文字背景颜色 */
+                writing-mode: horizontal-tb; /* 保持横向排列 */
+                text-orientation: sideways; /* 保持横向排列 */
+                line-height: 10px; /* 保持行间距为10px */
+            }
+
+
+            .img {
+                width: 77%;
+                position: relative;
+                z-index: 12; /* Set a higher z-index to make it appear above other elements */
+            }
+
+            .swiper-btn {
+                margin-top: -2em;
+                margin-bottom: -2rem;
+            }
+
+
+            .dots.swiper-pagination-clickable.swiper-pagination-bullets {
+                top: 0px;
+                padding-top: 0.4rem;
+                padding-bottom: 2.4rem;
+            }
+
+
+
+            .news_01 .list li .img {
+                width: 30em;
+                padding: 0em;
+                left: 3em;
+                overflow: hidden;
+                position: relative;
+            }
+
+            .news_01 .wal {
+                position: relative;
+                min-height: 6.8rem;
+                max-width: 100rem;
+                width: 30em;
+            }
+
+            #masonry.two-column {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+            }
+
+            #masonry li {
+                width: calc(50% - 10px); /* 计算为两列，减去间距 */
+                margin-bottom: -1.75rem;
+            }
+
+            ul.swiper-wrapper {
+                transform: translate3d(0px, 0px, 0px);
+                transition-duration: 0ms;
+            }
+
+            a.prev {
+                /* background: red; */
+                width: 1rem;
+                width: 100%;
+                height: 1rem;
+                border: transparent;
+                float: left;
+                background-image: url(/static/images/prev95.png);
+                background-repeat: no-repeat;
+                background-size: 16%;
+                object-fit: fill;
+                margin-left: 0em;
+                display: flex;
+                position: absolute;
+            }
+            a.next {
+                /* background: red; */
+                width: 105%;
+                height: 1rem;
+                border: transparent;
+                float: right;
+                background-image: url(/static/images/next95.png);
+                background-repeat: no-repeat;
+                background-size: 16%;
+                display: flex;
+                position: absolute;
+                margin-left: 25em;
+            }
+        }
+
+
+
 
     </style>
 </head>
@@ -91,44 +327,62 @@
 <body>
 <!--引入nav-->
 
+
 <div class="headD"></div>
 
 
 
-
-
-
 <div class="head">
+
+<!--    <div class="logo_esg">-->
+<!--        <img src="/upload/1/appLogo/1709111109928.png" alt="logo">-->
+<!--    </div>-->
+<!--    -->
     <div class="wal">
-<!--        <a href="" class="logo"></a>-->
-        <div class="header-v1 top-main logo1">
-            <a href="/"> <img src="/upload/1/appLogo/1706892584218.png" alt="logo" style="
-    position: relative;
-    margin-top: 9px;
-    width: 3.1rem;
-"></a>
-        </div>
+   <a href="" class="logo"></a>
+
+
+<!--        <div class="logo_esg"></div>-->
 
         <a href="javascript:;" class="navA"></a>
         <dl class="btn">
-            <dd><a href="/template/1/esg//column/INDEX" class="on">CN</a></dd>
-            <dd><a href="/template/1/esg//column/Home">EN</a></dd>
+            <dd><a href="/html/web/index.html" class="on">CN</a></dd>
+            <dd><a href="/html/web/kaifazhong.html">EN</a></dd>
 
 
 
+<!--            <div class="search_con">-->
+<!--                <form name="formsearch" action="/mcms/search.do" method="post">-->
+<!--                    <input class="input1" type="text" name="content_title" id="p" placeholder="搜索" value="">-->
+<!--                    <input type="submit" class="bnts">-->
+<!--                </form>-->
+<!--            </div>-->
+
+            <dd class="search" value="搜索">
+                <form id="search-form-header" name="formsearch" action="/mcms/search.do" target="_blank" method="post">
+                    <div class="input">
+
+                        <input id="search-input" type="text" type="text" name="content_title" id="p" placeholder="搜索" value="">
 
 
-            <dd class="search" value="搜索" >
-                <form name="form1" id="search-form-header" action="/mcms/search.do" target="_blank" method="post">
-                    <div class="input">    <input type="hidden" name="curpage" value="1"/>
-                        <input name="key" type="text" class="inp" value="" onFocus="this.value=''" onBlur="if(this.value==''){this.value='';}" value="SEARCH"/>
+
+<!--                        <input id="search-input" name="key" type="text" class="inp" />-->
                     </div>
                 </form>
-
             </dd>
             <div class="submit">
-                <a id="searchbtn" href="javascript:;" onclick="$('#search-form-header').submit();" class="btn" title="搜索">搜索</a>
+<!--                <input id="searchbtn" type="submit" class="btn" value="搜索">-->
+                <a id="searchbtn" href="javascript:;" onclick="submitSearchForm()" class="btn" title="搜索">搜索</a>
             </div>
+
+            <script>
+                function submitSearchForm() {
+                    var searchInputValue = document.getElementById("search-input").value;
+                    document.getElementById("search-form-header").setAttribute("action", "/mcms/search.do?key=" + encodeURIComponent(searchInputValue));
+                    document.getElementById("search-form-header").submit();
+                }
+            </script>
+
 
 
         </dl>
@@ -150,249 +404,96 @@
 </div>
 
 
-
-<!--&lt;!&ndash;头部begin&ndash;&gt;-->
-<!--<div class="header-v1">-->
-<!--    &lt;!&ndash; S top-main &ndash;&gt;-->
-<!--    <div class="top-main">-->
-<!--        <div class="logo1">-->
-<!--            <a href="/"><img src="/upload/1/appLogo/1706892584218.png" alt="CMS,免费CMS,免费开源Java CMS,CMS系统,Java CMS,CMS内容管理系统,企业CMS,HTML网页模板,CMS模板,CMS源码,网站源码,信创系统软件,安可系统,网站建设,模板网站,建站模板,建站工具,建站平台,建站工具"/></a>-->
-<!--        </div>-->
-<!--        <div class="top_search"><em></em>-->
-<!--            <div class="search_con">-->
-<!--                <form name="formsearch" action="/mcms/search.do" method="post">-->
-<!--                    <input class="input1" type="text" name="content_title" id="p" placeholder="搜索" value="">-->
-<!--                    <input type="submit" class="bnts">-->
-<!--                </form>-->
-<!--            </div>-->
-<!--        </div>-->
-<!--        <div class="top-main-content">-->
-<!--            &lt;!&ndash; S nav &ndash;&gt;-->
-<!--            <div class="navBar">-->
-<!--                <ul class="nav clearfix">-->
-<!--                    <li class="m on">-->
-<!--                        <h3><a href="/" title="首页"><span data-title="首页">首页</span></a></h3>-->
-<!--                    </li>-->
-<!--                    &lt;!&ndash;定义变量typeid、ids，通过这两个变量判断是否选中&ndash;&gt;-->
-<!--                    -->
-<!--                    -->
-<!--                    -->
-<!--                    -->
-<!--                    <li class="m ">-->
-<!--                        <h3>-->
-<!--                            <a href="/html/web/yanjiuchengguo/index.html">-->
-<!--                                <span data-title="研究成果">研究成果</span>-->
-<!--                            </a>-->
-<!--                        </h3>-->
-<!--                        <div class="sub">-->
-<!--                            <ul>-->
-<!--                                -->
-<!--                                <li>-->
-<!--                                    <a href="/html/web/yanjiuchengguo/liluntixi/index.html" target="_blank">理论体系</a>-->
-<!--                                </li>-->
-<!--                                -->
-<!--                                <li>-->
-<!--                                    <a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html" target="_blank">研究报告</a>-->
-<!--                                </li>-->
-<!--                                -->
-<!--                                <li>-->
-<!--                                    <a href="/html/web/yanjiuchengguo/chubankanwu/index.html" target="_blank">出版刊物</a>-->
-<!--                                </li>-->
-<!--                                -->
-<!--                                <li>-->
-<!--                                    <a href="/html/web/yanjiuchengguo/zhunzezhiding/index.html" target="_blank">准则制定</a>-->
-<!--                                </li>-->
-<!--                                -->
-<!--                            </ul>-->
-<!--                        </div>-->
-<!--                    </li>-->
-<!--                    -->
-<!--                    -->
-<!--                    -->
-<!--                    <li class="m ">-->
-<!--                        <h3>-->
-<!--                            <a href="/html/web/lianxiwomen/index.html">-->
-<!--                                <span data-title="联系我们">联系我们</span>-->
-<!--                            </a>-->
-<!--                        </h3>-->
-<!--                    </li>-->
-<!--                    -->
-<!--                    -->
-<!--                </ul>-->
-<!--            </div>-->
-<!--            <script type="text/javascript">-->
-<!--                jQuery(".nav").slide({-->
-<!--                    type: "menu",-->
-<!--                    titCell: ".m",-->
-<!--                    targetCell: ".sub",-->
-<!--                    effect: "slideDown",-->
-<!--                    delayTime: 300,-->
-<!--                    triggerTime: 100,-->
-<!--                    returnDefault: true-->
-<!--            });-->
-<!--            </script>-->
-<!--            &lt;!&ndash; E nav&ndash;&gt;-->
-<!--        </div>-->
-<!--    </div>-->
-<!--    &lt;!&ndash; E top-main &ndash;&gt;-->
-<!--    <div class="c_l"></div>-->
-<!--</div>-->
+<!--轮播 1666653706550321165-->
 
 
 
-<!--&lt;!&ndash; S touch-top-wrapper &ndash;&gt;-->
-<!--<div class="touch-top">-->
-<!--    <div class="touch-top-wrapper clearfix">-->
-<!--        <div class="touch-logo" skinobjectzone="HtmlLogo_1514">-->
-<!--            <a class="" href="/">-->
-<!--                <img src="/upload/1/appLogo/1706892584218.png" alt="CMS,免费CMS,免费开源Java CMS,CMS系统,Java CMS,CMS内容管理系统,企业CMS,HTML网页模板,CMS模板,CMS源码,网站源码,信创系统软件,安可系统,网站建设,模板网站,建站模板,建站工具,建站平台,建站工具"/>-->
-<!--            </a>-->
-<!--        </div>-->
-<!--        &lt;!&ndash; S touch-navigation &ndash;&gt;-->
-<!--        <div class="touch-navigation">-->
-<!--            <div class="touch-toggle">-->
-<!--                <ul>-->
-<!--                    <li class="touch-toggle-item-last">-->
-<!--                        <a href="javascript:void(0);" class="drawer-menu" data-drawer="search_div">-->
-<!--                            <i class="touch-icon-search"><span>搜索</span></i>-->
-<!--                        </a>-->
-<!--                    </li>-->
-<!--                    <li class="touch-toggle-item-last">-->
-<!--                        <a href="javascript:;" class="drawer-menu" data-drawer="drawer-section-menu">-->
-<!--                            <i class="touch-icon-menu"></i><span>导航</span>-->
-<!--                        </a>-->
-<!--                    </li>-->
-<!--                </ul>-->
-<!--            </div>-->
-<!--        </div>-->
-<!--        &lt;!&ndash; E touch-navigation &ndash;&gt;-->
-<!--    </div>-->
-<!--    &lt;!&ndash; S touch-top &ndash;&gt;-->
-<!--    <div class="touch-toggle-content touch-top-home">-->
-<!--        &lt;!&ndash;手机搜索begin&ndash;&gt;-->
-<!--        <div class="drawer-section search_div">-->
-<!--            <div class="search_con">-->
-<!--                <form  name="formsearch" action="/mcms/search.do" method="post" target="_blank" style="height: 42px;">-->
-<!--                    <input type="text" name="content_title" id="q" class="input1" placeholder="搜索" value=""/>-->
-<!--                    <input type="submit"  class="bnt1"/>-->
-<!--                </form>-->
-<!--            </div>-->
-<!--        </div>-->
-<!--        &lt;!&ndash;手机搜索end&ndash;&gt;-->
-<!--        &lt;!&ndash;手机菜单begin&ndash;&gt;-->
-<!--        <div class="drawer-section drawer-section-menu">-->
-<!--            <div class="touch-menu" skinobjectzone="menu_2005">-->
-<!--                <ul>-->
-<!--                    <li>-->
-<!--                        <a href="/"><span>首页</span></a>-->
-<!--                    </li>-->
-<!--                    -->
-<!--                    -->
-<!--                    -->
-<!--                    -->
-<!--                    <li>-->
-<!--                        <a href="/html/web/yanjiuchengguo/index.html">-->
-<!--                            <span>研究成果</span>-->
-<!--                            <i class="touch-arrow-down"></i>-->
-<!--                        </a>-->
-<!--                        <ul>-->
-<!--                            -->
-<!--                            <li>-->
-<!--                                <a href="/html/web/yanjiuchengguo/liluntixi/index.html">-->
-<!--                                    <span>理论体系</span>-->
-<!--                                </a>-->
-<!--                            </li>-->
-<!--                            -->
-<!--                            <li>-->
-<!--                                <a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html">-->
-<!--                                    <span>研究报告</span>-->
-<!--                                </a>-->
-<!--                            </li>-->
-<!--                            -->
-<!--                            <li>-->
-<!--                                <a href="/html/web/yanjiuchengguo/chubankanwu/index.html">-->
-<!--                                    <span>出版刊物</span>-->
-<!--                                </a>-->
-<!--                            </li>-->
-<!--                            -->
-<!--                            <li>-->
-<!--                                <a href="/html/web/yanjiuchengguo/zhunzezhiding/index.html">-->
-<!--                                    <span>准则制定</span>-->
-<!--                                </a>-->
-<!--                            </li>-->
-<!--                            -->
-<!--                        </ul>-->
-<!--                    </li>-->
-<!--                    -->
-<!--                    -->
-<!--                    -->
-<!--                    <li>-->
-<!--                        <a href="/html/web/lianxiwomen/index.html">-->
-<!--                            <span>联系我们</span>-->
-<!--                        </a>-->
-<!--                        <ul>-->
-<!--                        </ul>-->
-<!--                    </li>-->
-<!--                    -->
-<!--                    -->
-<!--                </ul>-->
-<!--                <div class="closetitle">-->
-<!--                    <img src="/template/1/esg/picture/nav_bg2.png">-->
-<!--                </div>-->
-<!--            </div>-->
-<!--        </div>-->
-<!--        &lt;!&ndash;手机菜单end&ndash;&gt;-->
-<!--    </div>-->
-<!--    &lt;!&ndash; E touch-top &ndash;&gt;-->
-<!--</div>-->
-<!--<div class="touch_bg">&nbsp;</div>-->
-<!--&lt;!&ndash; E touch-top-wrapper &ndash;&gt;-->
-<!--<div class="blank_h">&nbsp;</div>-->
-<!--<script src="/template/1/esg/js/public.js">//导航</script>-->
-<!--&lt;!&ndash;头部end&ndash;&gt;-->
 
-<!--轮播-->
 <div class="indexFlash">
     <ul class="swiper-wrapper">
-        <li class="swiper-slide" style="background-image: url('/upload/1/cms/content/1706846858464.png')">
-            <div class="layer">
-                <h2 style="background-color: #015F6A;">会议活动 </h2>
-                <div class="msg">
-                    <div>北京ESG 研究院</div>
+
+        <li class="swiper-slide" style="background-image: url('/upload/1/cms/content/1708624113488.png')">
+
+            <div class="layer" style="
+">
+                <h2 style="
+    ">ESG专家研讨会</h2>
+                <div class="msg" style="
+">
+                    <div>全球ESG前沿文献研讨会（第一期）</div>
                 </div>
-                <div class="content">
-                    <div></div>
-                </div>
+<!--                <div class="content">-->
+<!--                    <div></div>-->
+<!--                </div>-->
             </div>
-<!--            <a href="javascript:;" target="_blank"></a>-->
+
+
+            <a href="/html/web/huiyihuodong/ESGzhuanjiayantaohui/1760722635289321473.html"></a>
         </li>
-        <li class="swiper-slide" style="background-image: url('/upload/1/cms/content/1706846195374.png')">
-            <div class="layer">
-                <h2 style="background-color: #015F6A;">会议活动 </h2>
-                <div class="msg">
-                    <div>北京ESG 研究院</div>
+
+        <li class="swiper-slide" style="background-image: url('/upload/1/cms/content/1708623995868.png')">
+
+            <div class="layer" style="
+">
+                <h2 style="
+    ">ESG专家研讨会</h2>
+                <div class="msg" style="
+">
+                    <div>全球ESG前沿文献研讨会（第二期）</div>
                 </div>
-                <div class="content">
-                    <div></div>
-                </div>
+<!--                <div class="content">-->
+<!--                    <div></div>-->
+<!--                </div>-->
             </div>
-<!--            <a href="javascript:;" target="_blank"></a>-->
+
+
+            <a href="/html/web/huiyihuodong/ESGzhuanjiayantaohui/1760722802029682690.html"></a>
         </li>
-        <li class="swiper-slide" style="background-image: url('/upload/1/cms/content/1707247649096.png')">
-            <div class="layer">
-                <h2 style="background-color: #015F6A;">会议活动 </h2>
-                <div class="msg">
-                    <div>与绿交所，运河商务区签约，共建国家绿色发展示范区 </div>
+
+        <li class="swiper-slide" style="background-image: url('/upload/1/cms/content/1708624024416.png')">
+
+            <div class="layer" style="
+">
+                <h2 style="
+    ">ESG专家研讨会</h2>
+                <div class="msg" style="
+">
+                    <div>全球ESG前沿文献研讨会（第三期）</div>
                 </div>
-                <div class="content">
-                    <div></div>
-                </div>
+<!--                <div class="content">-->
+<!--                    <div></div>-->
+<!--                </div>-->
             </div>
-<!--            <a href="#" target="_blank"></a>-->
+
+
+            <a href="/html/web/huiyihuodong/ESGzhuanjiayantaohui/1760722918857826305.html"></a>
+        </li>
+
+        <li class="swiper-slide" style="background-image: url('/upload/1/cms/content/1708624047945.png')">
+
+            <div class="layer" style="
+">
+                <h2 style="
+    ">ESG专家研讨会</h2>
+                <div class="msg" style="
+">
+                    <div>全球ESG前沿文献研讨会（第四期）</div>
+                </div>
+<!--                <div class="content">-->
+<!--                    <div></div>-->
+<!--                </div>-->
+            </div>
+
+
+            <a href="/html/web/huiyihuodong/ESGzhuanjiayantaohui/1760722994283995137.html"></a>
         </li>
 
     </ul>
-    <div class="dots"></div>
+
+    <div class="swiper-btn">
+        <div class="dots"></div>
+    </div>
+
 </div>
 <script type="text/javascript">
     $(function () {
@@ -418,115 +519,191 @@
 
 <!--新闻动态 1666653706550321153-->
 <div class="wal indexNews">
-    <div class="indexTitle">新闻动态</div>
+    <div class="indexTitle xinwendongtai_title">新闻动态</div>
     <div class="list">
         <ul class="swiper-wrapper">
+
+
             <li class="swiper-slide">
-                <div class="time">2024-02-02</div>
-                <div class="img">
-                    <a href="/html/web/news/xingyedongtai/index.html" title="业界动态">
-                        <div class="imgs"><img src="/upload/1/cms/content/1706848175585.png" alt="与绿交所，运河商务区签约，共建国家绿色发 展示范区"></div>
-                </a>
+                <div class="time" style="
+    z-index: 100;" >2024-03-07</div>
+                <div class="">
+                    <a href="/html/web/news/gsdt/goujianjichusheshi/1766095454912299009.html" title="构建基础设施">
+                        <div class="xinwendongtai_imgs">
+                            <img src="/upload/1/cms/content/1709906707506.png" alt="新闻动态丨商务部政研室调研北京ESG研究院">
+                        </div>
+                    </a>
                 </div>
-                <div class="name">
-                    <a href="/html/web/news/xingyedongtai/index.html" title="业界动态">与绿交所，运河商务区签约，共建国家绿色发 展示范区</a>
-                </div>
-                <div class="tag">
-                    <a href='/html/web/news/xingyedongtai/1753274457476644866.html' target="_self">业界动态</a>
-                </div>
-            </li>
-            <li class="swiper-slide">
-                <div class="time">2024-02-02</div>
-                <div class="img">
-                    <a href="/html/web/news/xingyedongtai/index.html" title="业界动态">
-                        <div class="imgs"><img src="/upload/1/cms/content/1706848167973.png" alt="与绿交所，运河商务区签约，共建国家绿色发 展示范区"></div>
-                </a>
-                </div>
-                <div class="name">
-                    <a href="/html/web/news/xingyedongtai/index.html" title="业界动态">与绿交所，运河商务区签约，共建国家绿色发 展示范区</a>
-                </div>
-                <div class="tag">
-                    <a href='/html/web/news/xingyedongtai/1753274411674845186.html' target="_self">业界动态</a>
-                </div>
-            </li>
-            <li class="swiper-slide">
-                <div class="time">2024-02-02</div>
-                <div class="img">
-                    <a href="/html/web/news/xingyedongtai/index.html" title="业界动态">
-                        <div class="imgs"><img src="/upload/1/cms/content/1706848152186.png" alt="与绿交所，运河商务区签约，共建国家绿色发 展示范区"></div>
-                </a>
-                </div>
-                <div class="name">
-                    <a href="/html/web/news/xingyedongtai/index.html" title="业界动态">与绿交所，运河商务区签约，共建国家绿色发 展示范区</a>
-                </div>
-                <div class="tag">
-                    <a href='/html/web/news/xingyedongtai/1753274353801838594.html' target="_self">业界动态</a>
-                </div>
-            </li>
-            <li class="swiper-slide">
-                <div class="time">2024-02-02</div>
-                <div class="img">
-                    <a href="/html/web/news/gsdt/goujianjichusheshi/index.html" title="构建基础设施">
-                        <div class="imgs"><img src="/upload/1/cms/content/1706848085007.png" alt="与绿交所，运河商务区签约，共建国家绿色发 展示范区"></div>
-                </a>
-                </div>
-                <div class="name">
-                    <a href="/html/web/news/gsdt/goujianjichusheshi/index.html" title="构建基础设施">与绿交所，运河商务区签约，共建国家绿色发 展示范区</a>
-                </div>
-                <div class="tag">
-                    <a href='/html/web/news/gsdt/goujianjichusheshi/1753274071957192706.html' target="_self">构建基础设施</a>
-                </div>
-            </li>
-            <li class="swiper-slide">
-                <div class="time">2024-02-02</div>
-                <div class="img">
-                    <a href="/html/web/news/gsdt/goujianjichusheshi/index.html" title="构建基础设施">
-                        <div class="imgs"><img src="/upload/1/cms/content/1706848057184.png" alt="与绿交所，运河商务区签约，共建国家绿色发 展示范区"></div>
-                </a>
-                </div>
-                <div class="name">
-                    <a href="/html/web/news/gsdt/goujianjichusheshi/index.html" title="构建基础设施">与绿交所，运河商务区签约，共建国家绿色发 展示范区</a>
-                </div>
-                <div class="tag">
-                    <a href='/html/web/news/gsdt/goujianjichusheshi/1753273950515314689.html' target="_self">构建基础设施</a>
-                </div>
-            </li>
-            <li class="swiper-slide">
-                <div class="time">2024-02-02</div>
-                <div class="img">
-                    <a href="/html/web/news/gsdt/goujianjichusheshi/index.html" title="构建基础设施">
-                        <div class="imgs"><img src="/upload/1/cms/content/1706848024184.png" alt="与绿交所，运河商务区签约，共建国家绿色发 展示范区"></div>
-                </a>
-                </div>
-                <div class="name">
-                    <a href="/html/web/news/gsdt/goujianjichusheshi/index.html" title="构建基础设施">与绿交所，运河商务区签约，共建国家绿色发 展示范区</a>
-                </div>
-                <div class="tag">
-                    <a href='/html/web/news/gsdt/goujianjichusheshi/1753273815123181570.html' target="_self">构建基础设施</a>
-                </div>
+
+            <div class="name">
+                <a href="/html/web/news/gsdt/goujianjichusheshi/index.html" title="构建基础设施">新闻动态丨商务部政研室调研北京ESG研究院</a>
+            </div>
+<!--            <div class="tag">-->
+<!--                <a href='/html/web/news/gsdt/goujianjichusheshi/index.html' target="_self">构建基础设施</a>-->
+<!--            </div>-->
             </li>
 
+            <li class="swiper-slide">
+                <div class="time" style="
+    z-index: 100;" >2024-03-05</div>
+                <div class="">
+                    <a href="/html/web/news/gsdt/jiaqiangjinrongxietong/1766101239352442881.html" title="加强金融协同">
+                        <div class="xinwendongtai_imgs">
+                            <img src="/upload/1/cms/content/1709906741047.png" alt=" 新闻动态丨北京ESG研究院与太平洋产险通州支公司举办合作交流会">
+                        </div>
+                    </a>
+                </div>
+
+            <div class="name">
+                <a href="/html/web/news/gsdt/jiaqiangjinrongxietong/index.html" title="加强金融协同"> 新闻动态丨北京ESG研究院与太平洋产险通州支公司举办合作交流会</a>
+            </div>
+<!--            <div class="tag">-->
+<!--                <a href='/html/web/news/gsdt/jiaqiangjinrongxietong/index.html' target="_self">加强金融协同</a>-->
+<!--            </div>-->
+            </li>
+
+            <li class="swiper-slide">
+                <div class="time" style="
+    z-index: 100;" >2024-01-29</div>
+                <div class="">
+                    <a href="/html/web/news/gsdt/shenhuajianguanliandong/1766104702815748098.html" title="深化监管联动">
+                        <div class="xinwendongtai_imgs">
+                            <img src="/upload/1/cms/content/1709909382734.png" alt="新闻动态丨北京市生态环境局调研北京ESG研究院">
+                        </div>
+                    </a>
+                </div>
+
+            <div class="name">
+                <a href="/html/web/news/gsdt/shenhuajianguanliandong/index.html" title="深化监管联动">新闻动态丨北京市生态环境局调研北京ESG研究院</a>
+            </div>
+<!--            <div class="tag">-->
+<!--                <a href='/html/web/news/gsdt/shenhuajianguanliandong/index.html' target="_self">深化监管联动</a>-->
+<!--            </div>-->
+            </li>
+
+            <li class="swiper-slide">
+                <div class="time" style="
+    z-index: 100;" >2024-01-25</div>
+                <div class="">
+                    <a href="/html/web/news/gsdt/shenhuajianguanliandong/1766106104954798082.html" title="深化监管联动">
+                        <div class="xinwendongtai_imgs">
+                            <img src="/upload/1/cms/content/1709907341067.png" alt="新闻动态丨通州团区委调研北京ESG研究院  ">
+                        </div>
+                    </a>
+                </div>
+
+            <div class="name">
+                <a href="/html/web/news/gsdt/shenhuajianguanliandong/index.html" title="深化监管联动">新闻动态丨通州团区委调研北京ESG研究院  </a>
+            </div>
+<!--            <div class="tag">-->
+<!--                <a href='/html/web/news/gsdt/shenhuajianguanliandong/index.html' target="_self">深化监管联动</a>-->
+<!--            </div>-->
+            </li>
+
+            <li class="swiper-slide">
+                <div class="time" style="
+    z-index: 100;" >2024-01-12</div>
+                <div class="">
+                    <a href="/html/web/news/gsdt/funengchanyefazhan/1766107579630141442.html" title="赋能产业发展">
+                        <div class="xinwendongtai_imgs">
+                            <img src="/upload/1/cms/content/1709907670464.png" alt="新闻动态丨商务部国际商报社与北京ESG研究院举办合作交流会">
+                        </div>
+                    </a>
+                </div>
+
+            <div class="name">
+                <a href="/html/web/news/gsdt/funengchanyefazhan/index.html" title="赋能产业发展">新闻动态丨商务部国际商报社与北京ESG研究院举办合作交流会</a>
+            </div>
+<!--            <div class="tag">-->
+<!--                <a href='/html/web/news/gsdt/funengchanyefazhan/index.html' target="_self">赋能产业发展</a>-->
+<!--            </div>-->
+            </li>
+
+            <li class="swiper-slide">
+                <div class="time" style="
+    z-index: 100;" >2024-01-05</div>
+                <div class="">
+                    <a href="/html/web/news/gsdt/funengchanyefazhan/1766110486924541954.html" title="赋能产业发展">
+                        <div class="xinwendongtai_imgs">
+                            <img src="/upload/1/cms/content/1709908493607.png" alt="新闻动态丨中建电商与北京ESG研究院举办合作交流会">
+                        </div>
+                    </a>
+                </div>
+
+            <div class="name">
+                <a href="/html/web/news/gsdt/funengchanyefazhan/index.html" title="赋能产业发展">新闻动态丨中建电商与北京ESG研究院举办合作交流会</a>
+            </div>
+<!--            <div class="tag">-->
+<!--                <a href='/html/web/news/gsdt/funengchanyefazhan/index.html' target="_self">赋能产业发展</a>-->
+<!--            </div>-->
+            </li>
         </ul>
     </div>
-<!--    <div class="list2">-->
-<!--        <ul class="swiper-wrapper">-->
-<!--            <li class="swiper-slide">-->
-<!--                <div class="name"><a href="/info/gg/2309"></a></div>-->
-<!--                <div class="time">-->
-<!--                    <em>15 </em>-->
-<!--                    <div>06</div>-->
-<!--                    <span>2023 </span>-->
-<!--                </div>-->
-<!--                <div class="tag"><a href="/info/gg/2309">通知公告</a></div>-->
-<!--            </li>-->
-<!--          -->
-<!--        </ul>-->
-<!--    </div>-->
+
+    <div class="list2">
+        <ul id="masonry" class="two-column">
+            <!-- 使用Freemarker的arclist标签遍历数据 -->
+            <li>
+                <div class="name">
+                    <!-- 判断类型并设置链接 -->
+                    <a href="/html/web/news/xingyedongtai/index.html">ESG周度观察 | 2024年第6期</a>
+                </div>
+                <div class="time">
+                    <!-- 使用Freemarker的string函数格式化日期 -->
+                    <span><em>08</em><div>03</div><span>2024</span></span>
+                </div>
+                <!-- 可选：标签 -->
+                <!-- <div class="tag"><a href="/info/gg/2309">通知公告</a></div> -->
+            </li>
+            <li>
+                <div class="name">
+                    <!-- 判断类型并设置链接 -->
+                    <a href="/html/web/news/gsdt/goujianjichusheshi/index.html">新闻动态丨商务部政研室调研北京ESG研究院</a>
+                </div>
+                <div class="time">
+                    <!-- 使用Freemarker的string函数格式化日期 -->
+                    <span><em>07</em><div>03</div><span>2024</span></span>
+                </div>
+                <!-- 可选：标签 -->
+                <!-- <div class="tag"><a href="/info/gg/2309">通知公告</a></div> -->
+            </li>
+            <li>
+                <div class="name">
+                    <!-- 判断类型并设置链接 -->
+                    <a href="/html/web/news/gsdt/jiaqiangjinrongxietong/index.html"> 新闻动态丨北京ESG研究院与太平洋产险通州支公司举办合作交流会</a>
+                </div>
+                <div class="time">
+                    <!-- 使用Freemarker的string函数格式化日期 -->
+                    <span><em>05</em><div>03</div><span>2024</span></span>
+                </div>
+                <!-- 可选：标签 -->
+                <!-- <div class="tag"><a href="/info/gg/2309">通知公告</a></div> -->
+            </li>
+            <li>
+                <div class="name">
+                    <!-- 判断类型并设置链接 -->
+                    <a href="/html/web/news/xingyedongtai/index.html">ESG周度观察 | 2024年第5期 </a>
+                </div>
+                <div class="time">
+                    <!-- 使用Freemarker的string函数格式化日期 -->
+                    <span><em>01</em><div>03</div><span>2024</span></span>
+                </div>
+                <!-- 可选：标签 -->
+                <!-- <div class="tag"><a href="/info/gg/2309">通知公告</a></div> -->
+            </li>
+        </ul>
+    </div>
 </div>
+
+
+
+
+
+
 
 <script type="text/javascript">
     $(function () {
-        if ($(window).width() > 750) return;
+        if ($(window).width() > 800) return;
         var dom = $('.indexNews');
         new Swiper(dom.find('.list'), {
             /*loop:true,
@@ -536,146 +713,140 @@
             speed: 600,
             slidesPerView: 1.2
         });
-        new Swiper(dom.find('.list2'), {
-            /*loop:true,
-            autoplay: 5000,*/
-            autoplayDisableOnInteraction: false,
-            paginationClickable: true,
-            speed: 600,
-            slidesPerView: 1.2
-        })
+        // new Swiper(dom.find('.list2'), {
+        //     /*loop:true,
+        //     autoplay: 5000,*/
+        //     autoplayDisableOnInteraction: false,
+        //     paginationClickable: true,
+        //     speed: 600,
+        //
+        //     slidesPerView: 1.2
+        // })
     })
 </script>
 
 
 <!--会议活动 1666653706550321165-->
-
 <div class="indexPart2">
+    <div class="background" style="height: 80em; background-image: url(/upload/1/cms/category/1709256555332.png); background-size: cover; background-position: center;"></div>
     <div class="wal">
         <div class="indexTitle">会议活动</div>
         <div class="list">
             <div class="list-wrapper">
-                <ul class="swiper-wrapper">
-                    <li class="swiper-slide">
-                        <div class="img" style="
-    width: 77%;
-    position: absolute;
-    z-index: 11;
-"><img src="/upload/1/cms/content/1706846858464.png" alt="北京ESG 研究院" style="
-    position: absolute;
-    display: flow;
-    margin-top: 1rem;
-"></div>
+                <ul class="swiper-wrapper" >
+
+
+                    <li class="swiper-slide swiper-slide-next" data-swiper-slide-index="1">
+                        <div class="img" style="margin-top: 14em;width: auto;height: 522px;overflow: hidden;">
+                            <a href="/html/web/huiyihuodong/ESGzhuanjiayantaohui/1760722635289321473.html" ><img src="/upload/1/cms/content/1708624113488.png" alt="ESG专家研讨会"></a>
+                        </div>
                         <div class="box1_page flex-col">
                             <div class="box_1 flex-col">
-                                <span class="text_1"></span>
                                 <div class="text-group_1 flex-col justify-between">
-                                    <span class="text_2">2024-02-02</span> <span class="text_3">北京ESG 研究院</span>
+                                    <span class="text_1">北京ESG研究院</span><br>
+                                    <span class="text_2">2024-02-23</span><br>
+                                    <span class="text_3">全球ESG前沿文献研讨会（第一期）</span>
                                 </div>
                             </div>
                         </div>
-<!--                            <div class="title">地点</div>-->
-<!--                            <div class="local"></div>-->
-<!--                            <div class="title">日期</div>-->
-<!--                            <div class="time">2024-02-02</div>-->
-<!--                            <div class="name">北京ESG 研究院</div>-->
-<!--                            <p>北京ESG 研究院</p>-->
-                            <a href="/html/web/huiyihuodong/index.html" title="会议活动"></a>
-
+                        <a href="/html/web/huiyihuodong/ESGzhuanjiayantaohui/1760722635289321473.html"></a>
                     </li>
-                    <li class="swiper-slide">
-                        <div class="img" style="
-    width: 77%;
-    position: absolute;
-    z-index: 11;
-"><img src="/upload/1/cms/content/1706846195374.png" alt="北京ESG 研究院" style="
-    position: absolute;
-    display: flow;
-    margin-top: 1rem;
-"></div>
+
+
+                    <li class="swiper-slide swiper-slide-next" data-swiper-slide-index="1">
+                        <div class="img" style="margin-top: 14em;width: auto;height: 522px;overflow: hidden;">
+                            <a href="/html/web/huiyihuodong/ESGzhuanjiayantaohui/1760722802029682690.html" ><img src="/upload/1/cms/content/1708623995868.png" alt="ESG专家研讨会"></a>
+                        </div>
                         <div class="box1_page flex-col">
                             <div class="box_1 flex-col">
-                                <span class="text_1"></span>
                                 <div class="text-group_1 flex-col justify-between">
-                                    <span class="text_2">2024-02-02</span> <span class="text_3">北京ESG 研究院</span>
+                                    <span class="text_1">北京ESG研究院</span><br>
+                                    <span class="text_2">2024-02-23</span><br>
+                                    <span class="text_3">全球ESG前沿文献研讨会（第二期）</span>
                                 </div>
                             </div>
                         </div>
-<!--                            <div class="title">地点</div>-->
-<!--                            <div class="local"></div>-->
-<!--                            <div class="title">日期</div>-->
-<!--                            <div class="time">2024-02-02</div>-->
-<!--                            <div class="name">北京ESG 研究院</div>-->
-<!--                            <p>北京ESG 研究院</p>-->
-                            <a href="/html/web/huiyihuodong/index.html" title="会议活动"></a>
-
+                        <a href="/html/web/huiyihuodong/ESGzhuanjiayantaohui/1760722802029682690.html"></a>
                     </li>
-                    <li class="swiper-slide">
-                        <div class="img" style="
-    width: 77%;
-    position: absolute;
-    z-index: 11;
-"><img src="/upload/1/cms/content/1707247649096.png" alt="与绿交所，运河商务区签约，共建国家绿色发展示范区 " style="
-    position: absolute;
-    display: flow;
-    margin-top: 1rem;
-"></div>
+
+
+                    <li class="swiper-slide swiper-slide-next" data-swiper-slide-index="1">
+                        <div class="img" style="margin-top: 14em;width: auto;height: 522px;overflow: hidden;">
+                            <a href="/html/web/huiyihuodong/ESGzhuanjiayantaohui/1760722918857826305.html" ><img src="/upload/1/cms/content/1708624024416.png" alt="ESG专家研讨会"></a>
+                        </div>
                         <div class="box1_page flex-col">
                             <div class="box_1 flex-col">
-                                <span class="text_1">#</span>
                                 <div class="text-group_1 flex-col justify-between">
-                                    <span class="text_2">2023-06-08</span> <span class="text_3">与绿交所，运河商务区签约，共建国家绿色发展示范区 </span>
+                                    <span class="text_1">北京ESG研究院</span><br>
+                                    <span class="text_2">2024-02-23</span><br>
+                                    <span class="text_3">全球ESG前沿文献研讨会（第三期）</span>
                                 </div>
                             </div>
                         </div>
-<!--                            <div class="title">地点</div>-->
-<!--                            <div class="local">#</div>-->
-<!--                            <div class="title">日期</div>-->
-<!--                            <div class="time">2023-06-08</div>-->
-<!--                            <div class="name">与绿交所，运河商务区签约，共建国家绿色发展示范区 </div>-->
-<!--                            <p>与绿交所，运河商务区签约，共建国家绿色发展示范区。</p>-->
-                            <a href="/html/web/huiyihuodong/index.html" title="会议活动"></a>
-
+                        <a href="/html/web/huiyihuodong/ESGzhuanjiayantaohui/1760722918857826305.html"></a>
                     </li>
+
+
+                    <li class="swiper-slide swiper-slide-next" data-swiper-slide-index="1">
+                        <div class="img" style="margin-top: 14em;width: auto;height: 522px;overflow: hidden;">
+                            <a href="/html/web/huiyihuodong/ESGzhuanjiayantaohui/1760722994283995137.html" ><img src="/upload/1/cms/content/1708624047945.png" alt="ESG专家研讨会"></a>
+                        </div>
+                        <div class="box1_page flex-col">
+                            <div class="box_1 flex-col">
+                                <div class="text-group_1 flex-col justify-between">
+                                    <span class="text_1">北京ESG研究院</span><br>
+                                    <span class="text_2">2024-02-23</span><br>
+                                    <span class="text_3">全球ESG前沿文献研讨会（第四期）</span>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="/html/web/huiyihuodong/ESGzhuanjiayantaohui/1760722994283995137.html"></a>
+                    </li>
+
                 </ul>
             </div>
-            <a href="javascript:;" class="arrow prev"></a>
-            <a href="javascript:;" class="arrow next"></a>
+            <div class="lunbojiantou_huiyihuodong">
+                <a href="javascript:;" class="prev
+"></a>
+                <a href="javascript:;" class="next
+"></a>
+            </div>
+
         </div>
-        <div class="dots" style="
-    padding-top: 1.4rem;
-    padding-bottom: 1.4rem;
-"><span class="swiper-pagination-bullet swiper-pagination-bullet-active"></span><span class="swiper-pagination-bullet"></span></div>
+        <div class="swiper-btn1">
+            <div class="dots">
+                <span class="swiper-pagination-bullet swiper-pagination-bullet-active"></span><span class="swiper-pagination-bullet"></span>
+            </div>
+        </div>
+
+
     </div>
 </div>
-<script type="text/javascript">
-    $(function () {
-        var dom = $('.indexPart2');
-        var mySwiper = new Swiper(dom.find('.list-wrapper'), {
+
+
+
+
+<script>
+    $(document).ready(function () {
+        var mySwiper = new Swiper('.list-wrapper', {
             loop: true,
             autoplay: 5000,
             autoplayDisableOnInteraction: false,
             paginationClickable: true,
             speed: 600,
-            pagination: dom.find('.dots')
-        });
-        dom.find('.prev').click(function () {
-            mySwiper.slidePrev()
-        });
-        dom.find('.next').click(function () {
-            mySwiper.slideNext()
-        });
-
-        dom.hover(
-            function () {
-                mySwiper.stopAutoplay()
-            },
-            function () {
-                mySwiper.startAutoplay()
+            slidesPerView: 1, // Display only one item at a time
+            pagination: '.dots',
+            nextButton: '.next',
+            prevButton: '.prev',
+            breakpoints: {
+                800: {
+                    slidesPerView: 1 // Adjust as needed for smaller screens
+                }
             }
-        )
-    })
+        });
+    });
 </script>
+
 <script>
     $(function () {
         if ($(window).width() <= 750) return;
@@ -684,6 +855,7 @@
             container.masonry({
                 itemSelector: 'li',
                 isAnimated: true,
+
             })
         });
     })
@@ -692,137 +864,150 @@
 
 
 <!--研究成果 1666653706550321152-->
+<div class="news_01 indexPart3 yanjiuchengguo" style="position: relative;">
+<!--    <div class="background" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url('your_background_image_url'); background-size: cover; background-position: center;"></div>-->
+    <div class="background" style="margin-top: 12em;height: 71em;background-image: url(/upload/1/cms/category/1709199339005.png);background-size: cover;background-position: center;"></div>
 
-<div class="news_01 indexPart3">
     <div class="wal">
         <div class="indexTitle">研究成果</div>
         <div class="list">
+
             <ul class="swiper-wrapper">
+
                 <li class="swiper-slide">
-                    <div class="img"><a href="#"><img src="/upload/1/cms/content/1708202735038.png" alt="出版物2" /></a></div>
-                    <div class="time">2024-02-18</div>
+                    <div class="img"><a
+                            href="/html/web/yanjiuchengguo/index.html">
+                        <img src="/upload/1/cms/content/1709649641189.png" alt="《企业环境、社会、公司治理（ESG）成本内化度量指引》" class="yanjiuchengguo_img"/></a></div>
+<!--                    <div class="sub-title">2024-02-29</div>-->
+                    <div class="sub-title">理论体系</div>
                     <div class="name">
-                        <a href="/html/web/yanjiuchengguo/chubankanwu/index.html" title="出版刊物">
-                            出版物2</a>
+<!--                        <a href="/html/web/yanjiuchengguo/liluntixi/1763047568103284737.html"-->
+<!--                           title="理论体系">-->
+<!--                            《企业环境、社会、公司治理（ESG）成本内化度量指引》</a>-->
+                        <a href="/html/web/yanjiuchengguo/index.html">《企业环境、社会、公司治理（ESG）成本内化度量指引》</a>
+
+                    </div>
+                    <div class="miaoshu">
+                        《企业环境、社会、公司治理（ESG）社会贡献度量指引》揭示ESG视角下的企业在有限成本或给定投入的条件下所实现的社会效益，并基于效益的正负，构建能够将企业社会贡献货币化的多维指标体系，衡量企业实现社会效益的效率与能力。
                     </div>
                 </li>
+
                 <li class="swiper-slide">
-                    <div class="img"><a href="#"><img src="/upload/1/cms/content/1708194182248.png" alt="《企业环境、社会、公司治理（ESG）社会贡献度量指引》" /></a></div>
-                    <div class="time">2024-02-18</div>
+                    <div class="img"><a
+                            href="/html/web/yanjiuchengguo/index.html">
+                        <img src="/upload/1/cms/content/1710132242665.png" alt="《企业环境、社会、公司治理（ESG）社会贡献度量指引》" class="yanjiuchengguo_img"/></a></div>
+<!--                    <div class="sub-title">2024-02-18</div>-->
+                    <div class="sub-title">理论体系</div>
                     <div class="name">
-                        <a href="/html/web/yanjiuchengguo/liluntixi/index.html" title="理论体系">
-                            《企业环境、社会、公司治理（ESG）社会贡献度量指引》</a>
+<!--                        <a href="/html/web/yanjiuchengguo/liluntixi/1758920005957296129.html"-->
+<!--                           title="理论体系">-->
+<!--                            《企业环境、社会、公司治理（ESG）社会贡献度量指引》</a>-->
+                        <a href="/html/web/yanjiuchengguo/index.html">《企业环境、社会、公司治理（ESG）社会贡献度量指引》</a>
+
+                    </div>
+                    <div class="miaoshu">
+                        《企业环境、社会、公司治理（ESG）社会贡献度量指引》揭示ESG视角下的企业在有限成本或给定投入的条件下所实现的社会效益，并基于效益的正负，构建能够将企业社会贡献货币化的多维指标体系，衡量企业实现社会效益的效率与能力。
                     </div>
                 </li>
+
                 <li class="swiper-slide">
-                    <div class="img"><a href="#"><img src="/upload/1/cms/content/1708194137495.png" alt="《企业环境、社会、公司治理（ESG）成本内化度量指引》" /></a></div>
-                    <div class="time">2024-02-18</div>
+                    <div class="img"><a
+                            href="/html/web/yanjiuchengguo/index.html">
+                        <img src="/upload/1/cms/content/1710132253906.png" alt="《环境、社会、公司治理（ESG）信息披露操作手册》" class="yanjiuchengguo_img"/></a></div>
+<!--                    <div class="sub-title">2024-01-12</div>-->
+                    <div class="sub-title">理论体系</div>
                     <div class="name">
-                        <a href="/html/web/yanjiuchengguo/liluntixi/index.html" title="理论体系">
-                            《企业环境、社会、公司治理（ESG）成本内化度量指引》</a>
+<!--                        <a href="/html/web/yanjiuchengguo/liluntixi/1745834871400701953.html"-->
+<!--                           title="理论体系">-->
+<!--                            《环境、社会、公司治理（ESG）信息披露操作手册》</a>-->
+                        <a href="/html/web/yanjiuchengguo/index.html">《环境、社会、公司治理（ESG）信息披露操作手册》</a>
+
+                    </div>
+                    <div class="miaoshu">
+                        《环境、社会、公司治理（ESG）信息披露操作手册》作为国内首部实践性指导工具书，覆盖当前ESG信披指标框架下我国全部行业、共400多项指标，可全面、详细地帮助企业建立ESG信披体系，有效降低企业ESG信息披露难度，提升国内ESG推广效果。
                     </div>
                 </li>
+
                 <li class="swiper-slide">
-                    <div class="img"><a href="#"><img src="/upload/1/cms/content/1707331818478.png" alt="测试" /></a></div>
-                    <div class="time">2024-02-02</div>
+                    <div class="img"><a
+                            href="/html/web/yanjiuchengguo/index.html">
+                        <img src="/upload/1/cms/content/1709649680228.png" alt="《企业环境、社会、公司治理（ESG）实践评价体系》" class="yanjiuchengguo_img"/></a></div>
+<!--                    <div class="sub-title">2023-06-08</div>-->
+                    <div class="sub-title">理论体系</div>
                     <div class="name">
-                        <a href="/html/web/yanjiuchengguo/zhunzezhiding/index.html" title="准则制定">
-                            测试</a>
+<!--                        <a href="/html/web/yanjiuchengguo/liluntixi/1666748214455717889.html"-->
+<!--                           title="理论体系">-->
+<!--                            《企业环境、社会、公司治理（ESG）实践评价体系》</a>-->
+                        <a href="/html/web/yanjiuchengguo/index.html">《企业环境、社会、公司治理（ESG）实践评价体系》</a>
+
                     </div>
-                </li>
-                <li class="swiper-slide">
-                    <div class="img"><a href="#"><img src="/upload/1/cms/content/1708193765779.png" alt="《环境、社会、公司治理（ESG）信息披露操作手册》" /></a></div>
-                    <div class="time">2024-01-12</div>
-                    <div class="name">
-                        <a href="/html/web/yanjiuchengguo/liluntixi/index.html" title="理论体系">
-                            《环境、社会、公司治理（ESG）信息披露操作手册》</a>
-                    </div>
-                </li>
-                <li class="swiper-slide">
-                    <div class="img"><a href="#"><img src="/upload/1/cms/content/1708194096732.png" alt="《企业环境、社会、公司治理（ESG）实践评价体系》" /></a></div>
-                    <div class="time">2023-06-08</div>
-                    <div class="name">
-                        <a href="/html/web/yanjiuchengguo/liluntixi/index.html" title="理论体系">
-                            《企业环境、社会、公司治理（ESG）实践评价体系》</a>
-                    </div>
-                </li>
-                <li class="swiper-slide">
-                    <div class="img"><a href="#"><img src="/upload/1/cms/content/1708196564169.png" alt="报告1" /></a></div>
-                    <div class="time">2023-06-08</div>
-                    <div class="name">
-                        <a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html" title="研究报告">
-                            报告1</a>
-                    </div>
-                </li>
-                <li class="swiper-slide">
-                    <div class="img"><a href="#"><img src="/upload/1/cms/content/1707331879324.png" alt="测试文2" /></a></div>
-                    <div class="time">2023-06-08</div>
-                    <div class="name">
-                        <a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html" title="研究报告">
-                            测试文2</a>
-                    </div>
-                </li>
-                <li class="swiper-slide">
-                    <div class="img"><a href="#"><img src="/upload/1/cms/content/1707331904803.png" alt="测试文3" /></a></div>
-                    <div class="time">2023-06-08</div>
-                    <div class="name">
-                        <a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html" title="研究报告">
-                            测试文3</a>
-                    </div>
-                </li>
-                <li class="swiper-slide">
-                    <div class="img"><a href="#"><img src="/upload/1/cms/content/1707331958390.png" alt="测试文4" /></a></div>
-                    <div class="time">2023-06-08</div>
-                    <div class="name">
-                        <a href="/html/web/yanjiuchengguo/yanjiubaogao/index.html" title="研究报告">
-                            测试文4</a>
-                    </div>
-                </li>
-                <li class="swiper-slide">
-                    <div class="img"><a href="#"><img src="/upload/1/cms/content/1707333332092.png" alt="刊物1" /></a></div>
-                    <div class="time">2023-06-08</div>
-                    <div class="name">
-                        <a href="/html/web/yanjiuchengguo/chubankanwu/index.html" title="出版刊物">
-                            刊物1</a>
-                    </div>
-                </li>
-                <li class="swiper-slide">
-                    <div class="img"><a href="#"><img src="/upload/1/cms/content/1609837720097.png" alt="测试2" /></a></div>
-                    <div class="time">2023-06-08</div>
-                    <div class="name">
-                        <a href="/html/web/yanjiuchengguo/chubankanwu/index.html" title="出版刊物">
-                            测试2</a>
+                    <div class="miaoshu">
+                        《企业环境、社会、公司治理（ESG）实践评价体系》遵循国际标准，综合考虑国内企业经营逻辑及发展过程中的难点痛点，结合国内特色议题与产业政策，构建具有中国特色的ESG体系，更为准确、真实地评估我国企业ESG实践情况。
                     </div>
                 </li>
             </ul>
+
+            <div class="swiper-btn2">
+                <div class="dots swiper-pagination-clickable swiper-pagination-bullets">
+                    <span class="swiper-pagination-bullet swiper-pagination-bullet-active"></span><span
+                        class="swiper-pagination-bullet"></span>
+                </div>
+            </div>
+
+
         </div>
 
-        <a href="javascript:;" class="arrow prev" style="
-    left: 0.5rem;
-    margin-top: 150px;
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 10;
+        <div class="lunbojiantou_yanjiuchengguo">
+            <a href="javascript:;" class="prev
 "></a>
-        <a href="javascript:;" class="arrow next" style="
-    right: 0.05rem;
-    position: absolute;
-    /* top: 50%; */
-    transform: translateY(-50%);
-    z-index: 10;
-    margin-top: 150px;
-    /* left: 295px; */
+            <a href="javascript:;" class="next
 "></a>
-        <div class="dots"></div>
-
+        </div>
 
     </div>
-
 </div>
 
 
-
+<!--<script type="text/javascript">-->
+<!--    $(function(){-->
+<!--        var dom = $('.news_01');-->
+<!--        if($(window).width() > 800){-->
+<!--            dom.find('ul').append('<li class="swiper-slide"></li>')-->
+<!--        }-->
+<!--        var mySwiper = new Swiper(dom.find('.list'), {-->
+<!--            loop: true,-->
+<!--            autoplay: 5000,-->
+<!--            autoplayDisableOnInteraction: false,-->
+<!--            paginationClickable: true,-->
+<!--            speed: 600,-->
+<!--            slidesPerView: 3,-->
+<!--            pagination: dom.find('.dots'),-->
+<!--            breakpoints: {-->
+<!--                800: {-->
+<!--                    slidesPerView: 1.1-->
+<!--                }-->
+<!--            },-->
+<!--            onSlideChangeStart: function(swiper){-->
+<!--                if(swiper.isEnd){-->
+<!--                    dom.find('.next').addClass('hide')-->
+<!--                }else{-->
+<!--                    dom.find('.next').removeClass('hide')-->
+<!--                }-->
+<!--                if(swiper.isBeginning){-->
+<!--                    dom.find('.prev').addClass('hide')-->
+<!--                }else{-->
+<!--                    dom.find('.prev').removeClass('hide')-->
+<!--                }-->
+<!--            }-->
+<!--        });-->
+<!--        dom.find('.prev').click(function () {-->
+<!--            mySwiper.slidePrev()-->
+<!--        });-->
+<!--        dom.find('.next').click(function () {-->
+<!--            mySwiper.slideNext()-->
+<!--        })-->
+<!--    })-->
+<!--</script>-->
 <script type="text/javascript">
     $(function(){
         var dom = $('.news_01');
@@ -830,11 +1015,12 @@
             dom.find('ul').append('<li class="swiper-slide"></li>')
         }
         var mySwiper = new Swiper(dom.find('.list'), {
-            autoplay: 5000,
-            autoplayDisableOnInteraction: false,
+            loop: false, // Disable loop
+            autoplay: false, // Disable autoplay
             paginationClickable: true,
             speed: 600,
             slidesPerView: 3,
+            pagination: dom.find('.dots'),
             breakpoints: {
                 800: {
                     slidesPerView: 1.1
@@ -842,139 +1028,55 @@
             },
             onSlideChangeStart: function(swiper){
                 if(swiper.isEnd){
-                    dom.find('.next').addClass('hide')
-                }else{
-                    dom.find('.next').removeClass('hide')
-                }
-                if(swiper.isBeginning){
-                    dom.find('.prev').addClass('hide')
-                }else{
-                    dom.find('.prev').removeClass('hide')
+                    dom.find('.next').addClass('hide');
+                    dom.find('.prev').removeClass('hide');
+                } else if (swiper.isBeginning) {
+                    dom.find('.prev').addClass('hide');
+                    dom.find('.next').removeClass('hide');
+                } else {
+                    dom.find('.prev').removeClass('hide');
+                    dom.find('.next').removeClass('hide');
                 }
             }
         });
         dom.find('.prev').click(function () {
-            mySwiper.slidePrev()
+          // alert(mySwiper.slides.length )
+            if (mySwiper.activeIndex === 0) {
+                mySwiper.slideTo(1); // Jump to the last slide
+            } else {
+                mySwiper.slidePrev();
+            }
         });
         dom.find('.next').click(function () {
-            mySwiper.slideNext()
-        })
+
+            // alert(mySwiper.activeIndex - mySwiper.slides.length)
+
+            if (mySwiper.activeIndex - mySwiper.slides.length ==-4) {
+                mySwiper.slideTo(0); // Jump to the first slide
+
+            } else {
+                mySwiper.slideNext();
+            }
+        });
     })
 </script>
 
 
-<!--合作单位-->
+<!--合作单位 1666653706550321169-->
 
-<div class="news_01 indexPart3">
+<div class="news_01 indexPart3 indexPart4" style="position: relative;">
+    <div class="background" style="margin-top: 10em;margin-left: 2em;height: 68em;background-image:  url(/upload/1/cms/category/1709200654226.png);background-size: cover;background-position: center;/* background-size: 66%; */"></div>
+
     <div class="wal">
         <div class="indexTitle">合作单位</div>
-        <img src="/template/1/esg/Picture/hezuodanwei.png" class="responsive-image" alt="合作单位">
+        <img src="/upload/1/cms/category/1709200678761.png" class="responsive-image" alt="合作单位">
 
         <div class="img-container"></div>
-        <!--蜂窝状的布局未来开启-->
-<!--        <ul class="honeycomb-ul">-->
-<!--            -->
-<!--            <li class="honeycomb-li">-->
-<!--                <div class="honeycomb-hex">-->
-
-
-<!--                    <img src="/upload/1/cms/content/1686215674142.png" alt="安徽信用中国">-->
-<!--                </div>-->
-<!--            </li>-->
-<!--            -->
-<!--            <li class="honeycomb-li">-->
-<!--                <div class="honeycomb-hex">-->
-
-
-<!--                    <img src="/upload/1/cms/content/1686215652816.png" alt="香港北京高校校友联盟">-->
-<!--                </div>-->
-<!--            </li>-->
-<!--            -->
-<!--            <li class="honeycomb-li">-->
-<!--                <div class="honeycomb-hex">-->
-
-
-<!--                    <img src="/upload/1/cms/content/1686215634206.jpg" alt="中科方德">-->
-<!--                </div>-->
-<!--            </li>-->
-<!--            -->
-<!--            <li class="honeycomb-li">-->
-<!--                <div class="honeycomb-hex">-->
-
-
-<!--                    <img src="/upload/1/cms/content/1686215611850.png" alt="满井智信">-->
-<!--                </div>-->
-<!--            </li>-->
-<!--            -->
-<!--            <li class="honeycomb-li">-->
-<!--                <div class="honeycomb-hex">-->
-
-
-<!--                    <img src="/upload/1/cms/content/1686215592867.png" alt="科大国创">-->
-<!--                </div>-->
-<!--            </li>-->
-<!--            -->
-<!--            <li class="honeycomb-li">-->
-<!--                <div class="honeycomb-hex">-->
-
-
-<!--                    <img src="/upload/1/cms/content/1686215577592.png" alt="藏书馆">-->
-<!--                </div>-->
-<!--            </li>-->
-<!--            -->
-<!--            <li class="honeycomb-li">-->
-<!--                <div class="honeycomb-hex">-->
-
-
-<!--                    <img src="/upload/1/cms/content/1686215179288.png" alt="海尔">-->
-<!--                </div>-->
-<!--            </li>-->
-<!--            -->
-<!--            <li class="honeycomb-li">-->
-<!--                <div class="honeycomb-hex">-->
-
-
-<!--                    <img src="/upload/1/cms/content/1686215232869.png" alt="北京科技大学">-->
-<!--                </div>-->
-<!--            </li>-->
-<!--            -->
-<!--            <li class="honeycomb-li">-->
-<!--                <div class="honeycomb-hex">-->
-
-
-<!--                    <img src="/upload/1/cms/content/1686215253408.png" alt="景德镇陶瓷大学">-->
-<!--                </div>-->
-<!--            </li>-->
-<!--            -->
-<!--            <li class="honeycomb-li">-->
-<!--                <div class="honeycomb-hex">-->
-
-
-<!--                    <img src="/upload/1/cms/content/1686215474321.png" alt="车智家集团">-->
-<!--                </div>-->
-<!--            </li>-->
-<!--            -->
-<!--            <li class="honeycomb-li">-->
-<!--                <div class="honeycomb-hex">-->
-
-
-<!--                    <img src="/upload/1/cms/content/1686215506299.jpg" alt="郑州轻大产业技术研究院">-->
-<!--                </div>-->
-<!--            </li>-->
-<!--            -->
-<!--            <li class="honeycomb-li">-->
-<!--                <div class="honeycomb-hex">-->
-
-
-<!--                    <img src="/upload/1/cms/content/1686215537420.png" alt="中电建商业保理有限公司">-->
-<!--                </div>-->
-<!--            </li>-->
-<!--            -->
-<!--            &lt;!&ndash; 重复以上li元素以填充你的蜂巢形状 &ndash;&gt;-->
-<!--        </ul>-->
-
+        <!-- 蜂窝状的布局未来开启 -->
     </div>
+
 </div>
+
 
 
 <!--<a title="">-->
@@ -1004,95 +1106,105 @@
     });
 </script>
 
+
+  
+<!--底部信息-->
+
+
+
+
 <!--底部-->
-<div class="footFollow" style="
-    padding-top: 100px;
-">
-    <div class="title">——<em style="
-    font-size: medium;
-">关注我们</em>——</div>
+<div class="footFollow">
+    <div class="title">——<em>关注我们</em>——</div>
     <ul>
         <li style="
     margin-left: -22px;
-"><a href="javascript:;"><img src="/template/1/esg/Picture/nimg42_1.png" alt=""></a>
+"><a><img src="/template/1/esg/Picture/nimg42_1.png" alt="" class="follow_img" ></a>
             <div class="layer"><img src="/template/1/esg/Picture/weixin-qr.png" alt=""></div>
         </li>
-        <li><a href="" style="
-    margin-left: 31px;
-"><img src="/template/1/esg/Picture/nimg42_2.png" alt=""></a>
-            <div class="layer"><img src="/template/1/esg/Picture/weibo-qr.png" alt=""></div>
+        <li>
+            <a style="
+    margin-left: 31px;"
+            ><img src="/template/1/esg/Picture/nimg42_2.png" alt="" class="follow_img" ></a>
+            <div class="layer" style="
+    left: 4.0em;
+"><img src="/template/1/esg/Picture/weibo-qr.png" alt=""></div>
         </li>
     </ul>
 </div>
-<!--底部信息-->
+
+
 <!--尾部begin-->
 <div class="foot">
     <div class="wal">
         <div class="logo">
-            <div><a href="#" target="_blank" rel="noopener noreferrer">
-                <img src="/static/images/w-logo.png" alt="" style="
-    height: 0.7rem;
-">
+            <div><a href="#" target="_blank" rel="noopener noreferrer" >
+                <img src="/static/images/foot_logo.png">
 
             </a></div>
 <!--            <div><a href="/column/INDEX" target="_blank" rel="noopener noreferrer"><img src="/template/1/esg/Picture/img40_2.png" alt=""></a></div>-->
         </div>
         <div class="box">
-<!--            <h5>联系我们</h5>-->
-            <div class="content">
-                地址：北京城市副中心·国际财富中心8号楼 <br>
-                邮箱：pa@bjesg.com<br>
-                工作时间：周一至周五：9:00am-17:30pm
+
+            <div class="foot_info">
+                <a href="/html/web/lianxiwomen/index.html" class="lianxiwomen_link" style="overflow: hidden; display: block;"> <!-- Added anchor tag with href attribute -->
+                    <div class="lianxiwomen_m_text">联系我们</div> <br>
+                    <p class="lianxiwomen_s_text">
+                        地址：北京城市副中心·国际财富中心8号楼 <br>
+                        邮箱：pa@bjesg.com<br>
+                        工作时间：9:00am-17:30pm
+                    </p>
+                </a>
             </div>
+
+
         </div>
         <div class="list">
             <ul>
                 <li>
-                    <h5><a href="#">机构概况</a></h5>
+                    <h5><a href="/html/web/jigougaikuang/index.html">机构概况</a></h5>
                     <dl>
-                        <dd><a href="#">研究院介绍</a></dd>
-                        <dd><a href="#">院长致辞</a></dd>
-                        <dd><a href="#">现任领导</a></dd>
+                        <dd><a href="/html/web/jigougaikuang/index.html#1">研究院简介</a></dd>
+                        <dd><a href="/html/web/jigougaikuang/index.html#2">院长致辞</a></dd>
+                        <dd><a href="/html/web/jigougaikuang/index.html#3">现任领导</a></dd>
                     </dl>
                 </li>
                 <li>
-                    <h5><a href="#">研究成果</a></h5>
+                    <h5><a href="/html/web/yanjiuchengguo/index.html">研究成果</a></h5>
                     <dl>
-                        <dd><a href="#">理论体系</a></dd>
-                        <dd><a href="#">研究报告</a></dd>
-                        <dd><a href="#">出版刊物</a></dd>
-                        <dd><a href="#">准则制定</a></dd>
+                        <dd><a href="/html/web/yanjiuchengguo/index.html#1">理论体系</a></dd>
+                        <dd><a href="/html/web/yanjiuchengguo/index.html#2">研究报告</a></dd>
+                        <dd><a href="/html/web/yanjiuchengguo/index.html#3">出版刊物</a></dd>
+                        <dd><a href="/html/web/yanjiuchengguo/index.html#4">准则制定</a></dd>
                     </dl>
                 </li>
 
 
                 <li>
-                    <h5><a href="#">新闻动态</a></h5>
+                    <h5><a href="/html/web/news/index.html">新闻动态</a></h5>
                     <dl>
-                        <dd><a href="#">机构动态</a></dd>
-                        <dd><a href="#">业界动态</a></dd>
+                        <dd><a href="/html/web/news/index.html#1">机构动态</a></dd>
+                        <dd><a href="/html/web/news/index.html#2">业界动态</a></dd>
 
                     </dl>
                 </li>
                 <li>
-                    <h5><a href="#">政策跟踪</a></h5>
-                    <!--                    <dl>-->
-                    <!--                        <dd><a href="#"> 新闻</a></dd>-->
-                    <!--                        <dd><a href="#">公告</a></dd>-->
-                    <!--                        <dd><a href="#">学术活动</a></dd>-->
-                    <!--                        <dd><a href="#">党团工作</a></dd>-->
-                    <!--                    </dl>-->
+                    <h5><a href="/html/web/zhengcegenzong/index.html">政策跟踪</a></h5>
+                                        <dl>
+                                            <dd><a href="/html/web/zhengcegenzong/index.html#1">国家政策</a></dd>
+                                            <dd><a href="/html/web/zhengcegenzong/index.html#2">地方政策</a></dd>
+                                        </dl>
                 </li>
                 <li>
-                    <h5><a href="#">ESG观点</a></h5>
+                    <h5><a href="/html/web/guandian/index.html">ESG观点</a></h5>
                     <dl>
-                        <dd><a href="#">专家观点</a></dd>
-                        <dd><a href="#">研究观点</a></dd>
+                        <dd><a href="/html/web/guandian/index.html#1">专家观点</a></dd>
+                        <dd><a href="/html/web/guandian/index.html#2">研究观点</a></dd>
 
                     </dl>
                 </li>
                 <li>
-                    <h5><a href="#">会议活动</a></h5>
+                    <h5><a href="/html/web/huiyihuodong/index.html">会议活动</a></h5>
                     <dl>
 <!--                        <dd><a href="/column/kyzy">科研概况</a></dd>-->
 <!--                        <dd><a href="/column/kyzy">科研资源</a></dd>-->
@@ -1102,13 +1214,10 @@
 
             </ul>
         </div>
-        <div class="msg">2023 版权所有 北京ESG研究院</div>
+        <div class="msg">©2023 版权所有 北京ESG研究院</div>
     </div>
 </div>
 <!--尾部end--> 
-
-
-<script language="javascript" src="/template/1/esg/js/foot.js"></script><!--尾部end-->
 
 </body>
 </html>

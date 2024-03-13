@@ -53,6 +53,9 @@ div#container {
     -webkit-justify-content: center;
 }
 
+
+
+
 .flexAround {
     justify-content: space-around;
     -webkit-justify-content: space-around;
@@ -86,6 +89,9 @@ div#container {
     .pcShow {
         /*display: none;*/
     }
+
+
+
     zhiwei a{
         font-size: 15px;
     }
@@ -347,13 +353,26 @@ div#container {
         font-size: 0.36rem;
         line-height: 0.56rem;
         color: #000;
-        margin: 0px;
-    }
-
-    .indexFlash li .layer .msg div {
         display: block;
         padding: .1rem .7rem;
+        white-space: nowrap; /* 禁止段落内的文字换行 */
+        margin: 0; /* 去除段落的默认外边距 */
+        writing-mode: horizontal-tb;
     }
+
+    p.lianxiwomen_s_text {
+        position: relative;
+        font-size: .3rem;
+        top: 1px;
+        overflow: hidden;
+    }
+
+    .lianxiwomen_m_text {
+        margin-top: -1em;
+        top: 1em;
+        position: relative;
+    }
+
 
     .indexFlash .dots {
         bottom: 0;
@@ -391,8 +410,8 @@ div#container {
 
     .indexNews:before {
         left: 0;
-        top: -4.9rem;
-        background-image: url("../../upload_files/image/img418.png");
+        top: -1.9rem;
+        background-image: url(/static/images/m_xinwendongtai_bg.png);
         width: 100%;
         height: 8.36rem;
     }
@@ -454,6 +473,7 @@ div#container {
 
     .indexNews .list2 .name {
         padding: .33rem 1.36rem 0 0;
+        height: 4rem;
     }
 
     .indexNews .list2 .name a {
@@ -470,7 +490,7 @@ div#container {
     }
 
     .indexNews .list2 .time em {
-        font-size: .6rem;
+        font-size: .36rem;
     }
 
     .indexNews .list2 .time div {
@@ -621,6 +641,91 @@ div#container {
     }
 
 
+    /*------------------------------------------------------*/
+    .indexPart8 {
+        margin-top: -2.3rem;
+    }
+
+    .indexPart8 .indexTitle {
+        top: -0.2rem;
+        width: 1.2rem;
+        padding: 1px .3rem;
+        position: relative; /* 确保相对定位 */
+        z-index: 1; /* 设定一个高的 z-index 值，确保位于顶层 */
+
+    }
+
+    .indexPart8 .indexTitle:after {
+        height: 2rem;
+        right: 0;
+    }
+
+    .indexPart8 .indexTitle:before {
+        width: 1px;
+        height: 2rem;
+        left: 0;
+        top: .7rem;
+        margin-left: 0;
+    }
+
+    .indexPart8 .list li {
+        width: 100%;
+        padding: 0;
+    }
+
+    .indexPart8 .list .box {
+        padding: 0 .4rem 1rem .4rem;
+    }
+
+    .indexPart8 .list .box .tag {
+        padding: .34rem 0 .46rem .46rem;
+        font-size: .28rem;
+    }
+
+    .indexPart8 .list .box .tag:before {
+        top: -.8rem;
+        height: 1.5rem;
+    }
+
+    .indexPart8 .list .box .name {
+        font-size: .36rem;
+        line-height: .52rem;
+        padding-bottom: .2rem;
+    }
+
+    .indexPart8 .list .box p {
+        font-size: .24rem;
+        line-height: .4rem;
+    }
+
+    .indexPart8 .dots {
+        padding: .2rem 0 1.2rem 0;
+    }
+
+    .indexPart8 .dots span {
+        width: .16rem;
+        height: .16rem;
+        background: #787878;
+    }
+
+    .indexPart8 .dots .swiper-pagination-bullet-active {
+        background: #333;
+    }
+    .indexPart8 .wal img {
+        height: calc(92%* 5 / 3);
+        object-fit: cover;
+        margin-left: -1em;
+        width: 19em;
+    }
+
+    .indexPart8 {
+        /* background: url(/static/images/bg-8.png) center / 100% auto no-repeat; */
+        padding-top: 0.85rem;
+        margin-top: -1rem;
+    }
+
+
+
     .pageNum {
         width: 6.5rem;
     }
@@ -702,16 +807,15 @@ div#container {
         position: relative;
         font-size: .56rem;
         width: 100%;
-        padding: .9rem 0 1.2rem 0;
+        padding: 1.9rem 0 1.2rem 0;
+    }
+  .pageTitle2 {
+        
+        font-size: .56rem;
+        width: 100%;
+        padding: 1.9rem 0 1.2rem 0;
     }
 
-    .pageTitle:before {
-        width: 1.28rem;
-        margin-left: -.64rem;
-        height: 1px;
-        left: 50%;
-        margin-top: 2em;
-    }
 
     .news_01 .wal {
         padding: 18px;
@@ -721,10 +825,11 @@ div#container {
         top: 0;
     }
 
-    .news_01 .list {
-        width: 7.1rem;
-    }
-
+  .news_01 .list {
+    width: 7.1rem;
+    z-index: 1;
+    height: auto;
+}
     .news_01 .list li {
         padding-right: .52rem;
     }
@@ -738,15 +843,36 @@ div#container {
         top: -.8rem;
         height: 1.46rem;
     }
+    .yanjiuchengguo_img {
+        display: flex;
+        object-fit: cover;
+        aspect-ratio: 14 / 19;
+        max-width: 100%;
+        border: 0;
+        left: -1em;
+        width: 71%;
+        background-size: 8%;
+    }
 
+    .news_01 .list li .name {
+        width: 100%;
+        left: 1em;
+        padding: 0 0 98px 1px;
+        position: relative;
+    }
     .news_01 .list li .name a {
         font-size: .32rem;
         line-height: .52rem;
         height: 1.04rem;
     }
 
-    .news_01 .arrow {
-        display: none;
+    .miaoshu {
+        width: 101%;
+        top: -9em;
+        margin-top: 1em;
+        margin-left: 1em;
+        align-content: center;
+        position: relative;
     }
 
     .news_02 {
@@ -1035,10 +1161,13 @@ div#container {
     /*    padding: .5rem;*/
     /*}*/
 
-    .recruit .list li.on .name {
-        font-size: .36rem;
-        padding: .3rem 1.2rem .3rem .4rem;
-    }
+   .recruit .list li.on .name {
+    font-size: .36rem;
+    padding: 0.3rem 0.2rem 0.3rem 0.4rem;
+    display: block;
+    text-orientation: upright;
+    text-wrap: pretty;
+}
 
     .recruit .list li.on .name:after {
         height: .9rem;
@@ -1249,10 +1378,10 @@ div#container {
     }
 
     .pageShow {
-        padding: 1.2rem 0;
-        font-size: .28rem;
-        line-height: .52rem;
-    }
+    padding: 0.2rem 16px;
+    font-size: .28rem;
+    line-height: .52rem;
+}
 
     .pageShow .img {
         padding: .5rem 0;
@@ -1291,7 +1420,21 @@ a, .transition, :before, .nav {
 }
 
 
-
+.pageButton {
+    padding: 8px 16px;
+    background-color: #E6F1F3;
+    border: none;
+    /* border-radius: 4px; */
+    cursor: pointer;
+    font-size: 9px;
+    text-align: center;
+    text-decoration: none;
+    color: #000;
+    transition: background-color 0.3s;
+    width: 13em;
+    height: auto;
+    transform: scale(2);
+}
 
 
 @media screen and (max-width: 750px) {
@@ -1330,11 +1473,14 @@ a, .transition, :before, .nav {
         margin-top: 12em;
         width: auto;
         height: 1em;
-        max-width: 79%;
+        max-width: 81%;
         max-height: 21em;
-        padding-bottom: 3em;
+        padding-bottom: 4em;
+        top: 2em;
+        left: 8rem;
         aspect-ratio: 16 / 9;
     }
+
     .indexPart2 .indexTitle {
         color: #000;
         writing-mode: vertical-rl;
@@ -1344,12 +1490,14 @@ a, .transition, :before, .nav {
     .box_1.flex-col {
         position: relative;
         background-color: rgba(26, 127, 146, 0.9);
-        width: 25em;
-        height: 41em;
+        width: 100%;
+        height: 46em;
         margin-top: -11em;
-        margin-left: -35em;
-        left: 2em;
-        padding-left: 2em;
+        margin-left: -31em;
+        left: 32%;
+        padding: 0;
+        margin: 0;
+        top: -27%;
     }
 }
 
@@ -1416,11 +1564,12 @@ span.xwdt_wap {
     background-image: url(/template/1/esg//sites/image/yzzc_bk.png);
     background-size: cover;
     background-position: center;
-    background-attachment: fixed;
-    width: 99vw;
-    height: 36rem;
+    background-attachment: scroll;
+    width: 100%;
+    height: 22rem;
     position: relative;
 }
+
 .character .tab li.on h2:after {
     content: "";
     display: block;
@@ -1461,7 +1610,11 @@ span.xwdt_wap {
     line-height: 30px;
     font-size: 19px;
     margin-left: 1em;
+    width: 94%;
+    text-align: -webkit-center;
 }
+
+
 .foot .logo img {
     height: auto;
     padding: 0;
@@ -1473,21 +1626,48 @@ span.xwdt_wap {
     bottom: 0;
     height: 5em;
 }
+
+span.yzzc.content2 {
+    width: 7rem;
+    margin: 0 auto;
+    top: -1rem;
+    display: flow;
+    float: left;
+    min-height: 5rem;
+    position: relative;
+    left: 5%;
+    font-size: 0.24rem;
+    line-height: 1.5;
+    text-align: justify;
+    z-index: 50;
+}
 .foot .msg {
-    left: 5em;
-    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
     margin: 0;
-    width: 16em;
+    width: 17em;
     padding: 0;
     font-size: 16px;
     color: #fff;
-    position: relative;
-    height: 3em;
-    line-height: 0.7rem;
+    position: absolute;
+    bottom: 20px;
     opacity: 1.34;
-    margin-top: 17em;
-    margin-left: 3em;
+    height: max-content;
 }
+
+/*.foot .msg {*/
+/*    left: 8em;*/
+/*    margin: 0;*/
+/*    width: 17em;*/
+/*    padding: 0;*/
+/*    font-size: 16px;*/
+/*    color: #fff;*/
+/*    position: relative;*/
+/*    opacity: 1.34;*/
+/*    top: 3.3rem;*/
+/*    margin-top: 1rem;*/
+/*    height: max-content;*/
+/*}*/
 
 .character .list ul {
     margin-right: 0;
@@ -1540,3 +1720,292 @@ span.xwdt_wap {
 /*    -webkit-writing-mode: tb-rl;*/
 /*    -moz-writing-mode: tb-rl;*/
 /*}*/
+
+.lingdao {
+    margin-top: 0rem;
+}
+
+.liluntixi_img {
+    position: relative;
+    z-index: 11;
+    width: 5rem;
+    max-height: 4rem;
+    object-fit: cover;
+    aspect-ratio: 23 / 16;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin-left: 2em;
+    margin-right: auto;
+}
+.indexPart8 .list-wrapper li .box {
+    position: fixed;
+    z-index: 10;
+    right: 36px;
+    top: 17%;
+    display: inline-block;
+    width: 58%;
+    margin-top: -2.62rem;
+    background: url(/static/images/bg-context.png) center no-repeat;
+    background-size: cover;
+    padding: .7rem .5rem 0 1.5rem;
+    color: #fff;
+    font-family: 'Noto Serif SC';
+    text-transform: uppercase;
+    overflow: hidden;
+    min-height: max-content;
+    height: 4rem;
+}
+
+.box_3.flex-col {
+    position: relative;
+    background-color: rgba(26, 127, 146, 0.9);
+    width: 25em;
+    height: 41em;
+    margin-top: -11em;
+    margin-left: -35em;
+    left: 2em;
+    padding-left: 2em;
+}
+
+li.swiper-slide.neirong {
+    width: 118%;
+    align-self: center;
+    position: relative;
+}
+
+li.swiper-slide.neirong.swiper-slide-active {
+    left: 1rem;
+    top: 2rem;
+}
+
+.background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 141%;
+    background-image: url(/static/images/lltx_m_bg.png);
+    background-size: 25rem;
+    background-position: center;
+}
+.indexPart2.liluntixi {
+    top: 1.7rem;
+    height: 10rem;
+}
+
+.recruit-3 .list {
+    padding-top: 7em;
+    left: -7em;
+    width: 127%;
+    position: relative;
+}
+
+.pageTitle:before {
+    content: "";
+    display: block;
+    position: relative;
+    width: 28%;
+    height: 1px;
+    left: 36%;
+    top: 1rem;
+    background: #000;
+}
+
+.pageTitle2:before {
+    content: "";
+    display: block;
+    position: relative;
+    width: 28%;
+    height: 1px;
+    left: 36%;
+    top: 1rem;
+    background: #000;
+}
+
+.swiper-btn {
+    top: 56em;
+    display: flex;
+    position: absolute;
+    left: 50%;
+    width: 0;
+    height: 0;
+    bottom: 0;
+    margin-left: -1rem;
+}
+
+.swiper-btn.liluntixi_btn {
+    top: 54em;
+    display: flex;
+    position: absolute;
+    left: 50%;
+    width: 0;
+    height: 0;
+    bottom: 0;
+    margin-left: -1rem;
+}
+
+.recruit-2 .list {
+    padding-top: 7em;
+    border-top: #fff solid 1px;
+    left: -7em;
+    width: 127%;
+    position: relative;
+}
+
+miaoshu2 {
+    font-size: 2.8em;
+    line-height: 1.5;
+    color: #666;
+    text-align: justify;
+    background: #fff;
+    font-family: 'Noto Serif SC';
+    margin: 4px .4rem;
+    position: relative;
+    margin-top: -12em;
+    left: -10em;
+    width: 18em;
+}
+.biaoti2 {
+    font-size: 16px;
+    top: -4em;
+    position: absolute;
+    left: -8em;
+    text-wrap: balance;
+    padding: 9px;
+    width: 17em;
+}
+
+/*@media only screen and (max-width: 768px) {*/
+/*    .logo_esg .img {*/
+/*        width: 3.5em;*/
+/*        left: auto;*/
+/*        float: none;*/
+/*        margin-top: -23px;*/
+/*        margin-left: -2.25em;*/
+/*        text-align: center;*/
+/*    }*/
+/*    .miaoshu {*/
+/*        top: -5em;*/
+/*        margin-top: 1em;*/
+/*        margin-left: 1em;*/
+/*        align-content: center;*/
+/*        position: relative;*/
+/*    }*/
+
+
+
+
+
+/*    .biaoti3 {*/
+/*        display: flex;*/
+/*        font-size: 1.55em;*/
+/*        width: auto;*/
+/*        height: 1.6rem;*/
+/*        left: 0.5em;*/
+/*        position: relative;*/
+/*        z-index: 111;*/
+/*        margin-bottom: -1rem;*/
+/*    }*/
+/*    .miaoshu3 {*/
+/*        font-size: small;*/
+/*        display: table-cell;*/
+/*    }*/
+
+/*    li.swiper-slide.chubankanwu_tags.swiper-slide-active {*/
+/*        margin-right: 5px;*/
+/*        width: 6rem;*/
+/*    }*/
+/*    li.swiper-slide.chubankanwu_tags.swiper-slide-next {*/
+/*        margin-right: 5px;*/
+/*        width: 6rem;*/
+/*    }*/
+
+/*}*/
+
+
+.dots.swiper-pagination-clickable.swiper-pagination-bullets {
+    top: 0px;
+    padding-top: 0.4rem;
+    padding-bottom: 2.4rem;
+    display: flex;
+}
+
+.wal.teaching_01.page.m_yanjiubaogao {
+    z-index: -1;
+    margin: 0;
+    position: relative;
+    padding: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    top: 1rem;
+    margin-top: 2rem;
+    max-width: 100%;
+}
+
+ul.yanjiubaogao_list {
+    margin-top: -1rem;
+}
+
+.lunbojiantou_huiyihuodong {
+    position: absolute;
+    display: flex;
+    /* background: #0088ff; */
+    float: left;
+    overflow: hidden;
+    height: 2rem;
+    width: 5rem;
+    object-fit: contain;
+    top: 29em;
+    margin-left: 0em;
+    z-index: 11;
+    left: 4em;
+}
+
+.lunbojiantou_yanjiuchengguo {
+    display: inline-block;
+    /* background: #0088ff; */
+    overflow: hidden;
+    height: 2rem;
+    overflow: hidden;
+    display: flex;
+    top: -7rem;
+    z-index: 111;
+    left: -2em;
+    width: 7rem;
+    position: relative;
+}
+
+.news_01.indexPart3.yanjiuchengguo {
+    top: 4rem;
+}
+
+
+a.arrow.prev {
+    left: 0rem;
+}
+
+a.arrow.next {
+    top: 1rem;
+    left: 5rem;
+}
+
+.list2 {
+    display: block; /* 在手机端显示 */
+}
+.swiper-slide {
+    width: 100%; /* 让每个列表项占据整个宽度 */
+}
+
+.swiper-btn1 {
+    margin-left: 16em;
+    margin-top: -4em;
+    position: absolute;
+}
+
+/*国家政策*/
+.list.gjzc_list {
+    left: 0rem;
+    width: 100%;
+}

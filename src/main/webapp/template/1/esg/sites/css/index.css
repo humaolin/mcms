@@ -55,12 +55,15 @@
 html {
     font-size: 100px;
 }
+        /*------------修改过 20240311----------------*/
 
 body {
     font-size: 12px;
     font-family: Arial, "Noto Serif SC", serif;
     color: #333;
     -webkit-text-size-adjust: none;
+    z-index: -1;
+    position: relative;
 }
 
 a {
@@ -479,12 +482,15 @@ a.follow_img {
 }
 
 .footFollow .title {
-    font-size: .16rem;
+    font-size: 0.28rem;
     line-height: .6rem;
 }
 
 .footFollow .title em {
     padding: 0 .08rem;
+    font-weight: bold;
+    font-size: 0.28rem;
+    padding: 20px;
 }
 
 .footFollow li {
@@ -598,24 +604,44 @@ a.follow_img {
     background: #fff;
     padding: 0 .1rem;
 }
-
+/*首页轮播标题*/
 .indexFlash li .layer .msg {
-    font-size: .36rem;
+    font-size: 40px;
+    outline-width: thin;
     line-height: .56rem;
-    margin: 0 .15rem;
-    max-height: 5.8rem;
-    padding: 15px;
-}
 
-.indexFlash li .layer .msg div {
+    max-height: 13.8em;
+    padding: 15px 0 15px 0;
     display: flow;
     background-color: #fff;
-    padding: 0 .1rem;
+
     text-orientation: upright;
     writing-mode: vertical-lr;
-    padding: 16px;
+
     margin-top: -1em;
 }
+
+.yz_image_1 {
+    margin: 0 50px 0 0;
+    margin-right: 20px;
+    position: absolute;
+    background-repeat: no-repeat;
+    display: block;
+    object-fit: contain;
+    aspect-ratio: 9 / 16;
+    border: 0;
+    width: 3rem;
+}
+
+.xinwendongtai_imgs:hover {
+    transform: scale(1.1);
+    -webkit-transform: scale(1.1);
+    -moz-transform: scale(1.1);
+    -o-transform: scale(1.1);
+    -webkit-transition: All 0.5s ease;
+}
+
+
 
 
 
@@ -818,6 +844,13 @@ a.follow_img {
     overflow: hidden;
 }
 
+
+.indexPart4 {
+    padding-top: 0.85rem;
+    position: relative;
+    top: -2rem;
+}
+
 .indexNews .list2 .time {
     font-family: 'Candara';
     position: absolute;
@@ -882,30 +915,7 @@ a.follow_img {
     left: .2rem;
 }
 
-.indexPart2 a.arrow {
-    display: block;
-    width: .95rem;
-    height: 1rem;
-    background: center no-repeat;
-    background-size: 100%;
-    position: absolute;
-    z-index: 10;
-    left: auto;
-    right: auto;
-    top: 50%;
-    bottom: auto;
-    margin-top: -.75rem;
-}
 
-.indexPart2 a.arrow.prev {
-    left: -8.4em;
-    background-image: url("../../upload_files/image/prev95.png");
-}
-
-.indexPart2 a.arrow.next {
-    right: -4.95em;
-    background-image: url("../../upload_files/image/next95.png");
-}
 
 .indexPart2 .list-wrapper {
     width: 100%;
@@ -929,11 +939,11 @@ a.follow_img {
     aspect-ratio: 16 / 9; /* 设置宽高比为16:9 */}
 
 /* 自动调整高度以保持宽高比 */
-.indexPart2 .list-wrapper li .img img {
-    box-shadow: 0 0.1rem 0.46rem rgba(0, 0, 0, 0.15);
-    -webkit-box-shadow: 0 0.1rem 0.46rem rgba(0, 0, 0, 0.15);
-    -moz-box-shadow: 0 0.1rem 0.46rem rgba(0, 0, 0, 0.15);
-}
+/*.indexPart2 .list-wrapper li .img img {*/
+/*    box-shadow: 0 0.1rem 0.46rem rgba(0, 0, 0, 0.15);*/
+/*    -webkit-box-shadow: 0 0.1rem 0.46rem rgba(0, 0, 0, 0.15);*/
+/*    -moz-box-shadow: 0 0.1rem 0.46rem rgba(0, 0, 0, 0.15);*/
+/*}*/
 
 .indexPart2 .list-wrapper li .box {
     position: absolute;
@@ -1180,11 +1190,7 @@ a.follow_img {
 }
 
 
-.indexPart4 {
 
-    padding-top: 0.85rem;
-    position: relative;
-}
 
 .indexPart4 .background {
     background-image: url(/static/images/hezuodanwei_bg.png); /* 替换成你的背景图片路径 */
@@ -1238,15 +1244,8 @@ a.follow_img {
     margin-top: -.75rem;
 }
 
-.indexPart8 a.arrow.prev {
-    left: -.4rem;
-    background-image: url("../../upload_files/image/prev95.png");
-}
 
-.indexPart8 a.arrow.next {
-    right: -.95rem;
-    background-image: url("../../upload_files/image/next95.png");
-}
+
 
 .indexPart8 .list-wrapper {
     width: 100%;
@@ -1320,7 +1319,6 @@ a.follow_img {
     height: 100%;
 }
 
-
 .indexPart8 .dots {
     padding-bottom: 1.4rem;
 }
@@ -1338,6 +1336,9 @@ a.follow_img {
 .indexPart8 .dots .swiper-pagination-bullet-active {
     background: #333;
 }
+
+
+
 
 /*出版刊物样式*/
 .indexPart9 {
@@ -1820,6 +1821,7 @@ news_01.page {
     width: 17.91rem;
     overflow: hidden;
     position: relative;
+    height: 9rem;
 }
 
 .news_01 .list li {
@@ -1871,30 +1873,9 @@ news_01.page {
     -o-transform: scale(1.1);
 }
 
-.news_01 .arrow {
-    width: 3rem;
-    height: 1.3rem;
-}
 
-.news_01 .arrow a {
-    display: block;
-    width: .95rem;
-    height: .24rem;
-    background: center no-repeat;
-    background-size: 100%;
-}
 
-.news_01 .arrow a.hide {
-    opacity: .2;
-}
 
-.news_01 .arrow a.prev {
-    background-image: url("../../upload_files/image/prev95.png");
-}
-
-.news_01 .arrow a.next {
-    background-image: url("../../upload_files/image/next95.png");
-}
 
 .news_02 {
     background: url("../../upload_files/image/bg708.jpg") center no-repeat;
@@ -2352,13 +2333,31 @@ news_01.page {
     -o-transform: scale(1.1);
 }
 
+
+.yzzc {
+    background-image: url(/template/1/esg//sites/image/yzzc_bk.png);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    width: 100vw;
+    height: 8rem;
+    display: inline-block;
+    position: relative;
+}
+
+
 .teaching_01 {
     top: 0rem;
-    margin-top: 0rem;
+    margin-top: -1rem;
     position: relative;
     min-height: 5rem;
     padding: .9rem 0 0 1.6rem;
 }
+
+.cbkw.news_01.indexPart3 {
+    margin-top: -5rem;
+}
+
 
 .teaching_01 .pageTitle {
     top: 1.2rem;
@@ -2606,7 +2605,9 @@ news_01.page {
     border-top: #000 solid 1px;
     margin-left: 0rem;
     position: relative;
+    height: auto;
     top: 1rem;
+    z-index: 111;
 }
 
 .links .list li, .research_02 .list li {
@@ -2767,7 +2768,7 @@ news_01.page {
 
 .pageShow p {
     margin: .75em 0;
-    text-indent: 2em;
+    /*text-indent: 2em;*/
 }
 
 .pageShow .img {
@@ -3073,7 +3074,7 @@ a.arrow.next.swiper-button-disabled {
     top: 28%;
     transform: translateY(-50%);
     z-index: 10;
-    margin-top: 150px;
+    margin-top: 20%;
 }
 
 .swiper-btn {
@@ -3140,76 +3141,6 @@ img.yanjiubaogao_img {
     margin-top: 3em;
 }
 
-@media only screen and (max-width: 768px) {
-    .logo_esg .img {
-        width: 3.5em;
-        left: auto;
-        float: none;
-        margin-top: -23px;
-        margin-left: -2.25em;
-        text-align: center;
-    }
-    .miaoshu {
-        top: -5em;
-        margin-top: 1em;
-        margin-left: 1em;
-        align-content: center;
-        position: relative;
-    }
-    .indexPart8 a.arrow.next {
-        top: 7.5rem;
-        right: 0.05rem;
-        background-image: url(../../upload_files/image/next95.png);
-    }
-
-    .indexPart8 a.arrow.prev {
-        left: -0.4rem;
-        top: 4.3rem;
-        background-image: url(../../upload_files/image/prev95.png);
-    }
-
-
-    .indexPart8 .list-wrapper li .box {
-        position: absolute;
-        z-index: 10;
-        right: 0px;
-        top: 50%;
-        width: 4rem;
-        min-height: 5.24rem;
-        margin-top: -2.62rem;
-        background: url(/static/images/bg-context.png) center no-repeat;
-        background-size: cover;
-        padding: .7rem .5rem 0 1.5rem;
-        color: #fff;
-        font-family: 'Noto Serif SC';
-        text-transform: uppercase;
-    }
-
-    .biaoti3 {
-        display: flex;
-        font-size: 1.55em;
-        width: auto;
-        height: 1.6rem;
-        left: 0.5em;
-        position: relative;
-        z-index: 111;
-        margin-bottom: -1rem;
-    }
-    .miaoshu3 {
-        font-size: small;
-        display: table-cell;
-    }
-
-    li.swiper-slide.chubankanwu_tags.swiper-slide-active {
-        margin-right: 5px;
-        width: 6rem;
-    }
-    li.swiper-slide.chubankanwu_tags.swiper-slide-next {
-        margin-right: 5px;
-        width: 6rem;
-    }
-
-}
 
 
 
@@ -3278,15 +3209,18 @@ img.yanjiubaogao_img {
 
 
 
-.yz_image_1 {
-    width: 325px;
-    margin: 0 50px 0 0;
-    height: 40em;
-    margin-right: 20px;
+
+
+.background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(/upload/1/cms/category/1709226044904.png);
+    background-size: 25rem;
+    background-position: center;
 }
-
-
-
 
 .foot_info {
     overflow: overlay;
@@ -3299,7 +3233,10 @@ img.yanjiubaogao_img {
     line-height: 30px;
     font-size: 19px;
     left: 0em;
+    font-family: Arial, "Noto Serif SC", serif;
 }
+
+
 .lianxiwomen_m_text {
     margin-top: -1em;
     top: 1em;
@@ -3316,14 +3253,7 @@ li.swiper-slide.swiper-slide-active {
     width: 1063px;
 }
 
-.yzzc {
-    background-image: url(/template/1/esg//sites/image/yzzc_bk.png);
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    width: 100vw;
-    height: 40vw;
-}
+
 
 .user_content {
     font-size: 19px;
@@ -3358,4 +3288,123 @@ li.swiper-slide.swiper-slide-active {
     -moz-border-radius: 0.06rem;
     -webkit-border-radius: 0.06rem;
     border-radius: 0.06rem;
+}
+
+.lingdao {
+    margin-top: 1rem;
+}
+
+.liluntixi_img {
+    position: relative;
+    z-index: 11;
+    width: 5rem;
+    max-height: 4rem;
+    object-fit: fill;
+    aspect-ratio: 9 / 16;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin-left: 5em;
+    margin-right: auto;
+}
+
+
+.news_01 .arrow {
+    width: 20%;
+    height: 1.3rem;
+    position: relative;
+    left: 44%;
+    top: -2rem;
+    z-index: 111;
+}
+
+.news_01 .arrow a {
+    display: block;
+    width: .95rem;
+    height: .24rem;
+    background: center no-repeat;
+    background-size: 100%;
+}
+
+.news_01 .arrow a.hide {
+    opacity: .2;
+}
+
+.news_01 .arrow a.prev {
+    background-image: url("../../upload_files/image/prev95.png");
+}
+
+.news_01 .arrow a.next {
+    background-image: url("../../upload_files/image/next95.png");
+}
+
+.lunbojiantou_huiyihuodong {
+    position: relative;
+    display: inline-block;
+    /* background: #0088ff; */
+    float: left;
+    overflow: hidden;
+    height: 2rem;
+    width: 115%;
+    top: -3rem;
+    left: -8em;
+}
+
+.lunbojiantou_yanjiuchengguo {
+    position: relative;
+    display: inline-block;
+    /*background: #0088ff;*/
+    float: left;
+    overflow: hidden;
+    height: 2rem;
+    width: 100%;
+    top: -6rem;
+}
+
+a.prev {
+    position: relative;
+    right: auto;
+    /* background: red; */
+    width: 1rem;
+    height: 1rem;
+    border: transparent;
+    float: left;
+    background-image: url(../../upload_files/image/prev95.png);
+    background-repeat: no-repeat;
+    object-fit: fill;
+}
+a.next {
+    position: relative;
+    right: auto;
+    /* background: red; */
+    width: 1rem;
+    height: 1rem;
+    border: transparent;
+    float: right;
+    background-image: url(../../upload_files/image/next95.png);
+    background-repeat: no-repeat;
+    object-fit: fill;
+}
+.next {
+    background-image: url("../../upload_files/image/next95.png");
+}
+
+.swiper-btn1 {
+    margin-left: 50em;
+    margin-top: -4em;
+    position: absolute;
+}
+.indexTitle.xinwendongtai_title::before {
+    content: "";
+    display: block;
+    position: absolute;
+    width: 29%;
+    height: 1px;
+    left: 5em;
+    top: 3.5em;
+    background: #000;
+}
+
+.list2 {
+    display: none; /* 在非手机端隐藏 */
 }
